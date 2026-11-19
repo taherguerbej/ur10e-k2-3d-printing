@@ -1,0 +1,3 @@
+# Generated at build time by CMake. Do not edit the installed copy.
+# Third-party meshes live outside the packages (gitignored, fetched by scripts/fetch_third_party_heads.sh).
+third_party_dir: "@PRINTHEAD_THIRD_PARTY_DIR@"

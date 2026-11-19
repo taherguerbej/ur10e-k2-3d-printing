@@ -1,0 +1,54 @@
+# ur_slicer_endeffector: end effector from the UR_Slicer project (UR5e).
+#
+# !! NO LICENCE: UR_Slicer has no licence file (all rights reserved by its authors).
+# !! Local evaluation only. The mesh stays in third_party/ (gitignored): never commit it,
+# !! copy it into a package, or redistribute it.
+#
+# Upstream: https://github.com/jbliv/UR_Slicer @ 6b0389c10f37b2815699ca06d21bb2e40f867d9f
+# Mesh: ur_printer_description/meshes/EndEffector.stl, already in metres.
+#   Bounding box in mesh coordinates: min (0.0482, 0.0017, 0.0581), max (0.1332, 0.2176, 0.1436);
+#   about 85 x 216 x 86 mm. The mesh origin is not at the flange.
+# Placement copied from ur_printer_description/urdf/custom_nozzle.xacro, which says
+# "Adjust position and orientation as needed", i.e. hand-tuned upstream.
+#
+# What these upstream values give (computed by scripts/check_heads.py, NOT corrected here):
+#   - in tool0, the mesh spans z = -36.8 .. +48.7 mm, so about 37 mm sits behind the flange
+#     face, inside the wrist;
+#   - its long axis lies along tool0 +y, and the TCP is at tool0 (-0.2, 173.5, -4.3) mm, on the
+#     mesh's extreme -y vertex (mesh frame), so the nozzle points sideways (tool0 +y);
+#   - TCP rpy = 0, so tcp +z = tool0 +z, perpendicular to the nozzle axis. That breaks this
+#     workspace's convention (nozzle_tcp +z points out of the nozzle).
+# If a correction is decided after the RViz check, add a `correction:` block (see README) and leave
+# the upstream values below unchanged.
+#
+# Ignored upstream meshes: EndEffectorTest2.stl (degenerate, ~0.1 mm) and Test3.stl (duplicate of
+# EndEffector). Toolhead2.stl is a separate head: ur_slicer_toolhead2.yaml.
+
+name: ur_slicer_endeffector
+description: "UR_Slicer end effector (UR5e project), upstream hand-tuned placement"
+source: "https://github.com/jbliv/UR_Slicer @ 6b0389c10f37b2815699ca06d21bb2e40f867d9f"
+license: "NONE (no licence file): local evaluation only, do not redistribute"
+status: placeholder
+warning: "UR_Slicer meshes have no licence — local evaluation only, do not redistribute."
+
+mount_offset:            # upstream tool0 -> end_effector (rpy z written as 3.14159 upstream)
+  xyz: [0.09066, 0.17524, -0.0949]
+  rpy: [0.0, 0.0, 3.141592653589793]
+
+visuals:
+  - name: end_effector
+    geometry: {type: mesh, third_party: UR_Slicer, path: ur_printer_description/meshes/EndEffector.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+    color: [0.70, 0.70, 0.72, 1.0]
+
+collisions: from_visuals
+collision_padding: 0.0
+
+nozzle_tcp:              # upstream end_effector -> tcp
+  xyz: [0.09087, 0.00174, 0.09058]
+  rpy: [0.0, 0.0, 0.0]
+
+inertial:
+  mass: 0.5                          # PLACEHOLDER: measure/verify (not given upstream)
+  cog: [0.0905, 0.110, 0.101]        # PLACEHOLDER: measure/verify (mesh bounding-box centre)
+  box_size: [0.085, 0.216, 0.086]    # mesh bounding box

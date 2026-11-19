@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<!--
+  Generic print-head macro. Builds a head from ONE YAML file in printhead_catalog/config/heads/.
+  Nothing head-specific lives here: adding a head means adding a YAML file only.
+
+  Collision padding: YAML `collision_padding` grows every primitive collision on every side; an item can
+  override it with its own `collision_padding` (e.g. 0 for the nozzle, so its collision ends at the real tip).
+
+  Frames:
+    parent (flange) -> printhead_mount           fixed, rpy = parent_rpy: the flange face, +z out of the flange.
+                                                 With parent = UR `flange` (+x out of the flange, recommended by
+                                                 UR for attaching end effectors) and parent_rpy = (pi/2, 0, pi/2),
+                                                 printhead_mount has exactly the pose of `tool0`.
+    printhead_mount -> printhead_base            fixed, YAML mount_offset (adapter plates etc.)
+      [-> printhead_base via printhead_base_uncorrected if YAML correction.mount is set]
+    printhead_base -> nozzle_tcp                 fixed, YAML nozzle_tcp: the nozzle tip, +z out of the nozzle
+      [-> nozzle_tcp via nozzle_tcp_uncorrected if YAML correction.nozzle_tcp is set]
+
+  All visuals, collisions and the inertial are attached to printhead_base.
+
+  This macro prints nothing: launch's Command substitution fails on any stderr output from xacro.
+  Head warnings (YAML `warning:`) are printed by the launch files and scripts/check_heads.py.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- "x y z" string from a list of numbers -->
+  <xacro:property name="_ph_vec" value="${lambda v: ' '.join('%.10g' % x for x in v)}"/>
+
+  <xacro:macro name="_ph_origin" params="o">
+    <origin xyz="${_ph_vec(o.get('xyz', [0, 0, 0]))}" rpy="${_ph_vec(o.get('rpy', [0, 0, 0]))}"/>
+  </xacro:macro>
+
+  <!-- Geometry; pad grows primitives on every side (meshes are not padded). -->
+  <xacro:macro name="_ph_geometry" params="g pad third_party_dir">
+    <geometry>
+      <xacro:if value="${g['type'] == 'box'}">
+        <box size="${_ph_vec([float(s) + 2 * pad for s in g['size']])}"/>
+      </xacro:if>
+      <xacro:if value="${g['type'] == 'cylinder'}">
+        <cylinder radius="${float(g['radius']) + pad}" length="${float(g['length']) + 2 * pad}"/>
+      </xacro:if>
+      <xacro:if value="${g['type'] == 'sphere'}">
+        <sphere radius="${float(g['radius']) + pad}"/>
+      </xacro:if>
+      <xacro:if value="${g['type'] == 'mesh'}">
+        <xacro:property name="_uri" value="${g['uri'] if 'uri' in g else 'file://' + third_party_dir + '/' + g['third_party'] + '/' + g['path']}"/>
+        <mesh filename="${_uri}" scale="${_ph_vec(g.get('scale', [1, 1, 1]))}"/>
+      </xacro:if>
+      <xacro:unless value="${g['type'] in ['box', 'cylinder', 'sphere', 'mesh']}">
+        ${xacro.fatal('printhead: unknown geometry type', g['type'])}
+      </xacro:unless>
+    </geometry>
+  </xacro:macro>
+
+  <!-- Recursive loop over visuals (xacro has no for-loop). -->
+  <xacro:macro name="_ph_visuals" params="items i prefix third_party_dir">
+    <xacro:if value="${i &lt; len(items)}">
+      <xacro:property name="_v" value="${items[i]}"/>
+      <visual name="${prefix}${_v.get('name', 'visual_' + str(i))}">
+        <xacro:_ph_origin o="${_v.get('origin', dict())}"/>
+        <xacro:_ph_geometry g="${_v['geometry']}" pad="0.0" third_party_dir="${third_party_dir}"/>
+        <material name="${prefix}printhead_${_v.get('name', 'visual_' + str(i))}_material">
+          <color rgba="${_ph_vec(_v.get('color', [0.6, 0.6, 0.6, 1.0]))}"/>
+        </material>
+      </visual>
+      <xacro:_ph_visuals items="${items}" i="${i + 1}" prefix="${prefix}" third_party_dir="${third_party_dir}"/>
+    </xacro:if>
+  </xacro:macro>
+
+  <xacro:macro name="_ph_collisions" params="items i pad prefix third_party_dir">
+    <xacro:if value="${i &lt; len(items)}">
+      <xacro:property name="_c" value="${items[i]}"/>
+      <collision name="${prefix}${_c.get('name', 'collision_' + str(i))}">
+        <xacro:_ph_origin o="${_c.get('origin', dict())}"/>
+        <xacro:_ph_geometry g="${_c['geometry']}" pad="${float(_c.get('collision_padding', pad))}" third_party_dir="${third_party_dir}"/>
+      </collision>
+      <xacro:_ph_collisions items="${items}" i="${i + 1}" pad="${pad}" prefix="${prefix}" third_party_dir="${third_party_dir}"/>
+    </xacro:if>
+  </xacro:macro>
+
+  <!--
+    parent:          link the head is mounted on (UR `flange`)
+    parent_rpy:      "r p y" rotation from parent to printhead_mount (so that +z points out of the flange)
+    head_yaml:       absolute path of the head YAML
+    third_party_dir: absolute path of <workspace>/third_party (for `third_party:` meshes)
+    prefix:          tf prefix for the head links (same as the UR tf_prefix)
+  -->
+  <xacro:macro name="printhead" params="parent head_yaml third_party_dir prefix:='' parent_rpy:='0 0 0'">
+    <xacro:property name="_H" value="${xacro.load_yaml(head_yaml)}"/>
+    <xacro:property name="_corr" value="${_H.get('correction') or dict()}"/>
+    <xacro:property name="_coll" value="${_H.get('collisions', 'from_visuals')}"/>
+
+    <link name="${prefix}printhead_mount"/>
+    <joint name="${prefix}printhead_mount_joint" type="fixed">
+      <parent link="${parent}"/>
+      <child link="${prefix}printhead_mount"/>
+      <origin xyz="0 0 0" rpy="${parent_rpy}"/>
+    </joint>
+
+    <!-- mount_offset, then optional correction.mount -->
+    <xacro:if value="${'mount' in _corr}">
+      <link name="${prefix}printhead_base_uncorrected"/>
+      <joint name="${prefix}printhead_base_uncorrected_joint" type="fixed">
+        <parent link="${prefix}printhead_mount"/>
+        <child link="${prefix}printhead_base_uncorrected"/>
+        <xacro:_ph_origin o="${_H.get('mount_offset') or dict()}"/>
+      </joint>
+      <joint name="${prefix}printhead_base_joint" type="fixed">
+        <parent link="${prefix}printhead_base_uncorrected"/>
+        <child link="${prefix}printhead_base"/>
+        <xacro:_ph_origin o="${_corr['mount']}"/>
+      </joint>
+    </xacro:if>
+    <xacro:unless value="${'mount' in _corr}">
+      <joint name="${prefix}printhead_base_joint" type="fixed">
+        <parent link="${prefix}printhead_mount"/>
+        <child link="${prefix}printhead_base"/>
+        <xacro:_ph_origin o="${_H.get('mount_offset') or dict()}"/>
+      </joint>
+    </xacro:unless>
+
+    <link name="${prefix}printhead_base">
+      <xacro:_ph_visuals items="${_H.get('visuals') or []}" i="0" prefix="${prefix}" third_party_dir="${third_party_dir}"/>
+      <xacro:if value="${_coll == 'from_visuals'}">
+        <xacro:_ph_collisions items="${_H.get('visuals') or []}" i="0" pad="${float(_H.get('collision_padding', 0.0))}"
+                              prefix="${prefix}" third_party_dir="${third_party_dir}"/>
+      </xacro:if>
+      <xacro:unless value="${_coll == 'from_visuals'}">
+        <xacro:_ph_collisions items="${_coll or []}" i="0" pad="${float(_H.get('collision_padding', 0.0))}"
+                              prefix="${prefix}" third_party_dir="${third_party_dir}"/>
+      </xacro:unless>
+      <xacro:property name="_I" value="${_H.get('inertial') or dict()}"/>
+      <xacro:property name="_m" value="${float(_I.get('mass', 0.1))}"/>
+      <xacro:property name="_b" value="${[float(x) for x in (_I.get('box_size') or [0.05, 0.05, 0.05])]}"/>
+      <inertial>
+        <origin xyz="${_ph_vec(_I.get('cog', [0, 0, 0]))}" rpy="0 0 0"/>
+        <mass value="${_m}"/>
+        <!-- solid box approximation -->
+        <inertia ixx="${_m / 12.0 * (_b[1]**2 + _b[2]**2)}" ixy="0" ixz="0"
+                 iyy="${_m / 12.0 * (_b[0]**2 + _b[2]**2)}" iyz="0"
+                 izz="${_m / 12.0 * (_b[0]**2 + _b[1]**2)}"/>
+      </inertial>
+    </link>
+
+    <!-- nozzle_tcp, then optional correction.nozzle_tcp -->
+    <link name="${prefix}nozzle_tcp"/>
+    <xacro:if value="${'nozzle_tcp' in _corr}">
+      <link name="${prefix}nozzle_tcp_uncorrected"/>
+      <joint name="${prefix}nozzle_tcp_uncorrected_joint" type="fixed">
+        <parent link="${prefix}printhead_base"/>
+        <child link="${prefix}nozzle_tcp_uncorrected"/>
+        <xacro:_ph_origin o="${_H['nozzle_tcp']}"/>
+      </joint>
+      <joint name="${prefix}nozzle_tcp_joint" type="fixed">
+        <parent link="${prefix}nozzle_tcp_uncorrected"/>
+        <child link="${prefix}nozzle_tcp"/>
+        <xacro:_ph_origin o="${_corr['nozzle_tcp']}"/>
+      </joint>
+    </xacro:if>
+    <xacro:unless value="${'nozzle_tcp' in _corr}">
+      <joint name="${prefix}nozzle_tcp_joint" type="fixed">
+        <parent link="${prefix}printhead_base"/>
+        <child link="${prefix}nozzle_tcp"/>
+        <xacro:_ph_origin o="${_H['nozzle_tcp']}"/>
+      </joint>
+    </xacro:unless>
+  </xacro:macro>
+
+</robot>

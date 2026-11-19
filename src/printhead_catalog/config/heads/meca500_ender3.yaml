@@ -1,0 +1,106 @@
+# meca500_ender3: stock Ender-3 hotend assembly from the MECA500_3D_Printing project.
+#
+# Upstream: https://github.com/rishika2024/MECA500_3D_Printing
+#   commit b0b7110a1071f91d864cc4be22ee7576136064e2, msr_meca500_robot (Apache-2.0).
+# Meshes: third_party/MECA500_3D_Printing/msr_meca500_robot/meshes_extruder/*.stl, already in metres.
+# Fetch them with scripts/fetch_third_party_heads.sh. See THIRD_PARTY_NOTICES.md.
+#
+# The visual origins below are copied verbatim from msr_meca500_robot/urdf/ender3_extruder.urdf.
+# There they are relative to the Meca500 flange (link_6__flange). Here they are relative to the head
+# origin, which sits on the outer face of our adapter plate.
+#
+# Orientation check (done with scripts/check_heads.py): in the Meca500 flange frame the whole assembly
+# lies at z = +11 .. +83.5 mm, so the nozzle already points along +z (away from the flange).
+# No rotation is needed: mount_offset rpy = 0.
+# Note: the assembly starts 11 mm above the flange face (no part touches it), so on our adapter there
+# is a visible 11 mm gap. Upstream presumably had a spacer that is not in the URDF. Not fixed.
+
+name: meca500_ender3
+description: "Stock Ender-3 hotend assembly (MECA500 project) on a primitive UR adapter plate"
+source: "https://github.com/rishika2024/MECA500_3D_Printing @ b0b7110a1071f91d864cc4be22ee7576136064e2"
+license: "Apache-2.0 (meshes and placements); adapter plate is ours"
+status: estimated   # upstream CAD placements; adapter, mass and inertia are placeholders
+warning: >-
+  meca500_ender3: the upstream config notes that an RViz check suggested a nozzle-frame-to-tip gap of
+  14-20 mm instead of the 8 mm used here; verify the tip position.
+
+# The head origin sits on the outer face of a Ø63 mm adapter plate (UR ISO 9409-1-50-4-M6 side).
+mount_offset:
+  xyz: [0.0, 0.0, 0.008]   # = adapter thickness. PLACEHOLDER: measure/verify
+  rpy: [0.0, 0.0, 0.0]
+
+visuals:
+  # Adapter plate (ours, primitive): spans from the flange face (z = -thickness) to the head origin (z = 0).
+  # Keep length = mount_offset z and origin z = -length/2. PLACEHOLDER: measure/verify
+  - name: adapter_plate
+    geometry: {type: cylinder, radius: 0.0315, length: 0.008}
+    origin: {xyz: [0.0, 0.0, -0.004], rpy: [0.0, 0.0, 0.0]}
+    color: [0.75, 0.75, 0.78, 1.0]
+  - name: e_plate
+    geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/e_plate.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [-0.016500118, 0.013500164, 0.044574907], rpy: [3.1415853, -5.3071796e-06, 0]}
+    color: [0.917647, 0.917647, 0.917647, 1]
+  - name: cold_section_fan
+    geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/cold_section_fan.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [-0.22572187, 0.22521296, -0.010582426], rpy: [1.5707953, -5.3071796e-06, 0]}
+    color: [0.972549, 0.529412, 0.00392157, 1]
+  - name: fan_cover
+    geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/fan_cover.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [-0.0090001457, 0.058000202, 0.054924763], rpy: [-3.1415853, 2.6535898e-06, -3.1415927]}
+    color: [0.980392, 0.713725, 0.00392157, 1]
+  - name: nozzle_fan_duct
+    geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/nozzle_fan_duct.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [0.019688725, 0.03543527, 0.073518922], rpy: [1.570799, -3.6732149e-06, -1.5707927]}
+    color: [0.768627, 0.886275, 0.952941, 1]
+  - name: nozzle_fan
+    geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/nozzle_fan.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [0.0013257693, 0.074602596, 0.16231673], rpy: [1.6556419, 1.570789, -0.52601704]}
+    color: [0.498039, 0.498039, 0.498039, 1]
+  - name: catheter
+    geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/catheter.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [-0.045236195, 0.13660068, 0.18637438], rpy: [1.5707937, 3.6731954e-06, 1.5707927]}
+    color: [0.972549, 0.529412, 0.00392157, 1]
+  - name: radiator
+    geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/radiator.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [-9.8249162e-08, 0.025000136, 0.037024908], rpy: [-1.5707963, 3.6731954e-06, 1.5707927]}
+    color: [0.498039, 0.498039, 0.498039, 1]
+  - name: nozzle
+    geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/nozzle.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [-2.0041237e-07, 0.025000277, 0.075524908], rpy: [-1.5708, 0, 0]}
+    color: [0.917647, 0.917647, 0.917647, 1]
+  - name: d4_teflon_tube
+    geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/d4_teflon_tube.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [-1.7387647e-07, 0.025000241, 0.065524908], rpy: [-3.1415853, 2.6535898e-06, -3.1415927]}
+    color: [0.498039, 0.498039, 0.498039, 1]
+  - name: pneumatic_joint
+    geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/pneumatic_joint.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [-7.3040059e-08, 0.025000101, 0.027524908], rpy: [-1.5707963, 3.6731954e-06, 1.5707927]}
+    color: [0.980392, 0.713725, 0.00392157, 1]
+  - name: heat_block
+    geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/heat_block.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [-2.0041237e-07, 0.029000277, 0.075524893], rpy: [1.5708, 2.6535898e-06, -3.1415927]}
+    color: [0.768627, 0.886275, 0.952941, 1]
+  - name: heater
+    geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/heater.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [0.0099998429, 0.034500259, 0.0705249], rpy: [-3.1415916, 3.6731954e-06, 1.5707927]}
+    color: [0.231373, 0.380392, 0.705882, 1]
+  - name: nozzle_thermistor
+    geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/nozzle_thermistor.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [0.0082998349, 0.02750027, 0.073524921], rpy: [-6.3268084e-06, 3.6731954e-06, 1.5707927]}
+    color: [0.647059, 0.647059, 0.647059, 1]
+
+# Upstream uses the same meshes for collision. The adapter plate gets no padding.
+collisions: from_visuals
+collision_padding: 0.0
+
+# Upstream nozzle_joint origin (in the extruder frame): xyz (-2.0041237e-07, 0.025000277, 0.075524908),
+# rpy 0. The real tip is a further 0.008 m along local +z (tip_offset_with_extruder_m in
+# msr_meca500_print_pipeline/config/machine_settings.yaml), so tip z = 0.075524908 + 0.008.
+nozzle_tcp:
+  xyz: [-2.0041237e-07, 0.025000277, 0.083524908]
+  rpy: [0.0, 0.0, 0.0]
+
+inertial:
+  mass: 0.3                         # PLACEHOLDER: measure/verify (not given upstream)
+  cog: [0.0, 0.02, 0.04]            # PLACEHOLDER: measure/verify
+  box_size: [0.072, 0.072, 0.092]   # bounding box of the assembly incl. adapter (est.)

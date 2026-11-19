@@ -1,0 +1,46 @@
+# generic_box: parametric placeholder head. Copy this file to add a new head.
+#
+# Use it for the donor-printer head (Ender-3 V3 SE) or a commercial head until we have their CAD.
+# To adapt it, edit:
+#   - name                (must match the file name without .yaml)
+#   - description, source, license, status
+#   - mount_offset        if an adapter plate sits between the flange and the head
+#   - visuals[body].geometry.size   overall head envelope L x W x H
+#   - visuals[nozzle]     nozzle diameter/length and its origin (centre of the cylinder)
+#   - nozzle_tcp.xyz      the nozzle tip (here: body height + nozzle length)
+#   - inertial            mass, centre of gravity, envelope
+# Then run: python3 scripts/check_heads.py --head <name>
+#
+# Frame: head origin at the flange face, +z out of the flange. nozzle_tcp +z points out of the nozzle.
+
+name: generic_box
+description: "Parametric placeholder: one box plus one nozzle cylinder"
+source: "Generic placeholder"
+license: "Apache-2.0"
+status: placeholder
+
+mount_offset:
+  xyz: [0.0, 0.0, 0.0]
+  rpy: [0.0, 0.0, 0.0]
+
+visuals:
+  - name: body
+    geometry: {type: box, size: [0.06, 0.05, 0.10]}   # PLACEHOLDER: measure/verify (L x W x H)
+    origin: {xyz: [0.0, 0.0, 0.05], rpy: [0.0, 0.0, 0.0]}   # centred under the flange
+    color: [0.30, 0.30, 0.35, 1.0]
+  - name: nozzle
+    geometry: {type: cylinder, radius: 0.004, length: 0.015}   # Ø8 x 15 mm
+    origin: {xyz: [0.0, 0.0, 0.1075], rpy: [0.0, 0.0, 0.0]}   # from z 0.100 to 0.115
+    color: [0.85, 0.65, 0.20, 1.0]
+
+collisions: from_visuals
+collision_padding: 0.0
+
+nozzle_tcp:
+  xyz: [0.0, 0.0, 0.115]   # bottom of the nozzle; follows the PLACEHOLDER body height
+  rpy: [0.0, 0.0, 0.0]
+
+inertial:
+  mass: 0.5                        # PLACEHOLDER: measure/verify
+  cog: [0.0, 0.0, 0.05]            # PLACEHOLDER: measure/verify
+  box_size: [0.06, 0.05, 0.115]

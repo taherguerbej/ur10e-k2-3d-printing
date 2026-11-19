@@ -1,0 +1,37 @@
+# ur_slicer_toolhead2: Toolhead2.stl from the UR_Slicer project. No known placement.
+#
+# !! NO LICENCE: UR_Slicer has no licence file. Local evaluation only, never commit or redistribute.
+#
+# Upstream: https://github.com/jbliv/UR_Slicer @ 6b0389c10f37b2815699ca06d21bb2e40f867d9f
+# Mesh: ur_printer_description/meshes/Toolhead2.stl, in MILLIMETRES (85 x 180.5 x 52.5,
+# bounding box min (0, 0, 0), max (85, 180.5, 52.5) mm), so scale = 0.001.
+# Upstream never places this mesh, so the mount offset and TCP are pure placeholders.
+
+name: ur_slicer_toolhead2
+description: "UR_Slicer Toolhead2 mesh, no known placement"
+source: "https://github.com/jbliv/UR_Slicer @ 6b0389c10f37b2815699ca06d21bb2e40f867d9f"
+license: "NONE (no licence file): local evaluation only, do not redistribute"
+status: placeholder
+warning: "UR_Slicer meshes have no licence — local evaluation only, do not redistribute."
+
+mount_offset:
+  xyz: [0.0, 0.0, 0.0]   # PLACEHOLDER: measure/verify
+  rpy: [0.0, 0.0, 0.0]   # PLACEHOLDER: measure/verify
+
+visuals:
+  - name: toolhead2
+    geometry: {type: mesh, third_party: UR_Slicer, path: ur_printer_description/meshes/Toolhead2.stl, scale: [0.001, 0.001, 0.001]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+    color: [0.70, 0.70, 0.72, 1.0]
+
+collisions: from_visuals
+collision_padding: 0.0
+
+nozzle_tcp:
+  xyz: [0.0, 0.0, 0.0]   # PLACEHOLDER: measure/verify
+  rpy: [0.0, 0.0, 0.0]   # PLACEHOLDER: measure/verify
+
+inertial:
+  mass: 0.5                              # PLACEHOLDER: measure/verify
+  cog: [0.0425, 0.09025, 0.02625]        # PLACEHOLDER: measure/verify (bounding-box centre)
+  box_size: [0.085, 0.1805, 0.0525]      # mesh bounding box
