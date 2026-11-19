@@ -266,8 +266,8 @@ def check_urdf_tree(urdf_xml):
         P = np.vstack(pts_all)
         info['bbox_min'], info['bbox_max'] = P.min(0), P.max(0)
         if P[:, 2].min() < -0.001:
-            warns.append(f'head geometry reaches z = {P[:, 2].min() * 1000:.1f} mm in tool0, '
-                         f'i.e. behind the flange face (inside the wrist)')
+            warns.append(f'head geometry reaches z = {P[:, 2].min() * 1000:.1f} mm in tool0, behind the '
+                         f'flange face: intended (e.g. a skirt around the wrist) or a misplaced mount?')
         # nothing should stick out past the tip along the deposition direction (nozzle_tcp +z)
         beyond = ((P - info['tcp_xyz']) @ z_tcp).max()
         if beyond > 0.002:

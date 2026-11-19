@@ -92,16 +92,17 @@ inertial: {mass: m, cog: [x, y, z], box_size: [x, y, z]}   # inertia = solid box
 |---|---|---|---|---|
 | `sigma_v3` | Previous SIGMA team drawings (2D), primitives only | estimated | (0, 0, 0.141) | (0, 0, 0) |
 | `meca500_ender3` | [MECA500_3D_Printing](https://github.com/rishika2024/MECA500_3D_Printing) @ `b0b7110`, Apache-2.0 + our adapter plate | estimated | (0, 0.0250, 0.0915) | (0, 0, 0) |
-| `ur_slicer_endeffector` | [UR_Slicer](https://github.com/jbliv/UR_Slicer) @ `6b0389c`, **licence unclear: local evaluation only** | placeholder | (−0.0002, 0.1735, 0.0325) | (π/2, 0, π): **side-mounted**, nozzle along tool0 +y |
+| `ur_slicer_endeffector` | [UR_Slicer](https://github.com/jbliv/UR_Slicer) @ `6b0389c`, **licence unclear: local evaluation only** | placeholder | (−0.0002, 0.1735, −0.0043) | (π/2, 0, π): **side-mounted**, nozzle along tool0 +y |
 | `ur_slicer_toolhead2` | UR_Slicer `Toolhead2.stl` (mm, scale 0.001), **no licence**, no known placement | placeholder | (0, 0, 0) | (0, 0, 0) |
 | `generic_box` | Parametric placeholder (donor Ender-3 V3 SE / commercial head) | placeholder | (0, 0, 0.115) | (0, 0, 0) |
 
 Known issues, reported by `check_heads.py` and left uncorrected on purpose:
-- **`ur_slicer_endeffector`** (corrected): the upstream hand-tuned offsets sank the mesh 36.8 mm behind
-  the flange face, and the TCP +z ran along the flange axis instead of out of the nozzle. A `correction`
-  block keeps the upstream side-mount design (nozzle perpendicular to the flange axis, along tool0 +y),
-  slides the head's flat face (mesh z = 58.1 mm) onto the flange and turns the TCP +90° about x. Which face
-  really bolts on, and where along the body, are still PLACEHOLDERs.
+- **`ur_slicer_endeffector`** (TCP corrected): the head has a Ø75.5 mm bore that slips over the
+  wrist, with its bolting floor exactly on upstream's flange plane, so the upstream mount is kept. The
+  36.8 mm of geometry behind the flange face is a skirt around the wrist, by design; Phase 2 must
+  check that it clears the UR3e/UR10e wrist (it was designed for a UR5e). Side mount: the nozzle is
+  perpendicular to the flange axis (tool0 +y). Only the TCP is corrected (+90° about x), so its +z
+  points out of the nozzle.
 - **`meca500_ender3`**: the assembly starts 11 mm above the adapter face (upstream has no part touching
   the flange). The upstream config also notes the nozzle-frame-to-tip gap may be 14–20 mm rather than 8 mm.
 - **`ur_slicer_toolhead2`**: placement unknown; the mesh simply sits at the flange origin.
@@ -148,6 +149,7 @@ And for the other heads: the MECA500 adapter-plate thickness (8 mm) and the mass
 |---|---|
 | Fetch third-party meshes | `./scripts/fetch_third_party_heads.sh` (`--force` to re-fetch) |
 | Build | `colcon build --symlink-install && source install/setup.bash` |
+| Render all heads to PNG (headless) | `python3 scripts/render_heads.py` → `renders/<head>.png` (gitignored) |
 | Validate all heads (headless) | `python3 scripts/check_heads.py [--head NAME] [--ur-type ur3e]` |
 | View a head | `ros2 launch printing_bringup view_head.launch.py ur_type:=ur3e head:=sigma_v3` |
 | View with a custom start pose | `ros2 launch printing_bringup view_head.launch.py initial_positions_file:=/abs/pose.yaml` (default: UR default pose) |
