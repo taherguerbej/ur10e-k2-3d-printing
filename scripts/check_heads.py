@@ -8,8 +8,9 @@ For each head YAML in src/printhead_catalog/config/heads x {ur3e, ur10e}:
   4. check that printhead_mount coincides with tool0 (frame convention);
   5. check that every mesh path resolves;
   6. print tool0 -> nozzle_tcp (xyz, rpy) and the head bounding box in tool0;
-  7. warn (does not fail) on suspicious geometry: nozzle +z not along tool0 +z, geometry behind the
-     flange face, mesh size suggesting wrong units.
+  7. warn (does not fail) on suspicious geometry: nozzle +z pointing back at the flange, geometry
+     behind the flange face, geometry beyond the tip along nozzle +z, mesh size suggesting wrong units.
+     Side-mounted heads (nozzle perpendicular to the flange axis) are allowed.
 Heads whose third-party meshes are not fetched yet are SKIPPED, not failed.
 
 Usage (after `colcon build` and `source install/setup.bash`):
@@ -235,8 +236,9 @@ def check_urdf_tree(urdf_xml):
     info['tcp_xyz'] = T_tcp[:3, 3]
     info['tcp_rpy'] = np.array(R_to_rpy(T_tcp[:3, :3]))
     z_tcp = T_tcp[:3, 2]
-    if z_tcp[2] < 0.9:
-        warns.append(f'nozzle_tcp +z in tool0 = {np.round(z_tcp, 3)}: not along tool0 +z '
+    info['tcp_z'] = z_tcp
+    if z_tcp[2] < -0.1:
+        warns.append(f'nozzle_tcp +z in tool0 = {np.round(z_tcp, 3)} points back towards the flange '
                      f'(convention: +z points out of the nozzle, away from the flange)')
 
     pts_all = []
@@ -266,9 +268,11 @@ def check_urdf_tree(urdf_xml):
         if P[:, 2].min() < -0.001:
             warns.append(f'head geometry reaches z = {P[:, 2].min() * 1000:.1f} mm in tool0, '
                          f'i.e. behind the flange face (inside the wrist)')
-        tip_gap = info['tcp_xyz'][2] - P[:, 2].max()
-        if z_tcp[2] > 0.9 and tip_gap < -0.002:
-            warns.append(f'geometry extends {-tip_gap * 1000:.1f} mm beyond nozzle_tcp along tool0 z')
+        # nothing should stick out past the tip along the deposition direction (nozzle_tcp +z)
+        beyond = ((P - info['tcp_xyz']) @ z_tcp).max()
+        if beyond > 0.002:
+            warns.append(f'geometry extends {beyond * 1000:.1f} mm beyond nozzle_tcp along its +z '
+                         f'(tip not at the end of the nozzle, or +z not out of the nozzle)')
     return errs, warns, info
 
 
@@ -355,8 +359,10 @@ def main():
                 print(f'    ERROR: {e}')
             if 'tcp_xyz' in info:
                 xyz, rpy = info['tcp_xyz'], info['tcp_rpy']
+                z = info['tcp_z']
                 print(f'    tool0 -> nozzle_tcp: xyz = ({xyz[0]:.5f}, {xyz[1]:.5f}, {xyz[2]:.5f}) m, '
-                      f'rpy = ({rpy[0]:.4f}, {rpy[1]:.4f}, {rpy[2]:.4f}) rad')
+                      f'rpy = ({rpy[0]:.4f}, {rpy[1]:.4f}, {rpy[2]:.4f}) rad, '
+                      f'nozzle direction (+z) in tool0 = ({z[0]:.3f}, {z[1]:.3f}, {z[2]:.3f})')
                 tcp_table.setdefault(head, {})[ur] = (xyz, rpy)
             if 'bbox_min' in info:
                 mn, mx = info['bbox_min'] * 1000, info['bbox_max'] * 1000

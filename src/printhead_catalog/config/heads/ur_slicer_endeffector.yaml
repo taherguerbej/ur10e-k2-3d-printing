@@ -18,8 +18,7 @@
 #     mesh's extreme -y vertex (mesh frame), so the nozzle points sideways (tool0 +y);
 #   - TCP rpy = 0, so tcp +z = tool0 +z, perpendicular to the nozzle axis. That breaks this
 #     workspace's convention (nozzle_tcp +z points out of the nozzle).
-# If a correction is decided after the RViz check, add a `correction:` block (see README) and leave
-# the upstream values below unchanged.
+# The upstream values below are kept unchanged; the fix is in the `correction:` block at the end.
 #
 # Ignored upstream meshes: EndEffectorTest2.stl (degenerate, ~0.1 mm) and Test3.stl (duplicate of
 # EndEffector). Toolhead2.stl is a separate head: ur_slicer_toolhead2.yaml.
@@ -52,3 +51,24 @@ inertial:
   mass: 0.5                          # PLACEHOLDER: measure/verify (not given upstream)
   cog: [0.0905, 0.110, 0.101]        # PLACEHOLDER: measure/verify (mesh bounding-box centre)
   box_size: [0.085, 0.216, 0.086]    # mesh bounding box
+
+# Correction (added 2026-11-19 after the RViz check confirmed the problems above). Upstream values above
+# are unchanged. Mesh analysis (scripts/check_heads.py helpers on EndEffector.stl):
+#   - nozzle: a cone on the line x = 90.7, z = 90.8 mm (mesh frame) along mesh y, tip at y = 1.7 mm,
+#     so the nozzle points along mesh -y; the upstream tcp is exactly on the tip vertex;
+#   - body: an 85 x 85 x ~155 mm box behind the nozzle, with flat faces at mesh z = 58.1 and 143.6 mm;
+#   - upstream puts the flange centre at mesh (90.7, 175.2) with the flange normal along mesh z: a SIDE
+#     mount near the back of the body, but with the flange plane at mesh z = 94.9 mm, inside the body.
+# Kept: the side-mount design (nozzle perpendicular to the flange axis, along tool0 +y).
+# Fixed: (1) slide the head +36.8 mm along tool0 z so its flat face z = 58.1 mm sits on the flange;
+#        (2) rotate the TCP +90 deg about x so its +z points out of the nozzle (mesh -y).
+# PLACEHOLDER: measure/verify. Which face really bolts to the flange (z = 58.1 or 143.6 mm), the bolt
+# position along the body (upstream: mesh y = 175.2 mm), and whether an adapter plate sits in between
+# are all unknown.
+correction:
+  mount:                 # in the upstream end_effector frame (= mesh frame); +z here = tool0 +z
+    xyz: [0.0, 0.0, 0.0367978]   # 0.0949 (upstream flange plane, mesh z) - 0.0581022 (mesh z-min face)
+    rpy: [0.0, 0.0, 0.0]
+  nozzle_tcp:            # in the upstream tcp frame
+    xyz: [0.0, 0.0, 0.0]
+    rpy: [1.5707963267948966, 0.0, 0.0]   # +z -> mesh -y (out of the nozzle)
