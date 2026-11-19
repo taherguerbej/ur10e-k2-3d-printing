@@ -146,6 +146,7 @@ And for the other heads: the MECA500 adapter-plate thickness (8 mm) and the mass
 | Build | `colcon build --symlink-install && source install/setup.bash` |
 | Validate all heads (headless) | `python3 scripts/check_heads.py [--head NAME] [--ur-type ur3e]` |
 | View a head | `ros2 launch printing_bringup view_head.launch.py ur_type:=ur3e head:=sigma_v3` |
+| View with a custom start pose | `ros2 launch printing_bringup view_head.launch.py initial_positions_file:=/abs/pose.yaml` (default: UR default pose) |
 | View a YAML outside the catalogue | `ros2 launch printing_bringup view_head.launch.py head_yaml:=/abs/path.yaml` |
 | Raw URDF | `xacro install/printhead_description/share/printhead_description/urdf/ur_with_printhead.urdf.xacro ur_type:=ur3e name:=ur3e head:=sigma_v3` (`name:=` is required, as upstream) |
 
