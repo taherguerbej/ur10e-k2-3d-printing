@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<package format="3">
+  <name>printing_pipeline</name>
+  <version>0.1.0</version>
+  <description>Virtual robotic printing: printing_pipeline</description>
+  <maintainer email="team@example.org">Projet 3A</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <depend>printing_interfaces</depend>
+  <depend>rclpy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>moveit_msgs</depend>
+  <depend>printing_bringup</depend>
+  <depend>robot_state_publisher</depend>
+  <depend>rviz2</depend>
+  <depend>launch_ros</depend>
+  <depend>python3-numpy</depend>
+  <depend>python3-scipy</depend>
+  <depend>python3-matplotlib</depend>
+  <depend>pilz_industrial_motion_planner</depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

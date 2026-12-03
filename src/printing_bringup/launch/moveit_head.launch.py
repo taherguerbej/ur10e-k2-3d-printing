@@ -54,8 +54,16 @@ def _setup(context, *args, **kwargs):
                             'default_planner_request_adapters/FixStartStatePathConstraints',
         'start_state_max_bounds_error': 0.1}}
     ompl['move_group'].update(_yaml('ur_moveit_config', 'config/ompl_planning.yaml'))
+    limits = _yaml('ur_moveit_config', 'config/joint_limits.yaml')
+    if LaunchConfiguration('planner').perform(context) == 'pilz':
+        ompl = {'move_group': {'planning_plugin': 'pilz_industrial_motion_planner/CommandPlanner',
+                               'request_adapters': ''}}
+        limits['cartesian_limits'] = {'max_trans_vel': 0.1, 'max_trans_acc': 0.2,
+                                      'max_trans_dec': -0.2, 'max_rot_vel': 0.5}
+        for limit in limits['joint_limits'].values():
+            limit.update(has_deceleration_limits=True, max_deceleration=-5.0)
     common = [{'robot_description': urdf}, {'robot_description_semantic': srdf}, kin,
-              {'robot_description_planning': _yaml('ur_moveit_config', 'config/joint_limits.yaml')}, ompl]
+              {'robot_description_planning': limits}, ompl]
 
     with open(os.path.join(get_package_share_directory('ur_description'), 'config', 'initial_positions.yaml')) as f:
         zeros = {f'zeros.{j}': float(v) for j, v in (yaml.safe_load(f) or {}).items()}
@@ -83,6 +91,7 @@ def generate_launch_description():
         DeclareLaunchArgument('ur_type', default_value='ur10e', choices=['ur3e', 'ur10e']),
         DeclareLaunchArgument('head', default_value='sprite_pro_axial',
                               description='Head name in printhead_catalog/config/heads (without .yaml)'),
+        DeclareLaunchArgument('planner', default_value='ompl', choices=['ompl', 'pilz']),
         DeclareLaunchArgument('head_yaml', default_value='', description='Absolute path to a head YAML'),
         DeclareLaunchArgument('launch_rviz', default_value='false'),
         OpaqueFunction(function=_setup),

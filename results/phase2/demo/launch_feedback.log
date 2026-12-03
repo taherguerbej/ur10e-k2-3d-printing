@@ -1,0 +1,38 @@
+[INFO] [launch]: All log files can be found below /home/guerbej/.ros/log/2026-12-03-13-50-34-923083-guerbej-Crosshair-45825
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [45860]
+[INFO] [mock_extruder-2]: process started with pid [45862]
+[INFO] [rviz2-3]: process started with pid [45864]
+[INFO] [virtual_print-4]: process started with pid [45866]
+[robot_state_publisher-1] [INFO] [1796302235.177505184] [robot_state_publisher]: got segment base
+[robot_state_publisher-1] [INFO] [1796302235.177618324] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1796302235.177624548] [robot_state_publisher]: got segment base_link_inertia
+[robot_state_publisher-1] [INFO] [1796302235.177628141] [robot_state_publisher]: got segment coupling_plate
+[robot_state_publisher-1] [INFO] [1796302235.177631014] [robot_state_publisher]: got segment flange
+[robot_state_publisher-1] [INFO] [1796302235.177633704] [robot_state_publisher]: got segment forearm_link
+[robot_state_publisher-1] [INFO] [1796302235.177636337] [robot_state_publisher]: got segment ft_frame
+[robot_state_publisher-1] [INFO] [1796302235.177638849] [robot_state_publisher]: got segment nozzle_tcp
+[robot_state_publisher-1] [INFO] [1796302235.177641226] [robot_state_publisher]: got segment printhead_base
+[robot_state_publisher-1] [INFO] [1796302235.177643708] [robot_state_publisher]: got segment printhead_mount
+[robot_state_publisher-1] [INFO] [1796302235.177646309] [robot_state_publisher]: got segment shoulder_link
+[robot_state_publisher-1] [INFO] [1796302235.177648686] [robot_state_publisher]: got segment sprite_adapter
+[robot_state_publisher-1] [INFO] [1796302235.177651040] [robot_state_publisher]: got segment sprite_pro_link
+[robot_state_publisher-1] [INFO] [1796302235.177653383] [robot_state_publisher]: got segment tool0
+[robot_state_publisher-1] [INFO] [1796302235.177655795] [robot_state_publisher]: got segment upper_arm_link
+[robot_state_publisher-1] [INFO] [1796302235.177658190] [robot_state_publisher]: got segment world
+[robot_state_publisher-1] [INFO] [1796302235.177660576] [robot_state_publisher]: got segment wrist_1_link
+[robot_state_publisher-1] [INFO] [1796302235.177662897] [robot_state_publisher]: got segment wrist_2_link
+[robot_state_publisher-1] [INFO] [1796302235.177665267] [robot_state_publisher]: got segment wrist_3_link
+[rviz2-3] [INFO] [1796302235.477088525] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-3] [INFO] [1796302235.477153801] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-3] [INFO] [1796302235.486431620] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [virtual_print-4]: process has finished cleanly [pid 45866]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [rviz2-3]: sending signal 'SIGINT' to process[rviz2-3]
+[INFO] [mock_extruder-2]: sending signal 'SIGINT' to process[mock_extruder-2]
+[INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+[robot_state_publisher-1] [INFO] [1796302250.693216598] [rclcpp]: signal_handler(signum=2)
+[rviz2-3] [INFO] [1796302250.693371403] [rclcpp]: signal_handler(signum=2)
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 45860]
+[INFO] [mock_extruder-2]: process has finished cleanly [pid 45862]
+[INFO] [rviz2-3]: process has finished cleanly [pid 45864]

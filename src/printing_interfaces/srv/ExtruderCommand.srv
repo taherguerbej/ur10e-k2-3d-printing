@@ -1,0 +1,8 @@
+# Single tool. Rate and displacement refer to input filament.
+# status, connect, temperature, rate, displace, retract, stop
+string operation
+float64 value
+---
+bool accepted
+string reason
+printing_interfaces/ExtruderStatus status

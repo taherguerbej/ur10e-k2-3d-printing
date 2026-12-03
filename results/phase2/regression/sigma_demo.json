@@ -1,0 +1,11 @@
+{
+  "head": "sigma_v3",
+  "samples": 1827,
+  "layers": [
+    0,
+    1,
+    2
+  ],
+  "elapsed_s": 73.04,
+  "collision_checks_passed": true
+}

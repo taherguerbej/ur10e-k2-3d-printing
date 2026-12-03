@@ -9,6 +9,10 @@ Tested on ROS 2 **Humble** (Ubuntu 22.04): ur_description 2.9.0, ur_robot_driver
 > **Simulation only.** Nothing here may connect to a real robot. The only allowed `robot_ip` values are
 > `localhost` / `127.0.0.1` (mock hardware) or a local URSim container.
 
+## Three-layer virtual print
+
+The Phase 2 demo publishes simulated UR10e motion and filament deposition in RViz. The runbook covers the mock extruder, the two synchronization strategies, the archived trajectories and the measured interpolation discrepancy. [Phase 2 runbook and results](docs/phase2_virtual_print.md)
+
 ## Quick start
 
 ```bash

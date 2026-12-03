@@ -1,0 +1,38 @@
+{
+  "v1_grids_equal": [
+    "0",
+    "15",
+    "15_kin",
+    "30",
+    "30_kin",
+    "45",
+    "45_kin",
+    "60",
+    "60_kin"
+  ],
+  "trajectory_fields_reproduced": [
+    "time_s",
+    "layer",
+    "mode",
+    "ref_xyz_mm",
+    "joint_names",
+    "head",
+    "plan_q_rad",
+    "plan_qd_rad_s",
+    "plan_qdd_rad_s2",
+    "plan_xyz_mm",
+    "plan_quat_xyzw",
+    "plan_velocity_mm_s",
+    "plan_deviation_mm",
+    "plan_collision_free",
+    "sim_q_rad",
+    "sim_qd_rad_s",
+    "sim_qdd_rad_s2",
+    "sim_xyz_mm",
+    "sim_quat_xyzw",
+    "sim_velocity_mm_s",
+    "sim_deviation_mm",
+    "sim_collision_free"
+  ],
+  "numeric_atol": 1e-08
+}

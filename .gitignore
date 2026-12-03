@@ -33,3 +33,5 @@ results/sensitivity/variants/
 /third_party
 /hardware/mechanical/adapters/generated/*.stl
 /hardware/mechanical/sprite_pro/processed_cad/*.stl
+
+/.local-analysis/

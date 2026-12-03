@@ -1,0 +1,20 @@
+{
+  "strategy": "feedback",
+  "disturbance": false,
+  "elapsed_s": 73.04,
+  "fault": null,
+  "filament_command_mm": 33.626192574115834,
+  "filament_simulated_mm": 28.362818641321777,
+  "filament_ideal_mm": 33.8587262258163,
+  "rate_rmse_to_ideal_mm_s": 0.26439854839776694,
+  "rate_rmse_to_command_mm_s": 0.18971621741380335,
+  "speed_rmse_mm_s": 0.0,
+  "tracking_rms_mm": 0.0,
+  "best_fit_command_delay_s": 0.08,
+  "uniformity_cv": 1.0525704849239161,
+  "moving_mean_ratio": 1.0010697240249686,
+  "stop_filament_mm": 0.5392393043233941,
+  "travel_filament_mm": 0.0,
+  "intervals_above_mock_rate_limit": 498,
+  "samples": 1827
+}
