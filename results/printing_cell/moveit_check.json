@@ -1,0 +1,53 @@
+{
+  "bed_centre_base_link_m": [
+    0.0,
+    -0.7,
+    0.05
+  ],
+  "nozzle_tip_z_m": 0.053,
+  "head": "sprite_pro_axial",
+  "poses": [
+    {
+      "xy_m": [
+        -0.11,
+        -0.8099999999999999
+      ],
+      "error_code": 1,
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "xy_m": [
+        0.11,
+        -0.8099999999999999
+      ],
+      "error_code": 1,
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "xy_m": [
+        0.11,
+        -0.59
+      ],
+      "error_code": 1,
+      "valid": true,
+      "contacts": []
+    },
+    {
+      "xy_m": [
+        -0.11,
+        -0.59
+      ],
+      "error_code": 1,
+      "valid": true,
+      "contacts": []
+    }
+  ],
+  "path": {
+    "fraction": 1.0,
+    "error_code": 1,
+    "trajectory_points": 24
+  },
+  "warning": "Pose sampling and one Cartesian perimeter path only; estimated head/cell geometry."
+}

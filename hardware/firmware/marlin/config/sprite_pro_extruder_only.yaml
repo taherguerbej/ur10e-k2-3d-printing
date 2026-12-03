@@ -1,0 +1,17 @@
+# EXPERIMENT: remove the Y and Z axes (Marlin 2.1 supports machines with fewer linear axes; X is mandatory).
+# Purpose: find out whether Marlin can run as an extruder-only controller. Same as sprite_pro_standalone otherwise.
+extends: sprite_pro_standalone.yaml
+overrides:
+  - {file: Configuration.h, define: Y_DRIVER_TYPE, action: disable, why: "no Y axis", status: design}
+  - {file: Configuration.h, define: Z_DRIVER_TYPE, action: disable, why: "no Z axis", status: design}
+  # per-axis arrays shrink to X + E
+  - {file: Configuration.h, define: DEFAULT_AXIS_STEPS_PER_UNIT, action: set, value: "{ 80, 424.9 }", why: "X (unused) + E", status: manufacturer}
+  - {file: Configuration.h, define: DEFAULT_MAX_FEEDRATE, action: set, value: "{ 500, 25 }", why: "X + E", status: official_example}
+  - {file: Configuration.h, define: DEFAULT_MAX_ACCELERATION, action: set, value: "{ 500, 5000 }", why: "X + E", status: official_example}
+  - {file: Configuration.h, define: HOMING_FEEDRATE_MM_M, action: set, value: "{ (20*60) }", why: "X only", status: official_example}
+  - {file: Configuration.h, define: NOZZLE_PARK_FEATURE, action: disable, why: "needs X, Y and Z", status: design}
+  - {file: Configuration_adv.h, define: AXIS_RELATIVE_MODES, action: set, value: "{ false, false }", why: "X + E", status: official_example}
+  - {file: Configuration_adv.h, define: HOMING_BUMP_MM, action: set, value: "{ 5 }", why: "X only", status: official_example}
+  - {file: Configuration_adv.h, define: HOMING_BUMP_DIVISOR, action: set, value: "{ 2 }", why: "X only", status: official_example}
+  - {file: Configuration_adv.h, define: MANUAL_FEEDRATE, action: set, value: "{ 50*60, 2*60 }", why: "X + E", status: official_example}
+  - {file: Configuration_adv.h, define: X_CURRENT_HOME, action: disable, why: "homing-current code assumes Y/Z exist (motion.cpp, Marlin 2.1.3)", status: design}

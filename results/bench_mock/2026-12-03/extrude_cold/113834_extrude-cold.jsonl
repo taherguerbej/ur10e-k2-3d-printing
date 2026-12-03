@@ -1,0 +1,20 @@
+{"t": 1796294316.743, "dir": "tx", "line": "M302 S0"}
+{"t": 1796294316.743, "dir": "rx", "line": "echo:Cold extrudes are enabled (min temp 0C)"}
+{"t": 1796294316.743, "dir": "rx", "line": "ok"}
+{"t": 1796294316.743, "dir": "tx", "line": "M83"}
+{"t": 1796294316.743, "dir": "rx", "line": "ok"}
+{"t": 1796294316.743, "dir": "tx", "line": "M114"}
+{"t": 1796294316.743, "dir": "rx", "line": "X:0.00 Y:0.00 Z:0.00 E:0.00 Count X:0 Y:0 Z:0"}
+{"t": 1796294316.743, "dir": "rx", "line": "ok"}
+{"t": 1796294316.743, "dir": "tx", "line": "G1 E5.00 F120"}
+{"t": 1796294316.743, "dir": "rx", "line": "ok"}
+{"t": 1796294316.743, "dir": "tx", "line": "M400"}
+{"t": 1796294316.743, "dir": "rx", "line": "ok"}
+{"t": 1796294316.743, "dir": "tx", "line": "M114"}
+{"t": 1796294316.743, "dir": "rx", "line": "X:0.00 Y:0.00 Z:0.00 E:5.00 Count X:0 Y:0 Z:0"}
+{"t": 1796294316.743, "dir": "rx", "line": "ok"}
+{"t": 1796294316.743, "dir": "tx", "line": "M302 S170"}
+{"t": 1796294316.744, "dir": "rx", "line": "echo:Cold extrudes are disabled (min temp 170C)"}
+{"t": 1796294316.744, "dir": "rx", "line": "ok"}
+{"t": 1796294316.744, "dir": "tx", "line": "M82"}
+{"t": 1796294316.744, "dir": "rx", "line": "ok"}

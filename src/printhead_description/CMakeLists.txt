@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.8)
 project(printhead_description NONE)
 find_package(ament_cmake REQUIRED)
-install(DIRECTORY urdf DESTINATION share/${PROJECT_NAME})
+install(DIRECTORY urdf meshes srdf DESTINATION share/${PROJECT_NAME})
 ament_package()

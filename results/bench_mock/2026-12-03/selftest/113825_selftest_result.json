@@ -1,0 +1,55 @@
+{
+ "info": {
+  "firmware": "Marlin 2.1.3 (MOCK)",
+  "machine": "UR10e Sprite Pro",
+  "esteps": 424.9,
+  "caps": {
+   "AUTOREPORT_TEMP": "1",
+   "EMERGENCY_PARSER": "1",
+   "THERMAL_PROTECTION": "1"
+  },
+  "temperature_c": 25.0,
+  "tmc_e_ok": true,
+  "checks": {
+   "machine name is ours": true,
+   "E-steps 424.9": true,
+   "thermal protection compiled in": true,
+   "emergency parser compiled in": true,
+   "room temperature plausible (5-45 C)": true,
+   "TMC2209 E answers on UART": true
+  }
+ },
+ "temps": {
+  "samples": 4,
+  "min": 25.0,
+  "max": 25.0,
+  "checks": {
+   "temperature auto-report works": true,
+   "reading stable at rest (spread < 2 C)": true
+  }
+ },
+ "fans": {
+  "checks": {
+   "part fan command accepted (watch it spin at 50 %)": true
+  },
+  "note": "The heatsink fan (FAN1) is driven by E0_AUTO_FAN: it must stay OFF below 50 C and come on above.",
+  "replies": [
+   "echo:Fan0 speed set to 128"
+  ]
+ },
+ "checks": {
+  "info: machine name is ours": true,
+  "info: E-steps 424.9": true,
+  "info: thermal protection compiled in": true,
+  "info: emergency parser compiled in": true,
+  "info: room temperature plausible (5-45 C)": true,
+  "info: TMC2209 E answers on UART": true,
+  "temps: temperature auto-report works": true,
+  "temps: reading stable at rest (spread < 2 C)": true,
+  "fans: part fan command accepted (watch it spin at 50 %)": true
+ },
+ "test": "selftest",
+ "port": "/dev/pts/3",
+ "log": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/bench_mock/2026-12-03/selftest/113825_selftest.jsonl",
+ "firmware_errors": []
+}

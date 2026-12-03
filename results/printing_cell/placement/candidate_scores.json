@@ -1,0 +1,439 @@
+{
+  "source": "results/head_comparison/2026-12-03_workspace/sprite_pro_axial.json",
+  "source_grid_spacing_m": 0.05,
+  "bed_sizes_m": [
+    0.22,
+    0.235,
+    0.3
+  ],
+  "candidate_spacing_m": 0.05,
+  "warning": "sampled point screen from prior map; static cell obstacles and trajectories not evaluated",
+  "top_candidates_by_size": {
+    "0.22": [
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.6999999999999997,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.7499999999999998,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.6499999999999997,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.7999999999999998,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.5999999999999996,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.8499999999999999,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.5499999999999996,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.8999999999999999,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.49999999999999956,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.95,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.4499999999999995,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -1.0,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.39999999999999947,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -1.05,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.3499999999999994,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -1.1,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -1.1500000000000001,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": -0.049999999999999156,
+        "center_y_m": -0.6999999999999997,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": -0.049999999999999156,
+        "center_y_m": -0.7499999999999998,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": -0.049999999999999156,
+        "center_y_m": -0.6499999999999997,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      }
+    ],
+    "0.235": [
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.6999999999999997,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.7499999999999998,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.6499999999999997,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.7999999999999998,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.5999999999999996,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.8499999999999999,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.5499999999999996,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.8999999999999999,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.49999999999999956,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.95,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.4499999999999995,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -1.0,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.39999999999999947,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -1.05,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.3499999999999994,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -1.1,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -1.1500000000000001,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": -0.049999999999999156,
+        "center_y_m": -0.6999999999999997,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": -0.049999999999999156,
+        "center_y_m": -0.7499999999999998,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      },
+      {
+        "center_x_m": -0.049999999999999156,
+        "center_y_m": -0.6499999999999997,
+        "fraction": 1.0,
+        "reachable_points": 25,
+        "sample_points": 25
+      }
+    ],
+    "0.3": [
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.6999999999999997,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.7499999999999998,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.6499999999999997,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.7999999999999998,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.5999999999999996,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.8499999999999999,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.5499999999999996,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.8999999999999999,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.49999999999999956,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.95,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.4499999999999995,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -1.0,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -0.39999999999999947,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -1.05,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": 8.881784197001252e-16,
+        "center_y_m": -1.1,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": -0.049999999999999156,
+        "center_y_m": -0.6999999999999997,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": -0.049999999999999156,
+        "center_y_m": -0.7499999999999998,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": -0.049999999999999156,
+        "center_y_m": -0.6499999999999997,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": -0.049999999999999156,
+        "center_y_m": -0.7999999999999998,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      },
+      {
+        "center_x_m": -0.049999999999999156,
+        "center_y_m": -0.5999999999999996,
+        "fraction": 1.0,
+        "reachable_points": 49,
+        "sample_points": 49
+      }
+    ]
+  }
+}

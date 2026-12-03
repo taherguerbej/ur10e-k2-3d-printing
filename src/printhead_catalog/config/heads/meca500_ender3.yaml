@@ -12,8 +12,15 @@
 # Orientation check (done with scripts/check_heads.py): in the Meca500 flange frame the whole assembly
 # lies at z = +11 .. +83.5 mm, so the nozzle already points along +z (away from the flange).
 # No rotation is needed: mount_offset rpy = 0.
-# Note: the assembly starts 11 mm above the flange face (no part touches it), so on our adapter there
-# is a visible 11 mm gap. Upstream presumably had a spacer that is not in the URDF. Not fixed.
+# Gap fix (2026-11-19): upstream, the assembly starts 11 mm above the Meca500 flange face (the e_plate's
+# lowest point is at z = +11.00 mm; no part touches the flange). The adapter plate is our own part, so the
+# e_plate is seated directly on it: the head origin is moved 11 mm towards the flange (mount_offset
+# z = 0.008 - 0.011) and the adapter visual moved +11 mm in the head frame to stay on the flange face.
+# The upstream part placements relative to each other are unchanged.
+#
+# Tip check (2026-11-19): in the model, nozzle_tcp is exactly the lowest point of nozzle.stl
+# (the nozzle mesh ends at tcp z, within 0.01 mm), so the 8 mm offset matches the CAD. The upstream
+# "14-20 mm" remark is about their physical rig (calibration), not about the model.
 
 name: meca500_ender3
 description: "Stock Ender-3 hotend assembly (MECA500 project) on a primitive UR adapter plate"
@@ -21,20 +28,20 @@ source: "https://github.com/rishika2024/MECA500_3D_Printing @ b0b7110a1071f91d86
 license: "Apache-2.0 (meshes and placements); adapter plate is ours"
 status: estimated   # upstream CAD placements; adapter, mass and inertia are placeholders
 warning: >-
-  meca500_ender3: the upstream config notes that an RViz check suggested a nozzle-frame-to-tip gap of
-  14-20 mm instead of the 8 mm used here; verify the tip position.
+  meca500_ender3: the model tip matches the CAD, but upstream measured 14-20 mm instead of 8 mm on their
+  physical rig; calibrate the real TCP before printing.
 
 # The head origin sits on the outer face of a Ø63 mm adapter plate (UR ISO 9409-1-50-4-M6 side).
 mount_offset:
-  xyz: [0.0, 0.0, 0.008]   # = adapter thickness. PLACEHOLDER: measure/verify
+  xyz: [0.0, 0.0, -0.003]  # = adapter thickness 0.008 - upstream gap 0.011 (e_plate seated on the adapter)
   rpy: [0.0, 0.0, 0.0]
 
 visuals:
-  # Adapter plate (ours, primitive): spans from the flange face (z = -thickness) to the head origin (z = 0).
-  # Keep length = mount_offset z and origin z = -length/2. PLACEHOLDER: measure/verify
+  # Adapter plate (ours, primitive, aluminium Ø63 x 8 mm): from the flange face (head z = +0.003) to the
+  # e_plate (head z = +0.011). origin z = 0.003 + length/2. PLACEHOLDER: measure/verify
   - name: adapter_plate
     geometry: {type: cylinder, radius: 0.0315, length: 0.008}
-    origin: {xyz: [0.0, 0.0, -0.004], rpy: [0.0, 0.0, 0.0]}
+    origin: {xyz: [0.0, 0.0, 0.007], rpy: [0.0, 0.0, 0.0]}
     color: [0.75, 0.75, 0.78, 1.0]
   - name: e_plate
     geometry: {type: mesh, third_party: MECA500_3D_Printing, path: msr_meca500_robot/meshes_extruder/e_plate.stl, scale: [1.0, 1.0, 1.0]}
@@ -100,7 +107,10 @@ nozzle_tcp:
   xyz: [-2.0041237e-07, 0.025000277, 0.083524908]
   rpy: [0.0, 0.0, 0.0]
 
+# Estimated 2026-11-19 from the mesh volumes x material densities (aluminium e_plate, radiator, heat block
+# and adapter 2.7; steel fan cover 7.85 and heater 7.8; brass nozzle 8.5; fans and duct 1.2; PTFE 2.2):
+# parts 215 g (adapter 67 g, e_plate 49 g, fan cover 49 g, fans 21 g, hot end ~27 g) + ~20 g cables.
 inertial:
-  mass: 0.3                         # PLACEHOLDER: measure/verify (not given upstream)
-  cog: [0.0, 0.02, 0.04]            # PLACEHOLDER: measure/verify
-  box_size: [0.072, 0.072, 0.092]   # bounding box of the assembly incl. adapter (est.)
+  mass: 0.235                       # estimated (volumes x densities), not weighed
+  cog: [-0.0036, 0.020, 0.034]      # estimated, head frame
+  box_size: [0.075, 0.090, 0.081]   # bounding box of the assembly incl. adapter

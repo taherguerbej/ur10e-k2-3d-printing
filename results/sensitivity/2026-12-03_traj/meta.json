@@ -1,0 +1,42 @@
+{
+ "heads": [
+  "sprite_pro_axial__back10",
+  "sprite_pro_axial__back20",
+  "sprite_pro_axial__h59",
+  "sprite_pro_axial__h69",
+  "sprite_pro_axial__latm5",
+  "sprite_pro_axial__latp5",
+  "sprite_pro_axial__m288",
+  "sprite_pro_axial__m397",
+  "sprite_pro_axial__nominal",
+  "sprite_pro_axial__prot09",
+  "sprite_pro_axial__prot19"
+ ],
+ "speed": 0.05,
+ "q6_windows": [
+  180.0
+ ],
+ "ds": 0.005,
+ "jump_deg": 14.999999999999998,
+ "qd_max_deg_s": [
+  119.99999999999999,
+  119.99999999999999,
+  180.0,
+  180.0,
+  180.0,
+  180.0
+ ],
+ "bed": {
+  "x": [
+   -0.5,
+   0.5
+  ],
+  "y": [
+   -1.1,
+   -0.3
+  ],
+  "top": 0.05,
+  "thick": 0.02,
+  "margin": 0.1
+ }
+}

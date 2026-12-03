@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!-- Preliminary static cell geometry. All dimensions/locations are configurable and unverified. -->
+<robot xmlns:xacro="http://wiki.ros.org/xacro">
+  <xacro:macro name="printing_cell" params="parent:=base_link x:=0 y:=-0.70 z:=0.05 roll:=0 pitch:=0 yaw:=0 spool_x:=0.38 spool_y:=0.82 spool_z:=0.30 enclosure_x:=-0.38 enclosure_y:=0.88 enclosure_z:=-0.33">
+    <link name="printing_cell"/>
+    <joint name="${parent}_to_printing_cell" type="fixed">
+      <parent link="${parent}"/><child link="printing_cell"/>
+      <origin xyz="${x} ${y} ${z}" rpy="${roll} ${pitch} ${yaw}"/>
+    </joint>
+
+    <!-- bed_base origin is the centre of the top surface. Effective area target: 220 x 220 mm. -->
+    <link name="bed_base">
+      <visual><origin xyz="0 0 -0.0041"/><geometry><box size="0.235 0.235 0.006"/></geometry>
+        <material name="bed_aluminium"><color rgba="0.65 0.67 0.7 1"/></material></visual>
+      <collision><origin xyz="0 0 -0.0041"/><geometry><box size="0.235 0.235 0.006"/></geometry></collision>
+      <visual><origin xyz="0 0 -0.00055"/><geometry><box size="0.235 0.235 0.0011"/></geometry>
+        <material name="bed_surface"><color rgba="0.12 0.14 0.17 1"/></material></visual>
+      <collision><origin xyz="0 0 -0.00055"/><geometry><box size="0.235 0.235 0.0011"/></geometry></collision>
+    </link>
+    <joint name="printing_cell_to_bed_base" type="fixed">
+      <parent link="printing_cell"/><child link="bed_base"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+    <!-- Keep separate frame despite coincident origins; surface is the top datum, not a measured flatness claim. -->
+    <link name="bed_surface"/>
+    <joint name="bed_base_to_surface" type="fixed"><parent link="bed_base"/><child link="bed_surface"/><origin xyz="0 0 0"/></joint>
+    <link name="print_origin"/>
+    <joint name="bed_surface_to_print_origin" type="fixed">
+      <parent link="bed_surface"/><child link="print_origin"/><origin xyz="-0.11 -0.11 0"/>
+    </joint>
+
+    <!-- Thermal pad and insulation envelopes. -->
+    <link name="bed_heater">
+      <visual><origin xyz="0 0 -0.00785"/><geometry><box size="0.235 0.235 0.0015"/></geometry><material name="heater"><color rgba="0.75 0.22 0.15 1"/></material></visual>
+      <collision><origin xyz="0 0 -0.00785"/><geometry><box size="0.235 0.235 0.0015"/></geometry></collision>
+    </link>
+    <joint name="bed_to_heater" type="fixed"><parent link="bed_base"/><child link="bed_heater"/><origin xyz="0 0 0"/></joint>
+    <link name="bed_insulation">
+      <visual><origin xyz="0 0 -0.0116"/><geometry><box size="0.235 0.235 0.006"/></geometry><material name="insulation"><color rgba="0.84 0.78 0.58 1"/></material></visual>
+      <collision><origin xyz="0 0 -0.0116"/><geometry><box size="0.235 0.235 0.006"/></geometry></collision>
+    </link>
+    <joint name="bed_to_insulation" type="fixed"><parent link="bed_base"/><child link="bed_insulation"/><origin xyz="0 0 0"/></joint>
+
+    <!-- Three point support plate and risers; coarse envelopes, no fasteners or adjustment travel represented. -->
+    <link name="bed_support_plate">
+      <visual><origin xyz="0 0 -0.0196"/><geometry><box size="0.33 0.33 0.01"/></geometry><material name="support"><color rgba="0.32 0.35 0.38 1"/></material></visual>
+      <collision><origin xyz="0 0 -0.0196"/><geometry><box size="0.33 0.33 0.01"/></geometry></collision>
+    </link>
+    <joint name="bed_to_support_plate" type="fixed"><parent link="bed_base"/><child link="bed_support_plate"/><origin xyz="0 0 0"/></joint>
+    <link name="bed_support_posts">
+      <visual><origin xyz="0 0 -0.1046"/><geometry><box size="0.22 0.22 0.16"/></geometry><material name="frame"><color rgba="0.25 0.28 0.3 1"/></material></visual>
+      <collision><origin xyz="0 0 -0.1046"/><geometry><box size="0.22 0.22 0.16"/></geometry></collision>
+    </link>
+    <joint name="bed_support_to_posts" type="fixed"><parent link="bed_support_plate"/><child link="bed_support_posts"/><origin xyz="0 0 0"/></joint>
+
+    <!-- Configurable fixed spool and cabinet obstacles, simplified for planning. -->
+    <link name="filament_spool_holder">
+      <visual><origin xyz="0 0 -0.06"/><geometry><box size="0.10 0.10 0.012"/></geometry><material name="holder"><color rgba="0.18 0.22 0.25 1"/></material></visual>
+      <collision><origin xyz="0 0 -0.06"/><geometry><box size="0.10 0.10 0.012"/></geometry></collision>
+      <visual><origin xyz="0 0 0.005"/><geometry><cylinder radius="0.10" length="0.072"/></geometry><material name="spool"><color rgba="0.3 0.45 0.65 0.6"/></material></visual>
+      <collision><origin xyz="0 0 0.005" rpy="1.5708 0 0"/><geometry><cylinder radius="0.10" length="0.072"/></geometry></collision>
+    </link>
+    <joint name="printing_cell_to_spool" type="fixed"><parent link="printing_cell"/><child link="filament_spool_holder"/><origin xyz="${spool_x} ${spool_y} ${spool_z}" rpy="0 0 0"/></joint>
+    <link name="electronics_enclosure">
+      <visual><origin xyz="0 0 0"/><geometry><box size="0.32 0.25 0.14"/></geometry><material name="enclosure"><color rgba="0.34 0.38 0.42 0.65"/></material></visual>
+      <collision><origin xyz="0 0 0"/><geometry><box size="0.32 0.25 0.14"/></geometry></collision>
+    </link>
+    <joint name="printing_cell_to_enclosure" type="fixed"><parent link="printing_cell"/><child link="electronics_enclosure"/><origin xyz="${enclosure_x} ${enclosure_y} ${enclosure_z}" rpy="0 0 0"/></joint>
+  </xacro:macro>
+</robot>

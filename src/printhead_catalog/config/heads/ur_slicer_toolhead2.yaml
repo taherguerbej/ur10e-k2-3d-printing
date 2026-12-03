@@ -5,18 +5,30 @@
 # Upstream: https://github.com/jbliv/UR_Slicer @ 6b0389c10f37b2815699ca06d21bb2e40f867d9f
 # Mesh: ur_printer_description/meshes/Toolhead2.stl, in MILLIMETRES (85 x 180.5 x 52.5,
 # bounding box min (0, 0, 0), max (85, 180.5, 52.5) mm), so scale = 0.001.
-# Upstream never places this mesh, so the mount offset and TCP are pure placeholders.
+# Upstream never places this mesh.
+#
+# Placement found 2026-11-19 by matching it against EndEffector.stl: shifted by (48.16, 37.13, 58.10) mm,
+# with no rotation, 62 % of its vertices lie within 0.5 mm of EndEffector (median distance 0.40 mm).
+# The bolting ring, the Ø75.5 bore, the bolt holes and the outer walls coincide: Toolhead2 is the
+# lower 52.5 mm of the same housing (most likely an earlier version), without the nozzle cone and
+# without the top cover. So it gets the EndEffector placement composed with that shift:
+#   mount_offset = EndEffector mount_offset (+) Rz(pi) * shift
+#   nozzle_tcp   = EndEffector tcp - shift (+ the same +90° x correction)
+# The mesh has NO nozzle: the TCP assumes the same hot end as EndEffector, sticking out of the
+# housing's front bore. Same wrist issue as EndEffector: the bore does not fit the UR10e.
 
 name: ur_slicer_toolhead2
 description: "UR_Slicer Toolhead2 mesh, no known placement"
 source: "https://github.com/jbliv/UR_Slicer @ 6b0389c10f37b2815699ca06d21bb2e40f867d9f"
 license: "NONE (no licence file): local evaluation only, do not redistribute"
-status: placeholder
-warning: "UR_Slicer meshes have no licence — local evaluation only, do not redistribute."
+status: estimated   # placement from the mesh match; TCP assumed (no nozzle in the mesh)
+warning: >-
+  UR_Slicer meshes have no licence — local evaluation only, do not redistribute. Toolhead2 has no
+  nozzle (TCP assumed) and its Ø75.5 mm bore does not fit the UR10e wrist.
 
-mount_offset:
-  xyz: [0.0, 0.0, 0.0]   # PLACEHOLDER: measure/verify
-  rpy: [0.0, 0.0, 0.0]   # PLACEHOLDER: measure/verify
+mount_offset:            # EndEffector mount (0.09066, 0.17524, -0.0949, yaw pi) + Rz(pi) * shift
+  xyz: [0.0425, 0.13811, -0.0368]
+  rpy: [0.0, 0.0, 3.141592653589793]
 
 visuals:
   - name: toolhead2
@@ -27,11 +39,17 @@ visuals:
 collisions: from_visuals
 collision_padding: 0.0
 
-nozzle_tcp:
-  xyz: [0.0, 0.0, 0.0]   # PLACEHOLDER: measure/verify
-  rpy: [0.0, 0.0, 0.0]   # PLACEHOLDER: measure/verify
+nozzle_tcp:              # EndEffector tcp (0.09087, 0.00174, 0.09058) - shift. ASSUMED: no nozzle in the mesh
+  xyz: [0.04271, -0.03539, 0.03248]
+  rpy: [0.0, 0.0, 0.0]
 
+correction:              # same as ur_slicer_endeffector: +z out of the nozzle (mesh -y)
+  nozzle_tcp:
+    xyz: [0.0, 0.0, 0.0]
+    rpy: [1.5707963267948966, 0.0, 0.0]
+
+# Mass estimate: closed mesh, 232 cm3 of printed PLA at ~60 % -> ~0.17 kg + ~0.11 kg hot end/fan/wiring.
 inertial:
-  mass: 0.5                              # PLACEHOLDER: measure/verify
-  cog: [0.0425, 0.09025, 0.02625]        # PLACEHOLDER: measure/verify (bounding-box centre)
+  mass: 0.28                             # PLACEHOLDER: estimated, not weighed
+  cog: [0.0425, 0.1001, 0.0306]          # volume centroid of the mesh
   box_size: [0.085, 0.1805, 0.0525]      # mesh bounding box

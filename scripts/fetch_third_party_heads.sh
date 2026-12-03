@@ -56,6 +56,14 @@ fetch UR_Slicer \
   '/ur_printer_description/meshes/' \
   '/ur_printer_description/urdf/'
 
+# WASP_Clay_Kit_on_UR10e — CC BY-NC-SA 4.0 (non-commercial, share-alike, attribution).
+# Only the 3D-printed extruder mount is used; the WASP extruder itself is not in the repo.
+fetch WASP_Clay_Kit_on_UR10e \
+  https://github.com/cxlso/WASP_Clay_Kit_on_UR10e.git \
+  daedea9c5f0d8c6d16df205d0c15ffbfbfcf00fb \
+  '/LICENSE' '/README.md' \
+  '/Mounts/Print_WASP_Extruder_Mount.stl'
+
 # The MECA500 repo has no top-level LICENSE: each ROS package carries its own.
 # The meshes and URDF we use live in msr_meca500_robot (Apache-2.0).
 MECA_LIC="${TP_DIR}/MECA500_3D_Printing/msr_meca500_robot/LICENSE"
@@ -90,5 +98,17 @@ be committed or copied into the workspace packages.
 - Commit: 6b0389c10f37b2815699ca06d21bb2e40f867d9f
 - The repository has no licence file, so all rights are reserved by its authors.
 - Used for **local evaluation only**. Do not commit, copy or redistribute these files.
+
+## WASP_Clay_Kit_on_UR10e (CC BY-NC-SA 4.0)
+
+- Source: https://github.com/cxlso/WASP_Clay_Kit_on_UR10e (author: cxlso, FAU School of Architecture)
+- Commit: daedea9c5f0d8c6d16df205d0c15ffbfbfcf00fb
+- Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0, see `WASP_Clay_Kit_on_UR10e/LICENSE`.
+  Non-commercial use only; give credit; anything derived from it must keep the same licence.
+- Used: `Mounts/Print_WASP_Extruder_Mount.stl` (UR flange -> LDM WASP Extruder 3.0 mount), unmodified.
+- Derived: the extruder body (Ø32 x 75.3 mm) and motor (42 mm square) positions in
+  `src/printhead_catalog/config/heads/wasp_ldm3.yaml` come from the reference shapes in the repo's
+  `Mounts/Rhino_WASP_Extruder_Mount.3dm` and from its photos. The WASP extruder is not in the repo:
+  it is modelled with primitives.
 EOF
 echo "[fetch] wrote ${TP_DIR}/NOTICE.md"

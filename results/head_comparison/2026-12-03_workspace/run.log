@@ -1,0 +1,6 @@
+IK self-test: max FK error of the analytic IK = 5.33e-15 m/rad
+[sprite_pro_axial] done in 87.7 s
+[sigma_v3] done in 89.1 s
+[meca500_ender3] done in 120.5 s
+[sprite_pro_offset] done in 122.4 s
+report -> results/head_comparison/2026-12-03_workspace/comparison.md (+ csv, figures)

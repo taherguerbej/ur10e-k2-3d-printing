@@ -1,0 +1,18 @@
+{
+ "start_c": -14.0,
+ "max_c": -14.0,
+ "trace": [],
+ "end": "ABORTED: Error:MINTEMP triggered, system stopped! Heater_ID: 0",
+ "checks": {
+  "target reached without anomaly": false,
+  "no overshoot > 10 C": true
+ },
+ "test": "heat",
+ "port": "/dev/pts/3",
+ "log": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/bench_mock/2026-12-03/heat_open_thermistor_detected/113853_heat.jsonl",
+ "firmware_errors": [
+  "Error:MINTEMP triggered, system stopped! Heater_ID: 0",
+  "Error:Printer halted. kill() called!",
+  "Error:Printer halted. kill() called!"
+ ]
+}

@@ -1,6 +1,6 @@
 """View a UR arm with a catalogue print head in RViz (no controllers, no MoveIt).
 
-  ros2 launch printing_bringup view_head.launch.py ur_type:=ur3e head:=sigma_v3
+  ros2 launch printing_bringup view_head.launch.py ur_type:=ur10e head:=sigma_v3
 
 Starts robot_state_publisher, joint_state_publisher_gui and RViz (TF + enlarged nozzle_tcp axes).
 The arm starts in UR's default pose (ur_description/config/initial_positions.yaml: shoulder_lift and
@@ -53,7 +53,7 @@ def _setup(context, *args, **kwargs):
 
 def generate_launch_description():
     return LaunchDescription([
-        DeclareLaunchArgument('ur_type', default_value='ur3e', choices=['ur3e', 'ur10e'],
+        DeclareLaunchArgument('ur_type', default_value='ur10e', choices=['ur3e', 'ur10e'],
                               description='UR robot model'),
         DeclareLaunchArgument('head', default_value='sigma_v3',
                               description='Head name in printhead_catalog/config/heads (without .yaml)'),

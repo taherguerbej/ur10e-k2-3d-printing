@@ -31,3 +31,24 @@ No third-party files are committed in this repository. Third-party meshes are fe
 - `src/printhead_description/urdf/ur_with_printhead.urdf.xacro` is adapted from
   `ur_description/urdf/ur.urdf.xacro` (ur_description 2.9.0, BSD-3-Clause). The installed package is
   used as is and not modified.
+
+## Sprite Pro / SKR Mini E3 V3.0 hardware resources
+
+Fetched by `scripts/fetch_hardware_resources.sh` into gitignored `hardware/**/original/` and
+`hardware/**/original_cad/` folders, never committed. Full list with URLs, commits, licences and
+verification status: `hardware/SOURCES.md`.
+
+- What is committed: **facts and numbers** taken from these sources, each cited in
+  `hardware/mechanical/sprite_pro/sprite_pro_params.yaml` and the hardware docs. These are dimensions,
+  pin assignments and firmware setting values, with attribution. Sources:
+  - the Creality Sprite Extruder Pro user manual (© Creality);
+  - the x86-39/3d_printer_configs_ender3 OpenSCAD parts (Unlicense);
+  - Marlin and Marlin Configurations 2.1.3 (GPL-3.0);
+  - BearDooks/Ender3Pro_Firmware and theSt33v/Ender-3-S1-Skr-Mini-E3V3-Edition (GPL-3.0);
+  - kvanderlaag/7Up-Extruder-PCB (MIT);
+  - BIGTREETECH-SKR-mini-E3 and Snolte1001's breakout (no licence: consulted only).
+- No GPL code is copied: `hardware/firmware/marlin/README.md` lists setting values to apply to an
+  official Marlin checkout. Any firmware built from it is GPL-3.0, like Marlin.
+- The Sprite Pro envelope, the adapters and the SIGMA plate replica are our own models (Apache-2.0).
+  The plate replica is redrawn from the previous SIGMA team's dimensioned drawing (internal school data,
+  numbers only).

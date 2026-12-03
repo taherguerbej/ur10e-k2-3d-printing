@@ -1,0 +1,8 @@
+Starting >>> printhead_catalog
+Finished <<< printhead_catalog [0.52s]
+Starting >>> printhead_description
+Finished <<< printhead_description [0.39s]
+Starting >>> printing_bringup
+Finished <<< printing_bringup [0.40s]
+
+Summary: 3 packages finished [1.65s]

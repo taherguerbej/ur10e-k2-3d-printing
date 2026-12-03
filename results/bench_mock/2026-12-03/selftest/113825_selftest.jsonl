@@ -1,0 +1,35 @@
+{"t": 1796294307.663, "dir": "tx", "line": "M115"}
+{"t": 1796294307.664, "dir": "rx", "line": "FIRMWARE_NAME:Marlin 2.1.3 (MOCK) SOURCE_CODE_URL:github.com/MarlinFirmware/Marlin PROTOCOL_VERSION:1.0 MACHINE_TYPE:UR10e Sprite Pro EXTRUDER_COUNT:1"}
+{"t": 1796294307.664, "dir": "rx", "line": "Cap:AUTOREPORT_TEMP:1"}
+{"t": 1796294307.664, "dir": "rx", "line": "Cap:EMERGENCY_PARSER:1"}
+{"t": 1796294307.664, "dir": "rx", "line": "Cap:THERMAL_PROTECTION:1"}
+{"t": 1796294307.664, "dir": "rx", "line": "ok"}
+{"t": 1796294307.664, "dir": "tx", "line": "M503"}
+{"t": 1796294307.664, "dir": "rx", "line": "echo:; Steps per unit:"}
+{"t": 1796294307.664, "dir": "rx", "line": "echo:  M92 X80.00 Y80.00 Z400.00 E424.90"}
+{"t": 1796294307.664, "dir": "rx", "line": "echo:; Hotend PID:"}
+{"t": 1796294307.664, "dir": "rx", "line": "echo:  M301 P21.73 I1.54 D76.55"}
+{"t": 1796294307.664, "dir": "rx", "line": "ok"}
+{"t": 1796294307.665, "dir": "tx", "line": "M122"}
+{"t": 1796294307.665, "dir": "rx", "line": "X\tY\tZ\tE"}
+{"t": 1796294307.665, "dir": "rx", "line": "Enabled\t\tfalse\tfalse\tfalse\tfalse"}
+{"t": 1796294307.665, "dir": "rx", "line": "Set current\t580\t580\t580\t650"}
+{"t": 1796294307.665, "dir": "rx", "line": "Driver registers:"}
+{"t": 1796294307.665, "dir": "rx", "line": "Testing X connection... OK"}
+{"t": 1796294307.665, "dir": "rx", "line": "Testing E connection... OK"}
+{"t": 1796294307.665, "dir": "rx", "line": "ok"}
+{"t": 1796294307.665, "dir": "tx", "line": "M105"}
+{"t": 1796294307.665, "dir": "rx", "line": "ok T:25.00 /0.00 @:0"}
+{"t": 1796294307.665, "dir": "tx", "line": "M155 S1"}
+{"t": 1796294307.666, "dir": "rx", "line": "ok"}
+{"t": 1796294307.766, "dir": "rx", "line": "T:25.00 /0.00 @:0"}
+{"t": 1796294308.768, "dir": "rx", "line": "T:25.00 /0.00 @:0"}
+{"t": 1796294309.77, "dir": "rx", "line": "T:25.00 /0.00 @:0"}
+{"t": 1796294310.772, "dir": "rx", "line": "T:25.00 /0.00 @:0"}
+{"t": 1796294311.674, "dir": "tx", "line": "M155 S0"}
+{"t": 1796294311.675, "dir": "rx", "line": "ok"}
+{"t": 1796294311.675, "dir": "tx", "line": "M106 P0 S128"}
+{"t": 1796294311.675, "dir": "rx", "line": "echo:Fan0 speed set to 128"}
+{"t": 1796294311.675, "dir": "rx", "line": "ok"}
+{"t": 1796294312.676, "dir": "tx", "line": "M107 P0"}
+{"t": 1796294312.676, "dir": "rx", "line": "ok"}

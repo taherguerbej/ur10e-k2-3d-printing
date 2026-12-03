@@ -15,7 +15,7 @@ Heads whose third-party meshes are not fetched yet are SKIPPED, not failed.
 
 Usage (after `colcon build` and `source install/setup.bash`):
   python3 scripts/check_heads.py                 # all heads, ur3e + ur10e
-  python3 scripts/check_heads.py --head sigma_v3 --ur-type ur3e
+  python3 scripts/check_heads.py --head sigma_v3 --ur-type ur10e
 Exit code: 0 if everything passed (skips allowed), 1 otherwise.
 """
 import argparse

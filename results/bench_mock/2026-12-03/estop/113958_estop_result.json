@@ -1,0 +1,12 @@
+{
+ "checks": {
+  "kill acknowledged": true
+ },
+ "note": "Marlin is now halted: power-cycle or reset the board before the next test.",
+ "test": "estop",
+ "port": "/dev/pts/3",
+ "log": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/bench_mock/2026-12-03/estop/113958_estop.jsonl",
+ "firmware_errors": [
+  "Error:Printer halted. kill() called!"
+ ]
+}

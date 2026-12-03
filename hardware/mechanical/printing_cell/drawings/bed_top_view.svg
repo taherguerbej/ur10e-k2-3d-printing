@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="600" viewBox="0 0 650 600">
+  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222} .dim{stroke:#333;stroke-width:1;fill:none} .thin{stroke:#789;stroke-width:1;fill:none;stroke-dasharray:5 4}</style>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="28" y="34" font-size="20" font-weight="bold">Plateau 235 × 235 — vue en plan</text>
+  <text x="28" y="58" font-size="12">Conception préliminaire · unités mm · interfaces heater à confirmer</text>
+  <!-- Scale: 1.55 px/mm; bed centre (300,260). -->
+  <rect x="44" y="4" width="512" height="512" fill="none" stroke="#8795a0" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <text x="235" y="522" font-size="11">support plate 330 × 330</text>
+  <rect x="118" y="78" width="364.25" height="364.25" fill="#d9dde1" stroke="#263746" stroke-width="2"/>
+  <rect x="129.6" y="89.6" width="341.0" height="341.0" fill="#222c34" stroke="#111" stroke-width="1.5"/>
+  <rect x="129.6" y="89.6" width="341.0" height="341.0" class="thin"/>
+  <!-- three support points, r=94; scale 1.55 px/mm -->
+  <circle cx="300" cy="114.3" r="8" fill="#d87538" stroke="#763c1e"/>
+  <circle cx="174" cy="332.9" r="8" fill="#d87538" stroke="#763c1e"/>
+  <circle cx="426" cy="332.9" r="8" fill="#d87538" stroke="#763c1e"/>
+  <text x="286" y="117" font-size="11" fill="white">M6</text><text x="161" y="337" font-size="11" fill="white">M6</text><text x="413" y="337" font-size="11" fill="white">M6</text>
+  <!-- horizontal dimension -->
+  <path class="dim" d="M118 66V52 M482 66V52 M118 57H482 M118 52l-5 5 5 5 M482 52l5 5-5 5"/>
+  <text x="271" y="49" font-size="14">235 (plate / heater nominal)</text>
+  <!-- usable area -->
+  <path class="dim" d="M129.6 438v18 M470.6 438v18 M129.6 450h341 M129.6 445l-5 5 5 5 M470.6 445l5 5-5 5"/>
+  <text x="263" y="473" font-size="14">220 target usable</text>
+  <text x="28" y="555" font-size="12">3 supports at 120° · radius 94 · adjustable M6 + silicone pads</text>
+  <text x="28" y="578" font-size="11">Plate flatness, hole centres, thermal uniformity and actual printable area are unverified.</text>
+</svg>

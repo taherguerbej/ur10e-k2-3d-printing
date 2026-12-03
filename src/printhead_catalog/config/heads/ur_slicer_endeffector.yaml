@@ -28,7 +28,9 @@ description: "UR_Slicer end effector (UR5e project), upstream hand-tuned placeme
 source: "https://github.com/jbliv/UR_Slicer @ 6b0389c10f37b2815699ca06d21bb2e40f867d9f"
 license: "NONE (no licence file): local evaluation only, do not redistribute"
 status: placeholder
-warning: "UR_Slicer meshes have no licence — local evaluation only, do not redistribute."
+warning: >-
+  UR_Slicer meshes have no licence — local evaluation only, do not redistribute. Its Ø75.5 mm bore
+  does not fit the UR10e wrist (~Ø92-103 mm): on the UR10e use ur_slicer_endeffector_ur10e.
 
 mount_offset:            # upstream tool0 -> end_effector (rpy z written as 3.14159 upstream)
   xyz: [0.09066, 0.17524, -0.0949]
@@ -47,9 +49,11 @@ nozzle_tcp:              # upstream end_effector -> tcp
   xyz: [0.09087, 0.00174, 0.09058]
   rpy: [0.0, 0.0, 0.0]
 
+# Mass estimate (2026-11-19): the mesh is closed, volume 319 cm3; printed PLA (1.24 g/cm3) at ~60 %
+# effective fill -> ~0.24 kg housing, + ~0.11 kg for the hot end, fan and wiring it holds (not modelled).
 inertial:
-  mass: 0.5                          # PLACEHOLDER: measure/verify (not given upstream)
-  cog: [0.0905, 0.110, 0.101]        # PLACEHOLDER: measure/verify (mesh bounding-box centre)
+  mass: 0.35                         # PLACEHOLDER: estimated, not weighed
+  cog: [0.0907, 0.1339, 0.0984]      # volume centroid of the mesh (housing only)
   box_size: [0.085, 0.216, 0.086]    # mesh bounding box
 
 # Correction (2026-11-19). Upstream values above are unchanged.
@@ -60,8 +64,10 @@ inertial:
 #     bottom face z = 58.1 up to a solid floor whose underside is at z = 94.90, which is exactly
 #     the upstream flange plane (0.0949). The head slips over the wrist and bolts onto that floor, so the
 #     36.8 mm of geometry "behind the flange face" is a skirt around the wrist, by design.
-#     The upstream mount_offset is therefore kept as is. Check in Phase 2 that the skirt clears the
-#     UR3e/UR10e wrist (it was designed for a UR5e).
+#     The upstream mount_offset is therefore kept as is.
+#   - wrist fit (UR collision meshes, radius about the flange axis, 0..37 mm behind the flange face):
+#     UR3e Ø63-76 (fits), UR5e Ø77-87 (the design target; tight on the collision mesh, which is
+#     slightly larger than the real arm), UR10e Ø92-103: does NOT fit. See ur_slicer_endeffector_ur10e.
 #   - side mount: the nozzle is perpendicular to the flange axis (along tool0 +y), 173.5 mm out.
 # Only the TCP orientation is corrected: upstream tcp +z runs along the flange axis, not out of the nozzle.
 correction:

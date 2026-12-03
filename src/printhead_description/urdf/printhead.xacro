@@ -13,7 +13,13 @@
                                                  printhead_mount has exactly the pose of `tool0`.
     printhead_mount -> printhead_base            fixed, YAML mount_offset (adapter plates etc.)
       [-> printhead_base via printhead_base_uncorrected if YAML correction.mount is set]
-    printhead_base -> nozzle_tcp                 fixed, YAML nozzle_tcp: the nozzle tip, +z out of the nozzle
+    printhead_base -> <frames...>                optional YAML `frames`: named fixed frames (e.g. coupling_plate,
+                                                 adapter, extruder body), each {name, parent, xyz, rpy}; parent is
+                                                 printhead_mount, printhead_base or an earlier frame (default
+                                                 printhead_base). They carry no geometry.
+    <nozzle_tcp.parent> -> nozzle_tcp            fixed, YAML nozzle_tcp: the nozzle tip, +z out of the nozzle.
+                                                 nozzle_tcp.parent (optional) is one of the frames above,
+                                                 default printhead_base.
       [-> nozzle_tcp via nozzle_tcp_uncorrected if YAML correction.nozzle_tcp is set]
 
   All visuals, collisions and the inertial are attached to printhead_base.
@@ -75,6 +81,20 @@
         <xacro:_ph_geometry g="${_c['geometry']}" pad="${float(_c.get('collision_padding', pad))}" third_party_dir="${third_party_dir}"/>
       </collision>
       <xacro:_ph_collisions items="${items}" i="${i + 1}" pad="${pad}" prefix="${prefix}" third_party_dir="${third_party_dir}"/>
+    </xacro:if>
+  </xacro:macro>
+
+  <!-- Recursive loop over the optional named frames. -->
+  <xacro:macro name="_ph_frames" params="items i prefix">
+    <xacro:if value="${i &lt; len(items)}">
+      <xacro:property name="_f" value="${items[i]}"/>
+      <link name="${prefix}${_f['name']}"/>
+      <joint name="${prefix}${_f['name']}_joint" type="fixed">
+        <parent link="${prefix}${_f.get('parent', 'printhead_base')}"/>
+        <child link="${prefix}${_f['name']}"/>
+        <xacro:_ph_origin o="${_f}"/>
+      </joint>
+      <xacro:_ph_frames items="${items}" i="${i + 1}" prefix="${prefix}"/>
     </xacro:if>
   </xacro:macro>
 
@@ -142,12 +162,16 @@
       </inertial>
     </link>
 
-    <!-- nozzle_tcp, then optional correction.nozzle_tcp -->
+    <!-- optional named frames -->
+    <xacro:_ph_frames items="${_H.get('frames') or []}" i="0" prefix="${prefix}"/>
+
+    <!-- nozzle_tcp (on nozzle_tcp.parent, default printhead_base), then optional correction.nozzle_tcp -->
+    <xacro:property name="_tcp_parent" value="${prefix}${_H['nozzle_tcp'].get('parent', 'printhead_base')}"/>
     <link name="${prefix}nozzle_tcp"/>
     <xacro:if value="${'nozzle_tcp' in _corr}">
       <link name="${prefix}nozzle_tcp_uncorrected"/>
       <joint name="${prefix}nozzle_tcp_uncorrected_joint" type="fixed">
-        <parent link="${prefix}printhead_base"/>
+        <parent link="${_tcp_parent}"/>
         <child link="${prefix}nozzle_tcp_uncorrected"/>
         <xacro:_ph_origin o="${_H['nozzle_tcp']}"/>
       </joint>
@@ -159,7 +183,7 @@
     </xacro:if>
     <xacro:unless value="${'nozzle_tcp' in _corr}">
       <joint name="${prefix}nozzle_tcp_joint" type="fixed">
-        <parent link="${prefix}printhead_base"/>
+        <parent link="${_tcp_parent}"/>
         <child link="${prefix}nozzle_tcp"/>
         <xacro:_ph_origin o="${_H['nozzle_tcp']}"/>
       </joint>

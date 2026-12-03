@@ -1,0 +1,57 @@
+# ur_slicer_endeffector_ur10e: the UR_Slicer end effector adapted to the UR10e with a spacer (our design).
+#
+# !! NO LICENCE: UR_Slicer has no licence file. Local evaluation only, never commit or redistribute
+# !! the mesh. This YAML only references it; the spacer is ours.
+#
+# Why: the head was designed for a UR5e. Its Ø75.5 mm bore slips 36.8 mm over the wrist, but the
+# UR10e wrist is ~Ø92 mm right behind the flange and ~Ø103 mm further back (UR collision meshes), so
+# the original head cannot be mounted on a UR10e as designed.
+# Adaptation: a Ø63 x 40 mm spacer (ISO 9409-1-50-4-M6 on both faces) between the UR flange and the
+# head's bolting floor. 40 mm = skirt depth 36.8 mm + 3.2 mm clearance, so no part of the head is behind
+# the flange face any more. The UR_Slicer mesh itself is not modified.
+# Alternative (not modelled): cut the skirt off and bolt the floor directly to the flange, which keeps
+# the nozzle 40 mm closer to the flange; needs the original CAD or a remodel.
+#
+# Everything else (mesh, placement relative to the bolting floor, TCP and its correction) is identical
+# to ur_slicer_endeffector.yaml; only mount_offset z gains +0.040 and the spacer is added.
+
+name: ur_slicer_endeffector_ur10e
+description: "UR_Slicer end effector on a 40 mm spacer so that it clears the UR10e wrist"
+source: "https://github.com/jbliv/UR_Slicer @ 6b0389c10f37b2815699ca06d21bb2e40f867d9f + our spacer"
+license: "NONE for the mesh (no licence file): local evaluation only, do not redistribute; spacer is ours"
+status: placeholder
+warning: "UR_Slicer meshes have no licence — local evaluation only, do not redistribute."
+
+mount_offset:            # ur_slicer_endeffector mount_offset + 0.040 along tool0 z (spacer)
+  xyz: [0.09066, 0.17524, -0.0549]
+  rpy: [0.0, 0.0, 3.141592653589793]
+
+visuals:
+  - name: end_effector
+    geometry: {type: mesh, third_party: UR_Slicer, path: ur_printer_description/meshes/EndEffector.stl, scale: [1.0, 1.0, 1.0]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+    color: [0.70, 0.70, 0.72, 1.0]
+  # Spacer (ours): on the flange axis (mesh x 90.66, y 175.24), from the flange face (head z = 0.0549)
+  # to the head's bolting floor (head z = 0.0949). Aluminium tube Ø63/Ø50 (or printed PETG).
+  - name: spacer
+    geometry: {type: cylinder, radius: 0.0315, length: 0.040}
+    origin: {xyz: [0.09066, 0.17524, 0.0749], rpy: [0.0, 0.0, 0.0]}
+    color: [0.80, 0.80, 0.83, 1.0]
+
+collisions: from_visuals
+collision_padding: 0.0
+
+nozzle_tcp:              # upstream end_effector -> tcp (unchanged)
+  xyz: [0.09087, 0.00174, 0.09058]
+  rpy: [0.0, 0.0, 0.0]
+
+correction:              # same TCP correction as ur_slicer_endeffector: +z out of the nozzle
+  nozzle_tcp:
+    xyz: [0.0, 0.0, 0.0]
+    rpy: [1.5707963267948966, 0.0, 0.0]
+
+# housing 0.35 kg (see ur_slicer_endeffector.yaml) + spacer ~0.12 kg (aluminium tube Ø63/Ø50 x 40 mm)
+inertial:
+  mass: 0.47                         # PLACEHOLDER: estimated, not weighed
+  cog: [0.0907, 0.1444, 0.0924]      # mass-weighted housing centroid + spacer centre
+  box_size: [0.085, 0.216, 0.086]    # mesh bounding box (spacer is inside it)

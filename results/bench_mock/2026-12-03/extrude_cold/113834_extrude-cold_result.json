@@ -1,0 +1,12 @@
+{
+ "e_before": 0.0,
+ "e_after": 5.0,
+ "checks": {
+  "E position advanced by the commanded length": true
+ },
+ "note": "Firmware counts only. Mark the drive gear: it must turn the way that pushes filament DOWN (if not, flip INVERT_E0_DIR). 424.9 steps/mm x length = steps sent.",
+ "test": "extrude-cold",
+ "port": "/dev/pts/3",
+ "log": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/bench_mock/2026-12-03/extrude_cold/113834_extrude-cold.jsonl",
+ "firmware_errors": []
+}

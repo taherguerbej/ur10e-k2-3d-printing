@@ -1,0 +1,39 @@
+# First layout for the UR10e cell. Values tagged ESTIMATE or PLACEHOLDER must be checked.
+status: preliminary
+units: mm
+bed:
+  outer_xy: [235, 235]          # seller nominal; verify actual edge dimensions
+  usable_xy: [220, 220]          # design target, not a certified reachable print area
+  aluminium_plate_t: 6           # ESTIMATE; machinable MIC-6/cast tooling plate preferred
+  magnetic_base_t: 0.6           # PLACEHOLDER
+  pei_sheet_t: 0.5               # PLACEHOLDER
+  heater_t: 1.5                  # 235 mm 24 V silicone heater, adhesive backing
+  insulation_t: 6                # PLACEHOLDER, high-temperature silicone/fibreglass
+  support_plate_xy: [330, 330]
+  support_plate_t: 10
+  support_points_radius: 94
+  bed_surface_base_xyz_m: [0.0, -0.70, 0.05] # prior simulation seed; lab layout NOT known
+support:
+  type: three_point_adjustable
+  screw_nominal: M6
+  screw_spacing_radius: 94
+  frame_xy: [360, 360]
+  frame_z: 220                    # PLACEHOLDER; set from robot/table survey
+  extrusion_profile: [40, 40]
+spool:
+  spool_diameter: 200             # common spool envelope; PLACEHOLDER until chosen spool measured
+  spool_width: 72
+  location_base_xyz_m: [0.38, 0.12, 0.35] # configurable candidate, not optimized
+  guide_inner_diameter: 4.0
+  guide_outer_diameter: 6.0
+enclosure:
+  outer_xyz: [320, 250, 140]
+  location_base_xyz_m: [-0.38, 0.18, -0.28] # PLACEHOLDER; outside operator/reach envelope
+  skr_board_xyz: [103.75, 70.25, 2] # BTT nominal board outline; use official STEP for detailed fit
+  psu_xyz: [215, 115, 50]          # PLACEHOLDER PSU volume
+  ventilation_clearance: 25
+robot:
+  robot_model: UR10e
+  head: sprite_pro_axial
+  harness: robot-rated flexible round cable + sleeve; vendor model not yet selected
+  nominal_service_loop_radius: 60  # PLACEHOLDER, not a cable specification

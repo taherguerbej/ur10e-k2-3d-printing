@@ -175,7 +175,7 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     for head in heads:
         ypath = os.path.join(ch.HEADS_DIR, f'{head}.yaml')
-        res = subprocess.run(['xacro', xacro_file, 'ur_type:=ur3e', 'name:=ur3e', f'head_yaml:={ypath}'],
+        res = subprocess.run(['xacro', xacro_file, 'ur_type:=ur10e', 'name:=ur10e', f'head_yaml:={ypath}'],
                              capture_output=True, text=True)
         if res.returncode:
             print(f'{head}: xacro failed, skipped\n{res.stderr}')

@@ -1,0 +1,34 @@
+// Sprite Pro kit -> BTT SKR Mini E3 V3.0 wiring (proposal, NOT verified on hardware).
+// Render: dot -Tsvg sprite_pro_to_skr_mini_e3_v3.dot -o sprite_pro_to_skr_mini_e3_v3.svg
+digraph wiring {
+  graph [rankdir=LR, fontname="Helvetica", fontsize=11, nodesep=0.25, ranksep=1.0, bgcolor="white",
+         label="Sprite Pro -> SKR Mini E3 V3.0 (proposal; dashed = to verify by continuity test before power-on)", labelloc=t];
+  node  [shape=record, fontname="Helvetica", fontsize=10, style=filled, fillcolor="#f4f6f8", color="#5b6770"];
+  edge  [fontname="Helvetica", fontsize=9, color="#3d4850", arrowhead=none];
+
+  psu   [label="24 V DC supply\n(current-limited lab PSU)|<p> +24 V|<n> 0 V", fillcolor="#fff4d6"];
+  estop [label="Cell E-stop / safety relay\n(cuts the 24 V of the head)|<i> in|<o> out", fillcolor="#ffe0dc"];
+  tco   [label="Independent thermal cutoff in HEAT-\n(thermal fuse / bimetal on heater block;\nnot in HEAT+, which also feeds the fans)|<i> in|<o> out", fillcolor="#ffe0dc"];
+  fuse  [label="Inline fuse\n(4 A slow-blow, design: §5;\nre-check after measuring R_heater)|<i> in|<o> out", fillcolor="#ffe0dc"];
+
+  cable [label="Sprite kit flat cable\n24-pin 2.0 mm IDC: A = odd pins, B = even pins\nmap cross-checked: theSt33v + 7Up PCB + Snolte SCH|<hp> +24V common (heater + and fans +) A11 B11 A12 B12|<hn> HEAT- A9 B9 A10 B10|<th> TH B4 / A5|<em> Extruder coils (A2,B2) (A3,B3)|<kf> K-FAN (part) - : A8|<hf> FAN (heatsink) - : B8|<pr> CR-Touch A6 B6 A7, GND A4 B5 B7|<pe> Head chassis (PE) A1 B1", fillcolor="#e3f1ec"];
+
+  skr   [label="BTT SKR Mini E3 V3.0 (STM32G0B1, TMC2209 UART)|<pw> POWER (+ left / - right)|<e0> E0 heater: + right / - left (HE0 PC8)|<th0> TH0 (PA0, 100k NTC, 4.7k pull-up)|<em> EM: E0 TMC2209 (STEP PB3 DIR PB4 EN PD1)|<f0> FAN0 (PC6), + = VIN|<f1> FAN1 (PC7), + = VIN|<pb> PROBE (5-pin, PC14 / PA1): leave unconnected|<usb> USB (CDC serial, SERIAL_PORT_2 -1)", fillcolor="#e1ecfa"];
+  pebus [label="PE bus\n(robot flange / cell earth)", fillcolor="#fff4d6"];
+  pc    [label="ROS 2 PC\n(Marlin over USB serial,\nno real-time sync)", fillcolor="#f4f6f8"];
+
+  psu:p -> estop:i;
+  estop:o -> fuse:i;
+  fuse:o -> skr:pw  [label="+24 V"];
+  psu:n -> skr:pw   [label="0 V"];
+  cable:hp -> skr:e0 [style=dashed, color="#c0392b", label="to E0 + (VIN): 4 contacts in parallel"];
+  cable:hn -> tco:i  [style=dashed, color="#c0392b", label="heater return only, 4 contacts in parallel"];
+  tco:o -> skr:e0    [style=dashed, color="#c0392b", label="to E0 - (switched)"];
+  cable:th -> skr:th0 [style=dashed];
+  cable:em -> skr:em  [style=dashed, label="coil pairs: check with ohmmeter"];
+  cable:kf -> skr:f0  [style=dashed, label="part fan -, M106 (FAN0 + = VIN, already common)"];
+  cable:hf -> skr:f1  [style=dashed, label="heatsink fan -, E0_AUTO_FAN"];
+  cable:pr -> skr:pb  [style=dotted, color="#9aa4ab", label="not used on the robot"];
+  cable:pe -> pebus [style=dashed, color="#2e7d32", label="green-yellow lead"];
+  skr:usb -> pc;
+}

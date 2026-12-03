@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="460" viewBox="0 0 850 460">
+  <style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#222} .dim{stroke:#333;stroke-width:1;fill:none} .unknown{stroke:#9b6b32;stroke-width:1;stroke-dasharray:5 4}</style>
+  <rect width="100%" height="100%" fill="white"/>
+  <text x="28" y="34" font-size="20" font-weight="bold">Assemblage plateau — coupe conceptuelle</text>
+  <text x="28" y="58" font-size="12">Épaisseurs détaillées schématiques · cotes en mm · aucune libération fabrication</text>
+  <!-- not to scale vertically (small layers enlarged) -->
+  <rect x="100" y="112" width="440" height="38" fill="#28343e" stroke="#111"/>
+  <text x="555" y="136" font-size="14">PEI acier ressort 0.5 (PLACEHOLDER), amovible</text>
+  <rect x="100" y="150" width="440" height="32" fill="#b7a56c" stroke="#665b3c"/>
+  <text x="555" y="171" font-size="14">Base magnétique 0.6 (PLACEHOLDER)</text>
+  <rect x="100" y="182" width="440" height="58" fill="#aeb5bd" stroke="#444"/>
+  <text x="555" y="217" font-size="14">Plaque aluminium 6 (ESTIMATE)</text>
+  <rect x="100" y="240" width="440" height="24" fill="#be553e" stroke="#6e2d22"/>
+  <text x="555" y="258" font-size="14">Tapis silicone 1.5 (PLACEHOLDER)</text>
+  <rect x="100" y="264" width="440" height="36" fill="#d8c99a" stroke="#766b4e"/>
+  <text x="555" y="289" font-size="14">Isolation 6 (PLACEHOLDER)</text>
+  <rect x="100" y="300" width="440" height="48" fill="#7c8790" stroke="#333"/>
+  <text x="555" y="330" font-size="14">Tôle support 10</text>
+  <rect x="220" y="348" width="40" height="65" fill="#59636b" stroke="#222"/>
+  <rect x="380" y="348" width="40" height="65" fill="#59636b" stroke="#222"/>
+  <text x="555" y="381" font-size="14">Réglage 3 points, M6 + patins silicone</text>
+  <path class="dim" d="M80 112h-18 M80 182h-18 M68 112v70 M63 112l5-6 5 6 M63 182l5 6 5-6"/>
+  <text x="23" y="155" font-size="12" transform="rotate(-90 23 155)">1.1 mm top removable stack</text>
+  <text x="100" y="435" font-size="12">Datum `bed_surface` = dessus de la tôle PEI à z = 0 dans le modèle; calage réel par relevé du plateau.</text>
+  <text x="100" y="452" font-size="11">La dilatation est libérée aux deux appuis secondaires; isolant et fixations thermiques à sélectionner.</text>
+</svg>

@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-03T12:17:29",
+ "heads": [
+  "sprite_pro_axial__back10",
+  "sprite_pro_offset__back10",
+  "sprite_pro_axial__back20",
+  "sprite_pro_offset__back20",
+  "sprite_pro_axial__h59",
+  "sprite_pro_axial__h69",
+  "sprite_pro_offset__h69",
+  "sprite_pro_axial__latm5",
+  "sprite_pro_offset__latm5",
+  "sprite_pro_axial__latp5",
+  "sprite_pro_offset__latp5",
+  "sprite_pro_axial__m288",
+  "sprite_pro_offset__m288",
+  "sprite_pro_axial__m397",
+  "sprite_pro_offset__m397",
+  "sprite_pro_axial__nominal",
+  "sprite_pro_offset__nominal",
+  "sprite_pro_axial__prot09",
+  "sprite_pro_offset__prot09",
+  "sprite_pro_axial__prot19",
+  "sprite_pro_offset__prot19"
+ ],
+ "step": 0.05,
+ "bed": {
+  "x": [
+   -0.5,
+   0.5
+  ],
+  "y": [
+   -1.1,
+   -0.3
+  ],
+  "top": 0.05,
+  "thick": 0.02,
+  "margin": 0.1
+ },
+ "layer_gap": 0.0003,
+ "tilts": [
+  0,
+  15,
+  30,
+  45,
+  60
+ ],
+ "azimuths": [
+  0,
+  90,
+  180,
+  270
+ ],
+ "n_yaw": 12,
+ "grid": "cells",
+ "head_yamls": {
+  "sprite_pro_axial__back10": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/back10/sprite_pro_axial__back10.yaml",
+  "sprite_pro_offset__back10": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/back10/sprite_pro_offset__back10.yaml",
+  "sprite_pro_axial__back20": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/back20/sprite_pro_axial__back20.yaml",
+  "sprite_pro_offset__back20": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/back20/sprite_pro_offset__back20.yaml",
+  "sprite_pro_axial__h59": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/h59/sprite_pro_axial__h59.yaml",
+  "sprite_pro_axial__h69": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/h69/sprite_pro_axial__h69.yaml",
+  "sprite_pro_offset__h69": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/h69/sprite_pro_offset__h69.yaml",
+  "sprite_pro_axial__latm5": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/latm5/sprite_pro_axial__latm5.yaml",
+  "sprite_pro_offset__latm5": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/latm5/sprite_pro_offset__latm5.yaml",
+  "sprite_pro_axial__latp5": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/latp5/sprite_pro_axial__latp5.yaml",
+  "sprite_pro_offset__latp5": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/latp5/sprite_pro_offset__latp5.yaml",
+  "sprite_pro_axial__m288": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/m288/sprite_pro_axial__m288.yaml",
+  "sprite_pro_offset__m288": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/m288/sprite_pro_offset__m288.yaml",
+  "sprite_pro_axial__m397": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/m397/sprite_pro_axial__m397.yaml",
+  "sprite_pro_offset__m397": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/m397/sprite_pro_offset__m397.yaml",
+  "sprite_pro_axial__nominal": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/nominal/sprite_pro_axial__nominal.yaml",
+  "sprite_pro_offset__nominal": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/nominal/sprite_pro_offset__nominal.yaml",
+  "sprite_pro_axial__prot09": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/prot09/sprite_pro_axial__prot09.yaml",
+  "sprite_pro_offset__prot09": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/prot09/sprite_pro_offset__prot09.yaml",
+  "sprite_pro_axial__prot19": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/prot19/sprite_pro_axial__prot19.yaml",
+  "sprite_pro_offset__prot19": "/home/guerbej/Projet_3A/robotic_3d_printing_ws/results/sensitivity/variants/prot19/sprite_pro_offset__prot19.yaml"
+ },
+ "singularity": {
+  "sin_q5": 0.17364817766693033,
+  "sin_q3": 0.17364817766693033,
+  "shoulder_m": 0.1
+ },
+ "nozzle_region": {
+  "r": 0.0045,
+  "l": 0.008
+ },
+ "dh": {
+  "d1": 0.1807,
+  "a2": -0.6127,
+  "a3": -0.57155,
+  "d4": 0.17415,
+  "d5": 0.11985,
+  "d6": 0.11655
+ }
+}

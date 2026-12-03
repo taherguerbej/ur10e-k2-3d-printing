@@ -1,100 +1,104 @@
-# sigma_v3: the previous SIGMA team's head (custom extruder with Creality K2 Plus parts,
-# stainless bracket, UR flange plate). Built from primitives only; no CAD files exist yet.
+# sigma_v3: the previous SIGMA team's print head (2A project 2025-2026), built from their CAD.
 #
-# Head origin frame = printhead_mount = tool0 (flange face), +z out of the flange towards the nozzle.
-# Units: metres, kg, radians.
-# Firm values come from the previous team's drawings (final presentation, 2026).
-# Everything else is marked "# PLACEHOLDER: measure/verify" and, where the drawing gives an
-# estimate, "(est.)".
+# Source: the team's "Dossier technique/Prototype_final" (3DEXPERIENCE R2026x, STEP AP242, mm):
+#   Projet_mrs_tete_vf A.1.stp            head assembly: bracket (équerre), direct-drive extruder
+#                                         (body, lever, 2 x 14T gears, spring), NEMA 14, heat block +
+#                                         nozzle, 2 x 30x30x10 fans in shrouds, screws/nuts
+#   Projet_MRS_plaque_support_vf A.1.stp  coupling plate (drawing Projet_MRS_dessin_plaque_accouplement)
+# Converted by scripts/convert_sigma_cad.py into third_party/sigma_v3_cad/*.stl (gitignored; the
+# team's CAD is not redistributed). All meshes are in the head assembly's STEP frame, in mm.
+# Design facts from their reports: PLA filament, NEMA 14 stepper, PT100 + MAX31865 temperature
+# sensing, Arduino control; designed on a UR3 (same ISO 9409-1-50-4-M6 flange as the UR10e).
+#
+# Assembly (measured 2026-11-19 from the CAD; see the converter for the plate placement):
+#   - coupling plate: Ø63 x 6 mm + Ø31.5 g8 centring boss (3 mm), 4 x Ø6 on the Ø50 PCD, Ø6 dowel hole
+#     at r = 25 mm, and a 50 x 40 mm tab (edge 59.16 mm from the flange axis) with a 16 x 30 mm hole pattern.
+#   - the stainless bracket bolts flat under the tab (its 4 top-face holes land exactly on the tab
+#     holes, and its end leg is flush with the tab edge).
+#   - plate on the flange: boss face against the flange, dowel hole on the UR10e pin hole, which is at
+#     tool0 -y (found in ur_description's wrist3 mesh). This fixes the rotation about the flange axis.
+#   => head frame -> tool0 = Ry(pi) + (25.0, 23.16, 6.0) mm. Check: the flange centre (25, -23.16, 6)
+#      maps to the tool0 origin, the dowel hole to tool0 (0, -25, 0).
+#   - nozzle tip: apex of the heat-block nozzle cone at (30.00, -12.15, -131.80) mm in the head frame
+#     -> tool0 (-5.0, 11.0, 137.8) mm, nozzle along tool0 +z (straight down the flange axis, 12 mm off it).
+#
+# Superseded: the primitive model built from the 2D drawings (in git history) had the TCP at
+# (0, 0, 141) mm; the CAD gives 137.8 mm and a 12 mm lateral offset.
 
 name: sigma_v3
-description: "Previous SIGMA team head (custom extruder, K2 Plus parts, stainless bracket), primitives only"
-source: "Previous SIGMA team drawings, final presentation 2026 (2D only)"
-license: "Internal SIGMA Clermont project data"
-status: estimated   # placeholder | estimated | measured
+description: "Previous SIGMA team head (direct-drive NEMA 14 extruder, stainless bracket, UR coupling plate), from their CAD"
+source: "SIGMA Clermont 2A project 2025-2026, Dossier technique/Prototype_final (STEP), converted by scripts/convert_sigma_cad.py"
+license: "Internal SIGMA Clermont project data: meshes kept in third_party/ (gitignored)"
+status: estimated   # geometry and TCP from the team's CAD (exact); mass estimated; TCP not yet calibrated on the robot
 
-mount_offset:            # tool0 -> head origin
-  xyz: [0.0, 0.0, 0.0]
-  rpy: [0.0, 0.0, 0.0]
+mount_offset:            # tool0 -> head assembly STEP frame (m)
+  xyz: [0.025, 0.02316, 0.006]
+  rpy: [0.0, 3.141592653589793, 0.0]
 
 visuals:
-  # Coupling plate, ISO 9409-1-50-4-M6: disc Ø63 x 6 mm against the flange (firm).
-  # The Ø31.5 spigot sits inside the flange recess and is not modelled.
   - name: coupling_plate
-    geometry: {type: cylinder, radius: 0.0315, length: 0.006}
-    origin: {xyz: [0.0, 0.0, 0.003], rpy: [0.0, 0.0, 0.0]}
-    color: [0.75, 0.75, 0.78, 1.0]
-  # Side tab, in the plate plane: 50 mm tall (along y), 6 mm thick, reaching 59.16 mm beyond the
-  # plate edge (x from 31.5 to 90.66 mm). Dimensions are firm; reading "59.16 mm from the plate edge"
-  # as the length beyond the edge, and the tab direction (+x), are interpretations.
-  # PLACEHOLDER: measure/verify (tab direction and how the bracket attaches to it)
-  - name: coupling_tab
-    geometry: {type: box, size: [0.05916, 0.050, 0.006]}
-    origin: {xyz: [0.06108, 0.0, 0.003], rpy: [0.0, 0.0, 0.0]}
-    color: [0.75, 0.75, 0.78, 1.0]
-  # Bracket: bent stainless sheet, 50 mm wide (firm, along y). Modelled as an L: a top sheet under the
-  # plate and tab, plus a side leg carrying the extruder.
-  # Thickness 2 mm. PLACEHOLDER: measure/verify
-  # Top-sheet length 120 mm and leg height 71 mm (est.). PLACEHOLDER: measure/verify
-  - name: bracket_top
-    geometry: {type: box, size: [0.120, 0.050, 0.002]}
-    origin: {xyz: [0.030, 0.0, 0.007], rpy: [0.0, 0.0, 0.0]}
-    color: [0.62, 0.62, 0.64, 1.0]
-  - name: bracket_leg
-    geometry: {type: box, size: [0.002, 0.050, 0.071]}
-    origin: {xyz: [0.0265, 0.0, 0.0435], rpy: [0.0, 0.0, 0.0]}
-    color: [0.62, 0.62, 0.64, 1.0]
-  # Extruder body: 50 x 50 mm face (firm), depth 35 mm (est.). PLACEHOLDER: measure/verify (depth)
-  # Hangs from z 29 to 79 mm (est.). PLACEHOLDER: measure/verify
-  - name: extruder_body
-    geometry: {type: box, size: [0.050, 0.035, 0.050]}
-    origin: {xyz: [0.0, 0.0, 0.054], rpy: [0.0, 0.0, 0.0]}
-    color: [0.15, 0.15, 0.15, 1.0]
-  # Extruder motor: round stepper Ø36 x 25 mm (est.) on the back (-y) of the extruder body.
-  # PLACEHOLDER: measure/verify
-  - name: extruder_motor
-    geometry: {type: cylinder, radius: 0.018, length: 0.025}
-    origin: {xyz: [0.0, -0.030, 0.054], rpy: [1.5707963267948966, 0.0, 0.0]}
-    color: [0.08, 0.08, 0.08, 1.0]
-  # Hotend heatsink 25 x 25 x 30 mm (est.). PLACEHOLDER: measure/verify
-  - name: hotend_heatsink
-    geometry: {type: box, size: [0.025, 0.025, 0.030]}
-    origin: {xyz: [0.0, 0.0, 0.094], rpy: [0.0, 0.0, 0.0]}
-    color: [0.80, 0.80, 0.82, 1.0]
-  # Heater block + nozzle: cylinder Ø14 x 32 mm (est.). Bottom face = nozzle tip at z = 141 mm.
-  # PLACEHOLDER: measure/verify
-  - name: hotend_heater_nozzle
-    geometry: {type: cylinder, radius: 0.007, length: 0.032}
-    origin: {xyz: [0.0, 0.0, 0.125], rpy: [0.0, 0.0, 0.0]}
-    color: [0.85, 0.65, 0.20, 1.0]
-    # No collision padding on the nozzle: padding would push its collision 5 mm below the tip, and MoveIt
-    # would report bed contact at a 0.2 mm layer height. Its collision ends exactly at nozzle_tcp.
-    collision_padding: 0.0
-  # Two fans 30 x 30 x 10 mm (est.), one on each side (±x) of the heatsink.
-  # PLACEHOLDER: measure/verify. The drawing envelope says about 70 mm across the fans, but this
-  # layout gives 45 mm.
-  - name: fan_left
-    geometry: {type: box, size: [0.010, 0.030, 0.030]}
-    origin: {xyz: [-0.0175, 0.0, 0.094], rpy: [0.0, 0.0, 0.0]}
-    color: [0.20, 0.30, 0.60, 1.0]
-  - name: fan_right
-    geometry: {type: box, size: [0.010, 0.030, 0.030]}
-    origin: {xyz: [0.0175, 0.0, 0.094], rpy: [0.0, 0.0, 0.0]}
-    color: [0.20, 0.30, 0.60, 1.0]
+    geometry: {type: mesh, third_party: sigma_v3_cad, path: plate.stl, scale: [0.001, 0.001, 0.001]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+    color: [0.78, 0.79, 0.82, 1.0]
+  - name: bracket
+    geometry: {type: mesh, third_party: sigma_v3_cad, path: bracket.stl, scale: [0.001, 0.001, 0.001]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+    color: [0.62, 0.64, 0.67, 1.0]
+  - name: motor
+    geometry: {type: mesh, third_party: sigma_v3_cad, path: motor.stl, scale: [0.001, 0.001, 0.001]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+    color: [0.10, 0.10, 0.11, 1.0]
+  - name: extruder
+    geometry: {type: mesh, third_party: sigma_v3_cad, path: extruder.stl, scale: [0.001, 0.001, 0.001]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+    color: [0.80, 0.22, 0.18, 1.0]
+  - name: hotend
+    geometry: {type: mesh, third_party: sigma_v3_cad, path: hotend.stl, scale: [0.001, 0.001, 0.001]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+    color: [0.85, 0.72, 0.35, 1.0]
+  - name: fans
+    geometry: {type: mesh, third_party: sigma_v3_cad, path: fans.stl, scale: [0.001, 0.001, 0.001]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+    color: [0.16, 0.16, 0.18, 1.0]
+  - name: hardware
+    geometry: {type: mesh, third_party: sigma_v3_cad, path: hardware.stl, scale: [0.001, 0.001, 0.001]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+    color: [0.35, 0.35, 0.38, 1.0]
 
-# The model is approximate, so collisions reuse the visuals grown by 5 mm on every side
-# (boxes +10 mm per dimension, cylinders +5 mm radius and +10 mm length), EXCEPT the heater/nozzle
-# cylinder, which overrides it with collision_padding: 0.0 so its collision stops at the real tip.
-collisions: from_visuals
-collision_padding: 0.005
+# Collisions: the main meshes (~59k triangles); the fans as boxes (their impellers alone are 34k
+# triangles); screws and nuts omitted (they sit inside the bracket/fan envelopes).
+collisions:
+  - name: coupling_plate
+    geometry: {type: mesh, third_party: sigma_v3_cad, path: plate.stl, scale: [0.001, 0.001, 0.001]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+  - name: bracket
+    geometry: {type: mesh, third_party: sigma_v3_cad, path: bracket.stl, scale: [0.001, 0.001, 0.001]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+  - name: motor
+    geometry: {type: mesh, third_party: sigma_v3_cad, path: motor.stl, scale: [0.001, 0.001, 0.001]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+  - name: extruder
+    geometry: {type: mesh, third_party: sigma_v3_cad, path: extruder.stl, scale: [0.001, 0.001, 0.001]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+  - name: hotend
+    geometry: {type: mesh, third_party: sigma_v3_cad, path: hotend.stl, scale: [0.001, 0.001, 0.001]}
+    origin: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+  - name: fan_left               # x -1 .. 10, y -30 .. 0, z -97 .. -67 (mm)
+    geometry: {type: box, size: [0.011, 0.030, 0.030]}
+    origin: {xyz: [0.0045, -0.015, -0.082], rpy: [0.0, 0.0, 0.0]}
+  - name: fan_right              # x 50 .. 61
+    geometry: {type: box, size: [0.011, 0.030, 0.030]}
+    origin: {xyz: [0.0555, -0.015, -0.082], rpy: [0.0, 0.0, 0.0]}
+collision_padding: 0.003         # applies to the fan boxes only (meshes are not padded)
 
-# Nozzle tip: 6 mm plate + ~135 mm from the top of the bracket to the tip (est. from the 1:1 drawing).
-# The lateral (x, y) offset is unknown and kept at 0.
-nozzle_tcp:              # in the head origin frame; +z points out of the nozzle
-  xyz: [0.0, 0.0, 0.141]   # PLACEHOLDER: measure/verify (x, y unknown; z est.)
-  rpy: [0.0, 0.0, 0.0]
+nozzle_tcp:              # nozzle cone apex; +z out of the nozzle = head frame -z
+  xyz: [0.030, -0.01215, -0.1318]
+  rpy: [3.141592653589793, 0.0, 0.0]
 
+# Mass estimate from the CAD volumes: plate aluminium 48 g; stainless bracket 133 g (7.9 g/cm3);
+# extruder parts aluminium 45 g; heat block 35 g; screws/nuts 22 g; NEMA 14 ~150 g and two 3010 fans
+# ~14 g (catalogue values, the CAD motor is a simplified shape); cables ~20 g. Total ~0.47 kg.
 inertial:
-  mass: 0.6                      # PLACEHOLDER: measure/verify
-  cog: [0.0, 0.0, 0.07]          # PLACEHOLDER: measure/verify
-  box_size: [0.070, 0.065, 0.135]  # inertia approximated as a solid box of the envelope (est.)
+  mass: 0.467                        # estimated from CAD volumes, not weighed
+  cog: [0.0259, 0.0023, -0.0396]     # head frame (m)
+  box_size: [0.070, 0.091, 0.141]    # head bounding box

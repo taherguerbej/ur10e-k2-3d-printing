@@ -1,0 +1,12 @@
+{"t": 1796294335.934, "dir": "tx", "line": "M105"}
+{"t": 1796294335.934, "dir": "rx", "line": "ok T:-14.00 /0.00 @:0"}
+{"t": 1796294335.934, "dir": "tx", "line": "M155 S1"}
+{"t": 1796294335.935, "dir": "rx", "line": "ok"}
+{"t": 1796294335.935, "dir": "tx", "line": "M104 S60"}
+{"t": 1796294335.935, "dir": "rx", "line": "T:-14.00 /0.00 @:0"}
+{"t": 1796294335.935, "dir": "rx", "line": "ok"}
+{"t": 1796294336.035, "dir": "rx", "line": "Error:MINTEMP triggered, system stopped! Heater_ID: 0"}
+{"t": 1796294336.035, "dir": "tx", "line": "M104 S0"}
+{"t": 1796294336.035, "dir": "rx", "line": "Error:Printer halted. kill() called!"}
+{"t": 1796294336.035, "dir": "tx", "line": "M155 S0"}
+{"t": 1796294336.036, "dir": "rx", "line": "Error:Printer halted. kill() called!"}

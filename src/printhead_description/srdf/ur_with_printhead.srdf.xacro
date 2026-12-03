@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SRDF for ur_with_printhead.urdf.xacro: UR's own semantic description (ur_moveit_config, unchanged:
+  group `ur_manipulator` = chain base_link -> tool0, KDL) + the print head.
+  The robot name must match the URDF name (launch files use name:=<ur_type>); the group keeps UR's name
+  `ur_manipulator` so ur_moveit_config/config/kinematics.yaml applies as is.
+  IK for the nozzle: request ik_link_name = nozzle_tcp (rigidly attached to tool0, MoveIt converts the pose).
+-->
+<robot xmlns:xacro="http://wiki.ros.org/xacro" name="$(arg name)">
+  <xacro:arg name="name" default="ur10e"/>
+  <xacro:arg name="prefix" default=""/>
+  <xacro:include filename="$(find ur_moveit_config)/srdf/ur_macro.srdf.xacro"/>
+  <xacro:ur_srdf name="ur" prefix="$(arg prefix)"/>
+
+  <!-- The head is bolted on the flange of wrist 3 (its plate boss sits in the flange recess). -->
+  <disable_collisions link1="$(arg prefix)printhead_base" link2="$(arg prefix)wrist_3_link" reason="Adjacent"/>
+</robot>

@@ -1,0 +1,220 @@
+{
+ "generated": "2026-12-03T10:56:42",
+ "params": "hardware/mechanical/sprite_pro/sprite_pro_params.yaml",
+ "units": "mm, g; tool0 frame",
+ "coupling_plate_replica": {
+  "mass_cad_g": 78.1,
+  "com": [
+   -0.0,
+   13.22,
+   2.64
+  ],
+  "mass_used_g": 48.0
+ },
+ "configs": {
+  "axial": {
+   "tcp_tool0_mm": [
+    0.0,
+    0.0,
+    130.3
+   ],
+   "nozzle_direction_tool0": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "flange_to_nozzle_axial_mm": 130.3,
+   "lateral_offset_mm": 0.0,
+   "sprite_inlet_tool0_mm": [
+    0.0,
+    0.0,
+    52.0
+   ],
+   "adapter_volume_cm3": 43.68,
+   "adapter_mass_g": 117.9,
+   "adapter_com_mm": [
+    0.0,
+    25.21,
+    39.19
+   ],
+   "mass_items": [
+    {
+     "item": "coupling_plate",
+     "mass_g": 48.0,
+     "com_mm": [
+      -0.0,
+      13.22,
+      2.64
+     ]
+    },
+    {
+     "item": "adapter_axial",
+     "mass_g": 117.9,
+     "com_mm": [
+      0.0,
+      25.21,
+      39.19
+     ]
+    },
+    {
+     "item": "sprite_pro",
+     "mass_g": 334.0,
+     "com_mm": [
+      -0.0,
+      -13.0,
+      82.0
+     ]
+    },
+    {
+     "item": "cable",
+     "mass_g": 25.0,
+     "com_mm": [
+      0.0,
+      12.0,
+      57.0
+     ]
+    },
+    {
+     "item": "fasteners",
+     "mass_g": 15.0,
+     "com_mm": [
+      0.0,
+      43.16,
+      12.0
+     ]
+    }
+   ],
+   "total_mass_g": 539.9,
+   "cog_tool0_mm": [
+    -0.0,
+    0.39,
+    62.49
+   ],
+   "static_moment_about_flange_Nm": 0.0021,
+   "bbox_tool0_mm": [
+    [
+     -31.52,
+     -35.5,
+     -3.02
+    ],
+    [
+     31.52,
+     59.16,
+     130.3
+    ]
+   ],
+   "cad_interference_mm3": {
+    "adapter&sprite_body": 0.0,
+    "adapter&sprite_hotend": 0.0,
+    "plate&sprite_body": 0.0,
+    "plate&sprite_hotend": 0.0,
+    "plate&adapter": 0.0,
+    "flange_screw_heads&sprite_body": 0.0,
+    "flange_screw_heads&sprite_hotend": 0.0,
+    "flange_screw_heads&adapter": 0.0
+   }
+  },
+  "offset": {
+   "tcp_tool0_mm": [
+    0.0,
+    80.66,
+    36.3
+   ],
+   "nozzle_direction_tool0": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "flange_to_nozzle_axial_mm": 36.3,
+   "lateral_offset_mm": 80.66,
+   "sprite_inlet_tool0_mm": [
+    0.0,
+    80.66,
+    -42.0
+   ],
+   "adapter_volume_cm3": 28.72,
+   "adapter_mass_g": 77.5,
+   "adapter_com_mm": [
+    -0.0,
+    56.2,
+    -4.44
+   ],
+   "mass_items": [
+    {
+     "item": "coupling_plate",
+     "mass_g": 48.0,
+     "com_mm": [
+      -0.0,
+      13.22,
+      2.64
+     ]
+    },
+    {
+     "item": "adapter_offset",
+     "mass_g": 77.5,
+     "com_mm": [
+      -0.0,
+      56.2,
+      -4.44
+     ]
+    },
+    {
+     "item": "sprite_pro",
+     "mass_g": 334.0,
+     "com_mm": [
+      0.0,
+      93.66,
+      -12.0
+     ]
+    },
+    {
+     "item": "cable",
+     "mass_g": 25.0,
+     "com_mm": [
+      0.0,
+      68.66,
+      -37.0
+     ]
+    },
+    {
+     "item": "fasteners",
+     "mass_g": 15.0,
+     "com_mm": [
+      0.0,
+      43.16,
+      12.0
+     ]
+    }
+   ],
+   "total_mass_g": 499.5,
+   "cog_tool0_mm": [
+    -0.0,
+    77.35,
+    -9.95
+   ],
+   "static_moment_about_flange_Nm": 0.379,
+   "bbox_tool0_mm": [
+    [
+     -31.52,
+     -31.5,
+     -45.0
+    ],
+    [
+     31.52,
+     116.16,
+     36.3
+    ]
+   ],
+   "cad_interference_mm3": {
+    "adapter&sprite_body": 0.0,
+    "adapter&sprite_hotend": 0.0,
+    "plate&sprite_body": 0.0,
+    "plate&sprite_hotend": 0.0,
+    "plate&adapter": 0.0,
+    "flange_screw_heads&sprite_body": 0.0,
+    "flange_screw_heads&sprite_hotend": 0.0,
+    "flange_screw_heads&adapter": 0.0
+   }
+  }
+ }
+}

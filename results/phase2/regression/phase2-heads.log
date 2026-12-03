@@ -1,0 +1,120 @@
+
+=== generic_box
+  status: placeholder   licence: Apache-2.0
+  [ur3e] PASS  check_urdf OK, chain: nozzle_tcp <- printhead_base <- printhead_mount <- flange <- wrist_3_link <- wrist_2_link ...
+    tool0 -> nozzle_tcp: xyz = (0.00000, 0.00000, 0.11500) m, rpy = (0.0000, -0.0000, 0.0000) rad, nozzle direction (+z) in tool0 = (0.000, 0.000, 1.000)
+    head bbox in tool0 [mm]: min (-30.0, -25.0, 0.0) max (30.0, 25.0, 115.0) size (60.0, 50.0, 115.0)
+  [ur10e] PASS  check_urdf OK, chain: nozzle_tcp <- printhead_base <- printhead_mount <- flange <- wrist_3_link <- wrist_2_link ...
+    tool0 -> nozzle_tcp: xyz = (0.00000, 0.00000, 0.11500) m, rpy = (0.0000, -0.0000, 0.0000) rad, nozzle direction (+z) in tool0 = (0.000, 0.000, 1.000)
+    head bbox in tool0 [mm]: min (-30.0, -25.0, 0.0) max (30.0, 25.0, 115.0) size (60.0, 50.0, 115.0)
+
+=== meca500_ender3
+  status: estimated   licence: Apache-2.0 (meshes and placements); adapter plate is ours
+  WARNING: meca500_ender3: the model tip matches the CAD, but upstream measured 14-20 mm instead of 8 mm on their physical rig; calibrate the real TCP before printing.
+  [ur3e] PASS  check_urdf OK, chain: nozzle_tcp <- printhead_base <- printhead_mount <- flange <- wrist_3_link <- wrist_2_link ...
+    tool0 -> nozzle_tcp: xyz = (-0.00000, 0.02500, 0.08052) m, rpy = (0.0000, -0.0000, 0.0000) rad, nozzle direction (+z) in tool0 = (0.000, 0.000, 1.000)
+    head bbox in tool0 [mm]: min (-43.9, -31.5, -0.0) max (31.5, 58.0, 80.5) size (75.4, 89.5, 80.5)
+  [ur10e] PASS  check_urdf OK, chain: nozzle_tcp <- printhead_base <- printhead_mount <- flange <- wrist_3_link <- wrist_2_link ...
+    tool0 -> nozzle_tcp: xyz = (-0.00000, 0.02500, 0.08052) m, rpy = (0.0000, -0.0000, 0.0000) rad, nozzle direction (+z) in tool0 = (0.000, 0.000, 1.000)
+    head bbox in tool0 [mm]: min (-43.9, -31.5, -0.0) max (31.5, 58.0, 80.5) size (75.4, 89.5, 80.5)
+
+=== sigma_v3
+  status: estimated   licence: Internal SIGMA Clermont project data: meshes kept in third_party/ (gitignored)
+  [ur3e] PASS  check_urdf OK, chain: nozzle_tcp <- printhead_base <- printhead_mount <- flange <- wrist_3_link <- wrist_2_link ...
+    tool0 -> nozzle_tcp: xyz = (-0.00500, 0.01101, 0.13780) m, rpy = (0.0000, -0.0000, 3.1416) rad, nozzle direction (+z) in tool0 = (0.000, 0.000, 1.000)
+    head bbox in tool0 [mm]: min (-38.0, -31.5, -3.0) max (31.5, 59.2, 137.8) size (69.5, 90.7, 140.8)
+    WARNING: head geometry reaches z = -3.0 mm in tool0, behind the flange face: intended (e.g. a skirt around the wrist) or a misplaced mount?
+  [ur10e] PASS  check_urdf OK, chain: nozzle_tcp <- printhead_base <- printhead_mount <- flange <- wrist_3_link <- wrist_2_link ...
+    tool0 -> nozzle_tcp: xyz = (-0.00500, 0.01101, 0.13780) m, rpy = (0.0000, -0.0000, 3.1416) rad, nozzle direction (+z) in tool0 = (0.000, 0.000, 1.000)
+    head bbox in tool0 [mm]: min (-38.0, -31.5, -3.0) max (31.5, 59.2, 137.8) size (69.5, 90.7, 140.8)
+    WARNING: head geometry reaches z = -3.0 mm in tool0, behind the flange face: intended (e.g. a skirt around the wrist) or a misplaced mount?
+
+=== sprite_pro_axial
+  status: estimated   licence: Apache-2.0 (own geometry; no third-party mesh)
+  WARNING: sprite_pro_axial: Sprite Pro geometry is an estimated envelope (nozzle position +-5 mm, mount holes unknown); adapter NOT released for manufacture. Calibrate the TCP on the robot.
+  [ur3e] PASS  check_urdf OK, chain: nozzle_tcp <- sprite_pro_link <- sprite_adapter <- coupling_plate <- printhead_base <- printhead_mount ...
+    tool0 -> nozzle_tcp: xyz = (0.00000, 0.00000, 0.13030) m, rpy = (0.0000, -0.0000, -3.1416) rad, nozzle direction (+z) in tool0 = (0.000, 0.000, 1.000)
+    head bbox in tool0 [mm]: min (-31.5, -35.5, -3.0) max (31.5, 59.2, 130.3) size (63.0, 94.7, 133.3)
+    WARNING: head geometry reaches z = -3.0 mm in tool0, behind the flange face: intended (e.g. a skirt around the wrist) or a misplaced mount?
+  [ur10e] PASS  check_urdf OK, chain: nozzle_tcp <- sprite_pro_link <- sprite_adapter <- coupling_plate <- printhead_base <- printhead_mount ...
+    tool0 -> nozzle_tcp: xyz = (0.00000, 0.00000, 0.13030) m, rpy = (0.0000, -0.0000, -3.1416) rad, nozzle direction (+z) in tool0 = (0.000, 0.000, 1.000)
+    head bbox in tool0 [mm]: min (-31.5, -35.5, -3.0) max (31.5, 59.2, 130.3) size (63.0, 94.7, 133.3)
+    WARNING: head geometry reaches z = -3.0 mm in tool0, behind the flange face: intended (e.g. a skirt around the wrist) or a misplaced mount?
+
+=== sprite_pro_offset
+  status: estimated   licence: Apache-2.0 (own geometry; no third-party mesh)
+  WARNING: sprite_pro_offset: Sprite Pro geometry is an estimated envelope (nozzle position +-5 mm, mount holes unknown); adapter NOT released for manufacture. Calibrate the TCP on the robot.
+  [ur3e] PASS  check_urdf OK, chain: nozzle_tcp <- sprite_pro_link <- sprite_adapter <- coupling_plate <- printhead_base <- printhead_mount ...
+    tool0 -> nozzle_tcp: xyz = (0.00000, 0.08066, 0.03630) m, rpy = (0.0000, -0.0000, 0.0000) rad, nozzle direction (+z) in tool0 = (0.000, 0.000, 1.000)
+    head bbox in tool0 [mm]: min (-31.5, -31.5, -45.0) max (31.5, 116.2, 36.3) size (63.0, 147.6, 81.3)
+    WARNING: head geometry reaches z = -45.0 mm in tool0, behind the flange face: intended (e.g. a skirt around the wrist) or a misplaced mount?
+  [ur10e] PASS  check_urdf OK, chain: nozzle_tcp <- sprite_pro_link <- sprite_adapter <- coupling_plate <- printhead_base <- printhead_mount ...
+    tool0 -> nozzle_tcp: xyz = (0.00000, 0.08066, 0.03630) m, rpy = (0.0000, -0.0000, 0.0000) rad, nozzle direction (+z) in tool0 = (0.000, 0.000, 1.000)
+    head bbox in tool0 [mm]: min (-31.5, -31.5, -45.0) max (31.5, 116.2, 36.3) size (63.0, 147.6, 81.3)
+    WARNING: head geometry reaches z = -45.0 mm in tool0, behind the flange face: intended (e.g. a skirt around the wrist) or a misplaced mount?
+
+=== ur_slicer_endeffector
+  status: placeholder   licence: NONE (no licence file): local evaluation only, do not redistribute
+  WARNING: UR_Slicer meshes have no licence — local evaluation only, do not redistribute. Its Ø75.5 mm bore does not fit the UR10e wrist (~Ø92-103 mm): on the UR10e use ur_slicer_endeffector_ur10e.
+  [ur3e] PASS  check_urdf OK, chain: nozzle_tcp <- nozzle_tcp_uncorrected <- printhead_base <- printhead_mount <- flange <- wrist_3_link ...
+    tool0 -> nozzle_tcp: xyz = (-0.00021, 0.17350, -0.00432) m, rpy = (1.5708, 0.0000, -3.1416) rad, nozzle direction (+z) in tool0 = (-0.000, 1.000, -0.000)
+    head bbox in tool0 [mm]: min (-42.5, -42.4, -36.8) max (42.5, 173.5, 48.7) size (85.0, 215.9, 85.5)
+    WARNING: head geometry reaches z = -36.8 mm in tool0, behind the flange face: intended (e.g. a skirt around the wrist) or a misplaced mount?
+  [ur10e] PASS  check_urdf OK, chain: nozzle_tcp <- nozzle_tcp_uncorrected <- printhead_base <- printhead_mount <- flange <- wrist_3_link ...
+    tool0 -> nozzle_tcp: xyz = (-0.00021, 0.17350, -0.00432) m, rpy = (1.5708, 0.0000, -3.1416) rad, nozzle direction (+z) in tool0 = (-0.000, 1.000, -0.000)
+    head bbox in tool0 [mm]: min (-42.5, -42.4, -36.8) max (42.5, 173.5, 48.7) size (85.0, 215.9, 85.5)
+    WARNING: head geometry reaches z = -36.8 mm in tool0, behind the flange face: intended (e.g. a skirt around the wrist) or a misplaced mount?
+
+=== ur_slicer_endeffector_ur10e
+  status: placeholder   licence: NONE for the mesh (no licence file): local evaluation only, do not redistribute; spacer is ours
+  WARNING: UR_Slicer meshes have no licence — local evaluation only, do not redistribute.
+  [ur3e] PASS  check_urdf OK, chain: nozzle_tcp <- nozzle_tcp_uncorrected <- printhead_base <- printhead_mount <- flange <- wrist_3_link ...
+    tool0 -> nozzle_tcp: xyz = (-0.00021, 0.17350, 0.03568) m, rpy = (1.5708, 0.0000, -3.1416) rad, nozzle direction (+z) in tool0 = (-0.000, 1.000, -0.000)
+    head bbox in tool0 [mm]: min (-42.5, -42.4, -0.0) max (42.5, 173.5, 88.7) size (85.0, 215.9, 88.7)
+  [ur10e] PASS  check_urdf OK, chain: nozzle_tcp <- nozzle_tcp_uncorrected <- printhead_base <- printhead_mount <- flange <- wrist_3_link ...
+    tool0 -> nozzle_tcp: xyz = (-0.00021, 0.17350, 0.03568) m, rpy = (1.5708, 0.0000, -3.1416) rad, nozzle direction (+z) in tool0 = (-0.000, 1.000, -0.000)
+    head bbox in tool0 [mm]: min (-42.5, -42.4, -0.0) max (42.5, 173.5, 88.7) size (85.0, 215.9, 88.7)
+
+=== ur_slicer_toolhead2
+  status: estimated   licence: NONE (no licence file): local evaluation only, do not redistribute
+  WARNING: UR_Slicer meshes have no licence — local evaluation only, do not redistribute. Toolhead2 has no nozzle (TCP assumed) and its Ø75.5 mm bore does not fit the UR10e wrist.
+  [ur3e] PASS  check_urdf OK, chain: nozzle_tcp <- nozzle_tcp_uncorrected <- printhead_base <- printhead_mount <- flange <- wrist_3_link ...
+    tool0 -> nozzle_tcp: xyz = (-0.00021, 0.17350, -0.00432) m, rpy = (1.5708, 0.0000, -3.1416) rad, nozzle direction (+z) in tool0 = (-0.000, 1.000, -0.000)
+    head bbox in tool0 [mm]: min (-42.5, -42.4, -36.8) max (42.5, 138.1, 15.7) size (85.0, 180.5, 52.5)
+    WARNING: head geometry reaches z = -36.8 mm in tool0, behind the flange face: intended (e.g. a skirt around the wrist) or a misplaced mount?
+  [ur10e] PASS  check_urdf OK, chain: nozzle_tcp <- nozzle_tcp_uncorrected <- printhead_base <- printhead_mount <- flange <- wrist_3_link ...
+    tool0 -> nozzle_tcp: xyz = (-0.00021, 0.17350, -0.00432) m, rpy = (1.5708, 0.0000, -3.1416) rad, nozzle direction (+z) in tool0 = (-0.000, 1.000, -0.000)
+    head bbox in tool0 [mm]: min (-42.5, -42.4, -36.8) max (42.5, 138.1, 15.7) size (85.0, 180.5, 52.5)
+    WARNING: head geometry reaches z = -36.8 mm in tool0, behind the flange face: intended (e.g. a skirt around the wrist) or a misplaced mount?
+
+=== wasp_ldm3
+  status: estimated   licence: Mount: CC BY-NC-SA 4.0 (non-commercial, share-alike); extruder primitives are ours
+  WARNING: wasp_ldm3 is a CLAY (LDM) extruder, not FDM: it needs a pressurised clay tank, a compressor and a hose. The extruder is modelled with primitives; the nozzle length is estimated from photos.
+  [ur3e] PASS  check_urdf OK, chain: nozzle_tcp <- printhead_base <- printhead_mount <- flange <- wrist_3_link <- wrist_2_link ...
+    tool0 -> nozzle_tcp: xyz = (0.00000, 0.14930, 0.03800) m, rpy = (-1.5708, -0.0000, 0.0000) rad, nozzle direction (+z) in tool0 = (0.000, 1.000, 0.000)
+    head bbox in tool0 [mm]: min (-30.7, -37.0, -0.0) max (30.7, 149.3, 76.0) size (61.3, 186.3, 76.0)
+  [ur10e] PASS  check_urdf OK, chain: nozzle_tcp <- printhead_base <- printhead_mount <- flange <- wrist_3_link <- wrist_2_link ...
+    tool0 -> nozzle_tcp: xyz = (0.00000, 0.14930, 0.03800) m, rpy = (-1.5708, -0.0000, 0.0000) rad, nozzle direction (+z) in tool0 = (0.000, 1.000, 0.000)
+    head bbox in tool0 [mm]: min (-30.7, -37.0, -0.0) max (30.7, 149.3, 76.0) size (61.3, 186.3, 76.0)
+
+=== summary
+  PASS  generic_box              ur3e   
+  PASS  generic_box              ur10e  
+  PASS  meca500_ender3           ur3e   
+  PASS  meca500_ender3           ur10e  
+  PASS  sigma_v3                 ur3e   
+  PASS  sigma_v3                 ur10e  
+  PASS  sprite_pro_axial         ur3e   
+  PASS  sprite_pro_axial         ur10e  
+  PASS  sprite_pro_offset        ur3e   
+  PASS  sprite_pro_offset        ur10e  
+  PASS  ur_slicer_endeffector    ur3e   
+  PASS  ur_slicer_endeffector    ur10e  
+  PASS  ur_slicer_endeffector_ur10e ur3e   
+  PASS  ur_slicer_endeffector_ur10e ur10e  
+  PASS  ur_slicer_toolhead2      ur3e   
+  PASS  ur_slicer_toolhead2      ur10e  
+  PASS  wasp_ldm3                ur3e   
+  PASS  wasp_ldm3                ur10e  
+
+18 passed, 0 skipped, 0 failed
