@@ -1,0 +1,5 @@
+PASS  hotend_k2_k2pro_100k x stock_noz0_021  (attempts 1, 92 decoded MCU messages; E distance 19.500 mm -> expected 9043.5 steps, decoded 9044 steps: OK)
+PASS  hotend_k2_k2pro_100k x rebuilt_noz0_src  (attempts 1, 92 decoded MCU messages; E distance 19.500 mm -> expected 9043.5 steps, decoded 9044 steps: OK)
+PASS  hotend_k2plus_260k x stock_noz0_021  (attempts 1, 92 decoded MCU messages; E distance 19.500 mm -> expected 9043.5 steps, decoded 9044 steps: OK)
+PASS  hotend_k2plus_260k x rebuilt_noz0_src  (attempts 1, 92 decoded MCU messages; E distance 19.500 mm -> expected 9043.5 steps, decoded 9044 steps: OK)
+klipper upstream commit: e6c3e65fd583f2759f60dbec20a559e45d08fbd3

@@ -1,0 +1,3 @@
+OK (failed as expected, rc=255): N1_no_config_stepper -> Unknown command: config_stepper
+OK (failed as expected, rc=255): N2_invalid_pin -> not a valid pin name
+OK (failed as expected, rc=1): N3_creality_fork_x86 -> No module named 'mymodule.mymovie'

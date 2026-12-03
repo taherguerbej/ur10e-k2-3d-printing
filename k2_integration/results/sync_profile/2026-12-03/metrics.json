@@ -1,0 +1,48 @@
+[
+ {
+  "file": "/home/guerbej/Projet_3A/k2_integration_research/results/sync_profile/2026-12-03/A_extrude_only.decoded.txt",
+  "steps": 2082,
+  "e_mm": 4.4893125000000005,
+  "duration_s": 3.7161852499999997,
+  "ideal_duration_s": 3.7,
+  "junction_min_over_ideal": [
+   0.886,
+   0.673,
+   0.648,
+   0.442,
+   0.376,
+   0.298,
+   0.365,
+   0.452,
+   0.579,
+   0.707,
+   0.773
+  ],
+  "junctions_below_90pct": 11,
+  "median_abs_err_pct": 0.000511800734781911,
+  "case": "A: extrude-only G1 E"
+ },
+ {
+  "file": "/home/guerbej/Projet_3A/k2_integration_research/results/sync_profile/2026-12-03/B_virtual_axis.decoded.txt",
+  "steps": 2082,
+  "e_mm": 4.4893125000000005,
+  "duration_s": 3.6990932333333335,
+  "ideal_duration_s": 3.7,
+  "junction_min_over_ideal": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   0.979,
+   1.0,
+   0.998,
+   0.993,
+   0.992
+  ],
+  "junctions_below_90pct": 0,
+  "median_abs_err_pct": 0.000945634910096972,
+  "case": "B: virtual axis G1 X(s) E"
+ }
+]

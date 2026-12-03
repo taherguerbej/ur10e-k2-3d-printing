@@ -1,0 +1,115 @@
+file sources/upstream/K2_Series_Klipper/fw/F008/noz0_130_G30-noz0_021_000.bin size 30872 sha256 6915e65bcbc543857a915ea93e4f0000879c851865efe776d83a8c9354be3208
+vector: SP=0x20008000 reset=0x080033f9
+dictionary at offset 0x6888
+version : 1.1.0.48-293-g493f9a0f-dirty-20241220_143931-ubuntu1804
+build_versions : gcc: (GNU Tools for Arm Embedded Processors 9-2019-q4-major) 9.2.1 20191025 (release) [ARM/arm-9-branch revision 277599] binutils: (GNU Tools for Arm Embedded Processors 9-2019-q4-major) 2.33.1.20191025
+config: {"ADC_MAX": 4095, "CLOCK_FREQ": 120000000, "INITIAL_PINS": "!PB1,!PB3,!PB8,!PB15", "MCU": "gd32f303xb", "RECEIVE_WINDOW": 192, "RESERVE_PINS_serial": "PA2,PA3", "SERIAL_BAUD": 230400, "STATS_SUMSQ_BASE": 256, "STEPPER_BOTH_EDGE": 1, "build_machine_uid": "Dec 20 202414:39:27"}
+enumerations keys: ['pin', 'static_string_id', 'thermocouple_type']
+n_commands 75 n_responses 32
+  CMD  allocate_oids count=%c
+  CMD  buttons_ack oid=%c count=%c
+  CMD  buttons_add oid=%c pos=%c pin=%u pull_up=%c
+  CMD  buttons_query oid=%c clock=%u rest_ticks=%u retransmit_count=%c invert=%c
+  CMD  clear_shutdown
+  CMD  config_analog_in oid=%c pin=%u
+  CMD  config_buttons oid=%c button_count=%c
+  CMD  config_counter oid=%c pin=%u pull_up=%c
+  CMD  config_digital_out oid=%c pin=%u value=%c default_value=%c max_duration=%u
+  CMD  config_endstop oid=%c pin=%c pull_up=%c
+  CMD  config_fancheck oid=%c fan_num=%c fan0_pin=%c pull_up0=%c fan1_pin=%c pull_up1=%c fan2_pin=%c pull_up2=%c fan3_pin=%c pull_up3=%c fan4_pin=%c pull_up4=%c
+  CMD  config_lis2dw oid=%c spi_oid=%c
+  CMD  config_prtouch_apax oid=%c oid_estp=%c
+  CMD  config_prtouch_pres oid=%c idx=%c swp_pin=%u clk_pin=%u sdo_pin=%u
+  CMD  config_prtouch_step oid=%c oid_xstp=%u oid_ystp=%u oid_zstp=%u swp_pin=%u
+  CMD  config_spi oid=%c pin=%u cs_active_high=%c
+  CMD  config_spi_shutdown oid=%c spi_oid=%c shutdown_msg=%*s
+  CMD  config_spi_without_cs oid=%c
+  CMD  config_stepper oid=%c step_pin=%c dir_pin=%c invert_step=%c step_pulse_ticks=%u
+  CMD  config_thermocouple oid=%c spi_oid=%c thermocouple_type=%c
+  CMD  config_tmcuart oid=%c rx_pin=%u pull_up=%c tx_pin=%u bit_time=%u
+  CMD  config_transparent oid=%c
+  CMD  config_trsync oid=%c
+  CMD  config_z_align oid=%c
+  CMD  config_z_align_add oid=%c z_indx=%c zs_pin=%c zd_pin=%c zd_up=%c zes_pin=%c zes_untrig=%c
+  CMD  cont_prtouch_step oid=%c
+  CMD  debug_nop
+  CMD  debug_ping data=%*s
+  CMD  debug_read order=%c addr=%u
+  CMD  debug_write order=%c addr=%u val=%u
+  CMD  emergency_stop
+  CMD  endstop_home oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u pin_value=%c trsync_oid=%c trigger_reason=%c
+  CMD  endstop_query_state oid=%c
+  CMD  finalize_config crc=%u
+  CMD  get_clock
+  CMD  get_config
+  CMD  get_uptime
+  CMD  identify offset=%u count=%c
+  CMD  query_analog_in oid=%c clock=%u sample_ticks=%u sample_count=%c rest_ticks=%u min_value=%hu max_value=%hu range_check_count=%c
+  CMD  query_counter oid=%c clock=%u poll_ticks=%u sample_ticks=%u
+  CMD  query_fancheck oid=%c which_fan=%c
+  CMD  query_finetuning oid=%c enable=%c speed=%u maxDist=%u filterCnt=%c
+  CMD  query_gpio_status oid=%c gpio_pin=%c
+  CMD  query_lis2dw oid=%c clock=%u rest_ticks=%u
+  CMD  query_lis2dw_status oid=%c
+  CMD  query_thermocouple oid=%c clock=%u rest_ticks=%u min_value=%u max_value=%u max_invalid_count=%c
+  CMD  query_z_align oid=%c enable=%c quickSpeed=%u slowSpeed=%u risingDist=%u filterCnt=%c safeDist=%u
+  CMD  queue_digital_out oid=%c clock=%u on_ticks=%u
+  CMD  queue_step oid=%c interval=%u count=%hu add=%hi
+  CMD  read_prtouch_pres oid=%c is_src=%c ch=%c idx=%c len=%c
+  CMD  read_prtouch_step oid=%c idx=%c len=%c
+  CMD  reset
+  CMD  reset_step_clock oid=%c clock=%u
+  CMD  set_digital_out pin=%u value=%c
+  CMD  set_digital_out_pwm_cycle oid=%c cycle_ticks=%u
+  CMD  set_next_step_dir oid=%c dir=%c
+  CMD  spi_send oid=%c data=%*s
+  CMD  spi_set_bus oid=%c spi_bus=%u mode=%u rate=%u
+  CMD  spi_set_software_bus oid=%c miso_pin=%u mosi_pin=%u sclk_pin=%u mode=%u rate=%u
+  CMD  spi_transfer oid=%c data=%*s
+  CMD  start_prtouch_apax oid=%c cfg_regs=%c acq_tick=%u
+  CMD  start_prtouch_pres oid=%c cfg_regs=%c acq_tick=%u ned_tftr=%c ned_hftr=%c ned_lftr=%u min_hold=%i max_hold=%i add_hold=%i lmt_dead=%u
+  CMD  start_prtouch_step oid=%c aqc_tick=%u
+  CMD  stepper_get_position oid=%c
+  CMD  stepper_stop_on_trigger oid=%c trsync_oid=%c
+  CMD  stop_prtouch_apax oid=%c
+  CMD  stop_prtouch_pres oid=%c sta_swap=%c
+  CMD  stop_prtouch_step oid=%c
+  CMD  tmcuart_send oid=%c write=%*s read=%c
+  CMD  transparent_send oid=%c write=%*s timeout_ms=%u
+  CMD  trsync_set_timeout oid=%c clock=%u
+  CMD  trsync_start oid=%c report_clock=%u report_ticks=%u expire_reason=%c
+  CMD  trsync_trigger oid=%c reason=%c
+  CMD  update_digital_out oid=%c value=%c
+  CMD  z_align_force_stop oid=%c
+  RESP ack_prtouch oid=%c err=%c expar0=%u expar1=%u
+  RESP analog_in_state oid=%c next_clock=%u value=%hu
+  RESP buttons_state oid=%c ack_count=%c state=%*s
+  RESP clock clock=%u
+  RESP config is_config=%c crc=%u is_shutdown=%c move_count=%hu
+  RESP counter_state oid=%c next_clock=%u count=%u count_clock=%u
+  RESP debug_result val=%u
+  RESP endstop_state oid=%c homing=%c next_clock=%u pin_value=%c
+  RESP fakeshutdown clock=%u static_string_id=%hu
+  RESP fan_status oid=%c fan0_speed=%u fan1_speed=%u fan2_speed=%u fan3_speed=%u fan4_speed=%u
+  RESP finetuning_status oid=%c flag=%i steps=%u
+  RESP gpio_status oid=%c status=%c
+  RESP identify_response offset=%u data=%.*s
+  RESP is_shutdown static_string_id=%hu
+  RESP lis2dw_data oid=%c sequence=%hu data=%*s
+  RESP lis2dw_status oid=%c clock=%u query_ticks=%u next_sequence=%hu buffered=%c fifo=%c limit_count=%hu
+  RESP pong data=%*s
+  RESP resault_prtouch_apax oid=%c ch=%c len=%c ticks=%.*s datas=%.*s espds=%.*s
+  RESP resault_prtouch_pres oid=%c tri_chxs=%c buf_len=%c ch=%c idx=%c len=%c ticks=%.*s datas=%.*s
+  RESP resault_prtouch_step oid=%c buf_len=%c idx=%c len=%c ticks=%.*s datas=%.*s
+  RESP resault_prtouch_step_cnt oid=%c cnt_x=%i cnt_y=%i cnt_z=%i
+  RESP shutdown clock=%u static_string_id=%hu
+  RESP spi_transfer_response oid=%c response=%*s
+  RESP starting
+  RESP stats count=%u sum=%u sumsq=%u
+  RESP stepper_position oid=%c pos=%i
+  RESP thermocouple_result oid=%c next_clock=%u value=%u fault=%c
+  RESP tmcuart_response oid=%c read=%*s
+  RESP transparent_response oid=%c read=%*s
+  RESP trsync_state oid=%c can_trigger=%c trigger_reason=%c clock=%u
+  RESP uptime high=%u clock=%u
+  RESP z_align_status oid=%c flag=%i deltaError1=%i

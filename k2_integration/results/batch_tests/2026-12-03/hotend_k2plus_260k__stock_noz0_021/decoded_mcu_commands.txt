@@ -1,0 +1,92 @@
+allocate_oids count=8
+set_digital_out pin=PB6 value=1
+config_digital_out oid=1 pin=PB7 value=0 default_value=1 max_duration=0
+set_digital_out_pwm_cycle oid=1 cycle_ticks=1200000
+config_digital_out oid=2 pin=PB15 value=1 default_value=1 max_duration=0
+set_digital_out_pwm_cycle oid=2 cycle_ticks=1200000
+config_digital_out oid=3 pin=PB1 value=0 default_value=0 max_duration=0
+config_buttons oid=4 button_count=2
+config_analog_in oid=5 pin=PA0
+config_digital_out oid=6 pin=PB8 value=0 default_value=0 max_duration=360000000
+set_digital_out_pwm_cycle oid=6 cycle_ticks=12000000
+config_stepper oid=0 step_pin=PB5 dir_pin=PB4 invert_step=0 step_pulse_ticks=240
+config_digital_out oid=7 pin=PB2 value=1 default_value=1 max_duration=0
+finalize_config crc=3680575575
+queue_digital_out oid=1 clock=24000000 on_ticks=0
+queue_digital_out oid=2 clock=24000000 on_ticks=1200000
+buttons_add oid=4 pos=0 pin=PA11 pull_up=1
+buttons_add oid=4 pos=1 pin=PB12 pull_up=0
+buttons_query oid=4 clock=124800000 rest_ticks=240000 retransmit_count=50 invert=1
+query_analog_in oid=5 clock=126000000 sample_ticks=120000 sample_count=8 rest_ticks=36000000 min_value=1485 max_value=32591 range_check_count=4
+queue_digital_out oid=6 clock=24000000 on_ticks=0
+queue_digital_out oid=7 clock=30000000 on_ticks=0
+set_next_step_dir oid=0 dir=0
+queue_step oid=0 interval=30197226 count=1 add=0
+queue_step oid=0 interval=144379 count=1 add=0
+queue_step oid=0 interval=96501 count=3 add=-13144
+queue_step oid=0 interval=59525 count=5 add=-2346
+queue_step oid=0 interval=51750 count=2302 add=0
+queue_step oid=0 interval=52100 count=4 add=6520
+queue_step oid=0 interval=81198 count=2 add=24452
+queue_step oid=0 interval=160167 count=1 add=0
+set_next_step_dir oid=0 dir=1
+queue_step oid=0 interval=325550 count=1 add=0
+queue_step oid=0 interval=160167 count=1 add=0
+queue_step oid=0 interval=101049 count=3 add=-15253
+queue_step oid=0 interval=61260 count=7 add=-3419
+queue_step oid=0 interval=39728 count=13 add=-1027
+queue_step oid=0 interval=27609 count=23 add=-366
+queue_step oid=0 interval=20134 count=33 add=-158
+queue_step oid=0 interval=15463 count=44 add=-72
+queue_step oid=0 interval=12949 count=233 add=0
+queue_step oid=0 interval=13441 count=46 add=88
+queue_step oid=0 interval=17820 count=28 add=215
+queue_step oid=0 interval=24281 count=17 add=583
+queue_step oid=0 interval=36091 count=8 add=1700
+queue_step oid=0 interval=52114 count=4 add=6214
+queue_step oid=0 interval=79934 count=2 add=23261
+queue_step oid=0 interval=150876 count=1 add=0
+set_next_step_dir oid=0 dir=0
+queue_step oid=0 interval=364750 count=1 add=0
+queue_step oid=0 interval=150876 count=1 add=0
+queue_step oid=0 interval=98386 count=3 add=-13839
+queue_step oid=0 interval=60222 count=7 add=-3170
+queue_step oid=0 interval=39121 count=14 add=-933
+queue_step oid=0 interval=26840 count=25 add=-325
+queue_step oid=0 interval=19350 count=39 add=-132
+queue_step oid=0 interval=14591 count=40 add=-56
+queue_step oid=0 interval=12950 count=228 add=0
+queue_step oid=0 interval=13484 count=45 add=86
+queue_step oid=0 interval=17699 count=29 add=209
+queue_step oid=0 interval=24595 count=16 add=544
+queue_step oid=0 interval=34782 count=9 add=1632
+queue_step oid=0 interval=53119 count=4 add=5981
+queue_step oid=0 interval=81448 count=2 add=24202
+queue_step oid=0 interval=160167 count=1 add=0
+queue_step oid=0 interval=1861785 count=1 add=0
+queue_step oid=0 interval=517872 count=1 add=0
+queue_step oid=0 interval=332611 count=1 add=0
+queue_step oid=0 interval=257156 count=1 add=0
+queue_step oid=0 interval=214180 count=3 add=-18179
+queue_step oid=0 interval=163091 count=6 add=-5405
+queue_step oid=0 interval=134361 count=8 add=-927
+queue_step oid=0 interval=129375 count=4600 add=0
+queue_step oid=0 interval=129706 count=6 add=1965
+queue_step oid=0 interval=141571 count=5 add=7439
+queue_step oid=0 interval=186707 count=2 add=22420
+queue_step oid=0 interval=239885 count=1 add=0
+queue_step oid=0 interval=299086 count=1 add=0
+queue_step oid=0 interval=424768 count=1 add=0
+queue_step oid=0 interval=1211337 count=1 add=0
+queue_step oid=0 interval=9928476 count=1 add=0
+queue_step oid=0 interval=546306 count=1 add=0
+queue_step oid=0 interval=396321 count=1 add=0
+queue_step oid=0 interval=334473 count=2 add=-28008
+queue_step oid=0 interval=281541 count=4 add=-8182
+queue_step oid=0 interval=258752 count=1142 add=0
+queue_step oid=0 interval=260589 count=3 add=8754
+queue_step oid=0 interval=292030 count=2 add=29365
+queue_step oid=0 interval=363452 count=1 add=0
+queue_step oid=0 interval=455905 count=1 add=0
+queue_step oid=0 interval=764255 count=1 add=0
+queue_digital_out oid=7 clock=1100535845 on_ticks=1

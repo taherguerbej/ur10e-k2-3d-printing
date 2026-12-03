@@ -1,0 +1,75 @@
+# k2_native_axial: Creality K2-series native printing head (closed-loop E-motor 4004100081, K2 ceramic
+# hot end, toolhead PCB 2101020285) on the SIGMA V3 coupling plate, axial: nozzle on the flange axis.
+#
+# STATUS: PLACEHOLDER GEOMETRY. No K2 toolhead CAD is published (2026-12-03 search: the only public
+# STEP model of the K2 Plus excludes the toolhead), and no part has been measured yet. Every
+# dimension below is a placeholder envelope: generous for the gearbox/motor/PCB (wrist clearance
+# pessimistic) but NOT for the hot-end zone, which decides the tilt results. Replace each value by a measured one
+# (k2_integration/docs/measurement_checklist.md T4, M4) and change its tag:
+#   [P] placeholder  [E] estimated  [M] measured  [V] verified
+# Layout along tool0 +z (down from the flange):
+#   coupling plate 0-6 mm [V drawing] | adapter plate 6-14 [P] | extruder gearbox 14-64 [P]
+#   | heatsink 64-104 [P] | ceramic heater block 104-116 [P] | nozzle 116-124 [P]
+# Round E-motor beside the gearbox (+x) [P]; toolhead PCB behind it (-y) [P]; heatsink fan (+y) [P].
+# Adapter NOT designed, nothing released for manufacture. Calibrate the TCP on the robot.
+
+name: k2_native_axial
+description: "Creality K2 native head (closed-loop E-motor, K2 hot end, toolhead PCB), axial on the SIGMA coupling plate - PLACEHOLDER envelope"
+source: "Own placeholder model, k2_integration/docs/mechanical_integration.md; SIGMA V3 coupling plate mesh from its drawing"
+license: "Apache-2.0 (own geometry; no third-party mesh)"
+status: placeholder
+warning: >-
+  k2_native_axial: placeholder envelope, no measured K2 dimension. Not for adapter design or
+  path release. Results only rank the concept against the other heads.
+
+mount_offset: {xyz: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}   # printhead_base = tool0
+
+visuals:
+  - name: coupling_plate                                       # [V] SIGMA drawing
+    geometry: {type: mesh, uri: "package://printhead_description/meshes/sprite_pro/coupling_plate_sigma.stl", scale: [0.001, 0.001, 0.001]}
+    color: [0.78, 0.79, 0.82, 1.0]
+  - name: adapter_plate                                        # [P] 60 x 60 x 8
+    geometry: {type: box, size: [0.060, 0.060, 0.008]}
+    origin: {xyz: [0.0, 0.0, 0.010], rpy: [0.0, 0.0, 0.0]}
+    color: [0.35, 0.55, 0.85, 1.0]
+  - name: extruder_gearbox                                     # [P] 50 x 45 x 50
+    geometry: {type: box, size: [0.050, 0.045, 0.050]}
+    origin: {xyz: [0.0, 0.0, 0.039], rpy: [0.0, 0.0, 0.0]}
+    color: [0.12, 0.12, 0.13, 1.0]
+  - name: e_motor                                              # [P] round NEMA14 class, D36 x 30, axis along x
+    geometry: {type: cylinder, radius: 0.018, length: 0.030}
+    origin: {xyz: [0.040, 0.0, 0.039], rpy: [0.0, 1.570796, 0.0]}
+    color: [0.20, 0.20, 0.22, 1.0]
+  - name: toolhead_pcb                                         # [P] 45 x 4 x 50 incl. connectors
+    geometry: {type: box, size: [0.045, 0.006, 0.050]}
+    origin: {xyz: [0.0, -0.026, 0.039], rpy: [0.0, 0.0, 0.0]}
+    color: [0.10, 0.45, 0.20, 1.0]
+  - name: heatsink                                             # [P] D24 x 40
+    geometry: {type: cylinder, radius: 0.012, length: 0.040}
+    origin: {xyz: [0.0, 0.0, 0.084], rpy: [0.0, 0.0, 0.0]}
+    color: [0.70, 0.72, 0.75, 1.0]
+  - name: heatsink_fan                                         # [P] 40 x 12 x 40
+    geometry: {type: box, size: [0.040, 0.012, 0.040]}
+    origin: {xyz: [0.0, 0.020, 0.084], rpy: [0.0, 0.0, 0.0]}
+    color: [0.16, 0.16, 0.18, 1.0]
+  - name: heater_block                                         # [P] 18 x 18 x 12 (ceramic heater)
+    geometry: {type: box, size: [0.018, 0.018, 0.012]}
+    origin: {xyz: [0.0, 0.0, 0.110], rpy: [0.0, 0.0, 0.0]}
+    color: [0.85, 0.65, 0.20, 1.0]
+  - name: nozzle                                               # [P] D6 x 8
+    geometry: {type: cylinder, radius: 0.003, length: 0.008}
+    origin: {xyz: [0.0, 0.0, 0.120], rpy: [0.0, 0.0, 0.0]}
+    color: [0.85, 0.65, 0.20, 1.0]
+
+collisions: from_visuals
+collision_padding: 0.002
+
+nozzle_tcp:                                                    # [P] nozzle tip on the flange axis
+  xyz: [0.0, 0.0, 0.124]
+  rpy: [0.0, 0.0, 0.0]
+
+# [P] 0.45 kg: recovered motor + K2 extruder + hot end + PCB + fans + adapter, to weigh (T5, M5).
+inertial:
+  mass: 0.45
+  cog: [0.006, 0.0, 0.050]
+  box_size: [0.091, 0.060, 0.124]

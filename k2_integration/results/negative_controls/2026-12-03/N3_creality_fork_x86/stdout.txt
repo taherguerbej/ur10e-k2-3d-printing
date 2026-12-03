@@ -1,0 +1,7 @@
+GCC compiler found. Compiling the source code...
+Traceback (most recent call last):
+  File "/home/guerbej/Projet_3A/k2_integration_research/build/k2fork_host/klippy/klippy.py", line 8, in <module>
+    import util, reactor, queuelogger, msgproto
+  File "/home/guerbej/Projet_3A/k2_integration_research/build/k2fork_host/klippy/reactor.py", line 9, in <module>
+    import mymodule.mymovie as mymovie
+ModuleNotFoundError: No module named 'mymodule.mymovie'

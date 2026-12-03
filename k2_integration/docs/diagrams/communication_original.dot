@@ -1,0 +1,18 @@
+// Original K2 communication chain (evidence labels: V verified in source, I inferred, ? unknown)
+digraph k2_original {
+  rankdir=LR; node [shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=9];
+  host [label="Host SoC Allwinner T113-i (V: release asset name)\nLinux, Creality klippy fork + binary modules\n(mymovie, motor_control_wrapper, ... ARMv7)"];
+  main [label="Main board CR4FN200338C15\nGD32F303RET6 (V)\nX/Y/Z, bed, chamber"];
+  noz [label="Toolhead (nozzle) board CR1FN200338C15\nGD32F303CBT6, 120 MHz (V)\nKlipper MCU firmware noz0_021 (source published)", fillcolor="#e3efff"];
+  emot [label="E-motor 4004100081\nround NEMA14 closed-loop, 1.8 deg, 0.8 A (V: reseller)\nintegrated driver MCU, RISC-V fw mot2_002_0xx (I)", fillcolor="#ffeedd"];
+  hot [label="Hotend PCB F008-H_V13 (V: forum)\nJ1 heater, J2 NTC, J3 8-pin to toolhead"];
+  per [label="Fans PB7/PB1, PB15+PB6 en\nfilament switch PA11\nLIS2DW SPI PA4-7"];
+  cfs [label="CFS (RS-485)"];
+  host -> main [label="/dev/ttyS2 230400 (V)"];
+  host -> noz [label="/dev/ttyS3 230400 (V)\nMCU side: USART1 PA2/PA3 (V)\nphysical layer & route through\nmain board / drag-chain loom: ?"];
+  host -> cfs [label="/dev/ttyS5 RS-485 230400 (V)"];
+  noz -> emot [label="STEP PB5, DIR PB4, EN PB2 (V)\nSTALL/fault <- PB12 (V)\nconfig UART: 'transparent' USART2\nPB10/PB11 230400 (V)"];
+  noz -> hot [label="heater PB8 (PWM, max_duration 3 s)\nNTC PA0 (V)"];
+  noz -> per;
+}

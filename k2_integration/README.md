@@ -1,0 +1,32 @@
+# K2 integration (Phase 2): native Creality K2 printing head on the UR10e
+
+Projet 3A -- S9 · started 2026-12-03 · **simulation and software only: no hardware was powered,
+flashed or heated.**
+
+**Start here:** `docs/k2_technical_investigation.md`. Recommendation: **CONDITIONAL GO**. Buy one
+toolhead PCB 2101020285, then clear blockers B1–B3 (`docs/blockers_and_questions.md`). The
+Sprite Pro + SKR + Marlin architecture (`feature/printing-pipeline`) remains the fallback,
+untouched.
+
+| Folder | Content |
+|---|---|
+| `docs/` | report, source inventory, revision matrix, component inventory, communication diagrams, electrical architecture, Klipper feasibility, extrusion interface, mechanical note, measurement checklist, bench procedure, blockers |
+| `klipper_config/` | minimal standalone Klipper config for the K2 toolhead + hot-end thermistor variants (choose by measurement) |
+| `tests/` | hardware-free tests: `run_batch_tests.sh` (config × firmware dictionary, step-exact), `run_negative_controls.sh` (must fail), `run_sync_profile_test.sh` (Ė = dE/ds·v_TCP) |
+| `tools/` | `fetch_sources.sh` (reproduce sources, toolchain, venv, firmware rebuild), `setup_klipper_host.sh` (host install), `extract_klipper_dict.py`, `make_sync_gcode.py`, `step_velocity_profile.py` |
+| `analysis/` | firmware data dictionaries (stock and rebuilt), SHA-256 inventories |
+| `procurement/` | candidate minimum BOM (`bom_k2_minimum.md` / `.csv`) |
+| `results/` | batch tests, negative controls, synchronisation profile (2026-12-03) |
+
+Not versioned (re-created by `tools/fetch_sources.sh`): `sources/` (Creality and upstream Klipper
+clones), `build/` (toolchain, venv, firmware build), and `analysis/binary_strings/` (string dumps of
+Creality's proprietary binaries, kept local).
+
+Reproduce everything:
+
+```bash
+tools/fetch_sources.sh            # ~400 MB download (repos + Arm GCC 9-2019-q4)
+tests/run_batch_tests.sh
+tests/run_negative_controls.sh
+tests/run_sync_profile_test.sh
+```

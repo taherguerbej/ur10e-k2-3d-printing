@@ -1,0 +1,3 @@
+# Klipper3d/klipper @ e6c3e65fd583f2759f60dbec20a559e45d08fbd3 (v0.14.0-7-ge6c3e65fd) licence:  GNU GENERAL PUBLIC LICENSE
+bcd840f839d5bf49279638e9f67890b2ef3a7c9c7a9b25271e83ec4ff41d177a  build/toolchains/gcc9.tar.bz2
+e5591498bbb805bddc52bac6cc6d1338e4aeea79af5ce9defb1ba7ab9a6c1cc0  build/k2fork_nozzle/out/klipper.bin

@@ -1,0 +1,112 @@
+Starting Klippy...
+Args: ['/home/guerbej/Projet_3A/k2_integration_research/build/klipper_upstream/klippy/klippy.py', '/home/guerbej/Projet_3A/k2_integration_research/results/sync_profile/2026-12-03/cfg/printer.cfg', '-i', '/home/guerbej/Projet_3A/k2_integration_research/results/sync_profile/2026-12-03/A_extrude_only.gcode', '-o', '/home/guerbej/Projet_3A/k2_integration_research/results/sync_profile/2026-12-03/A_extrude_only.serial', '-d', '/home/guerbej/Projet_3A/k2_integration_research/analysis/firmware_dicts/noz0_130_G30-noz0_021_000.dict.json', '-l', '/home/guerbej/Projet_3A/k2_integration_research/results/sync_profile/2026-12-03/A_extrude_only.klippy.log']
+Git version: 'v0.14.0-7-ge6c3e65fd'
+Branch: (HEAD detached at e6c3e65fd)
+Remote: ?
+Tracked URL: ?
+CPU: 20 core Intel(R) Core(TM) Ultra 7 255HX
+Device: Crosshair 16 HX AI D2XWGKG
+Linux: Linux version 6.8.0-138-generic (buildd@lcy02-amd64-008) (x86_64-linux-gnu-gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #138~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Aug  7 13:43:15 UTC
+Python: '3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]'
+Start printer at Thu Dec  3 14:06:16 2026 (1796303176.5 1322.6)
+===== Config file =====
+[thermistor k2_hotend_100k]
+temperature1 = 25
+resistance1 = 98633
+temperature2 = 220
+resistance2 = 377
+temperature3 = 320
+resistance3 = 73
+
+[extruder]
+sensor_type = k2_hotend_100k
+step_pin = PB5
+dir_pin = !PB4
+enable_pin = !PB2
+microsteps = 16
+rotation_distance = 6.9
+nozzle_diameter = 0.400
+filament_diameter = 1.750
+heater_pin = PB8
+sensor_pin = PA0
+pullup_resistor = 4700
+control = pid
+pid_kp = 26.861
+pid_ki = 3.035
+pid_kd = 59.429
+min_temp = 0
+max_temp = 290
+min_extrude_temp = 0
+max_extrude_only_distance = 200
+max_extrude_only_velocity = 20
+max_extrude_cross_section = 5
+pressure_advance = 0.0
+pressure_advance_smooth_time = 0.040
+
+[mcu]
+serial = /dev/serial/by-id/REPLACE_WITH_ADAPTER_ID
+baud = 230400
+restart_method = command
+
+[printer]
+kinematics = none
+max_velocity = 300
+max_accel = 3000
+
+[verify_heater extruder]
+max_error = 120
+check_gain_time = 20
+hysteresis = 5
+heating_gain = 2
+
+[heater_fan hotend_fan]
+pin = PB7
+heater = extruder
+heater_temp = 50.0
+fan_speed = 1.0
+shutdown_speed = 1.0
+
+[static_digital_output part_fan_enable]
+pins = PB6
+
+[fan]
+pin = !PB15
+cycle_time = 0.010
+shutdown_speed = 0.0
+
+[output_pin extruder_aux_fan]
+pin = PB1
+value = 0
+shutdown_value = 0
+
+[filament_switch_sensor toolhead_filament]
+switch_pin = ^!PA11
+pause_on_runout = False
+
+[gcode_button e_motor_stall]
+pin = PB12
+press_gcode = 
+	RESPOND TYPE=error MSG="K2 E-motor stall/fault line (PB12) asserted"
+
+[respond]
+
+[idle_timeout]
+timeout = 600
+gcode = 
+	TURN_OFF_HEATERS
+	M84
+
+[gcode_macro EXTRUDER_SAFE_STOP]
+description = Heater off, part fan off, extruder disabled (robot program fault path)
+gcode = 
+	TURN_OFF_HEATERS
+	M107
+	M84
+=======================
+Extruder max_extrude_ratio=2.078758
+Loaded MCU 'mcu' 111 commands (1.1.0.48-293-g493f9a0f-dirty-20241220_143931-ubuntu1804 / gcc: (GNU Tools for Arm Embedded Processors 9-2019-q4-major) 9.2.1 20191025 (release) [ARM/arm-9-branch revision 277599] binutils: (GNU Tools for Arm Embedded Processors 9-2019-q4-major) 2.33.1.20191025)
+MCU 'mcu' config: ADC_MAX=4095 CLOCK_FREQ=120000000 INITIAL_PINS=!PB1,!PB3,!PB8,!PB15 MCU=gd32f303xb RECEIVE_WINDOW=192 RESERVE_PINS_serial=PA2,PA3 SERIAL_BAUD=230400 STATS_SUMSQ_BASE=256 STEPPER_BOTH_EDGE=1 build_machine_uid=Dec 20 202414:39:27
+MCU 'mcu' kconfig: None
+Sending MCU 'mcu' printer configuration...
+Configured MCU 'mcu' (500 moves)
+Exiting (print time 4.471s)
