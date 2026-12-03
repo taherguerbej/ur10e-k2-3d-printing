@@ -3,7 +3,7 @@
 Projet 3A -- S9 · started 2026-12-03 · **simulation and software only: no hardware was powered,
 flashed or heated.**
 
-**Start here:** `docs/k2_technical_investigation.md`. Recommendation: **CONDITIONAL GO**. Buy one
+**Hardware handover (start here for bench work):** `docs/HARDWARE_HANDOVER.md`. **Full report:** `docs/k2_technical_investigation.md`. Recommendation: **CONDITIONAL GO**. Buy one
 toolhead PCB 2101020285, then clear blockers B1–B3 (`docs/blockers_and_questions.md`). The
 Sprite Pro + SKR + Marlin architecture (`feature/printing-pipeline`) remains the fallback,
 untouched.
