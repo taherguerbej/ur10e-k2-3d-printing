@@ -9,6 +9,8 @@ CLK, SPM = 120e6, 200 * 16 / 6.9
 # TEST-ONLY pin: which free contact of the real board could be used is unknown (see the report)
 ROBOT_IO = '\n[output_pin robot_start]\npin: PA8\nvalue: 0\nshutdown_value: 0\n'
 
+DIR_INVERTED = int(bool(re.search(r'^dir_pin:\s*!', (ROOT / 'klipper_config/k2_toolhead_standalone.cfg').read_text(), re.M)))
+
 
 def config(work, batch=True, serial=None, extra=''):
     shutil.copy(ROOT / 'klipper_config/k2_toolhead_standalone.cfg', work)
@@ -24,11 +26,11 @@ def decode(text):
     """Absolute time and sign of every extruder step, and every scheduled change of a digital output."""
     so = re.search(r'config_stepper oid=(\d+)', text)[1]
     pins = {m[0]: m[1] for m in re.findall(r'config_digital_out oid=(\d+) pin=(\S+)', text)}
-    clock, hi, sign, first, ts, sg, ev = 0, 0, 1, None, [], [], []
+    clock, sign, ts, sg, ev = 0, 1, [], [], []
     for l in text.splitlines():
         if g := re.search(rf'reset_step_clock oid={so} clock=(\d+)', l): clock = int(g[1])
         elif g := re.search(rf'set_next_step_dir oid={so} dir=(\d)', l):
-            first = g[1] if first is None else first; sign = 1 if g[1] == first else -1
+            sign = 1 if int(g[1]) ^ DIR_INVERTED else -1                    # wire level and the '!' of dir_pin, as in stepcompress.c
         elif g := re.search(rf'queue_step oid={so} interval=(\d+) count=(\d+) add=(-?\d+)', l):
             iv, n, add = map(int, g.groups())
             for _ in range(n): clock += iv; ts.append(clock); sg.append(sign); iv += add

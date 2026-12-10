@@ -26,9 +26,9 @@ class Client:
 
 
 class Session:
-    def __init__(self, klipper, kpy, temp=25.0, extra='', hot=True, speedup=1.0):
+    def __init__(self, klipper, kpy, temp=25.0, extra='', hot=True, speedup=1.0, **board):
         self.dir = tempfile.TemporaryDirectory(prefix='k2_live_'); w = Path(self.dir.name); link = str(w / 'virtual_board')
-        self.mcu = VirtualMCU(str(klipper), str(K.DICT), link, 210.0 if hot else temp, speedup); self.log = w / 'klippy.log'
+        self.mcu = VirtualMCU(str(klipper), str(K.DICT), link, 210.0 if hot else temp, speedup, K.DIR_INVERTED, **board); self.log = w / 'klippy.log'
         cfg = K.config(w, batch=False, serial=link, extra=extra)
         env = {k: v for k, v in os.environ.items() if k != 'PYTHONPATH'}
         self.p = subprocess.Popen([str(kpy), str(klipper / 'klippy/klippy.py'), str(cfg), '-l', str(self.log), '-a', str(w / 'sock')], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
