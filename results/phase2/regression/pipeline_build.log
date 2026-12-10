@@ -1,0 +1,12 @@
+Starting >>> printhead_catalog
+Starting >>> printing_interfaces
+Finished <<< printhead_catalog [0.06s]
+Starting >>> printhead_description
+Finished <<< printhead_description [0.04s]
+Starting >>> printing_bringup
+Finished <<< printing_bringup [0.04s]
+Finished <<< printing_interfaces [0.25s]
+Starting >>> printing_pipeline
+Finished <<< printing_pipeline [0.25s]
+
+Summary: 5 packages finished [0.68s]

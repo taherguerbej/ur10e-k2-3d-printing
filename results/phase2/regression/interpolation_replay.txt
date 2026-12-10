@@ -1,0 +1,5 @@
+Computed Cartesian path with 179 points (followed 100.000000% of requested trajectory)
+Computed Cartesian path with 442 points (followed 100.000000% of requested trajectory)
+0.005 1 24 82.63301148772088 0.29520820616122223
+0.002 1 24 82.89828966554953 0.2491153711405675
+pilz_lin 1 116 2.0000074301790196 0.002572393440112923

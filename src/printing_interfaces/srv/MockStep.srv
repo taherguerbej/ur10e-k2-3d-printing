@@ -1,0 +1,6 @@
+# Simulation-clock facility only. A real device must never expose this.
+float64 dt_s
+string inject_fault
+---
+bool accepted
+printing_interfaces/ExtruderStatus status

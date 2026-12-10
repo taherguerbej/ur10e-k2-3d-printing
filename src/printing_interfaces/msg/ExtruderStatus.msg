@@ -1,0 +1,16 @@
+uint16 interface_version
+string backend
+string[] supported
+string feedback_source
+float64 source_time_s
+bool connected
+bool ready
+string fault
+float64 temperature_c
+float64 target_c
+float64 filament_mm
+float64 rate_mm_s
+float64 max_rate_mm_s
+float64 max_temperature_c
+float64 min_extrusion_temperature_c
+float64 watchdog_s
