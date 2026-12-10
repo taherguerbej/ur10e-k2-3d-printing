@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+<package format="3">
+  <name>k2_execution</name>
+  <version>0.1.0</version>
+  <description>Execution supervisor for Plan A: coordinates the UR10e (official ROS 2 driver) and a K2 print head (standalone Klipper). Not a safety-rated controller. Simulation only.</description>
+  <maintainer email="team@example.org">Projet 3A</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <buildtool_depend>ament_cmake_python</buildtool_depend>
+  <depend>rclpy</depend>
+  <depend>control_msgs</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>diagnostic_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>moveit_msgs</depend>
+  <depend>controller_manager_msgs</depend>
+  <depend>ur_msgs</depend>
+  <depend>ur_dashboard_msgs</depend>
+  <depend>printing_interfaces</depend>
+  <depend>python3-numpy</depend>
+  <exec_depend>ur_robot_driver</exec_depend>
+  <exec_depend>ur_controllers</exec_depend>
+  <exec_depend>ur_moveit_config</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>moveit_ros_move_group</exec_depend>
+  <exec_depend>printhead_description</exec_depend>
+  <exec_depend>printing_bringup</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

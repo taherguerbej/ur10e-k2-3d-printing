@@ -1,0 +1,3 @@
+#!/usr/bin/env python3
+from k2_execution.watchdog import main
+main()

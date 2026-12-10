@@ -1,0 +1,13 @@
+# Added to ur_robot_driver's own ur_controllers.yaml (which is loaded first, unchanged).
+scaled_joint_trajectory_controller:
+  ros__parameters:
+    state_publish_rate: 100.0
+    action_monitor_rate: 100.0
+speed_scaling_state_broadcaster:
+  ros__parameters:
+    state_publish_rate: 500.0
+# mock hardware only: writes the simulated speed scaling (a fault-injection input that a real robot does not have)
+mock_speed_scaling:
+  ros__parameters:
+    joints: [speed_scaling]
+    interface_name: speed_scaling_factor
