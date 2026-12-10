@@ -1,0 +1,34 @@
+name,expression,value_mm_for_checking
+ext_rear_y,extruder_front_y - extruder_depth,-14.5
+car_front_y,ext_rear_y - motor_ear_t,-16.5
+car_rear_y,car_front_y - carrier_t,-22.5
+joint_y,(car_front_y + car_rear_y) / 2,-19.5
+motor_rear_y,ext_rear_y - motor_body_l - motor_encoder_l,-37.5
+tray_front_y,motor_rear_y - tray_gap,-39.5
+ear1_x,motor_axis_x - motor_ear_pitch / 2 * COSD(motor_ear_angle),-16.349186
+ear1_z,motor_axis_z - motor_ear_pitch / 2 * SIND(motor_ear_angle),-1.720873
+ear2_x,motor_axis_x + motor_ear_pitch / 2 * COSD(motor_ear_angle),16.349186
+ear2_z,motor_axis_z + motor_ear_pitch / 2 * SIND(motor_ear_angle),27.720873
+bore_d,motor_body_d + motor_bore_clear,37.0
+gauge_top_z,gauge_bottom_z - gauge_t,36.2
+hs_back_y,0 - hs_axis_from_back,-12.15
+hs_front_y,hs_d - hs_axis_from_back,12.15
+hs_bottom_z,gauge_bottom_z + hs_h,67.7
+hs_scr_z,hs_bottom_z - hs_front_scr_h,59.45
+tip_z,hs_bottom_z + hs_to_tip,102.5
+sock_bottom_z,tip_z - nozzle_protrusion,98.7
+outer_x,carrier_hw + cheek_t,36.0
+foot_z,plate_t + foot_t,12.0
+fan_z,gauge_bottom_z + 2.1 + fan_hb_w / 2,54.8
+fan_y,(hs_front_y + hs_back_y) / 2 + 3,3.0
+fan_x1,0 - hs_w / 2 - 0.5,-10.0
+motor_fan_y,car_front_y - 19,-35.5
+blower_z1,tip_z - blower_bottom_above_tip,72.5
+a1_tz,foot_z + axial_gap,57.0
+a3_wall_y1,a3_wall_y0 + foot_t,66.0
+a3_ty,a3_wall_y1 + a3_motor_gap - motor_rear_y,106.5
+m6_x,flange_pcd / 2 * COSD(45),17.67767
+a1_tube_z,a1_tz - 8 - ptfe_bend_r,14.0
+a1_rear_y,0 - car_front_y + cheek_depth,48.5
+a2_leg_y1,a2_offset_y + car_rear_y,45.5
+a2_leg_y0,a2_leg_y1 - foot_t,39.5

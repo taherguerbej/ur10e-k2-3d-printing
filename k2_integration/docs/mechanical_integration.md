@@ -1,5 +1,7 @@
 # K2 CAD and mechanical integration (WP6)
 
+> **Superseded on 2026-12-10 by [`../mechanical_design/`](../mechanical_design/README.md).** The placeholder `k2_native_axial` is replaced by `k2_plus_axial`, `k2_plus_lbracket` and `k2_plus_offset`. Kept for the record. Correction to section 7: the extruder's own screws go into the original housing, which is not sold; our carrier takes its place.
+
 Projet 3A -- S9 · 2026-12-03 · **placeholder geometry only.**
 
 ## 1. CAD availability

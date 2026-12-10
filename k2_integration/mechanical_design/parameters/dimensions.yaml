@@ -1,0 +1,173 @@
+# CENTRAL DIMENSION FILE of the K2 Plus toolhead on the UR10e (Plan A, Projet 3A -- S9). Units: mm, g, deg.
+# Edit a value here, then run scripts/regenerate_all.sh: CAD, STEP, meshes, robot model, SolidWorks tables, figures and
+# the validation report are all rebuilt from it. dimension_sources.csv is generated from this file, do not edit it.
+#
+# status      documented     published by Creality, a standard, or our own dimensioned SIGMA drawing
+#             recovered_cad  read in the previous team's STEP files (their SIGMA V3 used a K2 ceramic hotend)
+#             estimated      measured on an official render or photo, or an engineering estimate (see source)
+#             design         free choice of this design: change it at will, nothing to measure
+#             measured       calliper on the real part: NONE TODAY. Use this status when you fill in the checklist.
+#             unknown        no usable information, the value is only a placeholder
+# confidence  high | medium | low            verify: must be measured on the part before anything is manufactured
+# cl          line of docs/measurement_checklist.md
+#
+# Frame K = k2_toolhead_link. Origin: filament axis, top of the inlet fitting. +z to the nozzle, +y front (cover side),
+# +x right seen from the front. Frame tool0: UR flange face, +z out of the flange.
+sources:
+  render:  "Creality exploded-view renders, vip.creality.com/en/exploded-view-detail/174 /175 /176, measured by scripts/derive_from_renders.py"
+  parts:   "Creality wiki, K2 Plus parts list"
+  teamcad: "Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)"
+  drawing: "SIGMA V3 coupling plate drawing, see hardware/mechanical/sprite_pro/sprite_pro_params.yaml"
+  board:   "Shop photo of board 4002010056, scaled on the 1.27 mm and 2.0 mm pin pitches"
+  photo:   "Creality maintenance-guide photos, scaled on the 30 mm fan"
+  shell:   "Creality product photo of front shell 4001020081, scaled on its two screw holes (44.3 mm for 40 mm of width, agrees with the 44 mm motor ears)"
+  seller:  "One shop listing (47 x 40 x 23.5 mm), may be a packaging size"
+  supplier: "Motor supplier text: 3 mm shaft, 6 mm helical gear"
+  iso:     "ISO 9409-1-50-4-M6, ISO 4762, ISO 7380"
+  design:  "This design"
+  guess:   "Engineering estimate"
+
+dimensions:
+  # ------------------------------------------------ motor 4004100081
+  motor_body_d:     {value: 36.0,  unit: mm, source: teamcad, status: recovered_cad, confidence: medium, verify: true, cl: M1}
+  motor_body_l:     {value: 18.0,  unit: mm, source: teamcad, status: recovered_cad, confidence: low, verify: true, cl: M2, note: "their model has no encoder board: the installed motor may differ"}
+  motor_encoder_l:  {value: 5.0,   unit: mm, source: guess,   status: unknown, confidence: low, verify: true, cl: M2}
+  motor_ear_pitch:  {value: 44.0,  unit: mm, source: teamcad, status: recovered_cad, confidence: high, verify: true, cl: M3, note: "render gives 45.0"}
+  motor_ear_t:      {value: 2.0,   unit: mm, source: teamcad, status: recovered_cad, confidence: medium, verify: true, cl: M3}
+  motor_ear_angle:  {value: 42.0,  unit: deg, source: render, status: estimated, confidence: medium, verify: true, cl: M3, note: "upper left to lower right seen from the front"}
+  motor_boss_d:     {value: 16.0,  unit: mm, source: teamcad, status: recovered_cad, confidence: medium, verify: true, cl: M4}
+  motor_boss_h:     {value: 2.0,   unit: mm, source: teamcad, status: recovered_cad, confidence: medium, verify: true, cl: M4}
+  motor_shaft_d:    {value: 3.0,   unit: mm, source: teamcad, status: recovered_cad, confidence: high, verify: true, cl: M4}
+  pinion_l:         {value: 5.0,   unit: mm, source: photo,   status: estimated, confidence: low, verify: true, cl: M5, note: "plain cylinder, teeth unknown. Supplier text says '6 mm helical gear' without saying length or diameter"}
+  pinion_d:         {value: 6.5,   unit: mm, source: photo,   status: estimated, confidence: low, verify: true, cl: M5}
+  motor_shaft_l:    {value: 9.5,   unit: mm, source: photo,   status: estimated, confidence: low, verify: true, cl: M5, note: "16 mm in the team CAD: that shaft would cross the filament, so their motor model is generic here"}
+  motor_axis_x:     {value: 0.0,   unit: mm, source: shell,  status: estimated, confidence: medium, verify: true, cl: E5, note: "motor axis to filament axis; render -3.3, photo +0.3: DISAGREEMENT"}
+  motor_axis_z:     {value: 13.0,  unit: mm, source: shell,  status: estimated, confidence: medium, verify: true, cl: E5, note: "render 11, photo 12 to 14"}
+  # ------------------------------------------------ extruder 4001020083
+  extruder_width:   {value: 40.0,  unit: mm, source: seller,  status: estimated, confidence: medium, verify: true, cl: E1, note: "also scales the renders"}
+  extruder_depth:   {value: 23.5,  unit: mm, source: seller,  status: estimated, confidence: low, verify: true, cl: E1}
+  extruder_front_y: {value: 9.0,   unit: mm, source: render,  status: estimated, confidence: medium, verify: true, cl: E2, note: "front face to the filament axis"}
+  extruder_top_z:   {value: -4.0,  unit: mm, source: render,  status: estimated, confidence: medium, verify: true, cl: E3}
+  extruder_bottom_z: {value: 30.0, unit: mm, source: render,  status: estimated, confidence: medium, verify: true, cl: E3}
+  gear_d:           {value: 16.0,  unit: mm, source: parts,   status: documented, confidence: high, verify: true, cl: E4, note: "gear kit 4004120025, 16 x 16 x 9 over the teeth; drawn as plain pitch cylinders"}
+  gear_l:           {value: 9.0,   unit: mm, source: parts,   status: documented, confidence: high, verify: true, cl: E4}
+  gear_hob_l:       {value: 4.0,   unit: mm, source: photo,   status: estimated, confidence: low, verify: true, cl: E4, note: "metal part that grips the filament"}
+  gear_x:           {value: 7.4,   unit: mm, source: shell,   status: estimated, confidence: medium, verify: true, cl: E4, note: "half the distance of the two gear axes"}
+  gear_z:           {value: 18.0,  unit: mm, source: shell,   status: estimated, confidence: medium, verify: true, cl: E4, note: "5 mm below the motor axis"}
+  reduction_x:      {value: -10.4, unit: mm, source: shell,   status: unknown, confidence: low, verify: true, cl: E8, note: "axis of a bushing seen in the photo; ASSUMED to carry the reduction gear"}
+  reduction_z:      {value: 5.0,   unit: mm, source: shell,   status: unknown, confidence: low, verify: true, cl: E8}
+  reduction_d:      {value: 12.0,  unit: mm, source: guess,   status: unknown, confidence: low, verify: true, cl: E8, note: "placeholder: the reduction ratio and tooth counts are unknown"}
+  fitting_d:        {value: 10.0,  unit: mm, source: guess,   status: estimated, confidence: low, verify: true, cl: E6}
+  ptfe_od:          {value: 4.0,   unit: mm, source: parts,   status: documented, confidence: medium, verify: true, cl: E6}
+  # ------------------------------------------------ strain-gauge plate 4001010038
+  gauge_length:     {value: 36.8,  unit: mm, source: render,  status: estimated, confidence: medium, verify: true, cl: G1}
+  gauge_width:      {value: 23.3,  unit: mm, source: render,  status: estimated, confidence: medium, verify: true, cl: G1}
+  gauge_t:          {value: 1.5,   unit: mm, source: guess,   status: unknown, confidence: low, verify: true, cl: G2}
+  gauge_bottom_z:   {value: 37.7,  unit: mm, source: render,  status: estimated, confidence: medium, verify: true, cl: G3}
+  gauge_corner_x:   {value: 29.7,  unit: mm, source: render,  status: estimated, confidence: medium, verify: true, cl: G4, note: "hole pitch"}
+  gauge_corner_y:   {value: [6.4, -9.4], unit: mm, source: render, status: estimated, confidence: medium, verify: true, cl: G4}
+  gauge_corner_d:   {value: 3.3,   unit: mm, source: parts,   status: estimated, confidence: low, verify: true, cl: G4, note: "guide says M3; the render suggests a smaller hole (2.3)"}
+  # ------------------------------------------------ hotend 4001030145 + nozzle 4008030073
+  hs_w:             {value: 19.0,  unit: mm, source: teamcad, status: recovered_cad, confidence: high, verify: true, cl: H1, note: "render 18.1"}
+  hs_d:             {value: 24.3,  unit: mm, source: teamcad, status: recovered_cad, confidence: low, verify: true, cl: H1, note: "render 16.8: DISAGREEMENT, measure first"}
+  hs_h:             {value: 30.0,  unit: mm, source: teamcad, status: recovered_cad, confidence: low, verify: true, cl: H1, note: "render 23.5: DISAGREEMENT, measure first"}
+  hs_axis_from_back: {value: 12.15, unit: mm, source: teamcad, status: recovered_cad, confidence: medium, verify: true, cl: H2}
+  hs_top_scr_x:     {value: 10.6,  unit: mm, source: teamcad, status: recovered_cad, confidence: medium, verify: true, cl: H3, note: "pitch; render 12.6"}
+  hs_top_scr_y:     {value: 9.15,  unit: mm, source: teamcad, status: recovered_cad, confidence: medium, verify: true, cl: H3, note: "in front of the filament; render 8.6"}
+  hs_front_scr_x:   {value: 11.0,  unit: mm, source: teamcad, status: recovered_cad, confidence: high, verify: true, cl: H4, note: "pitch; render 10.5"}
+  hs_front_scr_h:   {value: 8.25,  unit: mm, source: teamcad, status: recovered_cad, confidence: medium, verify: true, cl: H4, note: "above the heatsink underside; render 6.8"}
+  hs_front_cbore:   {value: 7.0,   unit: mm, source: teamcad, status: recovered_cad, confidence: medium, verify: true, cl: H4}
+  hs_to_tip:        {value: 34.8,  unit: mm, source: teamcad, status: recovered_cad, confidence: high, verify: true, cl: H5, note: "render 33.1, photo 34.4"}
+  ceramic_d:        {value: 10.0,  unit: mm, source: teamcad, status: recovered_cad, confidence: medium, verify: true, cl: H6}
+  sock_d:           {value: 15.0,  unit: mm, source: photo,   status: estimated, confidence: medium, verify: true, cl: H6, note: "render 14.6, photo 15.4"}
+  sock_gap:         {value: 3.0,   unit: mm, source: photo,   status: estimated, confidence: low, verify: true, cl: H6}
+  sock_cone_h:      {value: 4.5,   unit: mm, source: photo,   status: estimated, confidence: low, verify: true, cl: H6}
+  sock_cone_d:      {value: 8.0,   unit: mm, source: photo,   status: estimated, confidence: low, verify: true, cl: H6}
+  nozzle_protrusion: {value: 3.8,  unit: mm, source: photo,   status: estimated, confidence: medium, verify: true, cl: H7, note: "below the sock; render 3.0"}
+  nozzle_tube_d:    {value: 4.5,   unit: mm, source: guess,   status: unknown, confidence: low, verify: true, cl: H8, note: "heatbreak part of the integrated nozzle"}
+  nozzle_tube_top:  {value: 5.1,   unit: mm, source: teamcad, status: recovered_cad, confidence: medium, verify: true, cl: H8, note: "above the heatsink; render 7"}
+  # ------------------------------------------------ fans
+  fan_hb_w:         {value: 30.0,  unit: mm, source: parts,   status: documented, confidence: high, verify: false, cl: F1, note: "4004110136, 3010"}
+  fan_hb_t:         {value: 10.0,  unit: mm, source: parts,   status: documented, confidence: high, verify: false, cl: F1}
+  fan_hb_hole:      {value: 24.0,  unit: mm, source: guess,   status: estimated, confidence: high, verify: true, cl: F1, note: "usual 3010 hole pitch"}
+  fan_motor_w:      {value: 25.0,  unit: mm, source: parts,   status: documented, confidence: high, verify: false, cl: F2, note: "4004110135, 2507"}
+  fan_motor_t:      {value: 7.0,   unit: mm, source: parts,   status: documented, confidence: high, verify: false, cl: F2}
+  fan_motor_hole:   {value: 20.0,  unit: mm, source: guess,   status: estimated, confidence: high, verify: true, cl: F2, note: "usual 2507 hole pitch"}
+  duct_orig_w:      {value: 66.0,  unit: mm, source: parts,   status: documented, confidence: medium, verify: true, cl: F3, note: "4004110137, 66 x 65 x 50.4; axis order assigned by us"}
+  duct_orig_d:      {value: 50.4,  unit: mm, source: parts,   status: documented, confidence: medium, verify: true, cl: F3}
+  duct_orig_h:      {value: 65.0,  unit: mm, source: parts,   status: documented, confidence: medium, verify: true, cl: F3}
+  duct_orig_above_tip: {value: 1.4, unit: mm, source: render, status: estimated, confidence: low, verify: true, cl: F3}
+  # ------------------------------------------------ boards
+  pcb_w:            {value: 46.4,  unit: mm, source: board,   status: estimated, confidence: medium, verify: true, cl: B1}
+  pcb_h:            {value: 44.3,  unit: mm, source: board,   status: estimated, confidence: medium, verify: true, cl: B1}
+  pcb_t:            {value: 1.6,   unit: mm, source: guess,   status: estimated, confidence: medium, verify: true, cl: B1}
+  pcb_hole_d:       {value: 2.2,   unit: mm, source: board,   status: estimated, confidence: medium, verify: true, cl: B2}
+  pcb_holes:        {value: [[-20.8, 19.7], [20.5, 19.7], [21.0, -13.6], [-21.2, -19.2]], unit: mm, source: board, status: estimated, confidence: medium, verify: true, cl: B2, note: "component side, from the centre, +v to the 7-pin header"}
+  pcb_conn_h:       {value: 9.0,   unit: mm, source: guess,   status: unknown, confidence: low, verify: true, cl: B3}
+  hpcb_w:           {value: 14.0,  unit: mm, source: photo,   status: estimated, confidence: low, verify: true, cl: B4, note: "hotend adapter board"}
+  hpcb_h:           {value: 28.0,  unit: mm, source: photo,   status: estimated, confidence: low, verify: true, cl: B4}
+  # ------------------------------------------------ SIGMA coupling plate and UR10e flange
+  plate_d:          {value: 63.0,  unit: mm, source: drawing, status: documented, confidence: high, verify: false}
+  plate_t:          {value: 6.0,   unit: mm, source: drawing, status: documented, confidence: high, verify: false}
+  plate_boss_d:     {value: 31.5,  unit: mm, source: drawing, status: documented, confidence: high, verify: false}
+  plate_boss_h:     {value: 3.0,   unit: mm, source: drawing, status: documented, confidence: high, verify: false}
+  flange_pcd:       {value: 50.0,  unit: mm, source: iso,     status: documented, confidence: high, verify: false}
+  dowel_y:          {value: -25.0, unit: mm, source: drawing, status: documented, confidence: high, verify: false}
+  tab_edge:         {value: 59.16, unit: mm, source: drawing, status: documented, confidence: high, verify: true, cl: R1}
+  tab_w:            {value: 50.0,  unit: mm, source: drawing, status: documented, confidence: high, verify: true, cl: R1}
+  tab_l:            {value: 40.0,  unit: mm, source: drawing, status: documented, confidence: high, verify: true, cl: R1}
+  tab_hole_x:       {value: 15.0,  unit: mm, source: drawing, status: documented, confidence: high, verify: true, cl: R1}
+  tab_hole_y:       {value: [35.16, 51.16], unit: mm, source: drawing, status: documented, confidence: high, verify: true, cl: R1}
+  tab_hole_d:       {value: 6.0,   unit: mm, source: drawing, status: documented, confidence: high, verify: true, cl: R1}
+  m6_head_d:        {value: 10.0,  unit: mm, source: iso,     status: documented, confidence: high, verify: false}
+  m6_head_h:        {value: 6.0,   unit: mm, source: iso,     status: documented, confidence: high, verify: false}
+  # ------------------------------------------------ OUR design: carrier, brackets, printed parts
+  carrier_t:        {value: 6.0,   unit: mm, source: design, status: design, confidence: high, verify: false}
+  carrier_hw:       {value: 31.0,  unit: mm, source: design, status: design, confidence: high, verify: false, note: "half width"}
+  carrier_top_z:    {value: -15.0, unit: mm, source: design, status: design, confidence: high, verify: false}
+  carrier_low_z:    {value: 49.0,  unit: mm, source: design, status: design, confidence: high, verify: false}
+  motor_bore_clear: {value: 1.0,   unit: mm, source: design, status: design, confidence: high, verify: false, note: "on the diameter"}
+  joint_z:          {value: [2.0, 24.0, 44.0], unit: mm, source: design, status: design, confidence: high, verify: false, note: "3 x M3 per side, like the original carrier"}
+  pin_z:            {value: 13.0,  unit: mm, source: design, status: design, confidence: high, verify: false, note: "3 mm locating pins, side joint"}
+  cheek_t:          {value: 5.0,   unit: mm, source: design, status: design, confidence: high, verify: false}
+  cheek_depth:      {value: 32.0,  unit: mm, source: design, status: design, confidence: high, verify: false}
+  foot_t:           {value: 6.0,   unit: mm, source: design, status: design, confidence: high, verify: false}
+  axial_gap:        {value: 45.0,  unit: mm, source: design, status: design, confidence: high, verify: false, note: "A1: foot to inlet, room for the PTFE bend"}
+  ptfe_bend_r:      {value: 35.0,  unit: mm, source: design, status: design, confidence: medium, verify: true, cl: E7, note: "check the feeding force with the real tube"}
+  a2_offset_y:      {value: 68.0,  unit: mm, source: design, status: design, confidence: high, verify: false, note: "A2: smallest offset that lets the straight tube pass the SIGMA tab"}
+  a2_inlet_z:       {value: 33.0,  unit: mm, source: design, status: design, confidence: high, verify: false, note: "A2: carrier top edge clears the M5 nuts"}
+  a3_wall_y0:       {value: 60.0,  unit: mm, source: design, status: design, confidence: high, verify: false}
+  a3_inlet_z:       {value: -20.0, unit: mm, source: design, status: design, confidence: high, verify: false}
+  a3_motor_gap:     {value: 3.0,   unit: mm, source: design, status: design, confidence: high, verify: false}
+  tray_t:           {value: 2.5,   unit: mm, source: design, status: design, confidence: high, verify: false}
+  tray_hw:          {value: 30.0,  unit: mm, source: design, status: design, confidence: high, verify: false}
+  tray_hh:          {value: 25.0,  unit: mm, source: design, status: design, confidence: high, verify: false}
+  tray_gap:         {value: 2.0,   unit: mm, source: design, status: design, confidence: high, verify: false, note: "motor rear to tray"}
+  tray_scr_x:       {value: 26.5,  unit: mm, source: design, status: design, confidence: high, verify: false}
+  tray_scr_z:       {value: 21.0,  unit: mm, source: design, status: design, confidence: high, verify: false}
+  tray_side_x:      {value: 11.0,  unit: mm, source: design, status: design, confidence: high, verify: false, note: "second hole set, used by A3"}
+  pcb_centre_z:     {value: 12.0,  unit: mm, source: design, status: design, confidence: high, verify: false}
+  pcb_standoff:     {value: 4.0,   unit: mm, source: design, status: design, confidence: high, verify: false}
+  a3_tray_spacer:   {value: 8.0,   unit: mm, source: design, status: design, confidence: high, verify: false}
+  a3_tray_y:        {value: -32.0, unit: mm, source: design, status: design, confidence: high, verify: false}
+  blower_w:         {value: 40.0,  unit: mm, source: design, status: design, confidence: high, verify: true, cl: F4, note: "generic 4010 radial fan, 24 V"}
+  blower_t:         {value: 10.0,  unit: mm, source: design, status: design, confidence: high, verify: true, cl: F4}
+  blower_y0:        {value: -13.2, unit: mm, source: design, status: design, confidence: high, verify: false}
+  blower_x:         {value: 26.5,  unit: mm, source: design, status: design, confidence: high, verify: false}
+  blower_bottom_above_tip: {value: 30.0, unit: mm, source: design, status: design, confidence: high, verify: false}
+  duct_above_tip:   {value: 8.0,   unit: mm, source: design, status: design, confidence: high, verify: false}
+  clamp_slot_d:     {value: 6.5,   unit: mm, source: design, status: design, confidence: high, verify: true, cl: B5, note: "harness diameter"}
+
+masses:                         # g. Our own parts are computed from CAD volume x density (materials.yaml)
+  motor:       {value: 110, source: guess, status: estimated, confidence: low, verify: true, cl: W1}
+  extruder:    {value: 55,  source: guess, status: estimated, confidence: low, verify: true, cl: W2}
+  hotend:      {value: 65,  source: parts, status: documented, confidence: medium, verify: true, cl: W3, note: "may include the packaging"}
+  nozzle:      {value: 12,  source: guess, status: estimated, confidence: low, verify: true, cl: W3}
+  gauge:       {value: 6,   source: guess, status: estimated, confidence: low, verify: true, cl: W4}
+  board:       {value: 16,  source: guess, status: estimated, confidence: low, verify: true, cl: W4}
+  fan_hb:      {value: 8,   source: guess, status: estimated, confidence: medium, verify: true, cl: W4}
+  fan_motor:   {value: 5,   source: guess, status: estimated, confidence: medium, verify: true, cl: W4}
+  blower:      {value: 12,  source: guess, status: estimated, confidence: medium, verify: true, cl: W4}
+  cable:       {value: 35,  source: guess, status: estimated, confidence: low, verify: true, cl: W4}
+  fasteners:   {value: 30,  source: guess, status: estimated, confidence: low, verify: true, cl: W4}
+  plate:       {value: 48,  source: drawing, status: estimated, confidence: medium, verify: true, cl: R1}

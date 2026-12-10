@@ -1,0 +1,83 @@
+{
+ "k2_plus_axial": {
+  "checks": {
+   "summary received": true,
+   "all steps replayed": true,
+   "filament": true,
+   "step count never decreases": true,
+   "last joint pose": true,
+   "TF nozzle_tcp at the last trajectory point (0.0000 mm)": true,
+   "deposited length = print strokes": true,
+   "screen text says simulated": true
+  },
+  "head": "k2_plus_axial",
+  "samples": 1827,
+  "duration_s": 73.04,
+  "klipper_steps": 15703,
+  "simulated_filament_mm": 33.85959375,
+  "deposition_segments": 1118,
+  "deposited_length_mm": 601.8524488292263,
+  "final_joints": [
+   -1.8165042586320714,
+   -1.2568777869920422,
+   2.125944061250798,
+   -2.4398626008547084,
+   -1.5707963268447858,
+   -0.24570827824738206
+  ]
+ },
+ "k2_plus_lbracket": {
+  "checks": {
+   "summary received": true,
+   "all steps replayed": true,
+   "filament": true,
+   "step count never decreases": true,
+   "last joint pose": true,
+   "TF nozzle_tcp at the last trajectory point (0.0000 mm)": true,
+   "deposited length = print strokes": true,
+   "screen text says simulated": true
+  },
+  "head": "k2_plus_lbracket",
+  "samples": 1827,
+  "duration_s": 73.04,
+  "klipper_steps": 15703,
+  "simulated_filament_mm": 33.85959375,
+  "deposition_segments": 1118,
+  "deposited_length_mm": 601.8524488292232,
+  "final_joints": [
+   -1.8436273119456041,
+   -1.3050047525292159,
+   2.2672231384465213,
+   -2.533014712909718,
+   -1.5707963267396294,
+   2.8687616684390855
+  ]
+ },
+ "k2_plus_offset": {
+  "checks": {
+   "summary received": true,
+   "all steps replayed": true,
+   "filament": true,
+   "step count never decreases": true,
+   "last joint pose": true,
+   "TF nozzle_tcp at the last trajectory point (0.0000 mm)": true,
+   "deposited length = print strokes": true,
+   "screen text says simulated": true
+  },
+  "head": "k2_plus_offset",
+  "samples": 1827,
+  "duration_s": 73.04,
+  "klipper_steps": 15703,
+  "simulated_filament_mm": 33.85959375,
+  "deposition_segments": 1118,
+  "deposited_length_mm": 601.852448829225,
+  "final_joints": [
+   -1.8618613465086842,
+   -1.2492678747278096,
+   2.35971936181899,
+   -2.681247814082553,
+   -1.570796326736038,
+   2.8505276338760055
+  ]
+ }
+}

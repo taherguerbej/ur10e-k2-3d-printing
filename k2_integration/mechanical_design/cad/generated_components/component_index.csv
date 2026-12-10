@@ -1,0 +1,41 @@
+file,subassembly,reference,description,frame,geometry_status,solids,volume_mm3,size_x_mm,size_y_mm,size_z_mm
+motor_4004100081.step,Extrusion system,4004100081,Closed-loop E-motor 4004100081,K (k2_toolhead_link),recovered_cad,1,18937.7,37.2,27.5,36.0
+motor_encoder_board_concept.step,Extrusion system,4004100081,Encoder/driver board of the motor,K (k2_toolhead_link),unknown,1,4021.2,32.0,5.0,32.0
+motor_pinion_concept.step,Extrusion system,4004100081,Helical pinion (teeth not modelled),K (k2_toolhead_link),estimated,1,128.0,6.45,5.0,6.45
+extruder_rear_housing.step,Extrusion system,4001020083,Extruder rear housing (kit 4001020083),K (k2_toolhead_link),estimated,1,11701.1,40.7,11.0,37.44
+gear_rings_concept.step,Extrusion system,4004120025,Toothed rings of the drive gears (teeth not modelled),K (k2_toolhead_link),documented,2,1635.7,29.54,5.0,14.74
+reduction_gear_concept.step,Extrusion system,4001020083,"Reduction gear (position assumed, size unknown)",K (k2_toolhead_link),unknown,1,497.6,12.0,4.4,12.0
+filament_drive_gears_concept.step,Extrusion system,4004120025,Filament drive gears 4004120025,K (k2_toolhead_link),documented,2,1071.2,28.2,4.0,13.4
+idler_lever_concept.step,Extrusion system,4001020083,Idler arm and release lever,K (k2_toolhead_link),estimated,1,969.6,7.0,7.6,24.0
+idler_spring_concept.step,Extrusion system,4001020083,Idler spring (force unknown),K (k2_toolhead_link),unknown,1,32.7,3.4,3.5,3.5
+extruder_front_shell.step,Extrusion system,4001020081,Front shell 4001020081,K (k2_toolhead_link),estimated,1,11703.2,40.7,12.5,37.44
+filament_sensor_4001090035.step,Extrusion system,4001090035,Filament sensor 4001090035,K (k2_toolhead_link),estimated,1,86.4,18.0,1.6,3.0
+filament_guide_concept.step,Extrusion system,4001020083,Filament guide (above and below the gears),K (k2_toolhead_link),unknown,2,157.5,4.2,4.2,29.5
+ptfe_connector_4004010261.step,Extrusion system,4004010261,PTFE push-in connector 4004010261,K (k2_toolhead_link),estimated,1,369.1,10.0,10.0,6.5
+screws_extruder_motor.step,Extrusion system,ISO 4762,"2 x M3 x 35 and nuts: extruder, motor ears, carrier",K (k2_toolhead_link),design,4,703.3,38.2,38.5,35.79
+strain_gauge_plate_4001010038.step,Hotend assembly,4001010038,Strain-gauge plate 4001010038 (structural),K (k2_toolhead_link),estimated,1,995.5,36.8,23.3,1.5
+screws_gauge_carrier.step,Hotend assembly,ISO 7380,"4 x M3 x 6, gauge plate to carrier",K (k2_toolhead_link),estimated,4,302.9,34.9,21.0,7.7
+hotend_heatsink.step,Hotend assembly,4001030145,Heatsink of hotend 4001030145,K (k2_toolhead_link),recovered_cad,1,10737.6,19.0,24.3,30.0
+ceramic_heater.step,Hotend assembly,4001030145,Ceramic heating element,K (k2_toolhead_link),recovered_cad,1,1826.7,10.0,10.0,29.5
+silicone_sock_concept.step,Hotend assembly,4001030145,Insulation sleeve / silicone sock,K (k2_toolhead_link),estimated,1,2485.5,15.0,15.0,28.0
+unicorn_nozzle_with_heatbreak.step,Hotend assembly,4008030073,"Unicorn nozzle, heatbreak in one piece",K (k2_toolhead_link),estimated,1,896.6,5.8,5.8,69.9
+screws_hotend_gauge.step,Hotend assembly,ISO 7380,"2 x M3 x 7, gauge plate to heatsink",K (k2_toolhead_link),estimated,2,164.7,15.8,5.2,8.7
+screws_hotend_carrier.step,Hotend assembly,ISO 4762,"2 x M3 x 25, heatsink to carrier",K (k2_toolhead_link),estimated,2,472.8,16.5,28.0,5.5
+hotend_adapter_board.step,Hotend assembly,not listed alone,Hotend adapter board,K (k2_toolhead_link),estimated,1,615.0,14.0,1.6,28.0
+hotend_adapter_connectors_concept.step,Hotend assembly,not listed alone,Heater and thermistor connectors,K (k2_toolhead_link),unknown,3,974.4,8.0,5.8,25.0
+fan_heatbreak_4004110136.step,Cooling system,4004110136,Heatbreak fan 4004110136,K (k2_toolhead_link),documented,1,4762.2,10.0,30.0,30.0
+fan_motor_4004110135_option.step,Cooling system,4004110135,Motor fan 4004110135 (option: hot chamber),K (k2_toolhead_link),documented,1,2285.2,6.95,25.0,25.0
+fan_part_blower_4010.step,Cooling system,"generic 4010, 24 V",Part-cooling blower 4010 (new part),K (k2_toolhead_link),design,1,14758.0,10.0,40.0,40.0
+toolhead_board_4002010056.step,Electronics,4002010056,Toolhead board 4002010056,E (board tray),estimated,1,3337.5,46.4,1.6,49.1
+board_connectors_concept.step,Electronics,4002010056,Connectors (7-pin: 24 V and RS-232),E (board tray),estimated,10,3682.5,42.0,9.0,50.15
+screws_board.step,Electronics,ISO 7380,"4 x M2 x 6, board to tray",E (board tray),documented,4,140.6,46.0,7.6,42.7
+pcb_spacers.step,Electronics,M3 spacers 17.0 mm,4 x M3 spacers 17.0 mm,E (board tray),design,4,1134.9,58.5,17.0,47.5
+screws_tray.step,Electronics,ISO 7380 / 4762,"M3 screws, tray and carrier",E (board tray),design,8,1038.6,58.5,28.45,47.5
+original_carrier_concept.step,"Original head, concept",none found,Original moulded carrier (no spare number found),K (k2_toolhead_link),estimated,1,20664.4,52.0,53.15,82.7
+original_fan_module_4004110137.step,"Original head, concept",4004110137,Model-fan module 4004110137,K (k2_toolhead_link),estimated,1,40791.1,66.0,50.4,65.0
+original_module_fan_concept.step,"Original head, concept",4004110137,Radial fan of the module,K (k2_toolhead_link),unknown,1,1272.3,30.0,1.8,30.0
+ur10e_flange_reference.step,Robot interface,ISO 9409-1,"UR10e tool flange (ISO 9409-1-50-4-M6, reference)",tool0,documented,1,33955.9,63.0,63.0,11.98
+sigma_coupling_plate.step,Robot interface,team drawing,SIGMA V3 coupling plate (reused),tool0,documented,1,28929.9,63.0,90.66,9.0
+flange_dowel_6mm.step,Robot interface,ISO 2338,6 mm dowel pin,tool0,documented,1,333.7,5.95,5.95,12.0
+screws_flange.step,Robot interface,ISO 4762,"4 x M6 x 14, plate to flange",tool0,documented,4,3416.0,45.36,45.36,20.0
+screws_tab.step,Robot interface,ISO 4762,"4 x M5 x 16 and nuts, plate to bracket",tool0,documented,8,2914.4,39.24,24.5,21.0

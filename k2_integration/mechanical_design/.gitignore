@@ -1,0 +1,6 @@
+dist/
+validation/variants/
+solidworks/output/
+__pycache__/
+validation/robot/**/*.log
+validation/robot/*.log

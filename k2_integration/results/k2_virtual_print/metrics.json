@@ -1,0 +1,61 @@
+{
+ "scope": "offline: Klipper schedule and planned robot motion, perfect common start, ideal motor, no hardware",
+ "gcode": "k2_integration/results/xe_sync_study/2026-12-10/rests_compensated_xe.gcode",
+ "steps_per_mm": 463.76811594202894,
+ "heads": {
+  "k2_plus_axial": {
+   "samples": 1827,
+   "duration_s": 73.04,
+   "virtual_x_mm": 739.6610119247309,
+   "klipper_steps": 15703,
+   "filament_klipper_mm": 33.85959375,
+   "filament_for_tcp_path_mm": 33.85872622581607,
+   "filament_difference_mm": 0.000867524183931323,
+   "step_time_error_max_ms": 1.7792584425393443,
+   "step_time_error_median_ms": 0.6955856104333691,
+   "last_step_s": 72.79575555,
+   "last_print_stroke_end_s": 72.84,
+   "steps_outside_print_strokes": 0,
+   "tcp_path_difference_from_archived_trajectory_mm": 1.6413537196058314e-12,
+   "max_joint_speed_rad_s": 0.04626856719750494,
+   "max_joint_acceleration_rad_s2": 0.21581469415526966,
+   "collision_free": true
+  },
+  "k2_plus_lbracket": {
+   "samples": 1827,
+   "duration_s": 73.04,
+   "virtual_x_mm": 739.661011924728,
+   "klipper_steps": 15703,
+   "filament_klipper_mm": 33.85959375,
+   "filament_for_tcp_path_mm": 33.858726225815985,
+   "filament_difference_mm": 0.0008675241840165882,
+   "step_time_error_max_ms": 1.7792584284421764,
+   "step_time_error_median_ms": 0.695585610397842,
+   "last_step_s": 72.79575555,
+   "last_print_stroke_end_s": 72.84,
+   "steps_outside_print_strokes": 0,
+   "tcp_path_difference_from_archived_trajectory_mm": 1.8047785488306545e-12,
+   "max_joint_speed_rad_s": 0.045121531850789154,
+   "max_joint_acceleration_rad_s2": 0.2214024942237547,
+   "collision_free": true
+  },
+  "k2_plus_offset": {
+   "samples": 1827,
+   "duration_s": 73.04,
+   "virtual_x_mm": 739.6610119247285,
+   "klipper_steps": 15703,
+   "filament_klipper_mm": 33.85959375,
+   "filament_for_tcp_path_mm": 33.858726225815964,
+   "filament_difference_mm": 0.0008675241840379044,
+   "step_time_error_max_ms": 1.7792584316964621,
+   "step_time_error_median_ms": 0.6955856103409985,
+   "last_step_s": 72.79575555,
+   "last_print_stroke_end_s": 72.84,
+   "steps_outside_print_strokes": 0,
+   "tcp_path_difference_from_archived_trajectory_mm": 1.7621459846850485e-12,
+   "max_joint_speed_rad_s": 0.04532311066678396,
+   "max_joint_acceleration_rad_s2": 0.23687281444056962,
+   "collision_free": true
+  }
+ }
+}

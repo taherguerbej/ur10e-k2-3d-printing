@@ -18,7 +18,8 @@ cable are enough to answer it.
 | 3 Motor | [docs/motor_control_assessment.md](docs/motor_control_assessment.md) | analysed; motion unproven |
 | 4 Klipper | [docs/standalone_klipper_preparation.md](docs/standalone_klipper_preparation.md) | ready for the bench, tested offline |
 | 5 Synchronization | [docs/offline_sync_results.md](docs/offline_sync_results.md) | done offline |
-| 6 Mechanics | [docs/mechanical_integration.md](docs/mechanical_integration.md), sections 6–8 | concept; dimensions missing |
+| 6 Mechanics | [mechanical_design/](mechanical_design/README.md): CAD, three mountings, SolidWorks macros; [report](mechanical_design/docs/mechanical_design_report.md) | digital prototype complete; no part measured |
+| 6b Virtual print | [report, section 6](mechanical_design/docs/mechanical_design_report.md) | K2 head replays the three-layer print with Klipper's steps |
 | 7 Purchasing | [procurement/purchasing_list_plan_a.md](procurement/purchasing_list_plan_a.md) | ready |
 | Protocol | [docs/staged_validation_protocol.md](docs/staged_validation_protocol.md) | ready for lab review |
 
@@ -35,7 +36,15 @@ cable are enough to answer it.
 - Its host link is RS-232, **not** 3.3 V serial as we assumed before.
 - The motor has its own controller, needs no calibration at start-up, and enables on a falling edge.
 - The board and the motor both start in a bootloader.
-- The motor needs its own 5 V fan.
+- Creality asks for the 5 V motor fan only for ABS or a hot chamber. For PLA it is optional; measure the motor temperature.
+- The moulded housing that holds motor, extruder and hotend has no spare number, and the extruder kit does not contain it. We designed a replacement (the carrier).
+- The strain-gauge plate carries the hotend: it must be bought or replaced by a spacer, even without probing.
+
+## Simulated (conceptual geometry)
+
+- Mounting **A1, axial bridge, is recommended**: nozzle on the flange axis, wrist free at every angle, 0.66 kg. Fallback A2 if the filament does not slide through a 25 mm tube bend.
+- The head reaches the whole bed and tilts 22.5° in the worst direction. Creality's own fan module would allow 0.5°.
+- SolidWorks macros were tested against a mock only, never in SOLIDWORKS.
 
 ## Uncertain
 
@@ -58,5 +67,5 @@ every safety function.
 
 1. Photograph the motor, its label and any cable; photograph the hotend and look for a small PCB on it.
 2. Measure thermistor and heater resistance.
-3. Measure D5, D6, D7 and D10 (`docs/mechanical_integration.md`, section 8).
+3. Measure the parts listed under "Do now" in [`mechanical_design/docs/measurement_checklist.md`](mechanical_design/docs/measurement_checklist.md), starting with heatsink depth, heatsink height and motor length. They decide the carrier.
 4. Send the questions in `docs/board_revision_assessment.md`, section 4, to Creality support.

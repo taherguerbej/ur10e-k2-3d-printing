@@ -46,8 +46,8 @@ that are easy to forget.
 | 12 | Hotend adapter PCB | 2101030239 / 4004010288, silk F008-H_V13 | heater 2-pin, NTC 2-pin, 8-pin to the board (R) | ? may be on the recovered hotend | yes |
 | 13 | Hotend PCB cable | none found | 8 wires (R) | ? | yes |
 | 14 | Heatbreak fan | 4004110136 | 3010, 24 V, 12,000 rpm (V size/speed, R voltage) | to buy | **yes, safety relevant** |
-| 15 | Motor cooling fan | 4004110135 | 2507, 10,000 rpm (V); **5 V** (R) | to buy | yes for long runs |
-| 16 | Part-cooling fan | 4004110137 | PB15 + enable PB6 (V) | to buy, later | for PLA |
+| 15 | Motor cooling fan | 4004110135 | 2507, 10,000 rpm (V); **5 V** (R) | to buy | optional for PLA (Creality asks for it for ABS or a hot chamber) |
+| 16 | Part-cooling fan | 4004110137 | PB15 + enable PB6 (V) | to buy, later | replaced by our blower and duct: it ends about 1.4 mm above the tip |
 | 17 | Toolhead board | **4002010056** = 2101020285 | see `board_revision_assessment.md` | to buy **first** | yes |
 | 18 | Original loom | 3103110752 (R) | replaced by our own harness | not needed | no |
 | 19 | J4 mating connector | ? | 14 contacts, 2 × 7 (P); family and pitch to measure | buy after measuring | yes |

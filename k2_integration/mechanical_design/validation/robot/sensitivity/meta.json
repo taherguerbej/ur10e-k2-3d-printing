@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-10T17:47:05",
+ "heads": [
+  "k2_plus_axial",
+  "k2_plus_axial__duct_low",
+  "k2_plus_lbracket__duct_low",
+  "k2_plus_offset__duct_low",
+  "k2_plus_axial__gap35",
+  "k2_plus_axial__gap55",
+  "k2_plus_axial__heatsink_render",
+  "k2_plus_lbracket__heatsink_render",
+  "k2_plus_offset__heatsink_render",
+  "k2_plus_axial__motor_plus8",
+  "k2_plus_lbracket__motor_plus8",
+  "k2_plus_offset__motor_plus8",
+  "k2_plus_axial__no_blower",
+  "k2_plus_lbracket__no_blower",
+  "k2_plus_offset__no_blower",
+  "k2_plus_axial__original_duct",
+  "k2_plus_lbracket__original_duct",
+  "k2_plus_offset__original_duct",
+  "k2_plus_axial__tip_plus5",
+  "k2_plus_lbracket__tip_plus5",
+  "k2_plus_offset__tip_plus5"
+ ],
+ "step": 0.1,
+ "bed": {
+  "x": [
+   -0.5,
+   0.5
+  ],
+  "y": [
+   -1.1,
+   -0.3
+  ],
+  "top": 0.05,
+  "thick": 0.02,
+  "margin": 0.1
+ },
+ "layer_gap": 0.0003,
+ "tilts": [
+  0,
+  15,
+  30,
+  45,
+  60
+ ],
+ "azimuths": [
+  0,
+  90,
+  180,
+  270
+ ],
+ "n_yaw": 12,
+ "grid": "cells",
+ "head_yamls": {
+  "k2_plus_axial__duct_low": "k2_integration/mechanical_design/validation/variants/duct_low/k2_plus_axial__duct_low.yaml",
+  "k2_plus_lbracket__duct_low": "k2_integration/mechanical_design/validation/variants/duct_low/k2_plus_lbracket__duct_low.yaml",
+  "k2_plus_offset__duct_low": "k2_integration/mechanical_design/validation/variants/duct_low/k2_plus_offset__duct_low.yaml",
+  "k2_plus_axial__gap35": "k2_integration/mechanical_design/validation/variants/gap35/k2_plus_axial__gap35.yaml",
+  "k2_plus_axial__gap55": "k2_integration/mechanical_design/validation/variants/gap55/k2_plus_axial__gap55.yaml",
+  "k2_plus_axial__heatsink_render": "k2_integration/mechanical_design/validation/variants/heatsink_render/k2_plus_axial__heatsink_render.yaml",
+  "k2_plus_lbracket__heatsink_render": "k2_integration/mechanical_design/validation/variants/heatsink_render/k2_plus_lbracket__heatsink_render.yaml",
+  "k2_plus_offset__heatsink_render": "k2_integration/mechanical_design/validation/variants/heatsink_render/k2_plus_offset__heatsink_render.yaml",
+  "k2_plus_axial__motor_plus8": "k2_integration/mechanical_design/validation/variants/motor_plus8/k2_plus_axial__motor_plus8.yaml",
+  "k2_plus_lbracket__motor_plus8": "k2_integration/mechanical_design/validation/variants/motor_plus8/k2_plus_lbracket__motor_plus8.yaml",
+  "k2_plus_offset__motor_plus8": "k2_integration/mechanical_design/validation/variants/motor_plus8/k2_plus_offset__motor_plus8.yaml",
+  "k2_plus_axial__no_blower": "k2_integration/mechanical_design/validation/variants/no_blower/k2_plus_axial__no_blower.yaml",
+  "k2_plus_lbracket__no_blower": "k2_integration/mechanical_design/validation/variants/no_blower/k2_plus_lbracket__no_blower.yaml",
+  "k2_plus_offset__no_blower": "k2_integration/mechanical_design/validation/variants/no_blower/k2_plus_offset__no_blower.yaml",
+  "k2_plus_axial__original_duct": "k2_integration/mechanical_design/validation/variants/original_duct/k2_plus_axial__original_duct.yaml",
+  "k2_plus_lbracket__original_duct": "k2_integration/mechanical_design/validation/variants/original_duct/k2_plus_lbracket__original_duct.yaml",
+  "k2_plus_offset__original_duct": "k2_integration/mechanical_design/validation/variants/original_duct/k2_plus_offset__original_duct.yaml",
+  "k2_plus_axial__tip_plus5": "k2_integration/mechanical_design/validation/variants/tip_plus5/k2_plus_axial__tip_plus5.yaml",
+  "k2_plus_lbracket__tip_plus5": "k2_integration/mechanical_design/validation/variants/tip_plus5/k2_plus_lbracket__tip_plus5.yaml",
+  "k2_plus_offset__tip_plus5": "k2_integration/mechanical_design/validation/variants/tip_plus5/k2_plus_offset__tip_plus5.yaml"
+ },
+ "singularity": {
+  "sin_q5": 0.17364817766693033,
+  "sin_q3": 0.17364817766693033,
+  "shoulder_m": 0.1
+ },
+ "nozzle_region": {
+  "r": 0.0045,
+  "l": 0.008
+ },
+ "dh": {
+  "d1": 0.1807,
+  "a2": -0.6127,
+  "a3": -0.57155,
+  "d4": 0.17415,
+  "d5": 0.11985,
+  "d6": 0.11655
+ }
+}

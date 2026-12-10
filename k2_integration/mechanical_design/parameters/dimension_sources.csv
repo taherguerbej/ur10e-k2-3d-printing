@@ -1,0 +1,134 @@
+name,value,unit,status,confidence,physical_verification_required,checklist_line,source,note
+motor_body_d,36.0,mm,recovered_cad,medium,yes,M1,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",
+motor_body_l,18.0,mm,recovered_cad,low,yes,M2,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",their model has no encoder board: the installed motor may differ
+motor_encoder_l,5.0,mm,unknown,low,yes,M2,Engineering estimate,
+motor_ear_pitch,44.0,mm,recovered_cad,high,yes,M3,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",render gives 45.0
+motor_ear_t,2.0,mm,recovered_cad,medium,yes,M3,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",
+motor_ear_angle,42.0,deg,estimated,medium,yes,M3,"Creality exploded-view renders, vip.creality.com/en/exploded-view-detail/174 /175 /176, measured by scripts/derive_from_renders.py",upper left to lower right seen from the front
+motor_boss_d,16.0,mm,recovered_cad,medium,yes,M4,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",
+motor_boss_h,2.0,mm,recovered_cad,medium,yes,M4,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",
+motor_shaft_d,3.0,mm,recovered_cad,high,yes,M4,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",
+pinion_l,5.0,mm,estimated,low,yes,M5,"Creality maintenance-guide photos, scaled on the 30 mm fan","plain cylinder, teeth unknown. Supplier text says '6 mm helical gear' without saying length or diameter"
+pinion_d,6.5,mm,estimated,low,yes,M5,"Creality maintenance-guide photos, scaled on the 30 mm fan",
+motor_shaft_l,9.5,mm,estimated,low,yes,M5,"Creality maintenance-guide photos, scaled on the 30 mm fan","16 mm in the team CAD: that shaft would cross the filament, so their motor model is generic here"
+motor_axis_x,0.0,mm,estimated,medium,yes,E5,"Creality product photo of front shell 4001020081, scaled on its two screw holes (44.3 mm for 40 mm of width, agrees with the 44 mm motor ears)","motor axis to filament axis; render -3.3, photo +0.3: DISAGREEMENT"
+motor_axis_z,13.0,mm,estimated,medium,yes,E5,"Creality product photo of front shell 4001020081, scaled on its two screw holes (44.3 mm for 40 mm of width, agrees with the 44 mm motor ears)","render 11, photo 12 to 14"
+extruder_width,40.0,mm,estimated,medium,yes,E1,"One shop listing (47 x 40 x 23.5 mm), may be a packaging size",also scales the renders
+extruder_depth,23.5,mm,estimated,low,yes,E1,"One shop listing (47 x 40 x 23.5 mm), may be a packaging size",
+extruder_front_y,9.0,mm,estimated,medium,yes,E2,"Creality exploded-view renders, vip.creality.com/en/exploded-view-detail/174 /175 /176, measured by scripts/derive_from_renders.py",front face to the filament axis
+extruder_top_z,-4.0,mm,estimated,medium,yes,E3,"Creality exploded-view renders, vip.creality.com/en/exploded-view-detail/174 /175 /176, measured by scripts/derive_from_renders.py",
+extruder_bottom_z,30.0,mm,estimated,medium,yes,E3,"Creality exploded-view renders, vip.creality.com/en/exploded-view-detail/174 /175 /176, measured by scripts/derive_from_renders.py",
+gear_d,16.0,mm,documented,high,yes,E4,"Creality wiki, K2 Plus parts list","gear kit 4004120025, 16 x 16 x 9 over the teeth; drawn as plain pitch cylinders"
+gear_l,9.0,mm,documented,high,yes,E4,"Creality wiki, K2 Plus parts list",
+gear_hob_l,4.0,mm,estimated,low,yes,E4,"Creality maintenance-guide photos, scaled on the 30 mm fan",metal part that grips the filament
+gear_x,7.4,mm,estimated,medium,yes,E4,"Creality product photo of front shell 4001020081, scaled on its two screw holes (44.3 mm for 40 mm of width, agrees with the 44 mm motor ears)",half the distance of the two gear axes
+gear_z,18.0,mm,estimated,medium,yes,E4,"Creality product photo of front shell 4001020081, scaled on its two screw holes (44.3 mm for 40 mm of width, agrees with the 44 mm motor ears)",5 mm below the motor axis
+reduction_x,-10.4,mm,unknown,low,yes,E8,"Creality product photo of front shell 4001020081, scaled on its two screw holes (44.3 mm for 40 mm of width, agrees with the 44 mm motor ears)",axis of a bushing seen in the photo; ASSUMED to carry the reduction gear
+reduction_z,5.0,mm,unknown,low,yes,E8,"Creality product photo of front shell 4001020081, scaled on its two screw holes (44.3 mm for 40 mm of width, agrees with the 44 mm motor ears)",
+reduction_d,12.0,mm,unknown,low,yes,E8,Engineering estimate,placeholder: the reduction ratio and tooth counts are unknown
+fitting_d,10.0,mm,estimated,low,yes,E6,Engineering estimate,
+ptfe_od,4.0,mm,documented,medium,yes,E6,"Creality wiki, K2 Plus parts list",
+gauge_length,36.8,mm,estimated,medium,yes,G1,"Creality exploded-view renders, vip.creality.com/en/exploded-view-detail/174 /175 /176, measured by scripts/derive_from_renders.py",
+gauge_width,23.3,mm,estimated,medium,yes,G1,"Creality exploded-view renders, vip.creality.com/en/exploded-view-detail/174 /175 /176, measured by scripts/derive_from_renders.py",
+gauge_t,1.5,mm,unknown,low,yes,G2,Engineering estimate,
+gauge_bottom_z,37.7,mm,estimated,medium,yes,G3,"Creality exploded-view renders, vip.creality.com/en/exploded-view-detail/174 /175 /176, measured by scripts/derive_from_renders.py",
+gauge_corner_x,29.7,mm,estimated,medium,yes,G4,"Creality exploded-view renders, vip.creality.com/en/exploded-view-detail/174 /175 /176, measured by scripts/derive_from_renders.py",hole pitch
+gauge_corner_y,"[6.4, -9.4]",mm,estimated,medium,yes,G4,"Creality exploded-view renders, vip.creality.com/en/exploded-view-detail/174 /175 /176, measured by scripts/derive_from_renders.py",
+gauge_corner_d,3.3,mm,estimated,low,yes,G4,"Creality wiki, K2 Plus parts list",guide says M3; the render suggests a smaller hole (2.3)
+hs_w,19.0,mm,recovered_cad,high,yes,H1,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",render 18.1
+hs_d,24.3,mm,recovered_cad,low,yes,H1,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)","render 16.8: DISAGREEMENT, measure first"
+hs_h,30.0,mm,recovered_cad,low,yes,H1,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)","render 23.5: DISAGREEMENT, measure first"
+hs_axis_from_back,12.15,mm,recovered_cad,medium,yes,H2,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",
+hs_top_scr_x,10.6,mm,recovered_cad,medium,yes,H3,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",pitch; render 12.6
+hs_top_scr_y,9.15,mm,recovered_cad,medium,yes,H3,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",in front of the filament; render 8.6
+hs_front_scr_x,11.0,mm,recovered_cad,high,yes,H4,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",pitch; render 10.5
+hs_front_scr_h,8.25,mm,recovered_cad,medium,yes,H4,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",above the heatsink underside; render 6.8
+hs_front_cbore,7.0,mm,recovered_cad,medium,yes,H4,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",
+hs_to_tip,34.8,mm,recovered_cad,high,yes,H5,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)","render 33.1, photo 34.4"
+ceramic_d,10.0,mm,recovered_cad,medium,yes,H6,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",
+sock_d,15.0,mm,estimated,medium,yes,H6,"Creality maintenance-guide photos, scaled on the 30 mm fan","render 14.6, photo 15.4"
+sock_gap,3.0,mm,estimated,low,yes,H6,"Creality maintenance-guide photos, scaled on the 30 mm fan",
+sock_cone_h,4.5,mm,estimated,low,yes,H6,"Creality maintenance-guide photos, scaled on the 30 mm fan",
+sock_cone_d,8.0,mm,estimated,low,yes,H6,"Creality maintenance-guide photos, scaled on the 30 mm fan",
+nozzle_protrusion,3.8,mm,estimated,medium,yes,H7,"Creality maintenance-guide photos, scaled on the 30 mm fan",below the sock; render 3.0
+nozzle_tube_d,4.5,mm,unknown,low,yes,H8,Engineering estimate,heatbreak part of the integrated nozzle
+nozzle_tube_top,5.1,mm,recovered_cad,medium,yes,H8,"Previous team STEP: Projet_mrs_Blocchauffant A.1.stp, Projet_mrs_moteur A.1.stp, DC3010_5 A.1.stp (internal, not redistributed)",above the heatsink; render 7
+fan_hb_w,30.0,mm,documented,high,no,F1,"Creality wiki, K2 Plus parts list","4004110136, 3010"
+fan_hb_t,10.0,mm,documented,high,no,F1,"Creality wiki, K2 Plus parts list",
+fan_hb_hole,24.0,mm,estimated,high,yes,F1,Engineering estimate,usual 3010 hole pitch
+fan_motor_w,25.0,mm,documented,high,no,F2,"Creality wiki, K2 Plus parts list","4004110135, 2507"
+fan_motor_t,7.0,mm,documented,high,no,F2,"Creality wiki, K2 Plus parts list",
+fan_motor_hole,20.0,mm,estimated,high,yes,F2,Engineering estimate,usual 2507 hole pitch
+duct_orig_w,66.0,mm,documented,medium,yes,F3,"Creality wiki, K2 Plus parts list","4004110137, 66 x 65 x 50.4; axis order assigned by us"
+duct_orig_d,50.4,mm,documented,medium,yes,F3,"Creality wiki, K2 Plus parts list",
+duct_orig_h,65.0,mm,documented,medium,yes,F3,"Creality wiki, K2 Plus parts list",
+duct_orig_above_tip,1.4,mm,estimated,low,yes,F3,"Creality exploded-view renders, vip.creality.com/en/exploded-view-detail/174 /175 /176, measured by scripts/derive_from_renders.py",
+pcb_w,46.4,mm,estimated,medium,yes,B1,"Shop photo of board 4002010056, scaled on the 1.27 mm and 2.0 mm pin pitches",
+pcb_h,44.3,mm,estimated,medium,yes,B1,"Shop photo of board 4002010056, scaled on the 1.27 mm and 2.0 mm pin pitches",
+pcb_t,1.6,mm,estimated,medium,yes,B1,Engineering estimate,
+pcb_hole_d,2.2,mm,estimated,medium,yes,B2,"Shop photo of board 4002010056, scaled on the 1.27 mm and 2.0 mm pin pitches",
+pcb_holes,"[[-20.8, 19.7], [20.5, 19.7], [21.0, -13.6], [-21.2, -19.2]]",mm,estimated,medium,yes,B2,"Shop photo of board 4002010056, scaled on the 1.27 mm and 2.0 mm pin pitches","component side, from the centre, +v to the 7-pin header"
+pcb_conn_h,9.0,mm,unknown,low,yes,B3,Engineering estimate,
+hpcb_w,14.0,mm,estimated,low,yes,B4,"Creality maintenance-guide photos, scaled on the 30 mm fan",hotend adapter board
+hpcb_h,28.0,mm,estimated,low,yes,B4,"Creality maintenance-guide photos, scaled on the 30 mm fan",
+plate_d,63.0,mm,documented,high,no,,"SIGMA V3 coupling plate drawing, see hardware/mechanical/sprite_pro/sprite_pro_params.yaml",
+plate_t,6.0,mm,documented,high,no,,"SIGMA V3 coupling plate drawing, see hardware/mechanical/sprite_pro/sprite_pro_params.yaml",
+plate_boss_d,31.5,mm,documented,high,no,,"SIGMA V3 coupling plate drawing, see hardware/mechanical/sprite_pro/sprite_pro_params.yaml",
+plate_boss_h,3.0,mm,documented,high,no,,"SIGMA V3 coupling plate drawing, see hardware/mechanical/sprite_pro/sprite_pro_params.yaml",
+flange_pcd,50.0,mm,documented,high,no,,"ISO 9409-1-50-4-M6, ISO 4762, ISO 7380",
+dowel_y,-25.0,mm,documented,high,no,,"SIGMA V3 coupling plate drawing, see hardware/mechanical/sprite_pro/sprite_pro_params.yaml",
+tab_edge,59.16,mm,documented,high,yes,R1,"SIGMA V3 coupling plate drawing, see hardware/mechanical/sprite_pro/sprite_pro_params.yaml",
+tab_w,50.0,mm,documented,high,yes,R1,"SIGMA V3 coupling plate drawing, see hardware/mechanical/sprite_pro/sprite_pro_params.yaml",
+tab_l,40.0,mm,documented,high,yes,R1,"SIGMA V3 coupling plate drawing, see hardware/mechanical/sprite_pro/sprite_pro_params.yaml",
+tab_hole_x,15.0,mm,documented,high,yes,R1,"SIGMA V3 coupling plate drawing, see hardware/mechanical/sprite_pro/sprite_pro_params.yaml",
+tab_hole_y,"[35.16, 51.16]",mm,documented,high,yes,R1,"SIGMA V3 coupling plate drawing, see hardware/mechanical/sprite_pro/sprite_pro_params.yaml",
+tab_hole_d,6.0,mm,documented,high,yes,R1,"SIGMA V3 coupling plate drawing, see hardware/mechanical/sprite_pro/sprite_pro_params.yaml",
+m6_head_d,10.0,mm,documented,high,no,,"ISO 9409-1-50-4-M6, ISO 4762, ISO 7380",
+m6_head_h,6.0,mm,documented,high,no,,"ISO 9409-1-50-4-M6, ISO 4762, ISO 7380",
+carrier_t,6.0,mm,design,high,no,,This design,
+carrier_hw,31.0,mm,design,high,no,,This design,half width
+carrier_top_z,-15.0,mm,design,high,no,,This design,
+carrier_low_z,49.0,mm,design,high,no,,This design,
+motor_bore_clear,1.0,mm,design,high,no,,This design,on the diameter
+joint_z,"[2.0, 24.0, 44.0]",mm,design,high,no,,This design,"3 x M3 per side, like the original carrier"
+pin_z,13.0,mm,design,high,no,,This design,"3 mm locating pins, side joint"
+cheek_t,5.0,mm,design,high,no,,This design,
+cheek_depth,32.0,mm,design,high,no,,This design,
+foot_t,6.0,mm,design,high,no,,This design,
+axial_gap,45.0,mm,design,high,no,,This design,"A1: foot to inlet, room for the PTFE bend"
+ptfe_bend_r,35.0,mm,design,medium,yes,E7,This design,check the feeding force with the real tube
+a2_offset_y,68.0,mm,design,high,no,,This design,A2: smallest offset that lets the straight tube pass the SIGMA tab
+a2_inlet_z,33.0,mm,design,high,no,,This design,A2: carrier top edge clears the M5 nuts
+a3_wall_y0,60.0,mm,design,high,no,,This design,
+a3_inlet_z,-20.0,mm,design,high,no,,This design,
+a3_motor_gap,3.0,mm,design,high,no,,This design,
+tray_t,2.5,mm,design,high,no,,This design,
+tray_hw,30.0,mm,design,high,no,,This design,
+tray_hh,25.0,mm,design,high,no,,This design,
+tray_gap,2.0,mm,design,high,no,,This design,motor rear to tray
+tray_scr_x,26.5,mm,design,high,no,,This design,
+tray_scr_z,21.0,mm,design,high,no,,This design,
+tray_side_x,11.0,mm,design,high,no,,This design,"second hole set, used by A3"
+pcb_centre_z,12.0,mm,design,high,no,,This design,
+pcb_standoff,4.0,mm,design,high,no,,This design,
+a3_tray_spacer,8.0,mm,design,high,no,,This design,
+a3_tray_y,-32.0,mm,design,high,no,,This design,
+blower_w,40.0,mm,design,high,yes,F4,This design,"generic 4010 radial fan, 24 V"
+blower_t,10.0,mm,design,high,yes,F4,This design,
+blower_y0,-13.2,mm,design,high,no,,This design,
+blower_x,26.5,mm,design,high,no,,This design,
+blower_bottom_above_tip,30.0,mm,design,high,no,,This design,
+duct_above_tip,8.0,mm,design,high,no,,This design,
+clamp_slot_d,6.5,mm,design,high,yes,B5,This design,harness diameter
+mass_motor,110,g,estimated,low,yes,W1,Engineering estimate,
+mass_extruder,55,g,estimated,low,yes,W2,Engineering estimate,
+mass_hotend,65,g,documented,medium,yes,W3,"Creality wiki, K2 Plus parts list",may include the packaging
+mass_nozzle,12,g,estimated,low,yes,W3,Engineering estimate,
+mass_gauge,6,g,estimated,low,yes,W4,Engineering estimate,
+mass_board,16,g,estimated,low,yes,W4,Engineering estimate,
+mass_fan_hb,8,g,estimated,medium,yes,W4,Engineering estimate,
+mass_fan_motor,5,g,estimated,medium,yes,W4,Engineering estimate,
+mass_blower,12,g,estimated,medium,yes,W4,Engineering estimate,
+mass_cable,35,g,estimated,low,yes,W4,Engineering estimate,
+mass_fasteners,30,g,estimated,low,yes,W4,Engineering estimate,
+mass_plate,48,g,estimated,medium,yes,R1,"SIGMA V3 coupling plate drawing, see hardware/mechanical/sprite_pro/sprite_pro_params.yaml",

@@ -15,6 +15,8 @@ untouched.
 | `tests/` | hardware-free tests: `run_batch_tests.sh` (config × firmware dictionary, step-exact), `run_negative_controls.sh` (must fail), `run_sync_profile_test.sh` (Ė = dE/ds·v_TCP) |
 | `tools/` | `fetch_sources.sh` (reproduce sources, toolchain, venv, firmware rebuild), `setup_klipper_host.sh` (host install), `extract_klipper_dict.py`, `make_sync_gcode.py`, `step_velocity_profile.py` |
 | `analysis/` | firmware data dictionaries (stock and rebuilt), SHA-256 inventories |
+| `mechanical_design/` | **CAD of the complete K2 head and three robot brackets**, STEP files, SolidWorks macros, figures, checks (2026-12-10) |
+| `demo/`, `results/k2_virtual_print/` | virtual three-layer print with the K2 head and Klipper's steps |
 | `procurement/` | candidate minimum BOM (`bom_k2_minimum.md` / `.csv`) |
 | `results/` | batch tests, negative controls, synchronisation profile (2026-12-03) |
 

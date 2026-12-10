@@ -1,0 +1,59 @@
+{
+ "date": "2026-12-10T17:37:10",
+ "heads": [
+  "sigma_v3",
+  "sprite_pro_axial",
+  "sprite_pro_offset",
+  "k2_plus_axial",
+  "k2_plus_lbracket",
+  "k2_plus_offset"
+ ],
+ "step": 0.05,
+ "bed": {
+  "x": [
+   -0.5,
+   0.5
+  ],
+  "y": [
+   -1.1,
+   -0.3
+  ],
+  "top": 0.05,
+  "thick": 0.02,
+  "margin": 0.1
+ },
+ "layer_gap": 0.0003,
+ "tilts": [
+  0,
+  15,
+  30,
+  45,
+  60
+ ],
+ "azimuths": [
+  0,
+  90,
+  180,
+  270
+ ],
+ "n_yaw": 12,
+ "grid": "cells",
+ "head_yamls": {},
+ "singularity": {
+  "sin_q5": 0.17364817766693033,
+  "sin_q3": 0.17364817766693033,
+  "shoulder_m": 0.1
+ },
+ "nozzle_region": {
+  "r": 0.0045,
+  "l": 0.008
+ },
+ "dh": {
+  "d1": 0.1807,
+  "a2": -0.6127,
+  "a3": -0.57155,
+  "d4": 0.17415,
+  "d5": 0.11985,
+  "d6": 0.11655
+ }
+}

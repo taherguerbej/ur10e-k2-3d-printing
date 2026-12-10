@@ -1,3 +1,4 @@
+# SUPERSEDED 2026-12-10 by k2_plus_axial.yaml (reconstructed geometry). Kept so that older results stay reproducible.
 # k2_native_axial: Creality K2-series native printing head (closed-loop E-motor 4004100081, K2 ceramic
 # hot end, toolhead PCB 2101020285) on the SIGMA V3 coupling plate, axial: nozzle on the flange axis.
 #

@@ -1,0 +1,298 @@
+# OUR parts as ordered lists of native CAD features. ONE definition, read by CadQuery (scripts/) and by the SolidWorks
+# macros (through solidworks/data/features.csv). Every number may be an expression of dimensions.yaml and of 'derived'.
+# List values are flattened: joint_z_1, pcb_holes_2_1 ... Functions: COSD, SIND, SQRT, MIN, MAX (deg).
+#
+#   [feature name, add|cut, box,  x0, x1, y0, y1, z0, z1]
+#   [feature name, add|cut, cyl,  axis, a, b, p0, p1, diameter]      a, b = the two other coordinates in x,y,z order
+#   [feature name, add|cut, poly, axis, p0, p1, [[a, b], ...]]
+#   [feature name, fillet,  edge, axis, a, b, p, radius]             edge parallel to axis through the point (a, b, p)
+derived:
+  ext_rear_y:    extruder_front_y - extruder_depth
+  car_front_y:   ext_rear_y - motor_ear_t
+  car_rear_y:    car_front_y - carrier_t
+  joint_y:       (car_front_y + car_rear_y) / 2
+  motor_rear_y:  ext_rear_y - motor_body_l - motor_encoder_l
+  tray_front_y:  motor_rear_y - tray_gap
+  ear1_x:        motor_axis_x - motor_ear_pitch / 2 * COSD(motor_ear_angle)
+  ear1_z:        motor_axis_z - motor_ear_pitch / 2 * SIND(motor_ear_angle)
+  ear2_x:        motor_axis_x + motor_ear_pitch / 2 * COSD(motor_ear_angle)
+  ear2_z:        motor_axis_z + motor_ear_pitch / 2 * SIND(motor_ear_angle)
+  bore_d:        motor_body_d + motor_bore_clear
+  gauge_top_z:   gauge_bottom_z - gauge_t
+  hs_back_y:     0 - hs_axis_from_back
+  hs_front_y:    hs_d - hs_axis_from_back
+  hs_bottom_z:   gauge_bottom_z + hs_h
+  hs_scr_z:      hs_bottom_z - hs_front_scr_h
+  tip_z:         hs_bottom_z + hs_to_tip
+  sock_bottom_z: tip_z - nozzle_protrusion
+  outer_x:       carrier_hw + cheek_t
+  foot_z:        plate_t + foot_t
+  fan_z:         gauge_bottom_z + 2.1 + fan_hb_w / 2
+  fan_y:         (hs_front_y + hs_back_y) / 2 + 3
+  fan_x1:        0 - hs_w / 2 - 0.5
+  motor_fan_y:   car_front_y - 19
+  blower_z1:     tip_z - blower_bottom_above_tip
+  a1_tz:         foot_z + axial_gap
+  a3_wall_y1:    a3_wall_y0 + foot_t
+  a3_ty:         a3_wall_y1 + a3_motor_gap - motor_rear_y
+  m6_x:          flange_pcd / 2 * COSD(45)
+  a1_tube_z:     a1_tz - 8 - ptfe_bend_r
+  a1_rear_y:     0 - car_front_y + cheek_depth
+  a2_leg_y1:     a2_offset_y + car_rear_y
+  a2_leg_y0:     a2_leg_y1 - foot_t
+
+parts:
+  carrier:
+    title: "Custom structural carrier (replaces the moulded K2 housing)"
+    frame: K
+    material: al6061
+    features:
+      - [Back plate, add, box, 0-carrier_hw, carrier_hw, car_rear_y, car_front_y, carrier_top_z, carrier_low_z]
+      - [Hotend wall, add, box, -19, 26, car_rear_y, car_front_y, carrier_low_z-1, hs_bottom_z-1]
+      - [Shelf, add, box, -18.6, 18.6, car_front_y-0.01, gauge_width/2, extruder_bottom_z+0.3, gauge_top_z]
+      - [Hotend pad, add, box, -9, 9, car_front_y-0.01, hs_back_y, gauge_bottom_z+1.5, hs_bottom_z-1]
+      - [Adapter board pad, add, box, gauge_corner_x/2+2.8, 26, car_front_y-0.01, -8, gauge_bottom_z+12, gauge_bottom_z+27]
+      - [Motor bore, cut, cyl, y, motor_axis_x, motor_axis_z, car_rear_y-1, ext_rear_y+0.3, bore_d]
+      - [Extruder boss relief, cut, cyl, y, ear2_x, ear2_z, car_front_y-0.01, gauge_width/2+1, 9]
+      - [Shelf opening, cut, box, -10.5, 10.5, -6, 40, extruder_bottom_z-1, gauge_top_z+1]
+      - [Filament passage, cut, cyl, z, 0, 0, extruder_bottom_z-1, gauge_top_z+1, 8]
+      - [Gauge screw 1, cut, cyl, z, gauge_corner_x/2, gauge_corner_y_1, extruder_bottom_z-1, gauge_top_z+1, 2.5]
+      - [Gauge screw 2, cut, cyl, z, 0-gauge_corner_x/2, gauge_corner_y_1, extruder_bottom_z-1, gauge_top_z+1, 2.5]
+      - [Gauge screw 3, cut, cyl, z, gauge_corner_x/2, gauge_corner_y_2, extruder_bottom_z-1, gauge_top_z+1, 2.5]
+      - [Gauge screw 4, cut, cyl, z, 0-gauge_corner_x/2, gauge_corner_y_2, extruder_bottom_z-1, gauge_top_z+1, 2.5]
+      - [Hotend screw 1, cut, cyl, y, hs_front_scr_x/2, hs_scr_z, car_rear_y-1, hs_back_y+1, 2.5]
+      - [Hotend screw 2, cut, cyl, y, 0-hs_front_scr_x/2, hs_scr_z, car_rear_y-1, hs_back_y+1, 2.5]
+      - [Motor screw 1, cut, cyl, y, ear1_x, ear1_z, car_rear_y-1, car_front_y+1, 3.4]
+      - [Motor screw 2, cut, cyl, y, ear2_x, ear2_z, car_rear_y-1, car_front_y+1, 3.4]
+      - [Side screw R1, cut, cyl, x, joint_y, joint_z_1, carrier_hw-5.5, carrier_hw+1, 2.5]
+      - [Side screw R2, cut, cyl, x, joint_y, joint_z_2, carrier_hw-5.5, carrier_hw+1, 2.5]
+      - [Side screw R3, cut, cyl, x, joint_y, joint_z_3, carrier_hw-5.5, carrier_hw+1, 2.5]
+      - [Side screw L1, cut, cyl, x, joint_y, joint_z_1, 0-carrier_hw-1, 5.5-carrier_hw, 2.5]
+      - [Side screw L2, cut, cyl, x, joint_y, joint_z_2, 0-carrier_hw-1, 5.5-carrier_hw, 2.5]
+      - [Side screw L3, cut, cyl, x, joint_y, joint_z_3, 0-carrier_hw-1, 5.5-carrier_hw, 2.5]
+      - [Side pin R, cut, cyl, x, joint_y, pin_z, carrier_hw-5, carrier_hw+1, 3]
+      - [Side pin L, cut, cyl, x, joint_y, pin_z, 0-carrier_hw-1, 5-carrier_hw, 3]
+      - [Rear screw 1, cut, cyl, y, tray_scr_x, pcb_centre_z-tray_scr_z, car_rear_y-1, car_front_y+1, 3.4]
+      - [Rear screw 2, cut, cyl, y, 0-tray_scr_x, pcb_centre_z-tray_scr_z, car_rear_y-1, car_front_y+1, 3.4]
+      - [Rear screw 3, cut, cyl, y, tray_scr_x, pcb_centre_z+tray_scr_z, car_rear_y-1, car_front_y+1, 3.4]
+      - [Rear screw 4, cut, cyl, y, 0-tray_scr_x, pcb_centre_z+tray_scr_z, car_rear_y-1, car_front_y+1, 3.4]
+      - [Rear pin 1, cut, cyl, y, 22, 41, car_rear_y-1, car_rear_y+4, 3]
+      - [Rear pin 2, cut, cyl, y, -22, 41, car_rear_y-1, car_rear_y+4, 3]
+      - [Adapter board screw 1, cut, cyl, y, 22.5, gauge_bottom_z+14, -14, -7, 1.6]
+      - [Adapter board screw 2, cut, cyl, y, 22.5, gauge_bottom_z+24, -14, -7, 1.6]
+      - [Corner R, fillet, edge, y, carrier_hw, carrier_top_z, joint_y, 3]
+      - [Corner L, fillet, edge, y, 0-carrier_hw, carrier_top_z, joint_y, 3]
+
+  bracket_axial_bridge:
+    title: "A1 axial bridge bracket"
+    frame: tool0
+    material: al6061
+    features:
+      - [Foot, add, box, 0-outer_x, outer_x, 15.5, 60, plate_t, foot_z]
+      - [Right cheek, add, box, 0-outer_x, 0-carrier_hw, 0-car_front_y, a1_rear_y, plate_t, a1_tz+carrier_low_z]
+      - [Left cheek, add, box, carrier_hw, outer_x, 0-car_front_y, a1_rear_y, plate_t, a1_tz+carrier_low_z]
+      - [Cross web, add, box, 0-carrier_hw-0.1, carrier_hw+0.1, 40.5, 45.5, foot_z-0.1, a1_tz-26]
+      - [Right gusset, add, poly, x, 0-outer_x, 0-carrier_hw, [[a1_rear_y-0.1, foot_z-0.1], [59.5, foot_z-0.1], [a1_rear_y-0.1, foot_z+26]]]
+      - [Left gusset, add, poly, x, carrier_hw, outer_x, [[a1_rear_y-0.1, foot_z-0.1], [59.5, foot_z-0.1], [a1_rear_y-0.1, foot_z+26]]]
+      - [M6 head clearance 1, cut, cyl, z, m6_x, m6_x, plate_t-1, foot_z+1, m6_head_d+2]
+      - [M6 head clearance 2, cut, cyl, z, 0-m6_x, m6_x, plate_t-1, foot_z+1, m6_head_d+2]
+      - [Tab hole 1, cut, cyl, z, tab_hole_x, tab_hole_y_1, plate_t-1, foot_z+1, 5.5]
+      - [Tab hole 2, cut, cyl, z, 0-tab_hole_x, tab_hole_y_1, plate_t-1, foot_z+1, 5.5]
+      - [Tab hole 3, cut, cyl, z, tab_hole_x, tab_hole_y_2, plate_t-1, foot_z+1, 5.5]
+      - [Tab hole 4, cut, cyl, z, 0-tab_hole_x, tab_hole_y_2, plate_t-1, foot_z+1, 5.5]
+      - [Motor air window, cut, cyl, x, 0-motor_fan_y, a1_tz+motor_axis_z, 0-outer_x-1, outer_x+1, 17]
+      - [Carrier screws 1, cut, cyl, x, 0-joint_y, a1_tz+joint_z_1, 0-outer_x-1, outer_x+1, 3.4]
+      - [Carrier screws 2, cut, cyl, x, 0-joint_y, a1_tz+joint_z_2, 0-outer_x-1, outer_x+1, 3.4]
+      - [Carrier screws 3, cut, cyl, x, 0-joint_y, a1_tz+joint_z_3, 0-outer_x-1, outer_x+1, 3.4]
+      - [Carrier pins, cut, cyl, x, 0-joint_y, a1_tz+pin_z, 0-outer_x-1, outer_x+1, 3]
+      - [Fan screw 1, cut, cyl, x, 0-motor_fan_y-fan_motor_hole/2, a1_tz+motor_axis_z-fan_motor_hole/2, carrier_hw-1, outer_x+1, 2]
+      - [Fan screw 2, cut, cyl, x, 0-motor_fan_y+fan_motor_hole/2, a1_tz+motor_axis_z+fan_motor_hole/2, carrier_hw-1, outer_x+1, 2]
+      - [Guide screw 1, cut, cyl, x, 22, a1_tube_z+3.5, carrier_hw-1, outer_x+1, 2.5]
+      - [Guide screw 2, cut, cyl, x, 30, a1_tube_z+3.5, carrier_hw-1, outer_x+1, 2.5]
+      - [Clamp screw 1, cut, cyl, x, 26.8, foot_z+1, 0-outer_x-1, 1-carrier_hw, 2.5]
+      - [Clamp screw 2, cut, cyl, x, 45.2, foot_z+1, 0-outer_x-1, 1-carrier_hw, 2.5]
+      - [Foot corner R, fillet, edge, z, 0-outer_x, 60, foot_z-3, 5]
+      - [Foot corner L, fillet, edge, z, outer_x, 60, foot_z-3, 5]
+
+  bracket_l:
+    title: "A2 L-shaped bracket"
+    frame: tool0
+    material: al6061
+    features:
+      - [Foot, add, box, 0-outer_x, outer_x, 20, 60, plate_t, foot_z]
+      - [Leg, add, box, 0-outer_x, outer_x, a2_leg_y0, a2_leg_y1, plate_t, a2_inlet_z+carrier_low_z]
+      - [Right rib, add, poly, x, carrier_hw, outer_x, [[20, foot_z-0.1], [a2_leg_y0+0.1, foot_z-0.1], [a2_leg_y0+0.1, foot_z+53], [20, foot_z+42]]]
+      - [Left rib, add, poly, x, 0-outer_x, 0-carrier_hw, [[20, foot_z-0.1], [a2_leg_y0+0.1, foot_z-0.1], [a2_leg_y0+0.1, foot_z+53], [20, foot_z+42]]]
+      - [Motor bore, cut, cyl, y, motor_axis_x, a2_inlet_z+motor_axis_z, a2_leg_y0-1, a2_leg_y1+1, bore_d+1]
+      - [Motor nut clearance 1, cut, cyl, y, ear1_x, a2_inlet_z+ear1_z, a2_leg_y0-1, a2_leg_y1+1, 8]
+      - [Motor nut clearance 2, cut, cyl, y, ear2_x, a2_inlet_z+ear2_z, a2_leg_y0-1, a2_leg_y1+1, 8]
+      - [M6 head clearance 1, cut, cyl, z, m6_x, m6_x, plate_t-1, foot_z+1, m6_head_d+2]
+      - [M6 head clearance 2, cut, cyl, z, 0-m6_x, m6_x, plate_t-1, foot_z+1, m6_head_d+2]
+      - [Tab hole 1, cut, cyl, z, tab_hole_x, tab_hole_y_1, plate_t-1, foot_z+1, 5.5]
+      - [Tab hole 2, cut, cyl, z, 0-tab_hole_x, tab_hole_y_1, plate_t-1, foot_z+1, 5.5]
+      - [Tab hole 3, cut, cyl, z, tab_hole_x, tab_hole_y_2, plate_t-1, foot_z+1, 5.5]
+      - [Tab hole 4, cut, cyl, z, 0-tab_hole_x, tab_hole_y_2, plate_t-1, foot_z+1, 5.5]
+      - [Carrier screw 1, cut, cyl, y, tray_scr_x, a2_inlet_z+pcb_centre_z-tray_scr_z, a2_leg_y0-1, a2_leg_y1+1, 3.4]
+      - [Carrier screw 2, cut, cyl, y, 0-tray_scr_x, a2_inlet_z+pcb_centre_z-tray_scr_z, a2_leg_y0-1, a2_leg_y1+1, 3.4]
+      - [Carrier screw 3, cut, cyl, y, tray_scr_x, a2_inlet_z+pcb_centre_z+tray_scr_z, a2_leg_y0-1, a2_leg_y1+1, 3.4]
+      - [Carrier screw 4, cut, cyl, y, 0-tray_scr_x, a2_inlet_z+pcb_centre_z+tray_scr_z, a2_leg_y0-1, a2_leg_y1+1, 3.4]
+      - [Carrier pin 1, cut, cyl, y, 22, a2_inlet_z+41, a2_leg_y0-1, a2_leg_y1+1, 3]
+      - [Carrier pin 2, cut, cyl, y, -22, a2_inlet_z+41, a2_leg_y0-1, a2_leg_y1+1, 3]
+      - [Fan screw 1, cut, cyl, x, a2_offset_y+motor_fan_y-fan_motor_hole/2, a2_inlet_z+motor_axis_z+fan_motor_hole/2, 0-outer_x-1, 1-carrier_hw, 2]
+      - [Fan screw 2, cut, cyl, x, a2_offset_y+motor_fan_y+fan_motor_hole/2, a2_inlet_z+motor_axis_z-fan_motor_hole/2, 0-outer_x-1, 1-carrier_hw, 2]
+      - [Motor air window, cut, cyl, x, a2_offset_y+motor_fan_y-2.5, a2_inlet_z+motor_axis_z, 0-outer_x-1, 1-carrier_hw, 14]
+      - [Clamp screw 1, cut, cyl, x, 31, foot_z-1.2, carrier_hw-1, outer_x+1, 2.5]
+      - [Clamp screw 2, cut, cyl, x, 31, foot_z+17.2, carrier_hw-1, outer_x+1, 2.5]
+      - [Guide screw 1, cut, cyl, y, 7, plate_t+foot_t/2, 52, 61, 2.5]
+      - [Guide screw 2, cut, cyl, y, -7, plate_t+foot_t/2, 52, 61, 2.5]
+      - [Leg corner R, fillet, edge, y, outer_x, a2_inlet_z+carrier_low_z, a2_leg_y0+3, 5]
+      - [Leg corner L, fillet, edge, y, 0-outer_x, a2_inlet_z+carrier_low_z, a2_leg_y0+3, 5]
+
+  bracket_offset:
+    title: "A3 offset backplate"
+    frame: tool0
+    material: al6061
+    features:
+      - [Foot, add, box, 0-outer_x, outer_x, 24, a3_wall_y1, plate_t, foot_z]
+      - [Backplate, add, box, 0-outer_x, outer_x, a3_wall_y0, a3_wall_y1, a3_inlet_z+carrier_top_z, a3_inlet_z+carrier_low_z+6]
+      - [Clamp tab, add, box, 9, 35, a3_wall_y0, a3_wall_y1, a3_inlet_z+carrier_top_z-21, a3_inlet_z+carrier_top_z+0.1]
+      - [Right cheek, add, box, carrier_hw, outer_x, a3_wall_y1-0.1, a3_ty+car_front_y, a3_inlet_z+carrier_top_z, a3_inlet_z+carrier_low_z]
+      - [Left cheek, add, box, 0-outer_x, 0-carrier_hw, a3_wall_y1-0.1, a3_ty+car_front_y, a3_inlet_z+carrier_top_z, a3_inlet_z+carrier_low_z]
+      - [Right rib, add, poly, x, carrier_hw, outer_x, [[28, foot_z-0.1], [a3_wall_y0+0.1, foot_z-0.1], [a3_wall_y0+0.1, a3_inlet_z+carrier_low_z+6]]]
+      - [Left rib, add, poly, x, 0-outer_x, 0-carrier_hw, [[28, foot_z-0.1], [a3_wall_y0+0.1, foot_z-0.1], [a3_wall_y0+0.1, a3_inlet_z+carrier_low_z+6]]]
+      - [Tab hole 1, cut, cyl, z, tab_hole_x, tab_hole_y_1, plate_t-1, foot_z+1, 5.5]
+      - [Tab hole 2, cut, cyl, z, 0-tab_hole_x, tab_hole_y_1, plate_t-1, foot_z+1, 5.5]
+      - [Tab hole 3, cut, cyl, z, tab_hole_x, tab_hole_y_2, plate_t-1, foot_z+1, 5.5]
+      - [Tab hole 4, cut, cyl, z, 0-tab_hole_x, tab_hole_y_2, plate_t-1, foot_z+1, 5.5]
+      - [Motor air window, cut, cyl, x, a3_ty+motor_fan_y+3, a3_inlet_z+motor_axis_z, 0-outer_x-1, 1-carrier_hw, 12]
+      - [Carrier screws 1, cut, cyl, x, a3_ty+joint_y, a3_inlet_z+joint_z_1, 0-outer_x-1, outer_x+1, 3.4]
+      - [Carrier screws 2, cut, cyl, x, a3_ty+joint_y, a3_inlet_z+joint_z_2, 0-outer_x-1, outer_x+1, 3.4]
+      - [Carrier screws 3, cut, cyl, x, a3_ty+joint_y, a3_inlet_z+joint_z_3, 0-outer_x-1, outer_x+1, 3.4]
+      - [Carrier pins, cut, cyl, x, a3_ty+joint_y, a3_inlet_z+pin_z, 0-outer_x-1, outer_x+1, 3]
+      - [Fan screw 1, cut, cyl, x, a3_ty+motor_fan_y+fan_motor_hole/2, a3_inlet_z+motor_axis_z-fan_motor_hole/2, 0-outer_x-1, 1-carrier_hw, 2]
+      - [Fan screw 2, cut, cyl, x, a3_ty+motor_fan_y-fan_motor_hole/2, a3_inlet_z+motor_axis_z+fan_motor_hole/2, 0-outer_x-1, 1-carrier_hw, 2]
+      - [Tray screw 1, cut, cyl, x, a3_ty+a3_tray_y+tray_side_x, a3_inlet_z+pcb_centre_z-tray_scr_z, carrier_hw-1, outer_x+1, 2.5]
+      - [Tray screw 2, cut, cyl, x, a3_ty+a3_tray_y+tray_side_x, a3_inlet_z+pcb_centre_z+tray_scr_z, carrier_hw-1, outer_x+1, 2.5]
+      - [Tray screw 3, cut, cyl, x, a3_ty+a3_tray_y-tray_side_x, a3_inlet_z+pcb_centre_z-tray_scr_z, carrier_hw-1, outer_x+1, 2.5]
+      - [Tray screw 4, cut, cyl, x, a3_ty+a3_tray_y-tray_side_x, a3_inlet_z+pcb_centre_z+tray_scr_z, carrier_hw-1, outer_x+1, 2.5]
+      - [Guide screw 1, cut, cyl, y, 7, a3_inlet_z+carrier_top_z+4, a3_wall_y0-1, a3_wall_y1+1, 2.5]
+      - [Guide screw 2, cut, cyl, y, -7, a3_inlet_z+carrier_top_z+4, a3_wall_y0-1, a3_wall_y1+1, 2.5]
+      - [Clamp screw 1, cut, cyl, y, 22, a3_inlet_z+carrier_top_z+1.2, a3_wall_y0-1, a3_wall_y1+1, 2.5]
+      - [Clamp screw 2, cut, cyl, y, 22, a3_inlet_z+carrier_top_z-17.2, a3_wall_y0-1, a3_wall_y1+1, 2.5]
+      - [Top corner R, fillet, edge, y, outer_x, a3_inlet_z+carrier_top_z, a3_wall_y0+1, 2]
+      - [Top corner L, fillet, edge, y, 0-outer_x, a3_inlet_z+carrier_top_z, a3_wall_y0+1, 2]
+
+  pcb_tray:
+    title: "PCB support tray (printed, insulating)"
+    frame: E            # origin: centre of the tray face towards the motor; -y = outwards
+    material: pa12_cf
+    features:
+      - [Plate, add, box, 0-tray_hw, tray_hw, 0-tray_t, 0, 0-tray_hh, tray_hh]
+      - [Post 1, add, cyl, y, 0-pcb_holes_1_1, 0-pcb_holes_1_2, 0-tray_t-pcb_standoff, 0-tray_t, 5]
+      - [Post 2, add, cyl, y, 0-pcb_holes_2_1, 0-pcb_holes_2_2, 0-tray_t-pcb_standoff, 0-tray_t, 5]
+      - [Post 3, add, cyl, y, 0-pcb_holes_3_1, 0-pcb_holes_3_2, 0-tray_t-pcb_standoff, 0-tray_t, 5]
+      - [Post 4, add, cyl, y, 0-pcb_holes_4_1, 0-pcb_holes_4_2, 0-tray_t-pcb_standoff, 0-tray_t, 5]
+      - [Cable window, cut, box, -14, 14, 0-tray_t-1, 1, -12, 10]
+      - [Post hole 1, cut, cyl, y, 0-pcb_holes_1_1, 0-pcb_holes_1_2, 0-tray_t-pcb_standoff-1, -0.8, 1.6]
+      - [Post hole 2, cut, cyl, y, 0-pcb_holes_2_1, 0-pcb_holes_2_2, 0-tray_t-pcb_standoff-1, -0.8, 1.6]
+      - [Post hole 3, cut, cyl, y, 0-pcb_holes_3_1, 0-pcb_holes_3_2, 0-tray_t-pcb_standoff-1, -0.8, 1.6]
+      - [Post hole 4, cut, cyl, y, 0-pcb_holes_4_1, 0-pcb_holes_4_2, 0-tray_t-pcb_standoff-1, -0.8, 1.6]
+      - [Rear mount 1, cut, cyl, y, tray_scr_x, tray_scr_z, 0-tray_t-1, 1, 3.4]
+      - [Rear mount 2, cut, cyl, y, 0-tray_scr_x, tray_scr_z, 0-tray_t-1, 1, 3.4]
+      - [Rear mount 3, cut, cyl, y, tray_scr_x, 0-tray_scr_z, 0-tray_t-1, 1, 3.4]
+      - [Rear mount 4, cut, cyl, y, 0-tray_scr_x, 0-tray_scr_z, 0-tray_t-1, 1, 3.4]
+      - [Side mount 1, cut, cyl, y, tray_side_x, tray_scr_z, 0-tray_t-1, 1, 3.4]
+      - [Side mount 2, cut, cyl, y, 0-tray_side_x, tray_scr_z, 0-tray_t-1, 1, 3.4]
+      - [Side mount 3, cut, cyl, y, tray_side_x, 0-tray_scr_z, 0-tray_t-1, 1, 3.4]
+      - [Side mount 4, cut, cyl, y, 0-tray_side_x, 0-tray_scr_z, 0-tray_t-1, 1, 3.4]
+      - [Rear head recess 1, cut, cyl, y, tray_scr_x, tray_scr_z, 0-tray_t-1, 1.75-tray_t, 6]
+      - [Rear head recess 2, cut, cyl, y, 0-tray_scr_x, tray_scr_z, 0-tray_t-1, 1.75-tray_t, 6]
+      - [Rear head recess 3, cut, cyl, y, tray_scr_x, 0-tray_scr_z, 0-tray_t-1, 1.75-tray_t, 6]
+      - [Rear head recess 4, cut, cyl, y, 0-tray_scr_x, 0-tray_scr_z, 0-tray_t-1, 1.75-tray_t, 6]
+      - [Side head recess 1, cut, cyl, y, tray_side_x, tray_scr_z, 0-tray_t-1, 1.75-tray_t, 6]
+      - [Side head recess 2, cut, cyl, y, 0-tray_side_x, tray_scr_z, 0-tray_t-1, 1.75-tray_t, 6]
+      - [Side head recess 3, cut, cyl, y, tray_side_x, 0-tray_scr_z, 0-tray_t-1, 1.75-tray_t, 6]
+      - [Side head recess 4, cut, cyl, y, 0-tray_side_x, 0-tray_scr_z, 0-tray_t-1, 1.75-tray_t, 6]
+
+  pcb_cover:
+    title: "PCB protective cover (printed)"
+    frame: E
+    material: pa12_cf
+    features:
+      - [Shell, add, box, -25.5, 25.5, 0-tray_t-pcb_standoff-pcb_t-pcb_conn_h-2.5, 0-tray_t-0.3, 0-pcb_h/2-3, pcb_h/2+6.5]
+      - [Cavity, cut, box, -24, 24, 0-tray_t-pcb_standoff-pcb_t-pcb_conn_h-1, 0-tray_t+1, 0-pcb_h/2-1.5, pcb_h/2+5]
+      - [Harness opening, cut, box, -12, 11, 0-tray_t-pcb_standoff-pcb_t-pcb_conn_h-3, 0-tray_t-2, 0-pcb_h/2-4, 0-pcb_h/2+1]
+      - [Vent 1, cut, box, -16, 16, 0-tray_t-pcb_standoff-pcb_t-pcb_conn_h-3, 0-tray_t-pcb_standoff-pcb_t-pcb_conn_h, -8, -5.5]
+      - [Vent 2, cut, box, -16, 16, 0-tray_t-pcb_standoff-pcb_t-pcb_conn_h-3, 0-tray_t-pcb_standoff-pcb_t-pcb_conn_h, 0, 2.5]
+      - [Vent 3, cut, box, -16, 16, 0-tray_t-pcb_standoff-pcb_t-pcb_conn_h-3, 0-tray_t-pcb_standoff-pcb_t-pcb_conn_h, 8, 10.5]
+
+  cable_clamp:
+    title: "Cable support and strain relief (printed)"
+    frame: C            # origin: centre of the seating face; +x away from the seat; harness along z
+    material: pa12_cf
+    features:
+      - [Base, add, box, 0, 4, -12.5, 12.5, -8, 8]
+      - [Block, add, box, 0, 11, -6, 6, -8, 8]
+      - [Harness channel, cut, cyl, z, 5.5, 0, -9, 9, clamp_slot_d]
+      - [Open side, cut, box, 5.5, 12, 0-clamp_slot_d/2+0.4, clamp_slot_d/2-0.4, -9, 9]
+      - [Tie slot rear, cut, box, -1, 1.4, -5.4, 5.4, -2, 2]
+      - [Tie slot R, cut, box, -1, 12, 3.9, 5.4, -2, 2]
+      - [Tie slot L, cut, box, -1, 12, -5.4, -3.9, -2, 2]
+      - [Screw 1, cut, cyl, x, -9.2, 0, -1, 5, 3.4]
+      - [Screw 2, cut, cyl, x, 9.2, 0, -1, 5, 3.4]
+
+  filament_guide_a1:
+    title: "Filament tube support, A1 (printed)"
+    frame: tool0
+    material: pa12_cf
+    features:
+      - [Arm, add, poly, z, a1_tube_z, a1_tube_z+6, [[outer_x, 34], [outer_x+6, 34], [outer_x+6, -45], [-6, -45], [-6, -37], [outer_x, -37]]]
+      - [Eyelet block, add, box, -6, 6, -45, -37, a1_tube_z-5.5, a1_tube_z+5.9]
+      - [Tube hole, cut, cyl, y, 0, a1_tube_z, -46, -36, ptfe_od+0.4]
+      - [Screw 1, cut, cyl, x, 22, a1_tube_z+3.5, outer_x-1, outer_x+7, 3.4]
+      - [Screw 2, cut, cyl, x, 30, a1_tube_z+3.5, outer_x-1, outer_x+7, 3.4]
+
+  filament_guide_a2:
+    title: "Filament tube support, A2 (printed)"
+    frame: tool0
+    material: pa12_cf
+    features:
+      - [Arm, add, box, -10, 10, 60, a2_offset_y+6, plate_t, foot_z]
+      - [Tube hole, cut, cyl, z, 0, a2_offset_y, plate_t-1, foot_z+1, ptfe_od+0.4]
+      - [Screw 1, cut, cyl, y, 7, plate_t+foot_t/2, 59, a2_offset_y+7, 3.4]
+      - [Screw 2, cut, cyl, y, -7, plate_t+foot_t/2, 59, a2_offset_y+7, 3.4]
+
+  filament_guide_a3:
+    title: "Filament tube support, A3 (printed)"
+    frame: tool0
+    material: pa12_cf
+    features:
+      - [Arm, add, box, -6, 6, a3_wall_y0, a3_ty+6, a3_inlet_z+carrier_top_z-7, a3_inlet_z+carrier_top_z-1]
+      - [Flange, add, box, -12, 12, a3_wall_y1, a3_wall_y1+4, a3_inlet_z+carrier_top_z-7, a3_inlet_z+carrier_top_z+8]
+      - [Tube hole, cut, cyl, z, 0, a3_ty, a3_inlet_z+carrier_top_z-8, a3_inlet_z+carrier_top_z, ptfe_od+0.4]
+      - [Screw 1, cut, cyl, y, 7, a3_inlet_z+carrier_top_z+4, a3_wall_y1-1, a3_wall_y1+5, 3.4]
+      - [Screw 2, cut, cyl, y, -7, a3_inlet_z+carrier_top_z+4, a3_wall_y1-1, a3_wall_y1+5, 3.4]
+
+  blower_bracket:
+    title: "Part-cooling blower support (printed)"
+    frame: K
+    material: pa12_cf
+    features:
+      - [Arm, add, box, 18.7, blower_x-0.1, blower_y0, -2, extruder_bottom_z+2, gauge_top_z-0.4]
+      - [Blower tab, add, box, blower_x-3, blower_x-0.1, blower_y0, 6, extruder_bottom_z-8, gauge_top_z-0.4]
+
+  fan_tab:
+    title: "Heatbreak fan support (printed)"
+    frame: K
+    material: pa12_cf
+    features:
+      - [Tab, add, box, fan_x1, -3, car_front_y, 0-sock_d/2-1, hs_bottom_z+0.2, hs_bottom_z+3.5]
+      - [Root, add, box, fan_x1, -3, car_front_y, car_front_y+4.2, hs_bottom_z-1, hs_bottom_z+3.5]
+
+  air_duct:
+    title: "Part-cooling air duct (printed; outer shape only)"
+    frame: K
+    material: pa12_cf
+    features:
+      - [Body, add, poly, y, -8, 8, [[blower_x+blower_t, blower_z1+0.2], [blower_x+0.2, blower_z1+0.2], [blower_x-2, blower_z1+8], [11, tip_z-duct_above_tip-5], [11, tip_z-duct_above_tip-1.5], [14.5, tip_z-duct_above_tip], [blower_x+blower_t, blower_z1+6]]]
+      - [Air channel, cut, poly, y, -6.5, 6.5, [[blower_x+blower_t-1.5, blower_z1-1], [blower_x+1.7, blower_z1-1], [blower_x-0.5, blower_z1+8.5], [10, tip_z-duct_above_tip-3.6], [10, tip_z-duct_above_tip-2.6], [14, tip_z-duct_above_tip-1.3], [blower_x+blower_t-1.5, blower_z1+5]]]

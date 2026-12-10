@@ -1,0 +1,178 @@
+part,feature,operation,shape,axis,"arguments (expressions, separated by ; and points by |)"
+carrier,Back plate,add,box,,0-carrier_hw;carrier_hw;car_rear_y;car_front_y;carrier_top_z;carrier_low_z
+carrier,Hotend wall,add,box,,-19;26;car_rear_y;car_front_y;carrier_low_z-1;hs_bottom_z-1
+carrier,Shelf,add,box,,-18.6;18.6;car_front_y-0.01;gauge_width/2;extruder_bottom_z+0.3;gauge_top_z
+carrier,Hotend pad,add,box,,-9;9;car_front_y-0.01;hs_back_y;gauge_bottom_z+1.5;hs_bottom_z-1
+carrier,Adapter board pad,add,box,,gauge_corner_x/2+2.8;26;car_front_y-0.01;-8;gauge_bottom_z+12;gauge_bottom_z+27
+carrier,Motor bore,cut,cyl,y,motor_axis_x;motor_axis_z;car_rear_y-1;ext_rear_y+0.3;bore_d
+carrier,Extruder boss relief,cut,cyl,y,ear2_x;ear2_z;car_front_y-0.01;gauge_width/2+1;9
+carrier,Shelf opening,cut,box,,-10.5;10.5;-6;40;extruder_bottom_z-1;gauge_top_z+1
+carrier,Filament passage,cut,cyl,z,0;0;extruder_bottom_z-1;gauge_top_z+1;8
+carrier,Gauge screw 1,cut,cyl,z,gauge_corner_x/2;gauge_corner_y_1;extruder_bottom_z-1;gauge_top_z+1;2.5
+carrier,Gauge screw 2,cut,cyl,z,0-gauge_corner_x/2;gauge_corner_y_1;extruder_bottom_z-1;gauge_top_z+1;2.5
+carrier,Gauge screw 3,cut,cyl,z,gauge_corner_x/2;gauge_corner_y_2;extruder_bottom_z-1;gauge_top_z+1;2.5
+carrier,Gauge screw 4,cut,cyl,z,0-gauge_corner_x/2;gauge_corner_y_2;extruder_bottom_z-1;gauge_top_z+1;2.5
+carrier,Hotend screw 1,cut,cyl,y,hs_front_scr_x/2;hs_scr_z;car_rear_y-1;hs_back_y+1;2.5
+carrier,Hotend screw 2,cut,cyl,y,0-hs_front_scr_x/2;hs_scr_z;car_rear_y-1;hs_back_y+1;2.5
+carrier,Motor screw 1,cut,cyl,y,ear1_x;ear1_z;car_rear_y-1;car_front_y+1;3.4
+carrier,Motor screw 2,cut,cyl,y,ear2_x;ear2_z;car_rear_y-1;car_front_y+1;3.4
+carrier,Side screw R1,cut,cyl,x,joint_y;joint_z_1;carrier_hw-5.5;carrier_hw+1;2.5
+carrier,Side screw R2,cut,cyl,x,joint_y;joint_z_2;carrier_hw-5.5;carrier_hw+1;2.5
+carrier,Side screw R3,cut,cyl,x,joint_y;joint_z_3;carrier_hw-5.5;carrier_hw+1;2.5
+carrier,Side screw L1,cut,cyl,x,joint_y;joint_z_1;0-carrier_hw-1;5.5-carrier_hw;2.5
+carrier,Side screw L2,cut,cyl,x,joint_y;joint_z_2;0-carrier_hw-1;5.5-carrier_hw;2.5
+carrier,Side screw L3,cut,cyl,x,joint_y;joint_z_3;0-carrier_hw-1;5.5-carrier_hw;2.5
+carrier,Side pin R,cut,cyl,x,joint_y;pin_z;carrier_hw-5;carrier_hw+1;3
+carrier,Side pin L,cut,cyl,x,joint_y;pin_z;0-carrier_hw-1;5-carrier_hw;3
+carrier,Rear screw 1,cut,cyl,y,tray_scr_x;pcb_centre_z-tray_scr_z;car_rear_y-1;car_front_y+1;3.4
+carrier,Rear screw 2,cut,cyl,y,0-tray_scr_x;pcb_centre_z-tray_scr_z;car_rear_y-1;car_front_y+1;3.4
+carrier,Rear screw 3,cut,cyl,y,tray_scr_x;pcb_centre_z+tray_scr_z;car_rear_y-1;car_front_y+1;3.4
+carrier,Rear screw 4,cut,cyl,y,0-tray_scr_x;pcb_centre_z+tray_scr_z;car_rear_y-1;car_front_y+1;3.4
+carrier,Rear pin 1,cut,cyl,y,22;41;car_rear_y-1;car_rear_y+4;3
+carrier,Rear pin 2,cut,cyl,y,-22;41;car_rear_y-1;car_rear_y+4;3
+carrier,Adapter board screw 1,cut,cyl,y,22.5;gauge_bottom_z+14;-14;-7;1.6
+carrier,Adapter board screw 2,cut,cyl,y,22.5;gauge_bottom_z+24;-14;-7;1.6
+carrier,Corner R,fillet,edge,y,carrier_hw;carrier_top_z;joint_y;3
+carrier,Corner L,fillet,edge,y,0-carrier_hw;carrier_top_z;joint_y;3
+bracket_axial_bridge,Foot,add,box,,0-outer_x;outer_x;15.5;60;plate_t;foot_z
+bracket_axial_bridge,Right cheek,add,box,,0-outer_x;0-carrier_hw;0-car_front_y;a1_rear_y;plate_t;a1_tz+carrier_low_z
+bracket_axial_bridge,Left cheek,add,box,,carrier_hw;outer_x;0-car_front_y;a1_rear_y;plate_t;a1_tz+carrier_low_z
+bracket_axial_bridge,Cross web,add,box,,0-carrier_hw-0.1;carrier_hw+0.1;40.5;45.5;foot_z-0.1;a1_tz-26
+bracket_axial_bridge,Right gusset,add,poly,x,0-outer_x;0-carrier_hw;a1_rear_y-0.1|foot_z-0.1;59.5|foot_z-0.1;a1_rear_y-0.1|foot_z+26
+bracket_axial_bridge,Left gusset,add,poly,x,carrier_hw;outer_x;a1_rear_y-0.1|foot_z-0.1;59.5|foot_z-0.1;a1_rear_y-0.1|foot_z+26
+bracket_axial_bridge,M6 head clearance 1,cut,cyl,z,m6_x;m6_x;plate_t-1;foot_z+1;m6_head_d+2
+bracket_axial_bridge,M6 head clearance 2,cut,cyl,z,0-m6_x;m6_x;plate_t-1;foot_z+1;m6_head_d+2
+bracket_axial_bridge,Tab hole 1,cut,cyl,z,tab_hole_x;tab_hole_y_1;plate_t-1;foot_z+1;5.5
+bracket_axial_bridge,Tab hole 2,cut,cyl,z,0-tab_hole_x;tab_hole_y_1;plate_t-1;foot_z+1;5.5
+bracket_axial_bridge,Tab hole 3,cut,cyl,z,tab_hole_x;tab_hole_y_2;plate_t-1;foot_z+1;5.5
+bracket_axial_bridge,Tab hole 4,cut,cyl,z,0-tab_hole_x;tab_hole_y_2;plate_t-1;foot_z+1;5.5
+bracket_axial_bridge,Motor air window,cut,cyl,x,0-motor_fan_y;a1_tz+motor_axis_z;0-outer_x-1;outer_x+1;17
+bracket_axial_bridge,Carrier screws 1,cut,cyl,x,0-joint_y;a1_tz+joint_z_1;0-outer_x-1;outer_x+1;3.4
+bracket_axial_bridge,Carrier screws 2,cut,cyl,x,0-joint_y;a1_tz+joint_z_2;0-outer_x-1;outer_x+1;3.4
+bracket_axial_bridge,Carrier screws 3,cut,cyl,x,0-joint_y;a1_tz+joint_z_3;0-outer_x-1;outer_x+1;3.4
+bracket_axial_bridge,Carrier pins,cut,cyl,x,0-joint_y;a1_tz+pin_z;0-outer_x-1;outer_x+1;3
+bracket_axial_bridge,Fan screw 1,cut,cyl,x,0-motor_fan_y-fan_motor_hole/2;a1_tz+motor_axis_z-fan_motor_hole/2;carrier_hw-1;outer_x+1;2
+bracket_axial_bridge,Fan screw 2,cut,cyl,x,0-motor_fan_y+fan_motor_hole/2;a1_tz+motor_axis_z+fan_motor_hole/2;carrier_hw-1;outer_x+1;2
+bracket_axial_bridge,Guide screw 1,cut,cyl,x,22;a1_tube_z+3.5;carrier_hw-1;outer_x+1;2.5
+bracket_axial_bridge,Guide screw 2,cut,cyl,x,30;a1_tube_z+3.5;carrier_hw-1;outer_x+1;2.5
+bracket_axial_bridge,Clamp screw 1,cut,cyl,x,26.8;foot_z+1;0-outer_x-1;1-carrier_hw;2.5
+bracket_axial_bridge,Clamp screw 2,cut,cyl,x,45.2;foot_z+1;0-outer_x-1;1-carrier_hw;2.5
+bracket_axial_bridge,Foot corner R,fillet,edge,z,0-outer_x;60;foot_z-3;5
+bracket_axial_bridge,Foot corner L,fillet,edge,z,outer_x;60;foot_z-3;5
+bracket_l,Foot,add,box,,0-outer_x;outer_x;20;60;plate_t;foot_z
+bracket_l,Leg,add,box,,0-outer_x;outer_x;a2_leg_y0;a2_leg_y1;plate_t;a2_inlet_z+carrier_low_z
+bracket_l,Right rib,add,poly,x,carrier_hw;outer_x;20|foot_z-0.1;a2_leg_y0+0.1|foot_z-0.1;a2_leg_y0+0.1|foot_z+53;20|foot_z+42
+bracket_l,Left rib,add,poly,x,0-outer_x;0-carrier_hw;20|foot_z-0.1;a2_leg_y0+0.1|foot_z-0.1;a2_leg_y0+0.1|foot_z+53;20|foot_z+42
+bracket_l,Motor bore,cut,cyl,y,motor_axis_x;a2_inlet_z+motor_axis_z;a2_leg_y0-1;a2_leg_y1+1;bore_d+1
+bracket_l,Motor nut clearance 1,cut,cyl,y,ear1_x;a2_inlet_z+ear1_z;a2_leg_y0-1;a2_leg_y1+1;8
+bracket_l,Motor nut clearance 2,cut,cyl,y,ear2_x;a2_inlet_z+ear2_z;a2_leg_y0-1;a2_leg_y1+1;8
+bracket_l,M6 head clearance 1,cut,cyl,z,m6_x;m6_x;plate_t-1;foot_z+1;m6_head_d+2
+bracket_l,M6 head clearance 2,cut,cyl,z,0-m6_x;m6_x;plate_t-1;foot_z+1;m6_head_d+2
+bracket_l,Tab hole 1,cut,cyl,z,tab_hole_x;tab_hole_y_1;plate_t-1;foot_z+1;5.5
+bracket_l,Tab hole 2,cut,cyl,z,0-tab_hole_x;tab_hole_y_1;plate_t-1;foot_z+1;5.5
+bracket_l,Tab hole 3,cut,cyl,z,tab_hole_x;tab_hole_y_2;plate_t-1;foot_z+1;5.5
+bracket_l,Tab hole 4,cut,cyl,z,0-tab_hole_x;tab_hole_y_2;plate_t-1;foot_z+1;5.5
+bracket_l,Carrier screw 1,cut,cyl,y,tray_scr_x;a2_inlet_z+pcb_centre_z-tray_scr_z;a2_leg_y0-1;a2_leg_y1+1;3.4
+bracket_l,Carrier screw 2,cut,cyl,y,0-tray_scr_x;a2_inlet_z+pcb_centre_z-tray_scr_z;a2_leg_y0-1;a2_leg_y1+1;3.4
+bracket_l,Carrier screw 3,cut,cyl,y,tray_scr_x;a2_inlet_z+pcb_centre_z+tray_scr_z;a2_leg_y0-1;a2_leg_y1+1;3.4
+bracket_l,Carrier screw 4,cut,cyl,y,0-tray_scr_x;a2_inlet_z+pcb_centre_z+tray_scr_z;a2_leg_y0-1;a2_leg_y1+1;3.4
+bracket_l,Carrier pin 1,cut,cyl,y,22;a2_inlet_z+41;a2_leg_y0-1;a2_leg_y1+1;3
+bracket_l,Carrier pin 2,cut,cyl,y,-22;a2_inlet_z+41;a2_leg_y0-1;a2_leg_y1+1;3
+bracket_l,Fan screw 1,cut,cyl,x,a2_offset_y+motor_fan_y-fan_motor_hole/2;a2_inlet_z+motor_axis_z+fan_motor_hole/2;0-outer_x-1;1-carrier_hw;2
+bracket_l,Fan screw 2,cut,cyl,x,a2_offset_y+motor_fan_y+fan_motor_hole/2;a2_inlet_z+motor_axis_z-fan_motor_hole/2;0-outer_x-1;1-carrier_hw;2
+bracket_l,Motor air window,cut,cyl,x,a2_offset_y+motor_fan_y-2.5;a2_inlet_z+motor_axis_z;0-outer_x-1;1-carrier_hw;14
+bracket_l,Clamp screw 1,cut,cyl,x,31;foot_z-1.2;carrier_hw-1;outer_x+1;2.5
+bracket_l,Clamp screw 2,cut,cyl,x,31;foot_z+17.2;carrier_hw-1;outer_x+1;2.5
+bracket_l,Guide screw 1,cut,cyl,y,7;plate_t+foot_t/2;52;61;2.5
+bracket_l,Guide screw 2,cut,cyl,y,-7;plate_t+foot_t/2;52;61;2.5
+bracket_l,Leg corner R,fillet,edge,y,outer_x;a2_inlet_z+carrier_low_z;a2_leg_y0+3;5
+bracket_l,Leg corner L,fillet,edge,y,0-outer_x;a2_inlet_z+carrier_low_z;a2_leg_y0+3;5
+bracket_offset,Foot,add,box,,0-outer_x;outer_x;24;a3_wall_y1;plate_t;foot_z
+bracket_offset,Backplate,add,box,,0-outer_x;outer_x;a3_wall_y0;a3_wall_y1;a3_inlet_z+carrier_top_z;a3_inlet_z+carrier_low_z+6
+bracket_offset,Clamp tab,add,box,,9;35;a3_wall_y0;a3_wall_y1;a3_inlet_z+carrier_top_z-21;a3_inlet_z+carrier_top_z+0.1
+bracket_offset,Right cheek,add,box,,carrier_hw;outer_x;a3_wall_y1-0.1;a3_ty+car_front_y;a3_inlet_z+carrier_top_z;a3_inlet_z+carrier_low_z
+bracket_offset,Left cheek,add,box,,0-outer_x;0-carrier_hw;a3_wall_y1-0.1;a3_ty+car_front_y;a3_inlet_z+carrier_top_z;a3_inlet_z+carrier_low_z
+bracket_offset,Right rib,add,poly,x,carrier_hw;outer_x;28|foot_z-0.1;a3_wall_y0+0.1|foot_z-0.1;a3_wall_y0+0.1|a3_inlet_z+carrier_low_z+6
+bracket_offset,Left rib,add,poly,x,0-outer_x;0-carrier_hw;28|foot_z-0.1;a3_wall_y0+0.1|foot_z-0.1;a3_wall_y0+0.1|a3_inlet_z+carrier_low_z+6
+bracket_offset,Tab hole 1,cut,cyl,z,tab_hole_x;tab_hole_y_1;plate_t-1;foot_z+1;5.5
+bracket_offset,Tab hole 2,cut,cyl,z,0-tab_hole_x;tab_hole_y_1;plate_t-1;foot_z+1;5.5
+bracket_offset,Tab hole 3,cut,cyl,z,tab_hole_x;tab_hole_y_2;plate_t-1;foot_z+1;5.5
+bracket_offset,Tab hole 4,cut,cyl,z,0-tab_hole_x;tab_hole_y_2;plate_t-1;foot_z+1;5.5
+bracket_offset,Motor air window,cut,cyl,x,a3_ty+motor_fan_y+3;a3_inlet_z+motor_axis_z;0-outer_x-1;1-carrier_hw;12
+bracket_offset,Carrier screws 1,cut,cyl,x,a3_ty+joint_y;a3_inlet_z+joint_z_1;0-outer_x-1;outer_x+1;3.4
+bracket_offset,Carrier screws 2,cut,cyl,x,a3_ty+joint_y;a3_inlet_z+joint_z_2;0-outer_x-1;outer_x+1;3.4
+bracket_offset,Carrier screws 3,cut,cyl,x,a3_ty+joint_y;a3_inlet_z+joint_z_3;0-outer_x-1;outer_x+1;3.4
+bracket_offset,Carrier pins,cut,cyl,x,a3_ty+joint_y;a3_inlet_z+pin_z;0-outer_x-1;outer_x+1;3
+bracket_offset,Fan screw 1,cut,cyl,x,a3_ty+motor_fan_y+fan_motor_hole/2;a3_inlet_z+motor_axis_z-fan_motor_hole/2;0-outer_x-1;1-carrier_hw;2
+bracket_offset,Fan screw 2,cut,cyl,x,a3_ty+motor_fan_y-fan_motor_hole/2;a3_inlet_z+motor_axis_z+fan_motor_hole/2;0-outer_x-1;1-carrier_hw;2
+bracket_offset,Tray screw 1,cut,cyl,x,a3_ty+a3_tray_y+tray_side_x;a3_inlet_z+pcb_centre_z-tray_scr_z;carrier_hw-1;outer_x+1;2.5
+bracket_offset,Tray screw 2,cut,cyl,x,a3_ty+a3_tray_y+tray_side_x;a3_inlet_z+pcb_centre_z+tray_scr_z;carrier_hw-1;outer_x+1;2.5
+bracket_offset,Tray screw 3,cut,cyl,x,a3_ty+a3_tray_y-tray_side_x;a3_inlet_z+pcb_centre_z-tray_scr_z;carrier_hw-1;outer_x+1;2.5
+bracket_offset,Tray screw 4,cut,cyl,x,a3_ty+a3_tray_y-tray_side_x;a3_inlet_z+pcb_centre_z+tray_scr_z;carrier_hw-1;outer_x+1;2.5
+bracket_offset,Guide screw 1,cut,cyl,y,7;a3_inlet_z+carrier_top_z+4;a3_wall_y0-1;a3_wall_y1+1;2.5
+bracket_offset,Guide screw 2,cut,cyl,y,-7;a3_inlet_z+carrier_top_z+4;a3_wall_y0-1;a3_wall_y1+1;2.5
+bracket_offset,Clamp screw 1,cut,cyl,y,22;a3_inlet_z+carrier_top_z+1.2;a3_wall_y0-1;a3_wall_y1+1;2.5
+bracket_offset,Clamp screw 2,cut,cyl,y,22;a3_inlet_z+carrier_top_z-17.2;a3_wall_y0-1;a3_wall_y1+1;2.5
+bracket_offset,Top corner R,fillet,edge,y,outer_x;a3_inlet_z+carrier_top_z;a3_wall_y0+1;2
+bracket_offset,Top corner L,fillet,edge,y,0-outer_x;a3_inlet_z+carrier_top_z;a3_wall_y0+1;2
+pcb_tray,Plate,add,box,,0-tray_hw;tray_hw;0-tray_t;0;0-tray_hh;tray_hh
+pcb_tray,Post 1,add,cyl,y,0-pcb_holes_1_1;0-pcb_holes_1_2;0-tray_t-pcb_standoff;0-tray_t;5
+pcb_tray,Post 2,add,cyl,y,0-pcb_holes_2_1;0-pcb_holes_2_2;0-tray_t-pcb_standoff;0-tray_t;5
+pcb_tray,Post 3,add,cyl,y,0-pcb_holes_3_1;0-pcb_holes_3_2;0-tray_t-pcb_standoff;0-tray_t;5
+pcb_tray,Post 4,add,cyl,y,0-pcb_holes_4_1;0-pcb_holes_4_2;0-tray_t-pcb_standoff;0-tray_t;5
+pcb_tray,Cable window,cut,box,,-14;14;0-tray_t-1;1;-12;10
+pcb_tray,Post hole 1,cut,cyl,y,0-pcb_holes_1_1;0-pcb_holes_1_2;0-tray_t-pcb_standoff-1;-0.8;1.6
+pcb_tray,Post hole 2,cut,cyl,y,0-pcb_holes_2_1;0-pcb_holes_2_2;0-tray_t-pcb_standoff-1;-0.8;1.6
+pcb_tray,Post hole 3,cut,cyl,y,0-pcb_holes_3_1;0-pcb_holes_3_2;0-tray_t-pcb_standoff-1;-0.8;1.6
+pcb_tray,Post hole 4,cut,cyl,y,0-pcb_holes_4_1;0-pcb_holes_4_2;0-tray_t-pcb_standoff-1;-0.8;1.6
+pcb_tray,Rear mount 1,cut,cyl,y,tray_scr_x;tray_scr_z;0-tray_t-1;1;3.4
+pcb_tray,Rear mount 2,cut,cyl,y,0-tray_scr_x;tray_scr_z;0-tray_t-1;1;3.4
+pcb_tray,Rear mount 3,cut,cyl,y,tray_scr_x;0-tray_scr_z;0-tray_t-1;1;3.4
+pcb_tray,Rear mount 4,cut,cyl,y,0-tray_scr_x;0-tray_scr_z;0-tray_t-1;1;3.4
+pcb_tray,Side mount 1,cut,cyl,y,tray_side_x;tray_scr_z;0-tray_t-1;1;3.4
+pcb_tray,Side mount 2,cut,cyl,y,0-tray_side_x;tray_scr_z;0-tray_t-1;1;3.4
+pcb_tray,Side mount 3,cut,cyl,y,tray_side_x;0-tray_scr_z;0-tray_t-1;1;3.4
+pcb_tray,Side mount 4,cut,cyl,y,0-tray_side_x;0-tray_scr_z;0-tray_t-1;1;3.4
+pcb_tray,Rear head recess 1,cut,cyl,y,tray_scr_x;tray_scr_z;0-tray_t-1;1.75-tray_t;6
+pcb_tray,Rear head recess 2,cut,cyl,y,0-tray_scr_x;tray_scr_z;0-tray_t-1;1.75-tray_t;6
+pcb_tray,Rear head recess 3,cut,cyl,y,tray_scr_x;0-tray_scr_z;0-tray_t-1;1.75-tray_t;6
+pcb_tray,Rear head recess 4,cut,cyl,y,0-tray_scr_x;0-tray_scr_z;0-tray_t-1;1.75-tray_t;6
+pcb_tray,Side head recess 1,cut,cyl,y,tray_side_x;tray_scr_z;0-tray_t-1;1.75-tray_t;6
+pcb_tray,Side head recess 2,cut,cyl,y,0-tray_side_x;tray_scr_z;0-tray_t-1;1.75-tray_t;6
+pcb_tray,Side head recess 3,cut,cyl,y,tray_side_x;0-tray_scr_z;0-tray_t-1;1.75-tray_t;6
+pcb_tray,Side head recess 4,cut,cyl,y,0-tray_side_x;0-tray_scr_z;0-tray_t-1;1.75-tray_t;6
+pcb_cover,Shell,add,box,,-25.5;25.5;0-tray_t-pcb_standoff-pcb_t-pcb_conn_h-2.5;0-tray_t-0.3;0-pcb_h/2-3;pcb_h/2+6.5
+pcb_cover,Cavity,cut,box,,-24;24;0-tray_t-pcb_standoff-pcb_t-pcb_conn_h-1;0-tray_t+1;0-pcb_h/2-1.5;pcb_h/2+5
+pcb_cover,Harness opening,cut,box,,-12;11;0-tray_t-pcb_standoff-pcb_t-pcb_conn_h-3;0-tray_t-2;0-pcb_h/2-4;0-pcb_h/2+1
+pcb_cover,Vent 1,cut,box,,-16;16;0-tray_t-pcb_standoff-pcb_t-pcb_conn_h-3;0-tray_t-pcb_standoff-pcb_t-pcb_conn_h;-8;-5.5
+pcb_cover,Vent 2,cut,box,,-16;16;0-tray_t-pcb_standoff-pcb_t-pcb_conn_h-3;0-tray_t-pcb_standoff-pcb_t-pcb_conn_h;0;2.5
+pcb_cover,Vent 3,cut,box,,-16;16;0-tray_t-pcb_standoff-pcb_t-pcb_conn_h-3;0-tray_t-pcb_standoff-pcb_t-pcb_conn_h;8;10.5
+cable_clamp,Base,add,box,,0;4;-12.5;12.5;-8;8
+cable_clamp,Block,add,box,,0;11;-6;6;-8;8
+cable_clamp,Harness channel,cut,cyl,z,5.5;0;-9;9;clamp_slot_d
+cable_clamp,Open side,cut,box,,5.5;12;0-clamp_slot_d/2+0.4;clamp_slot_d/2-0.4;-9;9
+cable_clamp,Tie slot rear,cut,box,,-1;1.4;-5.4;5.4;-2;2
+cable_clamp,Tie slot R,cut,box,,-1;12;3.9;5.4;-2;2
+cable_clamp,Tie slot L,cut,box,,-1;12;-5.4;-3.9;-2;2
+cable_clamp,Screw 1,cut,cyl,x,-9.2;0;-1;5;3.4
+cable_clamp,Screw 2,cut,cyl,x,9.2;0;-1;5;3.4
+filament_guide_a1,Arm,add,poly,z,a1_tube_z;a1_tube_z+6;outer_x|34;outer_x+6|34;outer_x+6|-45;-6|-45;-6|-37;outer_x|-37
+filament_guide_a1,Eyelet block,add,box,,-6;6;-45;-37;a1_tube_z-5.5;a1_tube_z+5.9
+filament_guide_a1,Tube hole,cut,cyl,y,0;a1_tube_z;-46;-36;ptfe_od+0.4
+filament_guide_a1,Screw 1,cut,cyl,x,22;a1_tube_z+3.5;outer_x-1;outer_x+7;3.4
+filament_guide_a1,Screw 2,cut,cyl,x,30;a1_tube_z+3.5;outer_x-1;outer_x+7;3.4
+filament_guide_a2,Arm,add,box,,-10;10;60;a2_offset_y+6;plate_t;foot_z
+filament_guide_a2,Tube hole,cut,cyl,z,0;a2_offset_y;plate_t-1;foot_z+1;ptfe_od+0.4
+filament_guide_a2,Screw 1,cut,cyl,y,7;plate_t+foot_t/2;59;a2_offset_y+7;3.4
+filament_guide_a2,Screw 2,cut,cyl,y,-7;plate_t+foot_t/2;59;a2_offset_y+7;3.4
+filament_guide_a3,Arm,add,box,,-6;6;a3_wall_y0;a3_ty+6;a3_inlet_z+carrier_top_z-7;a3_inlet_z+carrier_top_z-1
+filament_guide_a3,Flange,add,box,,-12;12;a3_wall_y1;a3_wall_y1+4;a3_inlet_z+carrier_top_z-7;a3_inlet_z+carrier_top_z+8
+filament_guide_a3,Tube hole,cut,cyl,z,0;a3_ty;a3_inlet_z+carrier_top_z-8;a3_inlet_z+carrier_top_z;ptfe_od+0.4
+filament_guide_a3,Screw 1,cut,cyl,y,7;a3_inlet_z+carrier_top_z+4;a3_wall_y1-1;a3_wall_y1+5;3.4
+filament_guide_a3,Screw 2,cut,cyl,y,-7;a3_inlet_z+carrier_top_z+4;a3_wall_y1-1;a3_wall_y1+5;3.4
+blower_bracket,Arm,add,box,,18.7;blower_x-0.1;blower_y0;-2;extruder_bottom_z+2;gauge_top_z-0.4
+blower_bracket,Blower tab,add,box,,blower_x-3;blower_x-0.1;blower_y0;6;extruder_bottom_z-8;gauge_top_z-0.4
+fan_tab,Tab,add,box,,fan_x1;-3;car_front_y;0-sock_d/2-1;hs_bottom_z+0.2;hs_bottom_z+3.5
+fan_tab,Root,add,box,,fan_x1;-3;car_front_y;car_front_y+4.2;hs_bottom_z-1;hs_bottom_z+3.5
+air_duct,Body,add,poly,y,-8;8;blower_x+blower_t|blower_z1+0.2;blower_x+0.2|blower_z1+0.2;blower_x-2|blower_z1+8;11|tip_z-duct_above_tip-5;11|tip_z-duct_above_tip-1.5;14.5|tip_z-duct_above_tip;blower_x+blower_t|blower_z1+6
+air_duct,Air channel,cut,poly,y,-6.5;6.5;blower_x+blower_t-1.5|blower_z1-1;blower_x+1.7|blower_z1-1;blower_x-0.5|blower_z1+8.5;10|tip_z-duct_above_tip-3.6;10|tip_z-duct_above_tip-2.6;14|tip_z-duct_above_tip-1.3;blower_x+blower_t-1.5|blower_z1+5

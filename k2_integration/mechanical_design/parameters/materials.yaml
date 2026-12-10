@@ -1,0 +1,4 @@
+# Material assumptions for our own parts. Densities give the masses, E and yield feed the beam estimate.
+al6061:  {density_g_cm3: 2.70, E_GPa: 69.0, yield_MPa: 240, solidworks_name: "6061-T6 (SS)", used_for: [carrier, bracket_axial_bridge, bracket_l, bracket_offset]}
+pa12_cf: {density_g_cm3: 1.10, E_GPa: 3.0,  yield_MPa: 50,  solidworks_name: "PA Type 12", used_for: [pcb_tray, pcb_cover, cable_clamp, filament_guide_a1, filament_guide_a2, filament_guide_a3, blower_bracket, air_duct, fan_tab]}
+note: "Assumed. The E of a printed part depends on orientation and infill: 3 GPa is a cautious round value."

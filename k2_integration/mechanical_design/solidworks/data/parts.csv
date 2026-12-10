@@ -1,0 +1,14 @@
+part,title,frame,material,volume_mm3,xmin,ymin,zmin,xmax,ymax,zmax,feature_count
+carrier,Custom structural carrier (replaces the moulded K2 housing),K,6061-T6 (SS),28206.12,-31.0,-22.5,-15.0,31.0,11.65,66.7,35
+bracket_axial_bridge,A1 axial bridge bracket,tool0,6061-T6 (SS),52222.81,-36.0,15.5,6.0,36.0,60.0,106.0,25
+bracket_l,A2 L-shaped bracket,tool0,6061-T6 (SS),47195.21,-36.0,20.0,6.0,36.0,60.0,82.0,28
+bracket_offset,A3 offset backplate,tool0,6061-T6 (SS),66290.46,-36.0,24.0,-56.0,36.0,90.0,35.0,28
+pcb_tray,PCB support tray (printed - insulating),E,PA Type 12,5778.0,-30.0,-6.5,-25.0,30.0,0.0,25.0,26
+pcb_cover,PCB protective cover (printed),E,PA Type 12,7821.12,-25.5,-19.6,-25.15,25.5,-2.8,28.65,6
+cable_clamp,Cable support and strain relief (printed),C,PA Type 12,1915.12,0.0,-12.5,-8.0,11.0,12.5,8.0,9
+filament_guide_a1,Filament tube support - A1 (printed),tool0,PA Type 12,5157.41,-6.0,-45.0,8.5,42.0,34.0,20.0,5
+filament_guide_a2,Filament tube support - A2 (printed),tool0,PA Type 12,1334.55,-10.0,60.0,6.0,10.0,74.0,12.0,4
+filament_guide_a3,Filament tube support - A3 (printed),tool0,PA Type 12,4768.13,-12.0,60.0,-42.0,12.0,112.5,-27.0,5
+blower_bracket,Part-cooling blower support (printed),K,PA Type 12,972.67,18.7,-13.2,22.0,26.4,6.0,35.8,2
+fan_tab,Heatbreak fan support (printed),K,PA Type 12,220.08,-10.0,-16.5,66.7,-3.0,-8.5,71.2,2
+air_duct,Part-cooling air duct (printed; outer shape only),K,PA Type 12,1635.5,11.0,-8.0,72.7,36.5,8.0,94.5,2

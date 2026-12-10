@@ -1,0 +1,99 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+  Property Tree Widget:
+    Expanded:
+    - /TF1/Frames1
+- Class: rviz_common/Views
+  Name: Views
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Grid
+    Enabled: true
+    Cell Size: 0.1
+    Plane Cell Count: 20
+    Reference Frame: <Fixed Frame>
+    Value: true
+  - Class: rviz_default_plugins/RobotModel
+    Name: RobotModel
+    Enabled: true
+    Alpha: 0.85
+    Description Source: Topic
+    Description Topic:
+      Depth: 5
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /robot_description
+    Visual Enabled: true
+    Collision Enabled: false
+    Value: true
+  - Class: rviz_default_plugins/TF
+    Name: TF
+    Enabled: true
+    Marker Scale: 0.08
+    Show Arrows: false
+    Show Axes: true
+    Show Names: false
+    Frames:
+      All Enabled: false
+      tool0:
+        Value: true
+      printhead_mount:
+        Value: true
+      printhead_base:
+        Value: true
+      nozzle_tcp:
+        Value: true
+      base_link:
+        Value: true
+    Value: true
+  - Class: rviz_default_plugins/Axes
+    Name: nozzle_tcp (enlarged)
+    Enabled: true
+    Reference Frame: nozzle_tcp
+    Length: 0.03
+    Radius: 0.001
+    Value: true
+  - Class: rviz_default_plugins/MarkerArray
+    Name: Simulated deposition and travel
+    Enabled: true
+    Topic:
+      Value: /printing/material
+      Durability Policy: Transient Local
+      Reliability Policy: Reliable
+      Depth: 1
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: base_link
+    Frame Rate: 30
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  - Class: rviz_default_plugins/Measure
+    Line color: 128; 128; 0
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.48
+      Focal Point:
+        X: 0.0
+        Y: -0.70
+        Z: 0.13
+      Near Clip Distance: 0.01
+      Pitch: 0.3
+      Yaw: 3.9
+      Focal Shape Size: 0.001
+      Name: Current View
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+    Saved: null
+Window Geometry:
+  Height: 900
+  Hide Left Dock: true
+  Width: 1400

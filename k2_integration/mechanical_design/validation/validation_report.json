@@ -1,0 +1,1395 @@
+{
+ "checks": {
+  "Solids": [
+   {
+    "check": "motor_4004100081",
+    "ok": true,
+    "detail": "1 solid(s), 18938 mm3"
+   },
+   {
+    "check": "motor_encoder_board_concept",
+    "ok": true,
+    "detail": "1 solid(s), 4021 mm3"
+   },
+   {
+    "check": "motor_pinion_concept",
+    "ok": true,
+    "detail": "1 solid(s), 128 mm3"
+   },
+   {
+    "check": "extruder_rear_housing",
+    "ok": true,
+    "detail": "1 solid(s), 11701 mm3"
+   },
+   {
+    "check": "gear_rings_concept",
+    "ok": true,
+    "detail": "2 solid(s), 1636 mm3"
+   },
+   {
+    "check": "reduction_gear_concept",
+    "ok": true,
+    "detail": "1 solid(s), 498 mm3"
+   },
+   {
+    "check": "filament_drive_gears_concept",
+    "ok": true,
+    "detail": "2 solid(s), 1071 mm3"
+   },
+   {
+    "check": "idler_lever_concept",
+    "ok": true,
+    "detail": "1 solid(s), 970 mm3"
+   },
+   {
+    "check": "idler_spring_concept",
+    "ok": true,
+    "detail": "1 solid(s), 33 mm3"
+   },
+   {
+    "check": "extruder_front_shell",
+    "ok": true,
+    "detail": "1 solid(s), 11703 mm3"
+   },
+   {
+    "check": "filament_sensor_4001090035",
+    "ok": true,
+    "detail": "1 solid(s), 86 mm3"
+   },
+   {
+    "check": "filament_guide_concept",
+    "ok": true,
+    "detail": "2 solid(s), 157 mm3"
+   },
+   {
+    "check": "ptfe_connector_4004010261",
+    "ok": true,
+    "detail": "1 solid(s), 369 mm3"
+   },
+   {
+    "check": "screws_extruder_motor",
+    "ok": true,
+    "detail": "4 solid(s), 703 mm3"
+   },
+   {
+    "check": "strain_gauge_plate_4001010038",
+    "ok": true,
+    "detail": "1 solid(s), 995 mm3"
+   },
+   {
+    "check": "screws_gauge_carrier",
+    "ok": true,
+    "detail": "4 solid(s), 303 mm3"
+   },
+   {
+    "check": "hotend_heatsink",
+    "ok": true,
+    "detail": "1 solid(s), 10738 mm3"
+   },
+   {
+    "check": "ceramic_heater",
+    "ok": true,
+    "detail": "1 solid(s), 1827 mm3"
+   },
+   {
+    "check": "silicone_sock_concept",
+    "ok": true,
+    "detail": "1 solid(s), 2485 mm3"
+   },
+   {
+    "check": "unicorn_nozzle_with_heatbreak",
+    "ok": true,
+    "detail": "1 solid(s), 897 mm3"
+   },
+   {
+    "check": "screws_hotend_gauge",
+    "ok": true,
+    "detail": "2 solid(s), 165 mm3"
+   },
+   {
+    "check": "screws_hotend_carrier",
+    "ok": true,
+    "detail": "2 solid(s), 473 mm3"
+   },
+   {
+    "check": "hotend_adapter_board",
+    "ok": true,
+    "detail": "1 solid(s), 615 mm3"
+   },
+   {
+    "check": "hotend_adapter_connectors_concept",
+    "ok": true,
+    "detail": "3 solid(s), 974 mm3"
+   },
+   {
+    "check": "fan_heatbreak_4004110136",
+    "ok": true,
+    "detail": "1 solid(s), 4762 mm3"
+   },
+   {
+    "check": "fan_motor_4004110135_option",
+    "ok": true,
+    "detail": "1 solid(s), 2285 mm3"
+   },
+   {
+    "check": "fan_part_blower_4010",
+    "ok": true,
+    "detail": "1 solid(s), 14758 mm3"
+   },
+   {
+    "check": "toolhead_board_4002010056",
+    "ok": true,
+    "detail": "1 solid(s), 3337 mm3"
+   },
+   {
+    "check": "board_connectors_concept",
+    "ok": true,
+    "detail": "10 solid(s), 3682 mm3"
+   },
+   {
+    "check": "screws_board",
+    "ok": true,
+    "detail": "4 solid(s), 141 mm3"
+   },
+   {
+    "check": "pcb_spacers",
+    "ok": true,
+    "detail": "4 solid(s), 1135 mm3"
+   },
+   {
+    "check": "screws_tray",
+    "ok": true,
+    "detail": "8 solid(s), 1039 mm3"
+   },
+   {
+    "check": "original_carrier_concept",
+    "ok": true,
+    "detail": "1 solid(s), 20664 mm3"
+   },
+   {
+    "check": "original_fan_module_4004110137",
+    "ok": true,
+    "detail": "1 solid(s), 40791 mm3"
+   },
+   {
+    "check": "original_module_fan_concept",
+    "ok": true,
+    "detail": "1 solid(s), 1272 mm3"
+   },
+   {
+    "check": "ur10e_flange_reference",
+    "ok": true,
+    "detail": "1 solid(s), 33956 mm3"
+   },
+   {
+    "check": "sigma_coupling_plate",
+    "ok": true,
+    "detail": "1 solid(s), 28930 mm3"
+   },
+   {
+    "check": "flange_dowel_6mm",
+    "ok": true,
+    "detail": "1 solid(s), 334 mm3"
+   },
+   {
+    "check": "screws_flange",
+    "ok": true,
+    "detail": "4 solid(s), 3416 mm3"
+   },
+   {
+    "check": "screws_tab",
+    "ok": true,
+    "detail": "8 solid(s), 2914 mm3"
+   },
+   {
+    "check": "carrier",
+    "ok": true,
+    "detail": "1 solid(s), 28206 mm3"
+   },
+   {
+    "check": "bracket_axial_bridge",
+    "ok": true,
+    "detail": "1 solid(s), 52223 mm3"
+   },
+   {
+    "check": "bracket_l",
+    "ok": true,
+    "detail": "1 solid(s), 47195 mm3"
+   },
+   {
+    "check": "bracket_offset",
+    "ok": true,
+    "detail": "1 solid(s), 66290 mm3"
+   },
+   {
+    "check": "pcb_tray",
+    "ok": true,
+    "detail": "1 solid(s), 5778 mm3"
+   },
+   {
+    "check": "pcb_cover",
+    "ok": true,
+    "detail": "1 solid(s), 7821 mm3"
+   },
+   {
+    "check": "cable_clamp",
+    "ok": true,
+    "detail": "1 solid(s), 1915 mm3"
+   },
+   {
+    "check": "filament_guide_a1",
+    "ok": true,
+    "detail": "1 solid(s), 5157 mm3"
+   },
+   {
+    "check": "filament_guide_a2",
+    "ok": true,
+    "detail": "1 solid(s), 1335 mm3"
+   },
+   {
+    "check": "filament_guide_a3",
+    "ok": true,
+    "detail": "1 solid(s), 4768 mm3"
+   },
+   {
+    "check": "blower_bracket",
+    "ok": true,
+    "detail": "1 solid(s), 973 mm3"
+   },
+   {
+    "check": "fan_tab",
+    "ok": true,
+    "detail": "1 solid(s), 220 mm3"
+   },
+   {
+    "check": "air_duct",
+    "ok": true,
+    "detail": "1 solid(s), 1636 mm3"
+   }
+  ],
+  "STEP parts": [
+   {
+    "check": "air_duct",
+    "ok": true,
+    "detail": "volume 1636, box error 0.0000 mm, name air_duct, colour kept"
+   },
+   {
+    "check": "blower_bracket",
+    "ok": true,
+    "detail": "volume 973, box error 0.0000 mm, name blower_bracket, colour kept"
+   },
+   {
+    "check": "bracket_axial_bridge",
+    "ok": true,
+    "detail": "volume 52223, box error 0.0000 mm, name bracket_axial_bridge, colour kept"
+   },
+   {
+    "check": "bracket_l",
+    "ok": true,
+    "detail": "volume 47195, box error 0.0000 mm, name bracket_l, colour kept"
+   },
+   {
+    "check": "bracket_offset",
+    "ok": true,
+    "detail": "volume 66290, box error 0.0000 mm, name bracket_offset, colour kept"
+   },
+   {
+    "check": "cable_clamp",
+    "ok": true,
+    "detail": "volume 1915, box error 0.0000 mm, name cable_clamp, colour kept"
+   },
+   {
+    "check": "carrier",
+    "ok": true,
+    "detail": "volume 28206, box error 0.0000 mm, name carrier, colour kept"
+   },
+   {
+    "check": "fan_tab",
+    "ok": true,
+    "detail": "volume 220, box error 0.0000 mm, name fan_tab, colour kept"
+   },
+   {
+    "check": "filament_guide_a1",
+    "ok": true,
+    "detail": "volume 5157, box error 0.0000 mm, name filament_guide_a1, colour kept"
+   },
+   {
+    "check": "filament_guide_a2",
+    "ok": true,
+    "detail": "volume 1335, box error 0.0000 mm, name filament_guide_a2, colour kept"
+   },
+   {
+    "check": "filament_guide_a3",
+    "ok": true,
+    "detail": "volume 4768, box error 0.0000 mm, name filament_guide_a3, colour kept"
+   },
+   {
+    "check": "pcb_cover",
+    "ok": true,
+    "detail": "volume 7821, box error 0.0000 mm, name pcb_cover, colour kept"
+   },
+   {
+    "check": "pcb_tray",
+    "ok": true,
+    "detail": "volume 5778, box error 0.0000 mm, name pcb_tray, colour kept"
+   },
+   {
+    "check": "board_connectors_concept",
+    "ok": true,
+    "detail": "volume 3682, box error 0.0000 mm, name board_connectors_concept, colour kept"
+   },
+   {
+    "check": "ceramic_heater",
+    "ok": true,
+    "detail": "volume 1827, box error 0.0000 mm, name ceramic_heater, colour kept"
+   },
+   {
+    "check": "extruder_front_shell",
+    "ok": true,
+    "detail": "volume 11703, box error 0.0000 mm, name extruder_front_shell, colour kept"
+   },
+   {
+    "check": "extruder_rear_housing",
+    "ok": true,
+    "detail": "volume 11701, box error 0.0000 mm, name extruder_rear_housing, colour kept"
+   },
+   {
+    "check": "fan_heatbreak_4004110136",
+    "ok": true,
+    "detail": "volume 4762, box error 0.0000 mm, name fan_heatbreak_4004110136, colour kept"
+   },
+   {
+    "check": "fan_motor_4004110135_option",
+    "ok": true,
+    "detail": "volume 2285, box error 0.0000 mm, name fan_motor_4004110135_option, colour kept"
+   },
+   {
+    "check": "fan_part_blower_4010",
+    "ok": true,
+    "detail": "volume 14758, box error 0.0000 mm, name fan_part_blower_4010, colour kept"
+   },
+   {
+    "check": "filament_drive_gears_concept",
+    "ok": true,
+    "detail": "volume 1071, box error 0.0000 mm, name filament_drive_gears_concept, colour kept"
+   },
+   {
+    "check": "filament_guide_concept",
+    "ok": true,
+    "detail": "volume 157, box error 0.0000 mm, name filament_guide_concept, colour kept"
+   },
+   {
+    "check": "filament_sensor_4001090035",
+    "ok": true,
+    "detail": "volume 86, box error 0.0000 mm, name filament_sensor_4001090035, colour kept"
+   },
+   {
+    "check": "flange_dowel_6mm",
+    "ok": true,
+    "detail": "volume 334, box error 0.0000 mm, name flange_dowel_6mm, colour kept"
+   },
+   {
+    "check": "gear_rings_concept",
+    "ok": true,
+    "detail": "volume 1636, box error 0.0000 mm, name gear_rings_concept, colour kept"
+   },
+   {
+    "check": "hotend_adapter_board",
+    "ok": true,
+    "detail": "volume 615, box error 0.0000 mm, name hotend_adapter_board, colour kept"
+   },
+   {
+    "check": "hotend_adapter_connectors_concept",
+    "ok": true,
+    "detail": "volume 974, box error 0.0000 mm, name hotend_adapter_connectors_concept, colour kept"
+   },
+   {
+    "check": "hotend_heatsink",
+    "ok": true,
+    "detail": "volume 10738, box error 0.0000 mm, name hotend_heatsink, colour kept"
+   },
+   {
+    "check": "idler_lever_concept",
+    "ok": true,
+    "detail": "volume 970, box error 0.0000 mm, name idler_lever_concept, colour kept"
+   },
+   {
+    "check": "idler_spring_concept",
+    "ok": true,
+    "detail": "volume 33, box error 0.0000 mm, name idler_spring_concept, colour kept"
+   },
+   {
+    "check": "motor_4004100081",
+    "ok": true,
+    "detail": "volume 18938, box error 0.0000 mm, name motor_4004100081, colour kept"
+   },
+   {
+    "check": "motor_encoder_board_concept",
+    "ok": true,
+    "detail": "volume 4021, box error 0.0000 mm, name motor_encoder_board_concept, colour kept"
+   },
+   {
+    "check": "motor_pinion_concept",
+    "ok": true,
+    "detail": "volume 128, box error 0.0000 mm, name motor_pinion_concept, colour kept"
+   },
+   {
+    "check": "original_carrier_concept",
+    "ok": true,
+    "detail": "volume 20664, box error 0.0000 mm, name original_carrier_concept, colour kept"
+   },
+   {
+    "check": "original_fan_module_4004110137",
+    "ok": true,
+    "detail": "volume 40791, box error 0.0000 mm, name original_fan_module_4004110137, colour kept"
+   },
+   {
+    "check": "original_module_fan_concept",
+    "ok": true,
+    "detail": "volume 1272, box error 0.0000 mm, name original_module_fan_concept, colour kept"
+   },
+   {
+    "check": "pcb_spacers",
+    "ok": true,
+    "detail": "volume 1135, box error 0.0000 mm, name pcb_spacers, colour kept"
+   },
+   {
+    "check": "ptfe_connector_4004010261",
+    "ok": true,
+    "detail": "volume 369, box error 0.0000 mm, name ptfe_connector_4004010261, colour kept"
+   },
+   {
+    "check": "reduction_gear_concept",
+    "ok": true,
+    "detail": "volume 498, box error 0.0000 mm, name reduction_gear_concept, colour kept"
+   },
+   {
+    "check": "screws_board",
+    "ok": true,
+    "detail": "volume 141, box error 0.0000 mm, name screws_board, colour kept"
+   },
+   {
+    "check": "screws_extruder_motor",
+    "ok": true,
+    "detail": "volume 703, box error 0.0000 mm, name screws_extruder_motor, colour kept"
+   },
+   {
+    "check": "screws_flange",
+    "ok": true,
+    "detail": "volume 3416, box error 0.0000 mm, name screws_flange, colour kept"
+   },
+   {
+    "check": "screws_gauge_carrier",
+    "ok": true,
+    "detail": "volume 303, box error 0.0000 mm, name screws_gauge_carrier, colour kept"
+   },
+   {
+    "check": "screws_hotend_carrier",
+    "ok": true,
+    "detail": "volume 473, box error 0.0000 mm, name screws_hotend_carrier, colour kept"
+   },
+   {
+    "check": "screws_hotend_gauge",
+    "ok": true,
+    "detail": "volume 165, box error 0.0000 mm, name screws_hotend_gauge, colour kept"
+   },
+   {
+    "check": "screws_tab",
+    "ok": true,
+    "detail": "volume 2914, box error 0.0000 mm, name screws_tab, colour kept"
+   },
+   {
+    "check": "screws_tray",
+    "ok": true,
+    "detail": "volume 1039, box error 0.0000 mm, name screws_tray, colour kept"
+   },
+   {
+    "check": "sigma_coupling_plate",
+    "ok": true,
+    "detail": "volume 28930, box error 0.0000 mm, name sigma_coupling_plate, colour kept"
+   },
+   {
+    "check": "silicone_sock_concept",
+    "ok": true,
+    "detail": "volume 2485, box error 0.0000 mm, name silicone_sock_concept, colour kept"
+   },
+   {
+    "check": "strain_gauge_plate_4001010038",
+    "ok": true,
+    "detail": "volume 995, box error 0.0000 mm, name strain_gauge_plate_4001010038, colour kept"
+   },
+   {
+    "check": "toolhead_board_4002010056",
+    "ok": true,
+    "detail": "volume 3337, box error 0.0000 mm, name toolhead_board_4002010056, colour kept"
+   },
+   {
+    "check": "unicorn_nozzle_with_heatbreak",
+    "ok": true,
+    "detail": "volume 897, box error 0.0000 mm, name unicorn_nozzle_with_heatbreak, colour kept"
+   },
+   {
+    "check": "ur10e_flange_reference",
+    "ok": true,
+    "detail": "volume 33956, box error 0.0000 mm, name ur10e_flange_reference, colour kept"
+   }
+  ],
+  "STEP assemblies": [
+   {
+    "check": "K2_Toolhead_Complete: components",
+    "ok": true,
+    "detail": "38 of 38, FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));"
+   },
+   {
+    "check": "K2_Toolhead_Complete: one fused solid?",
+    "ok": true,
+    "detail": "73 separate solids"
+   },
+   {
+    "check": "K2_Toolhead_Complete: colours",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "K2_Toolhead_Complete: names, hierarchy",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "K2_Toolhead_Complete: placements",
+    "ok": true,
+    "detail": "largest centre error 0.0002 mm"
+   },
+   {
+    "check": "K2_Original_Head_Concept: components",
+    "ok": true,
+    "detail": "31 of 31, FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));"
+   },
+   {
+    "check": "K2_Original_Head_Concept: one fused solid?",
+    "ok": true,
+    "detail": "56 separate solids"
+   },
+   {
+    "check": "K2_Original_Head_Concept: colours",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "K2_Original_Head_Concept: names, hierarchy",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "K2_Original_Head_Concept: placements",
+    "ok": true,
+    "detail": "largest centre error 0.0002 mm"
+   },
+   {
+    "check": "UR10e_K2_Axial_Bridge: components",
+    "ok": true,
+    "detail": "52 of 52, FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));"
+   },
+   {
+    "check": "UR10e_K2_Axial_Bridge: one fused solid?",
+    "ok": true,
+    "detail": "105 separate solids"
+   },
+   {
+    "check": "UR10e_K2_Axial_Bridge: colours",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "UR10e_K2_Axial_Bridge: names, hierarchy",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "UR10e_K2_Axial_Bridge: placements",
+    "ok": true,
+    "detail": "largest centre error 0.0002 mm"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: components",
+    "ok": true,
+    "detail": "51 of 51, FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: one fused solid?",
+    "ok": true,
+    "detail": "99 separate solids"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: colours",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: names, hierarchy",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: placements",
+    "ok": true,
+    "detail": "largest centre error 0.0002 mm"
+   },
+   {
+    "check": "UR10e_K2_Offset: components",
+    "ok": true,
+    "detail": "52 of 52, FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));"
+   },
+   {
+    "check": "UR10e_K2_Offset: one fused solid?",
+    "ok": true,
+    "detail": "101 separate solids"
+   },
+   {
+    "check": "UR10e_K2_Offset: colours",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "UR10e_K2_Offset: names, hierarchy",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "UR10e_K2_Offset: placements",
+    "ok": true,
+    "detail": "largest centre error 0.0002 mm"
+   },
+   {
+    "check": "K2_Toolhead_Exploded: components",
+    "ok": true,
+    "detail": "38 of 38, FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));"
+   },
+   {
+    "check": "K2_Toolhead_Exploded: one fused solid?",
+    "ok": true,
+    "detail": "73 separate solids"
+   },
+   {
+    "check": "K2_Toolhead_Exploded: colours",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "check": "UR10e_K2_Mounting_Exploded: components",
+    "ok": true,
+    "detail": "155 of 155, FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));"
+   },
+   {
+    "check": "UR10e_K2_Mounting_Exploded: one fused solid?",
+    "ok": true,
+    "detail": "305 separate solids"
+   },
+   {
+    "check": "UR10e_K2_Mounting_Exploded: colours",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "Interference": [
+   {
+    "check": "K2_Toolhead_Complete",
+    "ok": true,
+    "detail": "0 unintended, 3 screws in tapped holes, 18 face contacts"
+   },
+   {
+    "check": "UR10e_K2_Axial_Bridge",
+    "ok": true,
+    "detail": "0 unintended, 7 screws in tapped holes, 24 face contacts"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket",
+    "ok": true,
+    "detail": "0 unintended, 6 screws in tapped holes, 24 face contacts"
+   },
+   {
+    "check": "UR10e_K2_Offset",
+    "ok": true,
+    "detail": "0 unintended, 8 screws in tapped holes, 23 face contacts"
+   }
+  ],
+  "Filament": [
+   {
+    "check": "straight 1.75 mm path from connector to nozzle",
+    "ok": true,
+    "detail": "touches nothing"
+   }
+  ],
+  "Routing": [
+   {
+    "check": "UR10e_K2_Axial_Bridge: bend radii",
+    "ok": true,
+    "detail": "PTFE tube 25 mm, harness 10.0 mm (smallest corner)"
+   },
+   {
+    "check": "UR10e_K2_Axial_Bridge: PTFE tube clearance",
+    "ok": true,
+    "detail": "1.8 mm to extruder_front_shell"
+   },
+   {
+    "check": "UR10e_K2_Axial_Bridge: harness clearance",
+    "ok": true,
+    "detail": "1.5 mm to bracket_axial_bridge"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: bend radii",
+    "ok": true,
+    "detail": "PTFE tube 60 mm, harness 8.5 mm (smallest corner)"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: PTFE tube clearance",
+    "ok": true,
+    "detail": "1.8 mm to extruder_front_shell"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: harness clearance",
+    "ok": true,
+    "detail": "1.6 mm to screws_flange"
+   },
+   {
+    "check": "UR10e_K2_Offset: bend radii",
+    "ok": true,
+    "detail": "PTFE tube 60 mm, harness 9.6 mm (smallest corner)"
+   },
+   {
+    "check": "UR10e_K2_Offset: PTFE tube clearance",
+    "ok": true,
+    "detail": "1.8 mm to extruder_front_shell"
+   },
+   {
+    "check": "UR10e_K2_Offset: harness clearance",
+    "ok": true,
+    "detail": "2.7 mm to bracket_offset"
+   }
+  ],
+  "TCP": [
+   {
+    "check": "UR10e_K2_Axial_Bridge",
+    "ok": true,
+    "detail": "CAD [0.0, 0.0, 159.5], ROS [0.0, 0.0, 159.5] mm"
+   },
+   {
+    "check": "UR10e_K2_Axial_Bridge: nozzle is the lowest point",
+    "ok": true,
+    "detail": "next is silicone_sock_concept, 3.8 mm above the tip"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket",
+    "ok": true,
+    "detail": "CAD [0.0, 68.0, 135.5], ROS [0.0, 68.0, 135.5] mm"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: nozzle is the lowest point",
+    "ok": true,
+    "detail": "next is silicone_sock_concept, 3.8 mm above the tip"
+   },
+   {
+    "check": "UR10e_K2_Offset",
+    "ok": true,
+    "detail": "CAD [0.0, 106.5, 82.5], ROS [0.0, 106.5, 82.5] mm"
+   },
+   {
+    "check": "UR10e_K2_Offset: nozzle is the lowest point",
+    "ok": true,
+    "detail": "next is silicone_sock_concept, 3.8 mm above the tip"
+   }
+  ],
+  "Screw access": [
+   {
+    "check": "UR10e_K2_Axial_Bridge: extruder (2 front screws)",
+    "ok": true,
+    "detail": "free for a 4.4 mm driver"
+   },
+   {
+    "check": "UR10e_K2_Axial_Bridge: hotend (2 front screws)",
+    "ok": true,
+    "detail": "free for a 4.4 mm driver"
+   },
+   {
+    "check": "UR10e_K2_Axial_Bridge: hotend with strain-gauge plate (4 screws from below)",
+    "ok": true,
+    "detail": "only after removing air_duct, fan_heatbreak_4004110136, hotend_adapter_board"
+   },
+   {
+    "check": "UR10e_K2_Axial_Bridge: carrier (6 side screws)",
+    "ok": true,
+    "detail": "free for a 4.4 mm driver"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: extruder (2 front screws)",
+    "ok": true,
+    "detail": "free for a 4.4 mm driver"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: hotend (2 front screws)",
+    "ok": true,
+    "detail": "free for a 4.4 mm driver"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: hotend with strain-gauge plate (4 screws from below)",
+    "ok": true,
+    "detail": "only after removing air_duct, fan_heatbreak_4004110136, hotend_adapter_board"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: carrier (4 front screws)",
+    "ok": true,
+    "detail": "only after removing blower_bracket, fan_part_blower_4010"
+   },
+   {
+    "check": "UR10e_K2_Offset: extruder (2 front screws)",
+    "ok": true,
+    "detail": "free for a 4.4 mm driver"
+   },
+   {
+    "check": "UR10e_K2_Offset: hotend (2 front screws)",
+    "ok": true,
+    "detail": "free for a 4.4 mm driver"
+   },
+   {
+    "check": "UR10e_K2_Offset: hotend with strain-gauge plate (4 screws from below)",
+    "ok": true,
+    "detail": "only after removing air_duct, fan_heatbreak_4004110136, hotend_adapter_board"
+   },
+   {
+    "check": "UR10e_K2_Offset: carrier (6 side screws)",
+    "ok": true,
+    "detail": "only after removing board_connectors_concept, pcb_cover, pcb_tray, toolhead_board_4002010056"
+   }
+  ],
+  "ROS meshes": [
+   {
+    "check": "UR10e_K2_Axial_Bridge: bracket mesh bounds",
+    "ok": true,
+    "detail": "0.000 mm from the CAD box; all visual meshes identical to the CAD export"
+   },
+   {
+    "check": "UR10e_K2_L_Bracket: bracket mesh bounds",
+    "ok": true,
+    "detail": "0.000 mm from the CAD box; all visual meshes identical to the CAD export"
+   },
+   {
+    "check": "UR10e_K2_Offset: bracket mesh bounds",
+    "ok": true,
+    "detail": "0.000 mm from the CAD box; all visual meshes identical to the CAD export"
+   }
+  ],
+  "SolidWorks tables": [
+   {
+    "check": "every placed component has a STEP file",
+    "ok": true,
+    "detail": "73 files"
+   }
+  ]
+ },
+ "interference": {
+  "K2_Toolhead_Complete": {
+   "unintended": [],
+   "threads": [
+    [
+     "carrier",
+     "screws_gauge_carrier",
+     29.7
+    ],
+    [
+     "carrier",
+     "screws_hotend_carrier",
+     26.13
+    ],
+    [
+     "pcb_tray",
+     "screws_board",
+     14.51
+    ]
+   ],
+   "contacts": [
+    [
+     "carrier",
+     "motor_4004100081"
+    ],
+    [
+     "carrier",
+     "strain_gauge_plate_4001010038"
+    ],
+    [
+     "carrier",
+     "hotend_heatsink"
+    ],
+    [
+     "carrier",
+     "hotend_adapter_board"
+    ],
+    [
+     "carrier",
+     "fan_tab"
+    ],
+    [
+     "motor_4004100081",
+     "motor_encoder_board_concept"
+    ],
+    [
+     "motor_4004100081",
+     "motor_pinion_concept"
+    ],
+    [
+     "motor_4004100081",
+     "extruder_rear_housing"
+    ],
+    [
+     "extruder_rear_housing",
+     "extruder_front_shell"
+    ],
+    [
+     "gear_rings_concept",
+     "filament_drive_gears_concept"
+    ],
+    [
+     "strain_gauge_plate_4001010038",
+     "hotend_heatsink"
+    ],
+    [
+     "hotend_heatsink",
+     "ceramic_heater"
+    ],
+    [
+     "ceramic_heater",
+     "silicone_sock_concept"
+    ],
+    [
+     "silicone_sock_concept",
+     "unicorn_nozzle_with_heatbreak"
+    ],
+    [
+     "hotend_adapter_board",
+     "hotend_adapter_connectors_concept"
+    ],
+    [
+     "fan_heatbreak_4004110136",
+     "fan_tab"
+    ],
+    [
+     "pcb_tray",
+     "toolhead_board_4002010056"
+    ],
+    [
+     "toolhead_board_4002010056",
+     "board_connectors_concept"
+    ]
+   ]
+  },
+  "UR10e_K2_Axial_Bridge": {
+   "unintended": [],
+   "threads": [
+    [
+     "ur10e_flange_reference",
+     "screws_flange",
+     245.94
+    ],
+    [
+     "bracket_axial_bridge",
+     "screws_filament_guide",
+     13.57
+    ],
+    [
+     "bracket_axial_bridge",
+     "screws_cable_clamp",
+     13.57
+    ],
+    [
+     "screws_bracket_carrier",
+     "carrier",
+     50.89
+    ],
+    [
+     "carrier",
+     "screws_gauge_carrier",
+     29.7
+    ],
+    [
+     "carrier",
+     "screws_hotend_carrier",
+     26.13
+    ],
+    [
+     "pcb_tray",
+     "screws_board",
+     14.51
+    ]
+   ],
+   "contacts": [
+    [
+     "ur10e_flange_reference",
+     "sigma_coupling_plate"
+    ],
+    [
+     "sigma_coupling_plate",
+     "bracket_axial_bridge"
+    ],
+    [
+     "bracket_axial_bridge",
+     "filament_guide_a1"
+    ],
+    [
+     "bracket_axial_bridge",
+     "cable_clamp"
+    ],
+    [
+     "bracket_axial_bridge",
+     "carrier"
+    ],
+    [
+     "carrier",
+     "motor_4004100081"
+    ],
+    [
+     "carrier",
+     "strain_gauge_plate_4001010038"
+    ],
+    [
+     "carrier",
+     "hotend_heatsink"
+    ],
+    [
+     "carrier",
+     "hotend_adapter_board"
+    ],
+    [
+     "carrier",
+     "fan_tab"
+    ],
+    [
+     "motor_4004100081",
+     "motor_encoder_board_concept"
+    ],
+    [
+     "motor_4004100081",
+     "motor_pinion_concept"
+    ],
+    [
+     "motor_4004100081",
+     "extruder_rear_housing"
+    ],
+    [
+     "extruder_rear_housing",
+     "extruder_front_shell"
+    ],
+    [
+     "gear_rings_concept",
+     "filament_drive_gears_concept"
+    ],
+    [
+     "strain_gauge_plate_4001010038",
+     "hotend_heatsink"
+    ],
+    [
+     "hotend_heatsink",
+     "ceramic_heater"
+    ],
+    [
+     "ceramic_heater",
+     "silicone_sock_concept"
+    ],
+    [
+     "silicone_sock_concept",
+     "unicorn_nozzle_with_heatbreak"
+    ],
+    [
+     "hotend_adapter_board",
+     "hotend_adapter_connectors_concept"
+    ],
+    [
+     "fan_heatbreak_4004110136",
+     "fan_tab"
+    ],
+    [
+     "pcb_tray",
+     "toolhead_board_4002010056"
+    ],
+    [
+     "toolhead_board_4002010056",
+     "board_connectors_concept"
+    ],
+    [
+     "board_connectors_concept",
+     "harness"
+    ]
+   ]
+  },
+  "UR10e_K2_L_Bracket": {
+   "unintended": [],
+   "threads": [
+    [
+     "ur10e_flange_reference",
+     "screws_flange",
+     245.94
+    ],
+    [
+     "bracket_l",
+     "screws_filament_guide",
+     23.75
+    ],
+    [
+     "bracket_l",
+     "screws_cable_clamp",
+     13.57
+    ],
+    [
+     "carrier",
+     "screws_gauge_carrier",
+     29.7
+    ],
+    [
+     "carrier",
+     "screws_hotend_carrier",
+     26.13
+    ],
+    [
+     "pcb_tray",
+     "screws_board",
+     14.51
+    ]
+   ],
+   "contacts": [
+    [
+     "ur10e_flange_reference",
+     "sigma_coupling_plate"
+    ],
+    [
+     "sigma_coupling_plate",
+     "bracket_l"
+    ],
+    [
+     "bracket_l",
+     "filament_guide_a2"
+    ],
+    [
+     "bracket_l",
+     "cable_clamp"
+    ],
+    [
+     "bracket_l",
+     "carrier"
+    ],
+    [
+     "carrier",
+     "motor_4004100081"
+    ],
+    [
+     "carrier",
+     "strain_gauge_plate_4001010038"
+    ],
+    [
+     "carrier",
+     "hotend_heatsink"
+    ],
+    [
+     "carrier",
+     "hotend_adapter_board"
+    ],
+    [
+     "carrier",
+     "fan_tab"
+    ],
+    [
+     "motor_4004100081",
+     "motor_encoder_board_concept"
+    ],
+    [
+     "motor_4004100081",
+     "motor_pinion_concept"
+    ],
+    [
+     "motor_4004100081",
+     "extruder_rear_housing"
+    ],
+    [
+     "extruder_rear_housing",
+     "extruder_front_shell"
+    ],
+    [
+     "gear_rings_concept",
+     "filament_drive_gears_concept"
+    ],
+    [
+     "strain_gauge_plate_4001010038",
+     "hotend_heatsink"
+    ],
+    [
+     "hotend_heatsink",
+     "ceramic_heater"
+    ],
+    [
+     "ceramic_heater",
+     "silicone_sock_concept"
+    ],
+    [
+     "silicone_sock_concept",
+     "unicorn_nozzle_with_heatbreak"
+    ],
+    [
+     "hotend_adapter_board",
+     "hotend_adapter_connectors_concept"
+    ],
+    [
+     "fan_heatbreak_4004110136",
+     "fan_tab"
+    ],
+    [
+     "pcb_tray",
+     "toolhead_board_4002010056"
+    ],
+    [
+     "toolhead_board_4002010056",
+     "board_connectors_concept"
+    ],
+    [
+     "board_connectors_concept",
+     "harness"
+    ]
+   ]
+  },
+  "UR10e_K2_Offset": {
+   "unintended": [],
+   "threads": [
+    [
+     "ur10e_flange_reference",
+     "screws_flange",
+     245.94
+    ],
+    [
+     "bracket_offset",
+     "screws_filament_guide",
+     20.36
+    ],
+    [
+     "bracket_offset",
+     "screws_cable_clamp",
+     16.96
+    ],
+    [
+     "bracket_offset",
+     "screws_tray",
+     30.54
+    ],
+    [
+     "screws_bracket_carrier",
+     "carrier",
+     50.89
+    ],
+    [
+     "carrier",
+     "screws_gauge_carrier",
+     29.7
+    ],
+    [
+     "carrier",
+     "screws_hotend_carrier",
+     26.13
+    ],
+    [
+     "pcb_tray",
+     "screws_board",
+     14.51
+    ]
+   ],
+   "contacts": [
+    [
+     "ur10e_flange_reference",
+     "sigma_coupling_plate"
+    ],
+    [
+     "sigma_coupling_plate",
+     "bracket_offset"
+    ],
+    [
+     "bracket_offset",
+     "filament_guide_a3"
+    ],
+    [
+     "bracket_offset",
+     "cable_clamp"
+    ],
+    [
+     "bracket_offset",
+     "carrier"
+    ],
+    [
+     "carrier",
+     "motor_4004100081"
+    ],
+    [
+     "carrier",
+     "strain_gauge_plate_4001010038"
+    ],
+    [
+     "carrier",
+     "hotend_heatsink"
+    ],
+    [
+     "carrier",
+     "hotend_adapter_board"
+    ],
+    [
+     "carrier",
+     "fan_tab"
+    ],
+    [
+     "motor_4004100081",
+     "motor_encoder_board_concept"
+    ],
+    [
+     "motor_4004100081",
+     "motor_pinion_concept"
+    ],
+    [
+     "motor_4004100081",
+     "extruder_rear_housing"
+    ],
+    [
+     "extruder_rear_housing",
+     "extruder_front_shell"
+    ],
+    [
+     "gear_rings_concept",
+     "filament_drive_gears_concept"
+    ],
+    [
+     "strain_gauge_plate_4001010038",
+     "hotend_heatsink"
+    ],
+    [
+     "hotend_heatsink",
+     "ceramic_heater"
+    ],
+    [
+     "ceramic_heater",
+     "silicone_sock_concept"
+    ],
+    [
+     "silicone_sock_concept",
+     "unicorn_nozzle_with_heatbreak"
+    ],
+    [
+     "hotend_adapter_board",
+     "hotend_adapter_connectors_concept"
+    ],
+    [
+     "fan_heatbreak_4004110136",
+     "fan_tab"
+    ],
+    [
+     "pcb_tray",
+     "toolhead_board_4002010056"
+    ],
+    [
+     "toolhead_board_4002010056",
+     "board_connectors_concept"
+    ]
+   ]
+  }
+ }
+}

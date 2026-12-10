@@ -1,0 +1,467 @@
+' Mock of the part of the SOLIDWORKS API that the macros use. Runs in LibreOffice Basic. Each class has ONLY the members
+' of the real interface that we rely on, with the same argument count: a wrong name or count stops the test.
+' Every call that creates or places something goes to the replay log.
+@@ MkApp
+Public Function RevisionNumber() As String
+    RevisionNumber = "mock, not SOLIDWORKS"
+End Function
+Public Function GetUserPreferenceStringValue(id As Long) As String
+    GetUserPreferenceStringValue = "template" & id
+End Function
+Public Function NewDocument(template As String, paper As Long, w As Double, h As Double) As Object
+    Dim d As Object
+    Set d = New MkDoc
+    If template = "template9" Then
+        d.Setup 2, ""
+    Else
+        d.Setup 1, ""
+    End If
+    Set NewDocument = d
+End Function
+Public Sub CloseDoc(t As String)
+End Sub
+Public Function CloseAllDocuments(b As Boolean) As Boolean
+    CloseAllDocuments = True
+End Function
+Public Function ActivateDoc3(t As String, b As Boolean, o As Long, e As Long) As Object
+    Set ActivateDoc3 = Nothing
+End Function
+Public Function LoadFile4(p As String, a As String, data As Object, e As Long) As Object
+    Dim d As Object
+    Set d = New MkDoc
+    d.Setup 1, p
+    Mk "STEPIN|" & p
+    Set LoadFile4 = d
+End Function
+Public Function OpenDoc6(p As String, t As Long, o As Long, c As String, e As Long, w As Long) As Object
+    Dim d As Object
+    If Len(Dir(p)) = 0 Then
+        Set OpenDoc6 = Nothing
+        e = 2
+        Exit Function
+    End If
+    Set d = New MkDoc
+    d.Setup t, p
+    Set OpenDoc6 = d
+End Function
+Public Function GetMathUtility() As Object
+    Set GetMathUtility = New MkMath
+End Function
+@@ MkMath
+Public Function CreatePoint(v As Variant) As Object
+    Dim p As Object
+    Set p = New MkPoint
+    p.SetData v
+    Set CreatePoint = p
+End Function
+Public Function CreateTransform(v As Variant) As Object
+    Dim t As Object
+    If UBound(v) <> 15 Then Err.Raise 5
+    Set t = New MkXf
+    t.SetData v
+    Set CreateTransform = t
+End Function
+@@ MkPoint
+Private d As Variant
+Public Sub SetData(v As Variant)
+    d = v
+End Sub
+Public Function ArrayData() As Variant
+    ArrayData = d
+End Function
+Public Function MultiplyTransform(t As Object) As Object
+    Dim a As Variant, r(0 To 2) As Double, i As Long, p As Object
+    a = t.ArrayData
+    For i = 0 To 2                                  ' row vector times matrix, then translation
+        r(i) = d(0) * a(i) + d(1) * a(3 + i) + d(2) * a(6 + i) + a(9 + i)
+    Next i
+    Set p = New MkPoint
+    p.SetData r
+    Set MultiplyTransform = p
+End Function
+@@ MkXf
+Private d As Variant
+Public Sub SetData(v As Variant)
+    d = v
+End Sub
+Public Function ArrayData() As Variant
+    ArrayData = d
+End Function
+@@ MkDoc
+Private kind As Long, path As String, feats(1 To 400) As Object, nf As Long, sm As Object, fm As Object
+Public Sub Setup(k As Long, p As String)
+    Dim i As Long, f As Object
+    kind = k: path = p
+    For i = 1 To 5                                  ' real documents start with other features before the planes
+        Set f = New MkFeat
+        If i <= 2 Then
+            f.Setup Me, "CommentsFolder", "Comments", 0, 0
+        Else
+            f.Setup Me, "RefPlane", "Plan " & (i - 2), i - 2, 0
+        End If
+        AddFeat f
+    Next i
+    Set sm = New MkSketchMgr
+    sm.Setup Me
+    Set fm = New MkFeatMgr
+    fm.Setup Me
+    gSel = 0
+    If p = "" Then Mk "NEW|" & k
+End Sub
+Public Sub AddFeat(f As Object)
+    nf = nf + 1
+    f.SetIndex nf
+    Set feats(nf) = f
+End Sub
+Public Function FeatAt(i As Long) As Object
+    If i > nf Then Set FeatAt = Nothing Else Set FeatAt = feats(i)
+End Function
+Public Function Extension() As Object
+    Dim e As Object
+    Set e = New MkExt
+    e.Setup Me
+    Set Extension = e
+End Function
+Public Function SketchManager() As Object
+    Set SketchManager = sm
+End Function
+Public Function FeatureManager() As Object
+    Set FeatureManager = fm
+End Function
+Public Function ConfigurationManager() As Object
+    Set ConfigurationManager = New MkCfg
+End Function
+Public Function FeatureByPositionReverse(n As Long) As Object
+    Set FeatureByPositionReverse = feats(nf - n)
+End Function
+Public Function FirstFeature() As Object
+    Set FirstFeature = feats(1)
+End Function
+Public Function ClearSelection2(b As Boolean) As Boolean
+    gSel = 0
+    Set gSel1 = Nothing
+    Set gSel2 = Nothing
+End Function
+Public Function EditDelete() As Boolean
+    Mk "DELETE"
+    nf = nf - 1
+End Function
+Public Function ForceRebuild3(b As Boolean) As Boolean
+    ForceRebuild3 = True
+End Function
+Public Sub SetMaterialPropertyName2(c As String, db As String, n As String)
+    Mk "MATERIAL|" & n
+End Sub
+Public Function GetTitle() As String
+    GetTitle = "doc"
+End Function
+Public Function GetType() As Long
+    GetType = kind
+End Function
+Public Function GetBodies2(t As Long, v As Boolean) As Variant
+    Dim b(0 To 0) As Variant
+    Set b(0) = New MkBody
+    GetBodies2 = b
+End Function
+Public Function AddComponent5(p As String, o As Long, n As String, u As Boolean, e As String, x As Double, y As Double, z As Double) As Object
+    Dim c As Object
+    If kind <> 2 Then Err.Raise 5
+    Set c = New MkComp
+    c.Setup p
+    Mk "INSERT|" & p
+    Set AddComponent5 = c
+End Function
+Public Sub FixComponent()
+    Mk "FIX"
+End Sub
+Public Sub UnfixComponent()
+End Sub
+Public Function AddMate5(t As Long, al As Long, f As Boolean, d As Double, du As Double, dl As Double, gn As Double, gd As Double, a As Double, au As Double, al2 As Double, p As Boolean, lr As Boolean, wo As Long, e As Long) As Object
+    If gSel <> 2 Then
+        Set AddMate5 = Nothing
+        Exit Function
+    End If
+    Mk "MATE|" & gSel1.PlaneNo & "|" & gSel2.PlaneNo
+    Set AddMate5 = New MkMate
+End Function
+Public Function GetComponents(b As Boolean) As Variant
+    Dim v(0 To 0) As Variant, c As Object
+    Set c = New MkComp
+    c.Setup path
+    Set v(0) = c
+    GetComponents = v
+End Function
+@@ MkMate
+Public Function GetMateEntityCount() As Long
+    GetMateEntityCount = 2
+End Function
+@@ MkCfg
+Public Function ActiveConfiguration() As Object
+    Set ActiveConfiguration = Me
+End Function
+Public Function Name() As String
+    Name = "Default"
+End Function
+@@ MkExt
+Private doc As Object
+Public Sub Setup(d As Object)
+    Set doc = d
+End Sub
+Public Function CustomPropertyManager(c As String) As Object
+    Set CustomPropertyManager = New MkProps
+End Function
+Public Function SaveAs(p As String, v As Long, o As Long, x As Object, e As Long, w As Long) As Boolean
+    Dim f As Integer
+    f = FreeFile
+    Open p For Output As #f
+    Print #f, "mock file"
+    Close #f
+    Mk "SAVE|" & p
+    SaveAs = True
+End Function
+@@ MkProps
+Public Function Add3(n As String, t As Long, v As String, o As Long) As Long
+    Mk "PROP|" & n & "|" & v
+End Function
+@@ MkFeat
+Private doc As Object, typ As String, nm As String, pl As Long, ofs As Double, idx As Long
+Public Sub Setup(d As Object, t As String, n As String, p As Long, o As Double)
+    Set doc = d: typ = t: nm = n: pl = p: ofs = o
+End Sub
+Public Sub SetIndex(i As Long)
+    idx = i
+End Sub
+Public Function PlaneNo() As Long
+    PlaneNo = pl
+End Function
+Public Function Offset() As Double
+    Offset = ofs
+End Function
+Public Function GetTypeName2() As String
+    GetTypeName2 = typ
+End Function
+Public Function GetNextFeature() As Object
+    Set GetNextFeature = doc.FeatAt(idx + 1)
+End Function
+Public Property Get Name() As String
+    Name = nm
+End Property
+Public Property Let Name(s As String)
+    nm = s
+    Mk "NAME|" & s
+End Property
+Public Function Select2(app As Boolean, m As Long) As Boolean
+    If app Then
+        Set gSel2 = Me
+        gSel = gSel + 1
+    Else
+        Set gSel1 = Me
+        gSel = 1
+    End If
+    Select2 = True
+End Function
+Public Function GetSpecificFeature2() As Object
+    Dim p As Object
+    Set p = New MkPlane
+    p.Setup pl, ofs
+    Set GetSpecificFeature2 = p
+End Function
+Public Function GetErrorCode2(w As Boolean) As Long
+    GetErrorCode2 = 0
+End Function
+@@ MkPlane
+Private pl As Long, ofs As Double
+Public Sub Setup(p As Long, o As Double)
+    pl = p: ofs = o
+End Sub
+Public Function Transform() As Object
+    Dim a(0 To 15) As Double, t As Object
+    If pl = 1 Then a(11) = ofs
+    If pl = 2 Then a(10) = ofs
+    If pl = 3 Then a(9) = ofs
+    Set t = New MkXf
+    t.SetData a
+    Set Transform = t
+End Function
+@@ MkSketchMgr
+Private doc As Object, act As Object, db As Boolean
+Public Sub Setup(d As Object)
+    Set doc = d
+    Set act = Nothing
+End Sub
+Public Property Get AddToDB() As Boolean
+    AddToDB = db
+End Property
+Public Property Let AddToDB(b As Boolean)
+    db = b
+End Property
+Public Sub InsertSketch(u As Boolean)
+    Dim f As Object
+    If act Is Nothing Then
+        If gSel <> 1 Then Err.Raise 5
+        Set act = New MkSketch
+        act.Setup gSel1.PlaneNo, gSel1.Offset
+        Mk "SKETCH|" & gSel1.PlaneNo & "|" & Str(gSel1.Offset)
+    Else
+        Set f = New MkFeat
+        f.Setup doc, "ProfileFeature", "Esquisse", 0, 0
+        doc.AddFeat f
+        Set act = Nothing
+    End If
+End Sub
+Public Function ActiveSketch() As Object
+    Set ActiveSketch = act
+End Function
+Public Function CreateCircleByRadius(x As Double, y As Double, z As Double, r As Double) As Object
+    Mk "CIRCLE|" & Str(x) & "|" & Str(y) & "|" & Str(r)
+    Set CreateCircleByRadius = Nothing
+End Function
+Public Function CreateLine(x1 As Double, y1 As Double, z1 As Double, x2 As Double, y2 As Double, z2 As Double) As Object
+    Mk "LINE|" & Str(x1) & "|" & Str(y1) & "|" & Str(x2) & "|" & Str(y2)
+    Set CreateLine = Nothing
+End Function
+@@ MkSketch
+Private pl As Long, ofs As Double
+Public Sub Setup(p As Long, o As Double)
+    pl = p: ofs = o
+End Sub
+Public Function ModelToSketchTransform() As Object
+    ' sketch axes as in SOLIDWORKS: Front x,y; Top x,-z; Right -z,y
+    Dim a(0 To 15) As Double, t As Object
+    If pl = 1 Then
+        a(0) = 1: a(4) = 1: a(8) = 1: a(11) = -ofs
+    ElseIf pl = 2 Then
+        a(0) = 1: a(5) = 1: a(7) = -1: a(11) = -ofs
+    Else
+        a(2) = 1: a(4) = 1: a(6) = -1: a(11) = -ofs
+    End If
+    a(12) = 1
+    Set t = New MkXf
+    t.SetData a
+    Set ModelToSketchTransform = t
+End Function
+@@ MkFeatMgr
+Private doc As Object
+Public Sub Setup(d As Object)
+    Set doc = d
+End Sub
+Private Function NewFeat(t As String) As Object
+    Dim f As Object
+    Set f = New MkFeat
+    f.Setup doc, t, t, 0, 0
+    doc.AddFeat f
+    Set NewFeat = f
+End Function
+Public Function InsertRefPlane(c1 As Long, v1 As Double, c2 As Long, v2 As Double, c3 As Long, v3 As Double) As Object
+    ' gFlip: some base planes get the offset on the other side, to exercise the retry of the macro
+    Dim f As Object, s As Double
+    If gSel <> 1 Or v1 < 0 Then Err.Raise 5
+    s = 1
+    If c1 >= 256 Then s = -1
+    If gSel1.PlaneNo = gFlip Then s = -s
+    Set f = New MkFeat
+    f.Setup doc, "RefPlane", "Plan", gSel1.PlaneNo, s * v1
+    doc.AddFeat f
+    Set InsertRefPlane = Nothing
+End Function
+Public Function FeatureExtrusion3(a1 As Boolean, a2 As Boolean, a3 As Boolean, t1 As Long, t2 As Long, d1 As Double, d2 As Double, b1 As Boolean, b2 As Boolean, b3 As Boolean, b4 As Boolean, g1 As Double, g2 As Double, _
+    o1 As Boolean, o2 As Boolean, s1 As Boolean, s2 As Boolean, merge As Boolean, fs As Boolean, au As Boolean, t0 As Long, so As Double, fl As Boolean) As Object
+    If gSel <> 1 Or t1 <> 6 Then Err.Raise 5
+    Mk "EXTRUDE|" & Str(d1)
+    Set FeatureExtrusion3 = NewFeat("Extrusion")
+End Function
+Public Function FeatureCut4(a1 As Boolean, a2 As Boolean, a3 As Boolean, t1 As Long, t2 As Long, d1 As Double, d2 As Double, b1 As Boolean, b2 As Boolean, b3 As Boolean, b4 As Boolean, g1 As Double, g2 As Double, _
+    o1 As Boolean, o2 As Boolean, s1 As Boolean, s2 As Boolean, nc As Boolean, fs As Boolean, au As Boolean, af As Boolean, ac As Boolean, pf As Boolean, t0 As Long, so As Double, fl As Boolean, op As Boolean) As Object
+    If gSel <> 1 Or t1 <> 6 Then Err.Raise 5
+    Mk "CUT|" & Str(d1)
+    Set FeatureCut4 = NewFeat("Cut")
+End Function
+Public Function FeatureFillet3(o As Long, r1 As Double, r2 As Double, rho As Double, ft As Long, ov As Long, cr As Long, v1 As Variant, v2 As Variant, v3 As Variant, v4 As Variant, v5 As Variant, v6 As Variant, v7 As Variant) As Object
+    Mk "FILLET|" & Str(r1)
+    Set FeatureFillet3 = NewFeat("Fillet")
+End Function
+@@ MkBody
+Public Function GetEdges() As Variant
+    Dim e(0 To 1) As Variant, a As Object
+    Set a = New MkEdge
+    a.Setup 0.5
+    Set e(0) = a
+    Set a = New MkEdge
+    a.Setup 0
+    Set e(1) = a
+    GetEdges = e
+End Function
+Public Function GetMassProperties(d As Double) As Variant
+    ' volume and box are taken from parts.csv: the true comparison is made on the replayed geometry
+    Dim m(0 To 11) As Double
+    m(3) = Val(gPart(4)) * 0.000000001
+    GetMassProperties = m
+End Function
+Public Function GetBodyBox() As Variant
+    Dim m(0 To 5) As Double, i As Long
+    For i = 0 To 5
+        m(i) = Val(gPart(5 + i)) * 0.001
+    Next i
+    GetBodyBox = m
+End Function
+@@ MkEdge
+Private far As Double
+Public Sub Setup(f As Double)
+    far = f
+End Sub
+Public Function GetClosestPointOn(x As Double, y As Double, z As Double) As Variant
+    Dim v(0 To 4) As Double
+    v(0) = x + far: v(1) = y: v(2) = z
+    gX = x: gY = y: gZ = z
+    GetClosestPointOn = v
+End Function
+Public Function Select4(a As Boolean, d As Object) As Boolean
+    If far > 0 Then Err.Raise 5
+    Mk "EDGE|" & Str(gX) & "|" & Str(gY) & "|" & Str(gZ)
+    gSel = 1
+    Select4 = True
+End Function
+@@ MkComp
+Private path As String, doc As Object, xf As Object
+Public Sub Setup(p As String)
+    path = p
+    Set doc = New MkDoc
+    doc.Setup 1, p
+End Sub
+Public Function Select4(a As Boolean, d As Object, s As Boolean) As Boolean
+    gSel = 1
+    Select4 = True
+End Function
+Public Function FirstFeature() As Object
+    Set FirstFeature = doc.FirstFeature
+End Function
+Public Property Get Transform2() As Object
+    Set Transform2 = xf
+End Property
+Public Property Let Transform2(t As Object)
+    Dim a As Variant, i As Long, s As String
+    Set xf = t
+    a = t.ArrayData
+    For i = 0 To 12
+        s = s & "|" & Str(a(i))
+    Next i
+    Mk "PLACE" & s
+End Property
+Public Property Set Transform2(t As Object)
+    Dim a As Variant, i As Long, s As String
+    Set xf = t
+    a = t.ArrayData
+    For i = 0 To 12
+        s = s & "|" & Str(a(i))
+    Next i
+    Mk "PLACE" & s
+End Property
+Public Function GetPathName() As String
+    GetPathName = path
+End Function
+Public Function IsSuppressed() As Boolean
+    IsSuppressed = False
+End Function
+Public Function Name2() As String
+    Name2 = path
+End Function

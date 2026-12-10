@@ -1,0 +1,38 @@
+{
+ "heads": [
+  "sigma_v3",
+  "sprite_pro_axial",
+  "sprite_pro_offset",
+  "k2_plus_axial",
+  "k2_plus_lbracket",
+  "k2_plus_offset"
+ ],
+ "speed": 0.05,
+ "q6_windows": [
+  180.0,
+  360.0
+ ],
+ "ds": 0.005,
+ "jump_deg": 14.999999999999998,
+ "qd_max_deg_s": [
+  119.99999999999999,
+  119.99999999999999,
+  180.0,
+  180.0,
+  180.0,
+  180.0
+ ],
+ "bed": {
+  "x": [
+   -0.5,
+   0.5
+  ],
+  "y": [
+   -1.1,
+   -0.3
+  ],
+  "top": 0.05,
+  "thick": 0.02,
+  "margin": 0.1
+ }
+}
