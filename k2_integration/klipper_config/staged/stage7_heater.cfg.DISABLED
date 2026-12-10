@@ -1,0 +1,9 @@
+# STAGE 7: first heating. DISABLED: Klipper never reads a *.DISABLED file.
+# Enable only by renaming, after the lab has signed stages 1-6 AND the independent
+# over-temperature cut-off of the heater supply has been tripped successfully in a dry test.
+# It loads the full configuration of the previous phase; nothing is duplicated here.
+[include ../k2_toolhead_standalone.cfg]
+[extruder]
+# 60 C target, 80 C shutdown limit. Equal min_extrude_temp keeps extrusion blocked.
+max_temp: 80
+min_extrude_temp: 80

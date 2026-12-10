@@ -1,0 +1,15 @@
+PASS  stage3 parses
+PASS  stage3 configures no pin
+PASS  stage4 parses (sensor_only_k2_k2pro_100k)
+PASS  stage4 has no heater
+PASS  stage4 has no motor
+PASS  stage4 holds PB8 low
+PASS  stage4 parses (sensor_only_k2plus_260k)
+PASS  stage4 has no heater
+PASS  stage4 has no motor
+PASS  stage4 holds PB8 low
+PASS  stage5 COLD_TURN = 640 steps (0.69 mm out and back)
+PASS  stage5 has no heater
+PASS  stage5 starts with EN high (motor disabled)
+PASS  stage4 refuses to start without a chosen sensor variant
+PASS  heater stage is disabled

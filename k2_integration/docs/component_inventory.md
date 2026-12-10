@@ -1,5 +1,7 @@
 # K2 printing-head component inventory (WP2)
 
+> **Update 2026-12-10.** Extended and partly corrected by `hardware_architecture.md` (motor fan, kit contents, connectors, retail numbers).
+
 Projet 3A -- S9 · 2026-12-03. **No K2 head has been disassembled or measured by the team yet.**
 The structure below comes from Creality's configuration files (pin functions), reseller
 replacement guides (which quote Creality's wiki) and part listings. Labels:

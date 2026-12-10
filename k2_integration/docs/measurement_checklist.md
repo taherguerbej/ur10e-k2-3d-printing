@@ -1,5 +1,7 @@
 # Physical measurement checklist: recovered and purchased K2 parts (WP5)
 
+> **Update 2026-12-10.** The host link is expected to be RS-232: E3 and P2 are corrected below. Also expect silk CR1FN200338C16 and chip U6 `3232E`.
+
 Projet 3A -- S9 · for the student team · 2026-12-03.
 
 **Everything here is unpowered** (multimeter in resistance/continuity mode, calipers, camera)
@@ -16,7 +18,7 @@ Items marked ★ unblock the native-K2 decision.
 | I3 | Motor cable | connector type and pin count at each end; wire colours | — |
 | I4 | Hot end | labels, PCB silk (expect `F008-H_V13`), connector J1/J2/J3 types | silk text, photos |
 | I5 | Nozzle kit | Unicorn K2P: nozzle size engraved, thread/clip type | sizes available |
-| I6 ★ | Toolhead PCB (once bought) | both sides at high resolution; read every IC (GD32F303CBT6 expected, regulators, MOSFETs, any 8-pin transceiver such as SP3485, MAX3485, SN65HVD…, TJA10xx) and silk text (expect `CR1FN200338C15`) | photos + IC list |
+| I6 ★ | Toolhead PCB (once bought) | both sides at high resolution; read every IC (GD32F303CBT6 expected, regulators, MOSFETs, any 8-pin transceiver such as SP3485, MAX3485, SN65HVD…, TJA10xx) and silk text (expect `CR1FN200338C16`) | photos + IC list |
 
 ## E. Electrical (unpowered)
 
@@ -24,7 +26,7 @@ Items marked ★ unblock the native-K2 decision.
 |---|---|---|---|
 | E1 ★ | Toolhead board connectors | count pins of every connector, note silk labels (J1…, "24V", "GND", "TX", "RX", "A", "B"…) | pin map draft |
 | E2 ★ | Ground and supply pins | continuity from each connector pin to the large ground pour / to the input of the main regulator | which pins are GND, which are VIN |
-| E3 ★ | **Host-link level (blocker B1)** | continuity from MCU pins **PA2 (pin 12 of LQFP48)** and **PA3 (pin 13)** to the connector, directly or through a series resistor (TTL), or to a transceiver IC (RS-485/422) | TTL ⇒ 3.3 V USB-UART adapter; transceiver ⇒ matching USB adapter |
+| E3 ★ | **Host-link level (blocker B1)** | continuity from MCU pins **PA2 (pin 12 of LQFP48)** and **PA3 (pin 13)** to the connector, directly or through a series resistor (TTL), or to a transceiver IC (RS-485/422) | **expected: through U6 (3232E, RS-232)** ⇒ USB to RS-232 adapter; direct to the MCU ⇒ TTL, stop and review |
 | E4 | E-motor link | continuity from PB5 (STEP, pin 41), PB4 (DIR, pin 40), PB2 (EN, pin 20), PB12 (STALL, pin 25), PB10/PB11 (USART2, pins 21/22) to the motor connector | motor connector pin map |
 | E5 | Heater switch | trace PB8 (pin 45) to a MOSFET gate; MOSFET drain to the heater pin of the hotend connector | heater output pin |
 | E6 | Fan outputs | trace PB7 (pin 43), PB1 (pin 19), PB15 (pin 28), PB6 (pin 42) to MOSFETs and connector pins | fan pin map |
@@ -60,5 +62,5 @@ them against the datasheet before probing.
 | ID | Item | Limit |
 |---|---|---|
 | P1 | Supply current of the toolhead board alone (heater and motor unplugged) | 24 V, 150 mA limit |
-| P2 | Idle level on the TX pin of the board's host link (oscilloscope) | 3.3 V idle ⇒ TTL; differential ⇒ transceiver |
+| P2 | Idle level on the TX pin of the board's host link (oscilloscope) | about −5 V idle ⇒ RS-232 (expected); +3.3 V ⇒ TTL, stop and review |
 | P3 | 3.3 V rail present | multimeter |

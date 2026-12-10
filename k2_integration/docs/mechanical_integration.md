@@ -66,3 +66,62 @@ MECA500/Ender-3 and both Sprite Pro configurations on the bed grid. Results:
 technical report, section 6). The envelope is generous for the body (wrist clearance is pessimistic), but **not** for the
 hot-end zone, which decides the tilt results (28–36.5° before bed contact; best worst-direction value of the five
 heads, only because the placeholder hot end is slim and exposed). Re-run after measurement.
+
+---
+
+# Update 2026-12-10 (Plan A, WP6): preliminary concept and required dimensions
+
+**No adapter is designed or released.** The placeholder head above is still a placeholder.
+
+## 6. What is known about the original mounting
+
+| Item | Value | Source |
+|---|---|---|
+| Extruder fixing | 3 screws: two on the right, one on the left | Creality guide quoted by DREMC |
+| Motor fixing | 2 screws: short upper left, long lower right; motor set diagonally | same |
+| Extruder kit envelope | 47 × 40 × 23.5 mm | one seller, unverified |
+| Hotend listing | 105 × 43 × 33 mm, 65 g | Creality parts list; may be the pack size |
+| Part-fan assembly | 66 × 65 × 50.4 mm | same |
+| Toolhead board | four corner holes H1–H4 | product photos; no dimensions |
+| Screw positions, threads, datum faces | **unknown** | no drawing or CAD published |
+
+## 7. Concept
+
+```
+UR10e flange ─ SIGMA V3 coupling plate (reused) ─ new bracket ─ K2 extruder (its 3 original screws)
+                                                     │              └ hotend, nozzle on the flange axis
+                                                     ├ toolhead board on 4 stand-offs, cover removed
+                                                     └ cable clamp and connector for the arm harness
+```
+
+- **Reuse the SIGMA V3 coupling plate.** Its interface is known from the team's drawing: Ø63 × 6 mm disc,
+  ISO 9409-1-50-4-M6, Ø6 dowel at tool0 (0, −25), and a tab on +y with four Ø6 holes on 30 × 16 mm. The bracket
+  bolts to that tab with 4 × M5, as in the Sprite design. Fit on the recovered plate is still to be checked.
+- **Hold the extruder by its three original screws**, so that no force passes through the hotend.
+- **Nozzle on the flange axis**, so wrist 3 can turn without moving the nozzle. Keep it if the measured shape
+  allows; otherwise calibrate the offset.
+- **Leave off** the cutter lever, camera and covers. Keep the hotend cover only if the heatbreak fan needs
+  it as an air duct: to check on the parts.
+- **Insulate the bracket from heat**: only the cold extruder body touches it.
+- **Strain relief before J4.** The original cable moves in a gantry; ours twists with the wrist.
+
+## 8. Dimensions needed before drawing the adapter
+
+Caliper ±0.05 mm for holes and datums, ±0.5 mm for envelopes. Record instrument, person and photo.
+
+| # | Dimension | Needed for | Available now? |
+|---|---|---|---|
+| D1 | Extruder: position of the 3 screw holes from one datum face (x, y, z) | bracket holes | after the kit arrives |
+| D2 | Extruder: thread, depth, and which faces are flat and load-bearing | screws, datum | after the kit arrives |
+| D3 | Extruder envelope with the motor fitted | collisions | after the kit arrives |
+| D4 | Filament inlet axis and outlet axis from the datum | nozzle on axis | after the kit arrives |
+| D5 | Hotend: fixing points, seat face to nozzle tip | TCP | **yes, recovered** |
+| D6 | Hotend: widest section in the 40 mm above the tip | tilt clearance | **yes** |
+| D7 | Motor: body diameter, length, two hole positions, shaft length, pinion tooth count | fit, envelope | **yes** |
+| D8 | Board: outline, H1–H4 positions and diameter, tallest part, plug exits | stand-offs | after the board arrives |
+| D9 | Fans: hole spacing, duct position | air flow | after the fans arrive |
+| D10 | SIGMA plate: tab holes, dowel, thickness, flatness | checks the drawing | **yes, recovered** |
+| D11 | Mass of each part, then centre of gravity of the assembly | UR payload | partly |
+| D12 | Wrist to cable clearance through the planned orientations | harness length | on the robot, unpowered |
+
+D5, D6, D7 and D10 can be measured **this week** without buying anything.

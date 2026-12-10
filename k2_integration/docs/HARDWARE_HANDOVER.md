@@ -1,5 +1,7 @@
 # K2 hardware handover (Plan A: native K2 · Plan B: SIGMA V3.1 hybrid K2)
 
+> **Update 2026-12-10.** Start with `../PLAN_A_STATUS.md`. The board carries an **RS-232** transceiver (3232E), so the host adapter is USB to RS-232, not 3.3 V USB-UART. The retail board number is 4002010056 (€12.99 in the EU); buy one. Expected silk is CR1FN200338C16. The bench order is now `staged_validation_protocol.md`, and first contact uses `tools/k2_toolhead_probe.py` instead of `console.py`.
+
 Projet 3A -- S9 · 2026-12-03 · branch `feature/k2-integration` · for the next engineer or agent.
 **Nothing has been powered, flashed or heated. No part has been measured.** Full reasoning:
 `k2_technical_investigation.md` (do not repeat it; extend it).

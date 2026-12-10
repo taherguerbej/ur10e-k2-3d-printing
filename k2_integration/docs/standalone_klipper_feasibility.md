@@ -1,5 +1,7 @@
 # Standalone Klipper feasibility report (WP4)
 
+> **Update 2026-12-10.** Bench preparation is now in `standalone_klipper_preparation.md`.
+
 Projet 3A -- S9 · 2026-12-03 · all tests hardware-free.
 
 ## 1. Evidence ladder

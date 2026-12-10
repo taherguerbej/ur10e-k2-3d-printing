@@ -1,5 +1,7 @@
 # K2 / K2 Pro / K2 Plus hardware revision compatibility matrix
 
+> **Update 2026-12-10.** The board on sale is silk CR1FN200338C16, retail 4002010056. See `board_revision_assessment.md`. Firmware package V1.1.3.13 adds folders with suffix `CR0CN240319C13`; they still name nozzle board C15, and there the F012 heatsink fan uses PB7 and PB1.
+
 Source: `config/*/printer.cfg` and `printer_params.cfg` in CrealityOfficial/K2_Series_Klipper
 @ `bc0a5207`, plus the firmware images (hashes in `analysis/`). All headers start with "# F008"
 and many say "350*350*350" because they were copied. **The header is not a model identifier.**

@@ -1,5 +1,7 @@
 # Bench validation procedure: standalone K2 toolhead (WP8)
 
+> **Update 2026-12-10.** **Superseded by `staged_validation_protocol.md`.** Kept for its history; do not follow its adapter or connection steps.
+
 Projet 3A -- S9 · 2026-12-03 · **No step of this procedure is authorised by the K2 task.** Every
 powered stage needs verified electrical specifications (the measurement checklist) and the lab's
 written approval. Adapted from the Sprite Pro methodology on `feature/printing-pipeline`

@@ -85,3 +85,13 @@ SERIAL_BAUD 230400, `RESERVE_PINS_serial PA2,PA3`, `INITIAL_PINS !PB1,!PB3,!PB8,
 
 Community and reseller pages are secondary sources: each fact taken from them is labelled as
 such in the report.
+
+## Added 2026-12-10
+
+| Source | Use | Note |
+|---|---|---|
+| Creality firmware package V1.1.3.13 ([releases](https://github.com/CrealityOfficial/K2_Series_Klipper/releases)) | start-up script, `mcu_util`, configurations, hashes | SHA-256 `3dd5c375d46f7dfa65ab8d32b297f9d7cda0fd6e8c87fdc8b8bf34d7c8d44703`, equal to the published digest. Kept outside the repository; never executed |
+| Creality wiki: K2 Plus parts list, extrusion motor calibration | part numbers, calibration | official |
+| Creality EU store: board, extrusion kit, gear kit, fan page, hotend | numbers, prices, stock | read 2026-12-10 |
+| Botland, Spool3D, PB Tech, DREMC | photos, markings, assembly order | resellers; photos not redistributed |
+| [K1 Max toolhead thread](https://klipper.discourse.group/t/k1-max-toolhead-mcu-successful-flash-but-app-start-fails-timeout-on-connect/24938) | a reflashed sibling board no longer started | supports "do not flash" |

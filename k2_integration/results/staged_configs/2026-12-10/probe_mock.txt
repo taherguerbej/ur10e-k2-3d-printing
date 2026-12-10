@@ -1,0 +1,11 @@
+PASS listen transmits nothing 
+PASS identify reads the stock dictionary 
+PASS identify sends only message id 1 
+PASS identify survives noise and a wrong sequence 
+PASS different firmware is reported 
+PASS bootloader refused without approval flag 
+PASS bootloader version read 
+PASS bootloader mode sends only 75 and 00 FF 
+PASS start-app acknowledged 
+PASS start-app never sends the update opcode 
+PASS identify works after start-app 

@@ -1,0 +1,20 @@
+priority,item,reference,qty,unit_eur,availability_2026-12-10,supplier,link,condition,uncertainty
+0-recovered,Closed-loop extruder motor,4004100081,1,0,owned,-,-,inspect label; cable; shaft,calibration state unknown
+0-recovered,Ceramic hotend,K2 series (4001030145 if K2 Plus),1,0,owned,-,-,measure thermistor and heater,variant unknown; adapter PCB and cable may be attached
+0-recovered,Unicorn nozzles,K2P kit,1,0,owned,-,-,-,-
+0-recovered,SIGMA V3 coupling plate,-,1,0,owned,-,-,check dimensions D10,-
+1-now,Toolhead board,4002010056 (= 2101020285),1,12.99,in stock,Creality EU store,https://store.creality.com/eu/products/k2-k2-pro-k2-plus-toolhead-board,none,expect silk CR1FN200338C16; reject K1-NOZZLE-M_V12
+2-after unpowered checks,USB to RS-232 adapter cable (FT232R; wire ends),FTDI USB-RS232-WE-1800-BT_3.3 (RS 730-0158),1,26.40 excl. VAT,check on page,RS France,https://fr.rs-online.com/web/p/convertisseurs-et-adaptateurs-d-interface/7300158,RS-232 level confirmed at J4,price from a search result; page not opened
+2-after unpowered checks,J4 mating connector and crimps,to identify,1,5-15 estimate,-,RS / Farnell / Mouser,-,connector family and pitch measured,unknown family
+2-after unpowered checks,Hotend adapter PCB,4004010288 / 2101030239,0-1,about 6 (CAD 9.00),no EU seller found,Creality support; Spool3D (CA),https://spool3d.ca/,only if missing on the recovered hotend,seller names conflict
+2-after unpowered checks,Hotend PCB cable (8 wires),no reference found,0-1,about 3 (CAD 4.00),no EU seller found,Spool3D (CA),https://spool3d.ca/,only if missing,-
+2-after unpowered checks,Motor to board cable,no reference found,0-1,not checked,no EU seller found,DREMC (AU),https://store.dremc.com.au/,only if missing on the recovered motor,needed for the cold motor test
+3-after cold motor test,Extrusion kit without motor,4001020083,1,37.99,in stock,Creality EU store,https://store.creality.com/eu/products/k2-plus-extruder-kit,motor turns under upstream Klipper (B3),confirm covers; screws and sensor cable
+3-after cold motor test,Heatbreak fan 3010 24 V,4004110136,1,8.99,in stock,Creality EU store,https://store.creality.com/eu/products/k2-plus-3d-printer-axial-fan,before any heating,choose option "Hotend Fans"
+3-after cold motor test,Motor cooling fan 2507 5 V,4004110135,1,8.99,in stock,Creality EU store,https://store.creality.com/eu/products/k2-plus-3d-printer-axial-fan,before long motor runs,choose option "Axial Fans"
+3-after cold motor test,Independent over-temperature cut-off; fuses; relay,S2 S3 S4 S5 in bom_k2_minimum.csv,1 set,see existing BOM,-,with the lab,-,before any heating; lab approval,shared with the Sprite design: buy once
+4-after heating test,Part-cooling fan,4004110137,1,9.99,out of stock,Creality EU store,https://store.creality.com/eu/products/k2-plus-3d-printer-axial-fan,printing PLA,-
+4-after heating test,Adapter bracket and arm harness,S8 and K9 in bom_k2_minimum.csv,1,see existing BOM,-,school workshop,-,dimensions D1-D12 measured,blocked until measured
+9-do not buy,Gear kit,4004120025,0,9.99,in stock,Creality EU store,https://store.creality.com/eu/products/k2-plus-extrusion-gear-kit,-,duplicates the extrusion kit
+9-do not buy,Second motor; second hotend (34.99); original loom; SWD programmer,-,0,-,-,-,-,-,not needed; flashing is forbidden
+9-do not buy,3.3 V USB-UART adapter (was K7),-,0,-,-,-,-,-,wrong level: the board has an RS-232 transceiver

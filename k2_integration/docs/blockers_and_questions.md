@@ -1,12 +1,14 @@
 # K2 integration: technical blockers and open questions
 
+> **Update 2026-12-10.** The board carries an **RS-232** transceiver (3232E), so the host adapter is USB to RS-232, not 3.3 V USB-UART (strongly indicated; confirm at stages 1 and 2). New question B6: do the board and motor leave their bootloaders by themselves? Current list: `../PLAN_A_STATUS.md`.
+
 Projet 3A -- S9 · 2026-12-03. Ordered by what unblocks the native-K2 decision first.
 
 ## Blockers (must be cleared before GO)
 
 | ID | Blocker | Why it matters | How to clear | Needs |
 |---|---|---|---|---|
-| **B1** | Electrical level of the toolhead board's host link at its connector (3.3 V TTL or a transceiver) | the wrong adapter can damage the MCU, or simply not work | trace MCU PA2/PA3 (LQFP48 pins 12/13) to the connector with the board **unpowered** (checklist E3, I6); confirm with an oscilloscope at stage 4 (P2) | **one toolhead PCB 2101020285** (~30 EUR) |
+| **B1** | Electrical level of the toolhead board's host link at its connector (RS-232 strongly indicated since 2026-12-10; was "3.3 V TTL or a transceiver") | the wrong adapter can damage the MCU, or simply not work | trace MCU PA2/PA3 (LQFP48 pins 12/13) to the connector with the board **unpowered** (checklist E3, I6); confirm with an oscilloscope at stage 4 (P2) | **one toolhead PCB 2101020285** (~30 EUR) |
 | **B2** | Connector pinout and supply voltage(s) of the toolhead board | no public pinout or schematic; the 24 V figure comes from one forum post | checklist E1, E2, E8, E9, then a current-limited power-up (stage 4) | same board + lab approval for stage 4 |
 | **B3** | Does the closed-loop E-motor run on step/dir alone, without Creality's binary `motor_control_wrapper` initialisation over the transparent UART? | if not, the motor stays still under upstream Klipper | bench stage 6. If it fails: (a) send the `config_transparent`/`transparent_send` primitives from a small open-source Klipper extra, which needs the motor's byte protocol, not published; or (b) drive the extruder with a plain stepper and driver (loses the closed loop) | board + recovered motor + lab approval |
 

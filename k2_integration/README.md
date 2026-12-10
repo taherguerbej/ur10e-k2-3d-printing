@@ -3,8 +3,8 @@
 Projet 3A -- S9 · started 2026-12-03 · **simulation and software only: no hardware was powered,
 flashed or heated.**
 
-**Hardware handover (start here for bench work):** `docs/HARDWARE_HANDOVER.md`. **Full report:** `docs/k2_technical_investigation.md`. Recommendation: **CONDITIONAL GO**. Buy one
-toolhead PCB 2101020285, then clear blockers B1–B3 (`docs/blockers_and_questions.md`). The
+**Current status and index (start here): `PLAN_A_STATUS.md`** (2026-12-10). Earlier handover: `docs/HARDWARE_HANDOVER.md`. **Full report:** `docs/k2_technical_investigation.md`. Recommendation: **CONDITIONAL GO**. Buy one
+toolhead board 4002010056, then clear blockers B1–B3 (`docs/blockers_and_questions.md`). The
 Sprite Pro + SKR + Marlin architecture (`feature/printing-pipeline`) remains the fallback,
 untouched.
 
@@ -29,4 +29,8 @@ tools/fetch_sources.sh            # ~400 MB download (repos + Arm GCC 9-2019-q4)
 tests/run_batch_tests.sh
 tests/run_negative_controls.sh
 tests/run_sync_profile_test.sh
+# added 2026-12-10 (KL = Klipper clone, PY = its Python, PIPE = printing-pipeline worktree)
+tests/run_staged_config_tests.sh $KL $PY
+python3 tests/mock_toolhead.py $PY
+tests/run_xe_sync_study.py $PIPE $KL $PY /tmp/xe_study
 ```

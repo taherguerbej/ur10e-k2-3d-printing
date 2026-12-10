@@ -1,5 +1,7 @@
 # Candidate BOM: minimum standalone K2 printing head (WP9)
 
+> **Update 2026-12-10.** Priorities, prices and the adapter type are replaced by `purchasing_list_plan_a.md`.
+
 Projet 3A -- S9 · 2026-12-03 · source: `bom_k2_minimum.csv`. **Not a purchase order.** Prices
 are estimates in EUR. Reseller prices were seen on 2026-12-03 in CAD/USD and converted roughly.
 Check EU availability, VAT and shipping. Shared lines reuse the Sprite Pro BOM

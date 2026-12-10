@@ -1,5 +1,7 @@
 # Preliminary electrical architecture: standalone K2 toolhead (WP3/WP8)
 
+> **Update 2026-12-10.** The board carries an **RS-232** transceiver (3232E), so the host adapter is USB to RS-232, not 3.3 V USB-UART. See `board_revision_assessment.md`.
+
 Projet 3A -- S9 · 2026-12-03 · **PRELIMINARY. Not for wiring.** No connector pinout is known.
 Nothing here may be wired or powered before checklist sections E and P are complete and the lab
 has approved the bench set-up.
@@ -12,7 +14,7 @@ See `diagrams/communication_standalone.svg` (proposed) and `diagrams/communicati
 ```
  230 V ─► [lab 24 V PSU, current limit] ─► [fuse] ─► [E-stop contactor / UR safety output] ─► 24 V ─┐
                                                                                                     │
- PC (Klipper) ─USB─► [USB-UART, level per B1] ─TX/RX/GND─────────────────────────────────►  K2 toolhead board 2101020285
+ PC (Klipper) ─USB─► [USB to RS-232, per B1] ─TX/RX/GND─────────────────────────────────►  K2 toolhead board 2101020285
                                                                                                     │  GD32F303CBT6
                                          [independent thermal cut-off on the heater line] ◄─ PB8 ───┤  heater MOSFET
                                                                          hot end NTC  ─────── PA0 ──┤
@@ -30,7 +32,7 @@ See `diagrams/communication_standalone.svg` (proposed) and `diagrams/communicati
 | Board consumption without heater/motor | ? | measure at stage 4 with a 100 mA current limit |
 | E-motor | 0.8 A rated, 1.8° | R. Supply voltage of the closed-loop driver: ? (likely 24 V) |
 | Host link at the MCU | USART1 PA2 (TX) / PA3 (RX), 230400 8N1, Klipper protocol | **V** (firmware dictionary, defconfig) |
-| Host link at the board connector | TTL 3.3 V, or through a transceiver (RS-485/RS-422) | **? — blocker B1.** Evidence for TTL: the firmware drives no direction (DE) pin for this UART (a half-duplex RS-485 link would normally need one, unless the transceiver switches direction automatically). Evidence for a transceiver: about 1 m drag-chain cable. Settle it by tracing PA2/PA3 on the PCB (checklist E3) |
+| Host link at the board connector | **RS-232** through U6 `3232E` (read on photos, 2026-12-10); the text at right is the earlier reasoning | **? — blocker B1.** Evidence for TTL: the firmware drives no direction (DE) pin for this UART (a half-duplex RS-485 link would normally need one, unless the transceiver switches direction automatically). Evidence for a transceiver: about 1 m drag-chain cable. Settle it by tracing PA2/PA3 on the PCB (checklist E3) |
 | Thermistor pull-up | 4.7 kΩ assumed (Klipper default, no override in Creality configs) | measure (E7). Wrong pull-up = wrong temperature |
 | Fan voltages | ? | read the fan labels (F1/F2) |
 
@@ -38,9 +40,9 @@ See `diagrams/communication_standalone.svg` (proposed) and `diagrams/communicati
 
 - Lab supply 24.0 V, **current limit 150 mA**, heater **unplugged**, E-motor **unplugged**,
   fans plugged or not, per lab rule.
-- USB-UART adapter: 3.3 V logic only, **TX/RX/GND only**. Never connect the adapter's 5 V or
-  3.3 V supply pin. Connect it only after B1 is answered (TTL confirmed). If a transceiver is
-  found, use the matching USB adapter (e.g. USB-RS485, with the bus polarity identified).
+- Adapter: **USB to RS-232, TX/RX/GND only**. Never connect the adapter's supply wire. Connect it only
+  after the idle voltage of the board's transmit contact has been measured: about −5 V means RS-232,
+  +3.3 V means TTL (then do not connect an RS-232 adapter: it can destroy the MCU).
 - Common ground between the PSU 0 V and the adapter GND.
 
 ## 4. Safety chain (to be approved by the lab)

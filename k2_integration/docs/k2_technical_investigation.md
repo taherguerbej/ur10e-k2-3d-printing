@@ -1,5 +1,7 @@
 # Native Creality K2 printing-head integration: technical investigation
 
+> **Update 2026-12-10.** Findings of the second study are in section 11. Where they differ from sections 0–10, section 11 applies.
+
 Projet 3A -- S9 · Phase 2 · 3 December 2026 · Claude Code agent for the student team
 (Guerbej Mohamed Taher, Jomaa Mohamed Ali; supervisors A. Babut, C. Bouzgarrou).
 
@@ -191,3 +193,23 @@ PCB now (the B1/B2 gate).
   file modified.**
 - To agree with Codex: the generic extruder interface (WP7 §5) and the merge of
   `k2_native_axial` into the catalogue after measurement.
+
+## 11. Update of 2026-12-10 (Plan A prioritised)
+
+Still no hardware contact. Status words as above.
+
+| Topic | 2026-12-03 | Now | Status |
+|---|---|---|---|
+| Host link (B1) | TTL or transceiver, TTL favoured | RS-232: 3232E transceiver beside the main connector | Inferred from photos |
+| Board reference | 2101020285, silk C15 | 4002010056 is the retail number; both references show silk C16 | Verified on listings and photos; C15 = C16 pin map Inferred |
+| Power-up | not studied | board and motor start in bootloaders; handshake and start command recovered | Inferred from static analysis |
+| Motor enable | active low | active low **and edge triggered** | Inferred from firmware |
+| Motor calibration | unknown | stored in the motor; needed after replacement or visible defects, not at start-up | Verified (Creality wiki) and firmware |
+| Creality host software needed? | unknown | no wait for the host found in the motor application; `motor_params_config` absent from the factory image | Inferred; B3 still open |
+| Extrusion kit contents | unknown | 6.25:1, dual gears, filament sensor, no motor | Verified (store); covers unknown |
+| Motor cooling fan | missed | 4004110135, 2507, 5 V | Verified part; voltage from resellers |
+| Trajectory synchronization | 12-segment example | full three-layer part: 98 ms lag, explained and removable | Tested offline |
+
+The Creality wiki pages that were unreadable on 2026-12-03 (Q1) can be read by a plain download. Q3 is mostly
+answered. Details: `hardware_architecture.md`, `board_revision_assessment.md`, `motor_control_assessment.md`,
+`standalone_klipper_preparation.md`, `offline_sync_results.md`, `staged_validation_protocol.md`.

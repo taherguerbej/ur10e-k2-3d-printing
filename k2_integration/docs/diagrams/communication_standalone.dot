@@ -5,14 +5,14 @@ digraph k2_standalone {
   ros [label="ROS 2 Humble / MoveIt 2\nprinting node (trajectory, dE/ds)"];
   ur [label="UR10e controller\n(RTDE / ros2 driver)"];
   kl [label="Linux host (x86 PC or Pi)\nUPSTREAM Klipper v0.14 (no binary modules)\n+ Moonraker (optional)", fillcolor="#e9f7e9"];
-  ad [label="USB-UART adapter\nlevel MUST match board (3.3 V TTL ?)\n(blocker B1)", fillcolor="#fff6cc"];
-  noz [label="K2 toolhead board 2101020285\nSTOCK firmware noz0_021 kept\n(no flashing)", fillcolor="#e3efff"];
+  ad [label="USB to RS-232 adapter\n(3232E transceiver seen on the board;\nconfirm before connecting, B1)", fillcolor="#fff6cc"];
+  noz [label="K2 toolhead board 4002010056 / 2101020285\nSTOCK firmware noz0_021 kept\n(no flashing)", fillcolor="#e3efff"];
   emot [label="E-motor 4004100081\n(closed loop; standalone behaviour: blocker B3)", fillcolor="#ffeedd"];
   psu [label="24 V lab supply, current-limited\n+ independent thermal cut-off (lab)"];
   ros -> ur [label="joint trajectory"];
   ros -> kl [label="G-code over Moonraker JSON-RPC\nor klippy API socket:\nG1 X<s> E<e> F<v>  (virtual path axis)"];
   kl -> ad [label="USB"];
-  ad -> noz [label="UART 230400 8N1\nTX/RX/GND"];
+  ad -> noz [label="RS-232, 230400 8N1\nTX/RX/GND"];
   psu -> noz [label="24 V (?) via loom (blocker B2)"];
   noz -> emot [label="STEP/DIR/EN, STALL"];
   ur -> ros [style=dashed, label="TCP state (for monitoring)"];

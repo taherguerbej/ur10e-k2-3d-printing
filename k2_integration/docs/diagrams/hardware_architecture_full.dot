@@ -1,0 +1,41 @@
+// WP1: every part of the K2 toolhead chain and how it connects (2026-12-10).
+// Solid = supported by a named source. Dashed = inferred, or pinout still to be measured.
+digraph k2_full {
+  rankdir=LR; nodesep=0.22; ranksep=0.75; splines=spline;
+  node [shape=box, style="rounded,filled", fillcolor="#f4f4f4", fontname="Helvetica", fontsize=10, margin="0.10,0.05"];
+  edge [fontname="Helvetica", fontsize=8.5, color="#555555"];
+  subgraph cluster_host { label="Standalone host (replaces the K2 main board)"; fontname="Helvetica"; fontsize=11; color="#bbbbbb";
+    pc [label="Linux PC\nROS 2 + upstream Klipper", fillcolor="#e9f7e9"];
+    ad [label="USB to RS-232 adapter\n(buy after the level check)", fillcolor="#fff6cc"];
+    psu [label="24 V supply, current limit, fuse\nE-stop + independent heater cut-off\n(lab approval)", fillcolor="#fff6cc"]; }
+  subgraph cluster_board { label="Toolhead board 4002010056 / 2101020285, silk CR1FN200338C16 (TO BUY)"; fontname="Helvetica"; fontsize=11; color="#257de0";
+    j4 [label="J4 main, 14 pins\npower + host link\n(+ camera lines?)", fillcolor="#ffffff"];
+    u6 [label="U6 3232E\nRS-232 transceiver", fillcolor="#ffffff"];
+    mcu [label="U4 GD32F303CBT6\nstock Klipper firmware", fillcolor="#e3efff"];
+    j3 [label="J3, 8 pins\nhotend", fillcolor="#ffffff"];
+    j5 [label="J5 'E', 8 pins\nmotor", fillcolor="#ffffff"];
+    jf [label="J8 FAN1, J9 FAN2 (4 pins)\nJ14 FAN3", fillcolor="#ffffff"];
+    js [label="J1 FILAMENT (3)\nJ16 CUT (3)", fillcolor="#ffffff"];
+    jx [label="J15 SG strain gauge (4)\nJ13 CAMERA\n(not needed)", fillcolor="#ffffff", fontcolor="#777777"]; }
+  subgraph cluster_mech { label="Extrusion assembly, kit 4001020083 (TO BUY, without motor)"; fontname="Helvetica"; fontsize=11; color="#f47230";
+    gear [label="6.25:1 reduction, dual drive gears,\nhousing, tension lever", fillcolor="#ffeedd"];
+    fil [label="Filament sensor\n(+ cutter sensor?)", fillcolor="#ffeedd"];
+    cov [label="Front cover 4001020081\n(kit content to confirm)", fillcolor="#ffeedd"]; }
+  mot [label="Motor 4004100081 (RECOVERED)\nclosed loop, own MCU and encoder", fillcolor="#d9f2e6"];
+  mcab [label="Motor cable / ribbon\n(with the motor? to check)", fillcolor="#fff6cc"];
+  hpcb [label="Hotend adapter PCB\n2101030239 / 4004010288\nsilk F008-H_V13\n(recovered or to buy?)", fillcolor="#fff6cc"];
+  hcab [label="8-wire hotend PCB cable\n(recovered or to buy?)", fillcolor="#fff6cc"];
+  hot [label="Ceramic hotend 4001030145 (RECOVERED)\nheater + NTC + heatsink", fillcolor="#d9f2e6"];
+  noz [label="Unicorn nozzle (RECOVERED)", fillcolor="#d9f2e6"];
+  f1 [label="Heatbreak fan 4004110136\n3010, 24 V", fillcolor="#fff6cc"];
+  f2 [label="Motor cooling fan 4004110135\n2507/2508, 5 V", fillcolor="#fff6cc"];
+  f3 [label="Part-cooling fan 4004110137", fillcolor="#fff6cc"];
+  pc -> ad [label="USB"]; ad -> j4 [label="RS-232 TX/RX/GND", style=dashed]; psu -> j4 [label="24 V / GND", style=dashed];
+  j4 -> u6 [style=dashed]; u6 -> mcu [label="PA2/PA3\n230400 baud", style=dashed];
+  mcu -> j3 [label="PB8 heater, PA0 NTC"]; mcu -> j5 [label="PB5 step, PB4 dir, PB2 enable\nPB12 fault, PB10/11 UART"];
+  mcu -> jf [label="PB7, PB1, PB15+PB6"]; js -> mcu [label="PA11, PB9"]; mcu -> jx [color="#bbbbbb"];
+  j3 -> hcab -> hpcb -> hot -> noz; j5 -> mcab -> mot [style=dashed]; mot -> gear [label="helical pinion"];
+  gear -> hot [label="filament"]; fil -> js [dir=back, style=invis]; js -> fil [dir=back];
+  jf -> f1 [style=dashed]; jf -> f2 [style=dashed]; jf -> f3 [style=dashed]; gear -> cov [arrowhead=none];
+  f1 -> hot [label="cools heatsink", style=dotted]; f2 -> mot [label="cools motor", style=dotted];
+}
