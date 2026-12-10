@@ -18,6 +18,7 @@ cable are enough to answer it.
 | 3 Motor | [docs/motor_control_assessment.md](docs/motor_control_assessment.md) | analysed; motion unproven |
 | 4 Klipper | [docs/standalone_klipper_preparation.md](docs/standalone_klipper_preparation.md) | ready for the bench, tested offline |
 | 5 Synchronization | [docs/offline_sync_results.md](docs/offline_sync_results.md) | done offline |
+| 5b Functions | [docs/functional_validation_report.md](docs/functional_validation_report.md) | G-code to robot and extruder: prototype, passed offline; robot link and supervisor missing |
 | 6 Mechanics | [mechanical_design/](mechanical_design/README.md): CAD, three mountings, SolidWorks macros; [report](mechanical_design/docs/mechanical_design_report.md) | digital prototype complete; no part measured |
 | 6b Virtual print | [report, section 6](mechanical_design/docs/mechanical_design_report.md) | K2 head replays the three-layer print with Klipper's steps |
 | 7 Purchasing | [procurement/purchasing_list_plan_a.md](procurement/purchasing_list_plan_a.md) | ready |
@@ -29,6 +30,8 @@ cable are enough to answer it.
 - The identification tool sends only the read-only request (mock test).
 - Klipper schedules the right filament length for the three-layer part: 15,703 steps for 15,702.6.
 - The timing lag is explained to 0.01 ms and can be removed: 98 ms becomes 1.3 ms at the end of the part.
+- A slicer-style file with retraction, flow and speed changes runs through one shared time law: robot and Klipper end every move together.
+- After a stop of the G-code stream Klipper still extrudes for about 1 s; its emergency stop acts at once. It cannot follow a robot slowdown.
 
 ## Found in files or photos, not tested
 
@@ -61,7 +64,8 @@ cable are enough to answer it.
 ## Needs physical hardware
 
 Everything in the table above, all mechanical dimensions, the start offset and drift between robot and Klipper, and
-every safety function.
+every safety function. The supervisor (robot data, common start, two-sided stop) is not written yet; it can be developed
+without hardware.
 
 ## This week, at no cost
 

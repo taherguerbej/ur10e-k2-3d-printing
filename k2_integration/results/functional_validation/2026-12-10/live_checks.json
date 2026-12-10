@@ -1,0 +1,319 @@
+{
+ "live_program": {
+  "edge_to_first_step_s": [
+   1.5016709833334971,
+   1.501671733333751,
+   1.501668791666816,
+   1.5016712583328626,
+   1.501670166666372
+  ],
+  "max_step_time_difference_s": [
+   4.8966667142380516e-05,
+   4.935833375974141e-05,
+   4.641666682481116e-05,
+   4.888333287134117e-05,
+   4.779166638080312e-05
+  ],
+  "min_arrival_lead_s": [
+   0.09585467766646616,
+   0.0968981806663578,
+   0.09553656199932448,
+   0.09583399333405396,
+   0.09493627499978174
+  ],
+  "command_to_edge_s": [
+   -0.0013685066669495427,
+   -0.00152909766711673,
+   -0.0015510346665905672,
+   -0.00141125599930092,
+   -0.001557184333250916
+  ],
+  "queue_step_commands_per_s": 25.081569226354212
+ },
+ "overrides": {
+  "M221 S50": {
+   "accepted_after_s": 0.02273728099953587,
+   "acts_after_s": 1.0600000000231375,
+   "rate_before": 1.1226875,
+   "rate_after": 0.5633203125005124
+  },
+  "M220 S50": {
+   "accepted_after_s": 0.021614604000205873,
+   "acts_after_s": 1.0600000000231375,
+   "rate_before": 1.1226875,
+   "rate_after": 0.5633203125005124
+  }
+ },
+ "abort": {
+  "stop feeding": {
+   "stops_after_s": 1.0499776110009407,
+   "filament_mm": 1.17946875,
+   "path_at_30_mm_s": 31.49932833002822,
+   "late_before_stop_ms": -0.0002878195184186083,
+   "heater_off": false,
+   "mcu_stop": null,
+   "stalls": 0
+  },
+  "emergency_stop": {
+   "stops_after_s": 0.00043360299969208427,
+   "filament_mm": 0.0,
+   "path_at_30_mm_s": 0.013008089990762528,
+   "late_before_stop_ms": -0.0002878201823497406,
+   "heater_off": true,
+   "mcu_stop": "Command request",
+   "stalls": null
+  },
+  "M112": {
+   "stops_after_s": 0.02168677400004526,
+   "filament_mm": 0.025875000000000002,
+   "path_at_30_mm_s": 0.6506032200013578,
+   "late_before_stop_ms": -0.00028781985038417446,
+   "heater_off": true,
+   "mcu_stop": "Command request",
+   "stalls": null
+  },
+  "stop feeding, 1.0 s fed ahead": {
+   "stops_after_s": 0.9998977826671762,
+   "filament_mm": 1.1234062500000002,
+   "path_at_30_mm_s": 29.996933480015286,
+   "late_before_stop_ms": -0.0002878202732992108,
+   "heater_off": false,
+   "mcu_stop": null,
+   "stalls": 0
+  },
+  "stop feeding, 0.8 s fed ahead": {
+   "stops_after_s": 1.0520127039999352,
+   "filament_mm": 1.1816250000000001,
+   "path_at_30_mm_s": 31.560381119998056,
+   "late_before_stop_ms": 500.96392801382336,
+   "heater_off": false,
+   "mcu_stop": null,
+   "stalls": 1
+  },
+  "stop feeding, 0.6 s fed ahead": {
+   "stops_after_s": 1.152988261000246,
+   "filament_mm": 1.2937500000000002,
+   "path_at_30_mm_s": 34.58964783000738,
+   "late_before_stop_ms": 701.7518910025206,
+   "heater_off": false,
+   "mcu_stop": null,
+   "stalls": 1
+  },
+  "stop feeding, 0.4 s fed ahead": {
+   "stops_after_s": 1.0547304583324149,
+   "filament_mm": 1.18378125,
+   "path_at_30_mm_s": 31.641913749972446,
+   "late_before_stop_ms": 902.232966561929,
+   "heater_off": false,
+   "mcu_stop": null,
+   "stalls": 1
+  },
+  "stop feeding, 0.25 s fed ahead": {
+   "stops_after_s": 1.203589570000986,
+   "filament_mm": 1.3498125,
+   "path_at_30_mm_s": 36.10768710002958,
+   "late_before_stop_ms": 1051.1303946499766,
+   "heater_off": false,
+   "mcu_stop": null,
+   "stalls": 1
+  }
+ },
+ "late_first_block": {
+  "0.0": 0.027758750689357153,
+  "0.3": 0.02202541705217595,
+  "0.6": 0.027383749652911543,
+  "0.9": 154.64631708360275,
+  "1.5": 755.1079254173196
+ },
+ "starvation": {
+  "feed_pause_s": 2.0,
+  "gap_s": 1.1563582416674762,
+  "permanent_delay_s": 1.1624639666670191,
+  "stalls": 0,
+  "state": "ready"
+ },
+ "pb12": {
+  "filament_after_fault_mm": 4.493625000000001,
+  "message": true
+ },
+ "host_killed": {
+  "extrudes_for_s": 0.34481177599991497,
+  "filament_mm": 0.38812500000000005,
+  "heater_last_scheduled_after_s": -0.1144514990000971,
+  "heater_off_after_s": 2.885548500999903
+ },
+ "link_lost_detected_after_s": 5.515118766999876,
+ "warm_up_s": 63.04609580700071,
+ "m104_early_s": 1.0932714663340448,
+ "heater_failure": {
+  "shutdown_after_s": 20.305369335999785,
+  "temp": 159.5565699607257,
+  "stream_error": "RuntimeError(\"Extrude below minimum temp\\nSee the 'min_extrude_temp' config option for details\")",
+  "last_step_after_s": 11.57326600333272,
+  "first_below_min_extrude_s": 9.696373264999238
+ },
+ "guard": {
+  "nominal": {
+   "detected_after_ms": null
+  },
+  "speed slider to 50 %": {
+   "detected_after_ms": 2.000000000000224,
+   "reason": "speed scaling 0.50",
+   "excess_filament_mm": 0.003911932198953583,
+   "excess_if_stream_is_only_stopped_mm": 0.8757512119615782
+  },
+  "slow ramp to 90 % without a scaling flag": {
+   "detected_after_ms": 543.9999999999995,
+   "reason": "more than 50 ms away from the plan (0.05 mm)",
+   "excess_filament_mm": 0.04104339976449012,
+   "excess_if_stream_is_only_stopped_mm": 0.28339057428278913
+  },
+  "protective stop": {
+   "detected_after_ms": 0.0,
+   "reason": "safety mode 3",
+   "excess_filament_mm": 0.005474586382400837,
+   "excess_if_stream_is_only_stopped_mm": 0.6434982363510917
+  },
+  "robot data lost": {
+   "detected_after_ms": 8.000000000000451,
+   "reason": "stale robot data",
+   "excess_filament_mm": 0.0,
+   "excess_if_stream_is_only_stopped_mm": 0.8717291462205838
+  }
+ },
+ "checks": [
+  {
+   "question": 6,
+   "check": "live: edge to first step, 5 starts",
+   "ok": true,
+   "value": "1.501671 s, spread 2.94 us"
+  },
+  {
+   "question": 1,
+   "check": "live step times = batch step times for all 5 runs",
+   "ok": true,
+   "value": "4251 steps, largest difference 49.4 us"
+  },
+  {
+   "question": 8,
+   "check": "live: every step arrives on the board before it is due",
+   "ok": true,
+   "value": "at least 95 ms early, 0 stalls"
+  },
+  {
+   "question": 8,
+   "check": "M220 and M221 reach the filament only after the buffered moves",
+   "ok": true,
+   "value": "{'M221 S50': '1.06 s', 'M220 S50': '1.06 s'}"
+  },
+  {
+   "question": 6,
+   "check": "first G-code within 0.6 s of arming: start exact; 0.9 s or more: extruder late, no error reported",
+   "ok": true,
+   "value": "{0.0: '0.0 ms', 0.3: '0.0 ms', 0.6: '0.0 ms', 0.9: '154.6 ms', 1.5: '755.1 ms'}"
+  },
+  {
+   "question": 8,
+   "check": "stopping the G-code stream lets the buffer run out",
+   "ok": true,
+   "value": "1.05 s, 1.18 mm filament"
+  },
+  {
+   "question": 8,
+   "check": "emergency stop reaches the board at once and discards the queue",
+   "ok": true,
+   "value": "0.4 ms, heater off, board needs a restart"
+  },
+  {
+   "question": 8,
+   "check": "M112 as G-code while streaming",
+   "ok": true,
+   "value": "22 ms"
+  },
+  {
+   "question": 8,
+   "check": "empty buffer: Klipper stops, resumes by itself and stays late without an error",
+   "ok": true,
+   "value": "2 s feed pause -> 1.16 s stop, 1.16 s late for the rest"
+  },
+  {
+   "question": 8,
+   "check": "motor fault line PB12: only a message, extrusion continues to the end",
+   "ok": true,
+   "value": "message received; 4.49 mm extruded after the fault (rest of the program: 4.49 mm), state ready"
+  },
+  {
+   "question": 9,
+   "check": "PC dies: queued steps still run, heater off by the 3 s firmware limit",
+   "ok": true,
+   "value": "{'extrudes_for_s': 0.34481177599991497, 'filament_mm': 0.38812500000000005, 'heater_last_scheduled_after_s': -0.1144514990000971, 'heater_off_after_s': 2.885548500999903}"
+  },
+  {
+   "question": 9,
+   "check": "board stops answering: Klipper notices",
+   "ok": true,
+   "value": "5.5 s, \"Lost communication with MCU 'mcu'\""
+  },
+  {
+   "question": 9,
+   "check": "cold extrusion is refused",
+   "ok": true,
+   "value": "Extrude below minimum temp"
+  },
+  {
+   "question": 9,
+   "check": "M104 returns at once, M109 blocks until the temperature has settled",
+   "ok": true,
+   "value": "M104 0.00 s, M109 63 s with the invented hotend, 210.6 degC"
+  },
+  {
+   "question": 9,
+   "check": "a running M109 blocks every other G-code, also from a second client",
+   "ok": true,
+   "value": "no answer within 3 s: use the emergency_stop request, or wait in the supervisor instead"
+  },
+  {
+   "question": 9,
+   "check": "emergency_stop still works during M109",
+   "ok": true,
+   "value": "2 ms"
+  },
+  {
+   "question": 9,
+   "check": "M104 acts when it is read, not when the motion before it is done",
+   "ok": true,
+   "value": "1.09 s early"
+  },
+  {
+   "question": 9,
+   "check": "heater fails while printing: Klipper shuts down",
+   "ok": true,
+   "value": "after 20 s at 160 degC: \"Heater extruder not heating at expected rate\""
+  },
+  {
+   "question": 9,
+   "check": "thermistor open: range check sent to the board trips",
+   "ok": true,
+   "value": "1.0 s (check executed by the virtual board)"
+  },
+  {
+   "question": 9,
+   "check": "thermistor short: range check sent to the board trips",
+   "ok": true,
+   "value": "1.0 s (check executed by the virtual board)"
+  },
+  {
+   "question": 7,
+   "check": "guard: no false alarm on the nominal run with 5 um noise",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "question": 7,
+   "check": "guard: slider, unflagged slowdown, protective stop and data loss are all detected",
+   "ok": true,
+   "value": "{'speed slider to 50 %': '2 ms', 'slow ramp to 90 % without a scaling flag': '544 ms', 'protective stop': '0 ms', 'robot data lost': '8 ms'}"
+  }
+ ],
+ "scope": "real-time klippy, virtual board with the stock dictionary, invented hotend, synthetic robot samples; no hardware"
+}

@@ -1,0 +1,587 @@
+{
+ "peak_filament_speed_while_printing_mm_s": {
+  "without_pa": [
+   1.50009565827386,
+   1.371040625
+  ],
+  "with_pa": [
+   1.9120193972982897,
+   1.3513031833333335
+  ]
+ },
+ "program": {
+  "duration_s": 8.811250923159403,
+  "samples": 895,
+  "klipper_lines": 848,
+  "operations": [
+   {
+    "line": 12,
+    "kind": "lower",
+    "t0": 0.0,
+    "t1": 0.5,
+    "path_mm": 4.8,
+    "feed_mm_s": 10.0,
+    "filament_mm": 0.0,
+    "steps_expected": 0.0,
+    "steps_decoded": 0,
+    "flow_pct": null
+   },
+   {
+    "line": 13,
+    "kind": "prime",
+    "t0": 0.5,
+    "t1": 0.9063,
+    "path_mm": 0.0,
+    "feed_mm_s": 5.0,
+    "filament_mm": 2.0,
+    "steps_expected": 927.54,
+    "steps_decoded": 928,
+    "flow_pct": null
+   },
+   {
+    "line": 16,
+    "kind": "print",
+    "t0": 0.9063,
+    "t1": 1.3263,
+    "path_mm": 8.0,
+    "feed_mm_s": 20.0,
+    "filament_mm": 0.29935,
+    "steps_expected": 138.83,
+    "steps_decoded": 138,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 17,
+    "kind": "print",
+    "t0": 1.3263,
+    "t1": 1.5588,
+    "path_mm": 8.0,
+    "feed_mm_s": 40.0,
+    "filament_mm": 0.29934,
+    "steps_expected": 138.82,
+    "steps_decoded": 139,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 18,
+    "kind": "print",
+    "t0": 1.5588,
+    "t1": 2.3688,
+    "path_mm": 8.0,
+    "feed_mm_s": 10.0,
+    "filament_mm": 0.29935,
+    "steps_expected": 138.83,
+    "steps_decoded": 139,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 19,
+    "kind": "print",
+    "t0": 2.3688,
+    "t1": 2.8988,
+    "path_mm": 12.0,
+    "feed_mm_s": 25.0,
+    "filament_mm": 0.44902,
+    "steps_expected": 208.24,
+    "steps_decoded": 208,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 21,
+    "kind": "print",
+    "t0": 2.8988,
+    "t1": 3.2438,
+    "path_mm": 8.0,
+    "feed_mm_s": 25.0,
+    "filament_mm": 0.29935,
+    "steps_expected": 138.83,
+    "steps_decoded": 139,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 22,
+    "kind": "print",
+    "t0": 3.2438,
+    "t1": 3.5638,
+    "path_mm": 8.0,
+    "feed_mm_s": 25.0,
+    "filament_mm": 0.38915,
+    "steps_expected": 180.48,
+    "steps_decoded": 181,
+    "flow_pct": 130.0
+   },
+   {
+    "line": 23,
+    "kind": "print",
+    "t0": 3.5638,
+    "t1": 3.9088,
+    "path_mm": 8.0,
+    "feed_mm_s": 25.0,
+    "filament_mm": 0.23948,
+    "steps_expected": 111.06,
+    "steps_decoded": 111,
+    "flow_pct": 80.0
+   },
+   {
+    "line": 27,
+    "kind": "print",
+    "t0": 3.9088,
+    "t1": 3.9915,
+    "path_mm": 1.2554,
+    "feed_mm_s": 20.0,
+    "filament_mm": 0.04697,
+    "steps_expected": 21.78,
+    "steps_decoded": 21,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 28,
+    "kind": "print",
+    "t0": 3.9915,
+    "t1": 4.0543,
+    "path_mm": 1.2553,
+    "feed_mm_s": 20.0,
+    "filament_mm": 0.04698,
+    "steps_expected": 21.79,
+    "steps_decoded": 22,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 29,
+    "kind": "print",
+    "t0": 4.0543,
+    "t1": 4.1171,
+    "path_mm": 1.2553,
+    "feed_mm_s": 20.0,
+    "filament_mm": 0.04697,
+    "steps_expected": 21.78,
+    "steps_decoded": 22,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 30,
+    "kind": "print",
+    "t0": 4.1171,
+    "t1": 4.1798,
+    "path_mm": 1.2554,
+    "feed_mm_s": 20.0,
+    "filament_mm": 0.04698,
+    "steps_expected": 21.79,
+    "steps_decoded": 22,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 31,
+    "kind": "print",
+    "t0": 4.1798,
+    "t1": 4.2426,
+    "path_mm": 1.2553,
+    "feed_mm_s": 20.0,
+    "filament_mm": 0.04697,
+    "steps_expected": 21.78,
+    "steps_decoded": 22,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 32,
+    "kind": "print",
+    "t0": 4.2426,
+    "t1": 4.3054,
+    "path_mm": 1.2553,
+    "feed_mm_s": 20.0,
+    "filament_mm": 0.04697,
+    "steps_expected": 21.78,
+    "steps_decoded": 21,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 33,
+    "kind": "print",
+    "t0": 4.3054,
+    "t1": 4.3681,
+    "path_mm": 1.2554,
+    "feed_mm_s": 20.0,
+    "filament_mm": 0.04698,
+    "steps_expected": 21.79,
+    "steps_decoded": 22,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 34,
+    "kind": "print",
+    "t0": 4.3681,
+    "t1": 4.4309,
+    "path_mm": 1.2554,
+    "feed_mm_s": 20.0,
+    "filament_mm": 0.04697,
+    "steps_expected": 21.78,
+    "steps_decoded": 22,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 35,
+    "kind": "print",
+    "t0": 4.4309,
+    "t1": 4.4937,
+    "path_mm": 1.2553,
+    "feed_mm_s": 20.0,
+    "filament_mm": 0.04698,
+    "steps_expected": 21.79,
+    "steps_decoded": 22,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 36,
+    "kind": "print",
+    "t0": 4.4937,
+    "t1": 4.5564,
+    "path_mm": 1.2554,
+    "feed_mm_s": 20.0,
+    "filament_mm": 0.04697,
+    "steps_expected": 21.78,
+    "steps_decoded": 21,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 37,
+    "kind": "print",
+    "t0": 4.5564,
+    "t1": 4.9764,
+    "path_mm": 8.0,
+    "feed_mm_s": 20.0,
+    "filament_mm": 0.29935,
+    "steps_expected": 138.83,
+    "steps_decoded": 139,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 39,
+    "kind": "wipe",
+    "t0": 4.9764,
+    "t1": 5.1031,
+    "path_mm": 2.0,
+    "feed_mm_s": 30.0,
+    "filament_mm": -0.2,
+    "steps_expected": -92.75,
+    "steps_decoded": -92,
+    "flow_pct": null
+   },
+   {
+    "line": 40,
+    "kind": "retract",
+    "t0": 5.1031,
+    "t1": 5.1582,
+    "path_mm": 0.0,
+    "feed_mm_s": 20.0,
+    "filament_mm": -0.6,
+    "steps_expected": -278.26,
+    "steps_decoded": -279,
+    "flow_pct": null
+   },
+   {
+    "line": 41,
+    "kind": "lift",
+    "t0": 5.1582,
+    "t1": 5.2182,
+    "path_mm": 0.4,
+    "feed_mm_s": 10.0,
+    "filament_mm": 0.0,
+    "steps_expected": 0.0,
+    "steps_decoded": 0,
+    "flow_pct": null
+   },
+   {
+    "line": 42,
+    "kind": "travel",
+    "t0": 5.2182,
+    "t1": 5.5711,
+    "path_mm": 12.6491,
+    "feed_mm_s": 50.0,
+    "filament_mm": 0.0,
+    "steps_expected": 0.0,
+    "steps_decoded": 0,
+    "flow_pct": null
+   },
+   {
+    "line": 43,
+    "kind": "lower",
+    "t0": 5.5711,
+    "t1": 5.6311,
+    "path_mm": 0.4,
+    "feed_mm_s": 10.0,
+    "filament_mm": 0.0,
+    "steps_expected": 0.0,
+    "steps_decoded": 0,
+    "flow_pct": null
+   },
+   {
+    "line": 44,
+    "kind": "prime",
+    "t0": 5.6311,
+    "t1": 5.6962,
+    "path_mm": 0.0,
+    "feed_mm_s": 20.0,
+    "filament_mm": 0.8,
+    "steps_expected": 371.01,
+    "steps_decoded": 371,
+    "flow_pct": null
+   },
+   {
+    "line": 48,
+    "kind": "print",
+    "t0": 5.6962,
+    "t1": 6.4229,
+    "path_mm": 20.0,
+    "feed_mm_s": 30.0,
+    "filament_mm": 0.8232,
+    "steps_expected": 381.77,
+    "steps_decoded": 382,
+    "flow_pct": 110.0
+   },
+   {
+    "line": 50,
+    "kind": "dwell",
+    "t0": 6.4229,
+    "t1": 6.7229,
+    "path_mm": 0.0,
+    "feed_mm_s": 0.0,
+    "filament_mm": 0.0,
+    "steps_expected": 0.0,
+    "steps_decoded": 0,
+    "flow_pct": null
+   },
+   {
+    "line": 51,
+    "kind": "print",
+    "t0": 6.7229,
+    "t1": 7.0195,
+    "path_mm": 4.0,
+    "feed_mm_s": 15.0,
+    "filament_mm": 0.14967,
+    "steps_expected": 69.41,
+    "steps_decoded": 69,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 52,
+    "kind": "print",
+    "t0": 7.0195,
+    "t1": 7.7462,
+    "path_mm": 20.0,
+    "feed_mm_s": 30.0,
+    "filament_mm": 0.74836,
+    "steps_expected": 347.07,
+    "steps_decoded": 348,
+    "flow_pct": 100.0
+   },
+   {
+    "line": 53,
+    "kind": "retract",
+    "t0": 7.7462,
+    "t1": 7.8113,
+    "path_mm": 0.0,
+    "feed_mm_s": 20.0,
+    "filament_mm": -0.8,
+    "steps_expected": -371.01,
+    "steps_decoded": -371,
+    "flow_pct": null
+   },
+   {
+    "line": 54,
+    "kind": "lift",
+    "t0": 7.8113,
+    "t1": 8.8113,
+    "path_mm": 9.8,
+    "feed_mm_s": 10.0,
+    "filament_mm": 0.0,
+    "steps_expected": 0.0,
+    "steps_decoded": 0,
+    "flow_pct": null
+   }
+  ]
+ },
+ "checks": [
+  {
+   "question": 2,
+   "check": "every move of the file: same dX and dE as Klipper gcode_move.py",
+   "ok": true,
+   "value": "max difference 8.9e-16 mm"
+  },
+  {
+   "question": 2,
+   "check": "absolute file with two G92 resets = relative file",
+   "ok": true,
+   "value": "max difference 8.9e-16 mm"
+  },
+  {
+   "question": 2,
+   "check": "G91, M82 under G91, G92 with and without arguments, M220, M221: same as Klipper",
+   "ok": true,
+   "value": "max difference 8.9e-16 mm"
+  },
+  {
+   "question": 2,
+   "check": "feed rate is kept between lines and scaled by M220",
+   "ok": true,
+   "value": "[20.0, 20.0, 20.0, 50.0, 25.0, 10.0, 10.0, 10.0, 20.0]"
+  },
+  {
+   "question": 1,
+   "check": "9 unsupported commands are refused, none skipped silently",
+   "ok": true,
+   "value": ""
+  },
+  {
+   "question": 1,
+   "check": "decoded steps = net filament of the file",
+   "ok": true,
+   "value": "2767 steps, 2766.54 expected, 4251 moved in total"
+  },
+  {
+   "question": 1,
+   "check": "Klipper ends every move together with the robot plan",
+   "ok": true,
+   "value": "largest difference 0.0000 ms over 31 moves"
+  },
+  {
+   "question": 1,
+   "check": "filament position follows the plan",
+   "ok": true,
+   "value": "max 0.0015 mm = 0.7 steps"
+  },
+  {
+   "question": 1,
+   "check": "without feed correction the delay would accumulate (why it is needed)",
+   "ok": true,
+   "value": "35.8 ms late after 8.81 s; corrected -0.000 ms"
+  },
+  {
+   "question": 3,
+   "check": "steps of every single operation within 2 steps",
+   "ok": true,
+   "value": "32 operations"
+  },
+  {
+   "question": 3,
+   "check": "filament speed follows the feed rate 20, 40, 10 mm/s",
+   "ok": true,
+   "value": "[20.0, 40.0, 10.0]"
+  },
+  {
+   "question": 3,
+   "check": "flow 100, 130, 80 % from the file and 110 % from M221",
+   "ok": true,
+   "value": "[100.0, 130.0, 80.0, 110.0]"
+  },
+  {
+   "question": 3,
+   "check": "the robot does not slow down at a flow change",
+   "ok": true,
+   "value": "25.00 mm/s"
+  },
+  {
+   "question": 4,
+   "check": "no extruder step during travel, lift, lowering and dwell",
+   "ok": true,
+   "value": "6 operations, 0 steps"
+  },
+  {
+   "question": 4,
+   "check": "the robot stands still during the whole retraction or re-prime",
+   "ok": true,
+   "value": "4 operations; first and last step inside the standstill"
+  },
+  {
+   "question": 4,
+   "check": "retraction while moving (wipe): steps run backwards along the path",
+   "ok": true,
+   "value": "-92 steps over 2.0 mm"
+  },
+  {
+   "question": 4,
+   "check": "re-prime returns exactly the retracted length",
+   "ok": true,
+   "value": "0.0000 mm left after 0.8 mm out and in"
+  },
+  {
+   "question": 4,
+   "check": "retracted length during travel",
+   "ok": true,
+   "value": "-0.8000 mm"
+  },
+  {
+   "question": 5,
+   "check": "decoded steps = smoothed( E + PA x dE/dt ) on X+E moves",
+   "ok": true,
+   "value": "max difference 0.7 steps"
+  },
+  {
+   "question": 5,
+   "check": "advance at 40 mm/s",
+   "ok": true,
+   "value": "0.0561 mm, formula 0.0569 mm"
+  },
+  {
+   "question": 5,
+   "check": "same net filament and same motion time as without it",
+   "ok": true,
+   "value": "2767 steps"
+  },
+  {
+   "question": 5,
+   "check": "extrude-only moves get no advance (middle of the 5 mm/s prime)",
+   "ok": true,
+   "value": "0.0000 mm; it would be 0.190 mm if active"
+  },
+  {
+   "question": 5,
+   "check": "smoothing moves steps at most 20 ms into a travel or dwell",
+   "ok": true,
+   "value": "17 steps inside the 20 ms margins"
+  },
+  {
+   "question": 5,
+   "check": "negative control: plain G1 E streaming gets no pressure advance, X+E does",
+   "ok": true,
+   "value": "backward steps at the slowdown: X+E 11, E only 0"
+  },
+  {
+   "question": 6,
+   "check": "start edge on an output pin, exactly 1 s before the first motion",
+   "ok": true,
+   "value": "lead 1.000000000 s"
+  },
+  {
+   "question": 6,
+   "check": "pin falls after the last motion",
+   "ok": true,
+   "value": "-0.0 ms after the end"
+  },
+  {
+   "question": 1,
+   "check": "part fan command acts at its place on the path",
+   "ok": true,
+   "value": "0.04 ms from the start of the arc"
+  },
+  {
+   "question": 1,
+   "check": "UR10e joint path: TCP reproduced",
+   "ok": true,
+   "value": "1.6e-12 mm, 895 points"
+  },
+  {
+   "question": 1,
+   "check": "no collision, no singularity, no branch jump",
+   "ok": true,
+   "value": "largest joint increment 0.0007 rad"
+  },
+  {
+   "question": 1,
+   "check": "joint speed and acceleration inside the limits",
+   "ok": true,
+   "value": "0.075 rad/s, 1.01 rad/s2 (limit 5.0)"
+  }
+ ],
+ "scope": "offline, batch Klipper, stock K2 dictionary; no hardware",
+ "klipper_commit": "e6c3e65fd583f2759f60dbec20a559e45d08fbd3"
+}
