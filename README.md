@@ -13,6 +13,13 @@ Tested on ROS 2 **Humble** (Ubuntu 22.04): ur_description 2.9.0, ur_robot_driver
 
 The Phase 2 demo publishes simulated UR10e motion and filament deposition in RViz. The runbook covers the mock extruder, the two synchronization strategies, the archived trajectories and the measured interpolation discrepancy. [Phase 2 runbook and results](docs/phase2_virtual_print.md)
 
+## Native K2 head: from CAD to a supervised virtual print
+
+Branch `feature/k2-integration`. A supervisor (`src/k2_execution`) starts, monitors and stops the UR10e (official driver, URSim) and the
+Creality K2 extruder (unmodified Klipper, virtual board) together. Three parts were sliced and printed this way **in simulation**.
+Start at [`k2_integration/PLAN_A_STATUS.md`](k2_integration/PLAN_A_STATUS.md); evidence in
+[`k2_integration/final_verification/`](k2_integration/final_verification/README.md).
+
 ## Quick start
 
 ```bash
@@ -34,6 +41,7 @@ ros2 launch printing_bringup view_head.launch.py ur_type:=ur10e head:=sigma_v3
 | `printing_bringup` | `view_head.launch.py`, `moveit_head.launch.py` (move_group for any head, planning only) | Phase 1 (+ MoveIt preview) |
 | `printing_moveit_config` | MoveIt 2 config with the nozzle as the tool tip | Phase 2 |
 | `printing_interfaces`, `mock_extruder`, `printing_demos` | Mock extruder and test-square demo | Phase 3 |
+| `k2_execution` | Execution supervisor, UR10e and Klipper interfaces, watchdog (not a safety controller) | tested in simulation |
 
 `third_party/` (gitignored) holds fetched meshes. It is never copied into the packages.
 `hardware/` holds the Sprite Pro + SKR Mini E3 V3.0 integration: parameters, parametric CAD, wiring,

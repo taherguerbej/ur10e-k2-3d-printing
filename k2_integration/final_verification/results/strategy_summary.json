@@ -1,0 +1,48 @@
+{
+ "runs": {
+  "S1_80": {
+   "max_mm": 16.494053815674206,
+   "after_mm": 14.082523504263328,
+   "outside_mm": 6.295662313020561,
+   "state": "FAULT",
+   "until_s": 25.10778436779492
+  },
+  "S2_80": {
+   "max_mm": 0.01914207766946569,
+   "after_mm": null,
+   "outside_mm": 0.0,
+   "state": "FAULT",
+   "until_s": 13.135091907191054
+  },
+  "S3_80": {
+   "max_mm": 3.1327353365311508,
+   "after_mm": -0.08054775313941016,
+   "outside_mm": 2.3356220983454232,
+   "state": "FAULT",
+   "until_s": 25.1016221675045
+  },
+  "S1_50": {
+   "max_mm": 35.286197424190554,
+   "after_mm": 24.563645355961057,
+   "outside_mm": 6.810869710237263,
+   "state": "FAULT",
+   "until_s": 25.099068127463397
+  },
+  "S2_50": {
+   "max_mm": 0.014467718992681363,
+   "after_mm": null,
+   "outside_mm": 0.0,
+   "state": "FAULT",
+   "until_s": 13.121254140218298
+  },
+  "S3_50": {
+   "max_mm": 16.850763041793375,
+   "after_mm": 1.357765429886116,
+   "outside_mm": 5.054161658496366,
+   "state": "FAULT",
+   "until_s": 25.105423152130243
+  }
+ },
+ "table": "| Speed for 5 s | Strategy | Largest shift during the slowdown | Shift that remains afterwards | Filament outside \u00b10.225 mm | Result |\n|---|---|---|---|---|---|\n| 80 % | S1 open loop | 16.49 mm | +14.08 mm | 6.30 mm | continues |\n| 80 % | **S2 stop both** | 0.02 mm | \u2013 | 0.00 mm | stopped: part lost, nothing misplaced |\n| 80 % | S3 adaptive (experiment) | 3.13 mm | -0.08 mm | 2.34 mm | continues |\n| 50 % | S1 open loop | 35.29 mm | +24.56 mm | 6.81 mm | continues |\n| 50 % | **S2 stop both** | 0.01 mm | \u2013 | 0.00 mm | stopped: part lost, nothing misplaced |\n| 50 % | S3 adaptive (experiment) | 16.85 mm | +1.36 mm | 5.05 mm | continues |",
+ "s3": "At 80 %: S3 left 0.08 mm of shift after the slowdown (S1: 14.08 mm), but during the change the material was up to 3.13 mm from its place, and 2.34 mm of filament landed more than 0.225 mm away (S1: 6.30 mm). The first slowed command was sent 0.04 s after the slowdown began; Klipper then still held 1.2 s of motion that could not be changed. At 50 %: S3 left 1.36 mm of shift after the slowdown (S1: 24.56 mm), but during the change the material was up to 16.85 mm from its place, and 5.05 mm of filament landed more than 0.225 mm away (S1: 6.81 mm). The first slowed command was sent 0.04 s after the slowdown began; Klipper then still held 1.4 s of motion that could not be changed."
+}

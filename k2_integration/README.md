@@ -3,7 +3,7 @@
 Projet 3A -- S9 · started 2026-12-03 · **simulation and software only: no hardware was powered,
 flashed or heated.**
 
-**Current status and index (start here): `PLAN_A_STATUS.md`** (2026-12-10). Earlier handover: `docs/HARDWARE_HANDOVER.md`. **Full report:** `docs/k2_technical_investigation.md`. Recommendation: **CONDITIONAL GO**. Buy one
+**Current status and index (start here): `PLAN_A_STATUS.md`** (2026-12-11). **Why this plan, and what changes it:** `docs/project_history.md`. Earlier handover: `docs/HARDWARE_HANDOVER.md`. **Full report:** `docs/k2_technical_investigation.md`. Recommendation: **CONDITIONAL GO**. Buy one
 toolhead board 4002010056, then clear blockers B1–B3 (`docs/blockers_and_questions.md`). **G-code, start, abort and temperature functions:** `docs/functional_validation_report.md`. The
 Sprite Pro + SKR + Marlin architecture (`feature/printing-pipeline`) remains the fallback,
 untouched.
@@ -17,6 +17,8 @@ untouched.
 | `analysis/` | firmware data dictionaries (stock and rebuilt), SHA-256 inventories |
 | `mechanical_design/` | **CAD of the complete K2 head and three robot brackets**, STEP files, SolidWorks macros, figures, checks (2026-12-10) |
 | `demo/`, `results/k2_virtual_print/` | virtual three-layer print with the K2 head and Klipper's steps |
+| `final_verification/` | **supervisor, synchronization, fault tests, traceability, limits** (2026-12-10). The ROS 2 package is `../src/k2_execution` |
+| `benchmark/` | three parts from CAD to virtual deposit: models, slicer settings, original G-code, results |
 | `procurement/` | candidate minimum BOM (`bom_k2_minimum.md` / `.csv`) |
 | `results/` | batch tests, negative controls, synchronisation profile (2026-12-03) |
 

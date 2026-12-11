@@ -5,7 +5,11 @@ priority,item,reference,qty,unit_eur,availability_2026-12-10,supplier,link,condi
 0-recovered,SIGMA V3 coupling plate,-,1,0,owned,-,-,check dimensions D10,-
 1-now,Toolhead board,4002010056 (= 2101020285),1,12.99,in stock,Creality EU store,https://store.creality.com/eu/products/k2-k2-pro-k2-plus-toolhead-board,none,expect silk CR1FN200338C16; reject K1-NOZZLE-M_V12
 2-after unpowered checks,USB to RS-232 adapter cable (FT232R; wire ends),FTDI USB-RS232-WE-1800-BT_3.3 (RS 730-0158),1,26.40 excl. VAT,check on page,RS France,https://fr.rs-online.com/web/p/convertisseurs-et-adaptateurs-d-interface/7300158,RS-232 level confirmed at J4,price from a search result; page not opened
-2-after unpowered checks,J4 mating connector and crimps,to identify,1,5-15 estimate,-,RS / Farnell / Mouser,-,connector family and pitch measured,unknown family
+2-after unpowered checks,J4 mating connector and crimps,to identify,1,5-15 estimate,-,RS / Farnell / Mouser,-,connector family and pitch measured,unknown family; needed before first power (stage 2): 24 V enters here
+2-after unpowered checks,Line fuse holder; 2 A fuse; supply switch,-,1,about 5 estimate,-,lab stock or RS,-,before first power,-
+2-borrow,Bench supply 24 V with current limit 0.10-1.5 A,-,1,0,confirm with the lab,laboratory,-,needed for stages 2 to 5,blocking if not available
+2-borrow,Oscilloscope 2 channels; multimeter; thermometer,-,1,0,confirm with the lab,laboratory,-,needed for stages 1 to 5,-
+2-borrow,Logic analyser 8 channels,-,1,0-15 estimate,-,laboratory,-,useful at stage 5,-
 2-after unpowered checks,Hotend adapter PCB,4004010288 / 2101030239,0-1,about 6 (CAD 9.00),no EU seller found,Creality support; Spool3D (CA),https://spool3d.ca/,only if missing on the recovered hotend,seller names conflict
 2-after unpowered checks,Hotend PCB cable (8 wires),no reference found,0-1,about 3 (CAD 4.00),no EU seller found,Spool3D (CA),https://spool3d.ca/,only if missing,-
 2-after unpowered checks,Motor to board cable,no reference found,0-1,not checked,no EU seller found,DREMC (AU),https://store.dremc.com.au/,only if missing on the recovered motor,needed for the cold motor test

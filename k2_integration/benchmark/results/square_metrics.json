@@ -1,0 +1,247 @@
+{
+ "duration_s": 179.85504177732307,
+ "state": "COMPLETED",
+ "robot_samples": 89909,
+ "robot_rate_hz": 499.9988644090635,
+ "largest_gap_ms": 4.320383071899414,
+ "path_error_mm": {
+  "rms": 0.004438509867806014,
+  "max": 0.06110198019810416,
+  "max_deposit": 0.029814995227193705
+ },
+ "robot_time_error_ms": {
+  "mean": 0.2896972021067356,
+  "rms": 1.5625546952846334,
+  "p95": 2.5846172478978247,
+  "max": 11.691386966987238,
+  "sd": 1.5354649806646787
+ },
+ "robot_along_path_mm": {
+  "rms": 0.01559559601756029,
+  "max": 0.08566173061171867
+ },
+ "filament_vs_schedule_mm": {
+  "rms": 0.0005449774309849041,
+  "max": 0.015113109973480476
+ },
+ "filament_at_position_mm": {
+  "rms": 0.008144551915348582,
+  "max": 0.7427136288904459
+ },
+ "placement_mm": {
+  "rms": 0.019388169804158542,
+  "p95": 0.033017468034523,
+  "max": 0.08087481069591342
+ },
+ "placement_parts_mm": {
+  "robot_rms": 0.014828108755614224,
+  "robot_mean": -0.004629538756410649,
+  "extruder_rms": 0.008645201348518178,
+  "extruder_mean": -0.007950589597354825
+ },
+ "local_flow_percent": {
+  "all": {
+   "n": 2423,
+   "rms": 1.3309873444961888,
+   "p95": 2.906285731723627,
+   "max": 6.339500446820412
+  },
+  "acceleration": {
+   "n": 3,
+   "rms": 2.1905571814118785,
+   "p95": 2.9551005406455078,
+   "max": 3.1009686721261254
+  },
+  "constant speed": {
+   "n": 2183,
+   "rms": 1.288458314886089,
+   "p95": 2.896728126969672,
+   "max": 6.339500446820412
+  },
+  "deceleration": {
+   "n": 3,
+   "rms": 2.203067663297888,
+   "p95": 2.999311679219737,
+   "max": 3.0831705366329065
+  },
+  "corner": {
+   "n": 234,
+   "rms": 1.653023685379374,
+   "p95": 2.9899521720446884,
+   "max": 4.452378507274513
+  },
+  "short_segments": {
+   "n": 134,
+   "rms": 1.2541325665485106,
+   "p95": 2.5664604942652303,
+   "max": 4.452378507274513
+  },
+  "short_below_one_step": 0
+ },
+ "local_flow_by_feature": {
+  "External perimeter": {
+   "n": 119,
+   "rms": 1.4776448250932612,
+   "p95": 3.09815714332992,
+   "max": 6.339500446820412
+  },
+  "Perimeter": {
+   "n": 116,
+   "rms": 1.4767781446978336,
+   "p95": 2.9700002986343677,
+   "max": 3.4198120575296143
+  },
+  "Skirt/Brim": {
+   "n": 148,
+   "rms": 1.5074936081861494,
+   "p95": 3.065171869375676,
+   "max": 4.5541618815510665
+  },
+  "Solid infill": {
+   "n": 2040,
+   "rms": 1.2991824693837881,
+   "p95": 2.8825486951199193,
+   "max": 5.319758857747248
+  }
+ },
+ "local_flow_parts_percent": {
+  "robot alone": {
+   "rms": 1.3192559652736844,
+   "p95": 2.8936369588148727,
+   "max": 6.2743673822043045
+  },
+  "extruder alone": {
+   "rms": 0.26075811394765736,
+   "p95": 0.5183057375416225,
+   "max": 4.452378507274513
+  }
+ },
+ "local_flow_percent_2mm_pieces": {
+  "rms": 0.7158074124165161,
+  "p95": 1.4163318100530398,
+  "max": 2.296309003991648
+ },
+ "local_flow_percent_5mm_pieces": {
+  "rms": 0.3116102865082745,
+  "p95": 0.5992702720530907,
+  "max": 0.7999405715901853
+ },
+ "cumulative_filament_error": {
+  "max_mm": 0.003250663959738276,
+  "final_mm": -0.003250663959738276,
+  "final_percent": -0.0027181548616548026
+ },
+ "flow_changes": 0,
+ "filament_requested_mm": 118.79082999999794,
+ "filament_generated_mm": 118.78996875000001,
+ "final_filament_error_mm": -0.0008612499979250288,
+ "steps": 55091,
+ "deposited_volume_mm3": 287.64183710049264,
+ "prime": {
+  "n": 3,
+  "largest_amount_error_mm": 0.001746280246726073,
+  "largest_tool_distance_mm": 0.0434329424078428,
+  "median_tool_distance_mm": 0.041461782025089794
+ },
+ "retract": {
+  "n": 4,
+  "largest_amount_error_mm": 0.0014096657093602971,
+  "largest_tool_distance_mm": 0.04436536837176491,
+  "median_tool_distance_mm": 0.03150231343974133
+ },
+ "travel": {
+  "time_s": 3.387493468437844,
+  "filament_planned_mm": 0.0,
+  "filament_moved_mm": 0.0010709939369810684,
+  "path_error_mm": 0.06078863515319712
+ },
+ "layers": [
+  {
+   "layer": 0,
+   "start_s": 0.9592060974210829,
+   "time_error_ms": 0.35153483257643986,
+   "filament_error_mm": -0.003250663959738276
+  }
+ ],
+ "drift_ms": -0.22124807035772953,
+ "start_offset_robot_ms": 3.310881897960721,
+ "start_onset_robot_ms": -6.0315056193326315,
+ "start_offset_extruder_ms": 1.8103045576749262,
+ "steps_arrive_before_execution_ms": {
+  "min": 96.03246343795036,
+  "median": 401.8031729683571,
+  "max": 697.6523263638228
+ },
+ "klipper_schedule_error_ms": 0.5772379254193017,
+ "checks": {
+  "placement error, 95 % of the path": [
+   0.033017468034523,
+   0.225
+  ],
+  "largest placement error": [
+   0.08087481069591342,
+   0.225
+  ],
+  "distance from the path while depositing": [
+   0.029814995227193705,
+   0.1
+  ],
+  "local flow, 95 % of 1 mm pieces": [
+   2.906285731723627,
+   5.0
+  ],
+  "cumulative filament error": [
+   0.0027181548616548026,
+   1.0
+  ],
+  "final filament error": [
+   0.0008612499979250288,
+   0.05
+  ],
+  "start, robot": [
+   3.310881897960721,
+   10.0
+  ],
+  "start, extruder": [
+   1.8103045576749262,
+   10.0
+  ]
+ },
+ "geometry": {
+  "cad_volume_mm3": 270.00001072883606,
+  "filament_volume_mm3": 287.6449159550072,
+  "not_assigned_to_a_layer_mm3": 0.0,
+  "executed": {
+   "cad_volume_in_sliced_layers_mm3": 270.00000000000006,
+   "part_volume_mm3": 270.74503906250004,
+   "outside_cad_mm3": 0.005660653710365297,
+   "missing_inside_cad_mm3": 22.083737792968755,
+   "void_percent": 1.0933333333333333,
+   "overlap": 0.9890666666666666,
+   "outline_mean_mm": -0.07124265323257768,
+   "outline_p95_mm": 0.07500000000000001,
+   "outline_max_mm": 0.225
+  },
+  "planned": {
+   "cad_volume_in_sliced_layers_mm3": 270.00000000000006,
+   "part_volume_mm3": 270.74839843750004,
+   "outside_cad_mm3": 0.0,
+   "missing_inside_cad_mm3": 20.392556152343754,
+   "void_percent": 1.1272222222222221,
+   "overlap": 0.9887277777777778,
+   "outline_mean_mm": -0.07533571128829208,
+   "outline_p95_mm": 0.07500000000000001,
+   "outline_max_mm": 0.17500000000000002
+  },
+  "execution_effect": {
+   "moved_volume_mm3": 8.011739501953127,
+   "moved_percent": 2.959108732753065,
+   "outline_shift_mm": 0.004093058055714402,
+   "worst_outline_increase_mm": 0.04999999999999999
+  },
+  "height_mm": {
+   "cad": 0.30000001192092896,
+   "deposited": 0.3
+  }
+ }
+}

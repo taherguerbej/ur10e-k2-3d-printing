@@ -27,7 +27,7 @@ head is chosen.
 | K4 | Hotend PCB cable | — | 1 | 3–10 | Spool3D CAD 4.00 | with K1 |
 | K5 | Heatsink fan | to identify | 1 | 5–15 | estimate | after K2 arrives |
 | K6 | Part-cooling blower | to identify | 1 | 5–15 | estimate | after K2 arrives |
-| K7 | USB-UART 3.3 V (or USB-RS485) | FT232RL / CP2102N | 1 | 8–25 | estimate | **after checklist E3** |
+| K7 | ~~USB-UART 3.3 V~~ **do not buy: wrong level** | USB to RS-232 cable, see `purchasing_list_plan_a.md` | – | – | – | replaced 2026-12-10 |
 | K8 | Board-side connectors + crimps | from photos | 1 set | 5–20 | estimate | after E1 |
 | K9 | Head harness 3.5 m, torsion-rated | igus CFROBOT hybrid | 3.5 m | 52–140 | as Sprite E11 | after the pin map |
 | S8 | K2 adapter plate | Al 6061 | 1 | 10–60 | estimate | **BLOCKED**: geometry unmeasured |

@@ -1,0 +1,326 @@
+{
+ "scheduled": {
+  "runs": [
+   {
+    "command_s": -3.257730466333669,
+    "robot_accepted_s": -3.00849996233228,
+    "robot_start_s": -0.006403741906990539,
+    "extruder_start_s": 0.00017289743336731597,
+    "first_step_arrival_s": -0.6460956293321942
+   },
+   {
+    "command_s": -3.259845320999375,
+    "robot_accepted_s": -3.1025971669987484,
+    "robot_start_s": -0.004231166222246632,
+    "extruder_start_s": 0.0008820546230708624,
+    "first_step_arrival_s": -0.3967954159998044
+   },
+   {
+    "command_s": -3.2599317393323872,
+    "robot_accepted_s": -3.217828577333421,
+    "robot_start_s": -0.00595000444242496,
+    "extruder_start_s": 0.00032713256190616824,
+    "first_step_arrival_s": -0.3954776573336858
+   },
+   {
+    "command_s": -3.260076886332172,
+    "robot_accepted_s": -3.220189333331291,
+    "robot_start_s": -0.006174516631278985,
+    "extruder_start_s": 0.0010677236284027322,
+    "first_step_arrival_s": -0.39560018933116226
+   },
+   {
+    "command_s": -3.258623051666291,
+    "robot_accepted_s": -3.2148631306663447,
+    "robot_start_s": -0.004778819460535141,
+    "extruder_start_s": 7.023060552859006e-05,
+    "first_step_arrival_s": -0.5420125476666726
+   },
+   {
+    "command_s": -3.2594953726656968,
+    "robot_accepted_s": -3.2226885776672134,
+    "robot_start_s": -0.005774994606634373,
+    "extruder_start_s": 0.0007739712483921003,
+    "first_step_arrival_s": -0.3954949706658226
+   },
+   {
+    "command_s": -3.258160567667801,
+    "robot_accepted_s": -3.22060478066669,
+    "robot_start_s": -0.005435020721450766,
+    "extruder_start_s": 0.0013571189291542267,
+    "first_step_arrival_s": -0.3970632646669401
+   },
+   {
+    "command_s": -3.258148548333338,
+    "robot_accepted_s": -3.2182190753337636,
+    "robot_start_s": -0.004162714619169398,
+    "extruder_start_s": 0.00034493801715142214,
+    "first_step_arrival_s": -0.39657573533258983
+   },
+   {
+    "command_s": -3.257548790999863,
+    "robot_accepted_s": -3.2149836999997206,
+    "robot_start_s": -0.0046178329396993345,
+    "extruder_start_s": 0.0011723056153641574,
+    "first_step_arrival_s": -0.39598160999958054
+   },
+   {
+    "command_s": -3.260913089332462,
+    "robot_accepted_s": -3.2313033963328053,
+    "robot_start_s": -0.005337891419163011,
+    "extruder_start_s": 4.769420665969026e-06,
+    "first_step_arrival_s": -0.39585033133153047
+   },
+   {
+    "command_s": -3.259884206332572,
+    "robot_accepted_s": -3.2175527673316537,
+    "robot_start_s": -0.004175060093479,
+    "extruder_start_s": 0.0006057289708405605,
+    "first_step_arrival_s": -0.3952655003322434
+   },
+   {
+    "command_s": -3.2616040729990345,
+    "robot_accepted_s": -3.2233060550006485,
+    "robot_start_s": -0.00525980287258478,
+    "extruder_start_s": 0.0012968030710180656,
+    "first_step_arrival_s": -0.3958848130005208
+   },
+   {
+    "command_s": -3.259408005998921,
+    "robot_accepted_s": -3.219463254999937,
+    "robot_start_s": -0.004063054210647718,
+    "extruder_start_s": 0.00028082027874914983,
+    "first_step_arrival_s": -0.39629387499917357
+   },
+   {
+    "command_s": -3.2591778623336722,
+    "robot_accepted_s": -3.2214141593340173,
+    "robot_start_s": -0.006355470468016149,
+    "extruder_start_s": 0.0010085310026624848,
+    "first_step_arrival_s": -0.3962635853331449
+   },
+   {
+    "command_s": -3.2598559819980437,
+    "robot_accepted_s": -3.2153973359982047,
+    "robot_start_s": -0.005821988933144839,
+    "extruder_start_s": 0.0017020714025420512,
+    "first_step_arrival_s": -0.39608923199921264
+   },
+   {
+    "command_s": -3.2602273956672434,
+    "robot_accepted_s": -3.216922909667119,
+    "robot_start_s": -0.00592188482268359,
+    "extruder_start_s": 0.0006849500023651742,
+    "first_step_arrival_s": -0.3961459056681633
+   },
+   {
+    "command_s": -3.259290787333157,
+    "robot_accepted_s": -3.242980583334429,
+    "robot_start_s": -0.004022500986794932,
+    "extruder_start_s": 0.0013874517993826795,
+    "first_step_arrival_s": -0.3949271173332818
+   },
+   {
+    "command_s": -3.2576806106662843,
+    "robot_accepted_s": -3.223020773666576,
+    "robot_start_s": -0.005815337755112612,
+    "extruder_start_s": 0.00015335744432375814,
+    "first_step_arrival_s": -0.3964556826667831
+   },
+   {
+    "command_s": -3.2584810909993394,
+    "robot_accepted_s": -3.234154767000291,
+    "robot_start_s": -0.00390644974262358,
+    "extruder_start_s": 0.0009393636863387483,
+    "first_step_arrival_s": -0.3948254179995274
+   },
+   {
+    "command_s": -3.2579954190005083,
+    "robot_accepted_s": -3.2314590209989547,
+    "robot_start_s": -0.004631864088299506,
+    "extruder_start_s": 0.0016640200332403675,
+    "first_step_arrival_s": -0.3963316070003202
+   }
+  ],
+  "offset_ms": {
+   "mean": -5.936817835872321,
+   "sd": 0.9860917906607227,
+   "min": -7.52406033568689,
+   "max": -4.3438744893968675
+  },
+  "robot_start_ms": [
+   -5.142005847148992,
+   0.8639174988940574
+  ],
+  "extruder_start_ms": [
+   0.7948119887233293,
+   0.5365677681231886
+  ],
+  "robot_acknowledge_after_command_ms": [
+   53.33149694988606,
+   249.2305040013889
+  ]
+ },
+ "immediate": {
+  "runs": [
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.0016342500002792804,
+    "robot_start_s": 0.049310960646442345,
+    "extruder_start_s": 0.3521863105631564,
+    "first_step_arrival_s": 0.10210021599959873
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.0017137329996330664,
+    "robot_start_s": 0.0444504012923137,
+    "extruder_start_s": 0.3530723046973435,
+    "first_step_arrival_s": 0.10214370699941355
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.002733874000114156,
+    "robot_start_s": 0.03844873037023513,
+    "extruder_start_s": 0.3512799545734743,
+    "first_step_arrival_s": 0.10142088800057536
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.0016829309988679597,
+    "robot_start_s": 0.04868450737634977,
+    "extruder_start_s": 0.3521591994653136,
+    "first_step_arrival_s": 0.1015183290001005
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.0018903559994214447,
+    "robot_start_s": 0.04554710333133863,
+    "extruder_start_s": 0.3531474264831559,
+    "first_step_arrival_s": 0.10177310499966552
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.0015940180001052795,
+    "robot_start_s": 0.044508380728403116,
+    "extruder_start_s": 0.3517104555391052,
+    "first_step_arrival_s": 0.10155678000046464
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.001507214999946882,
+    "robot_start_s": 0.043038507778859716,
+    "extruder_start_s": 0.35248622946746766,
+    "first_step_arrival_s": 0.10185184200054209
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.003018314000655664,
+    "robot_start_s": 0.044032907001264984,
+    "extruder_start_s": 0.35251012909648527,
+    "first_step_arrival_s": 0.10267787399970985
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.0017994190002355026,
+    "robot_start_s": 0.04378432047828773,
+    "extruder_start_s": 0.35205037627126456,
+    "first_step_arrival_s": 0.10176453699932608
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.001051109999025357,
+    "robot_start_s": 0.048909906282955336,
+    "extruder_start_s": 0.35246189117006,
+    "first_step_arrival_s": 0.10127516699867556
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.0018203509989689337,
+    "robot_start_s": 0.044908569031460566,
+    "extruder_start_s": 0.35203699845780645,
+    "first_step_arrival_s": 0.10199543899943819
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.0023559739984193584,
+    "robot_start_s": 0.04747953019736909,
+    "extruder_start_s": 0.35239948052676484,
+    "first_step_arrival_s": 0.1016461099989101
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.002171798998460872,
+    "robot_start_s": 0.04115661535299768,
+    "extruder_start_s": 0.35127283126483233,
+    "first_step_arrival_s": 0.10142961499877856
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.0021505919994524447,
+    "robot_start_s": 0.04746538023305287,
+    "extruder_start_s": 0.3525389142239146,
+    "first_step_arrival_s": 0.10226527699887811
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.0018161900006816722,
+    "robot_start_s": 0.0486167445246802,
+    "extruder_start_s": 0.35313536760204445,
+    "first_step_arrival_s": 0.10190254400004051
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.001990008999200654,
+    "robot_start_s": 0.04698685887835953,
+    "extruder_start_s": 0.35251249779666977,
+    "first_step_arrival_s": 0.10234397599924705
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.001428646999556804,
+    "robot_start_s": 0.03801380161886381,
+    "extruder_start_s": 0.3528688036134554,
+    "first_step_arrival_s": 0.10196951099896978
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.0025694880005175946,
+    "robot_start_s": 0.044463932624738314,
+    "extruder_start_s": 0.3534501025318605,
+    "first_step_arrival_s": 0.10185754300073313
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.00242240099942137,
+    "robot_start_s": 0.05118662290062562,
+    "extruder_start_s": 0.35246131020362165,
+    "first_step_arrival_s": 0.10196614199958276
+   },
+   {
+    "command_s": 1e-09,
+    "robot_accepted_s": 0.0023642640007892624,
+    "robot_start_s": 0.04669637169796468,
+    "extruder_start_s": 0.3531341707479442,
+    "first_step_arrival_s": 0.10190437600067526
+   }
+  ],
+  "offset_ms": {
+   "mean": -307.0592300974589,
+   "sd": 3.3474886025291632,
+   "min": -314.8550019945916,
+   "max": -301.274687302996
+  },
+  "robot_start_ms": [
+   45.38450761732814,
+   3.470129093430373
+  ],
+  "extruder_start_ms": [
+   352.44373771478706,
+   0.5978861341192732
+  ],
+  "robot_acknowledge_after_command_ms": [
+   1.9857457496876783,
+   3.018313000655664
+  ]
+ }
+}

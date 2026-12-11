@@ -9,7 +9,7 @@ K3,mandatory,head,Hotend adapter PCB,Creality 2101030239 / service part 40040102
 K4,mandatory,head,Hotend PCB to toolhead PCB cable,Creality K2 hotend PCB cable,1,3,10,to buy,"Spool3D CAD 4.00",
 K5,mandatory,head,Heatsink fan,K2 toolhead heatsink fan (part no. to find) or equivalent of measured size/voltage,1,5,15,to buy,estimate,voltage from F1 measurement
 K6,mandatory,head,Part-cooling blower,K2 toolhead model fan or equivalent,1,5,15,to buy,estimate,PLA needs it
-K7,mandatory,electronics,USB-UART adapter (3.3 V TTL) — or USB-RS485 if a transceiver is found (B1),FTDI FT232RL / CP2102N module with 3.3 V I/O,1,8,25,to buy after E3,estimate,never connect its supply pin
+K7,replaced,electronics,DO NOT BUY a 3.3 V USB-UART adapter: the board has an RS-232 transceiver (3232E),USB to RS-232 cable: see purchasing_list_plan_a.csv,0,0,0,replaced 2026-12-10,-,was "3.3 V TTL or USB-RS485" before the photos showed the transceiver; never connect its supply pin
 K8,mandatory,wiring,Connector housings + crimps matching the toolhead board (type from E1),to identify (photos),1,5,20,to buy after E1,estimate,
 K9,mandatory,wiring,Head harness: 24 V + GND + UART pair (shielded) ~3.5 m torsion-rated,igus chainflex CFROBOT hybrid or equivalent,3.5,15,40,to buy,"same item as Sprite E11",
 S1,mandatory (shared with Sprite design),electronics,24 V PSU >= 150 W,Mean Well LRS-150-24,1,15,25,shared,"Sprite BOM E2",

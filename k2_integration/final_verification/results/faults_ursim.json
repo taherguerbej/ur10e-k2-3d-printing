@@ -1,0 +1,5426 @@
+{
+ "nominal": {
+  "scenario": "no fault for 18 s, then a normal stop",
+  "state": "IDLE",
+  "code": null,
+  "text": null,
+  "injected_s": null,
+  "largest_position_lag_mm": 0.1373140145179832,
+  "largest_placement_error_mm": 0.13400504657015364,
+  "detected_s": 19.69581412333264,
+  "detection_ms": null,
+  "robot_stopped_after_detection_ms": 90.06411981954443,
+  "last_step_after_detection_ms": -52.29804443024477,
+  "robot_path_after_detection_mm": 0.2687824030996583,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 19.69817763738176,
+  "residual_extrusion_mm": -0.011999362076084097,
+  "residual_volume_mm3": -0.028861848118023413,
+  "board_stop": null,
+  "events": [
+   [
+    -14.825568171667328,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.825558274666946,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -13.030160750667164,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.544849950999378
+    }
+   ],
+   [
+    -11.408005426666932,
+    "prepared",
+    "",
+    {
+     "robot_s": 3.417525936999482
+    }
+   ],
+   [
+    -11.407999619666953,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.2879567676673105,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -3.002865200666747,
+    "armed",
+    "",
+    {
+     "t0": 5482.218846974667,
+     "lead_s": 3.0028669786670434
+    }
+   ],
+   [
+    -0.23988114966687135,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497652340572534,
+     "buffered_s": 1.377629006982371
+    }
+   ],
+   [
+    0.0023546493330286467,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    18.10735662033312,
+    "stop",
+    "controlled stop at plan time 19.658 s",
+    {
+     "wait_s": 1.5510159517638478
+    }
+   ],
+   [
+    19.69581412333264,
+    "controlled stop",
+    "",
+    {
+     "plan_t": 19.658370874096736
+    }
+   ],
+   [
+    19.695824019332576,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    19.696207453333045,
+    "controlled stop sent",
+    "",
+    {
+     "extruder_s": 3.470004230621271e-07,
+     "robot_s": 0.0003759009996429086
+    }
+   ],
+   [
+    19.999803480332957,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3039488589993198,
+     "feedback_age_s": 0.0017245359194930643
+    }
+   ],
+   [
+    20.022014442332875,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    21.307379608332667,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    21.307389038332985,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "ready",
+     "evidence": {
+      "robot": {
+       "requested": 5501.914677372,
+       "acknowledged": 5501.916308864,
+       "result": "accepted",
+       "observed_stop": 5502.218626231,
+       "feedback_age_s": 0.0017245359194930643,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 5501.914677025,
+       "acknowledged": 5501.979408049,
+       "result": "program ended, heater stays on",
+       "observed_stop": 5501.985578323,
+       "feedback_age_s": 0.005980284000543179,
+       "outcome": "stopped"
+      },
+      "retreat": {
+       "requested": 5502.218626231,
+       "height_mm": 10.0,
+       "ended": 5503.526201557,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 4
+      }
+     }
+    }
+   ],
+   [
+    21.30739365633326,
+    "state",
+    "IDLE",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    21.307399595332754,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.19932900067942683,
+     "longest_cycle_gap_ms": 12.193090000437223
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 5501.914677372,
+    "acknowledged": 5501.916308864,
+    "result": "accepted",
+    "observed_stop": 5502.218626231,
+    "feedback_age_s": 0.0017245359194930643,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 5501.914677025,
+    "acknowledged": 5501.979408049,
+    "result": "program ended, heater stays on",
+    "observed_stop": 5501.985578323,
+    "feedback_age_s": 0.005980284000543179,
+    "outcome": "stopped"
+   },
+   "retreat": {
+    "requested": 5502.218626231,
+    "height_mm": 10.0,
+    "ended": 5503.526201557,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 4
+   }
+  },
+  "not_as_expected": ""
+ },
+ "robot_start_50ms": {
+  "scenario": "robot starts 50 ms late",
+  "state": "FAULT",
+  "code": "SYNC_OFFSET",
+  "text": "tool +46.5 ms behind the plan on average",
+  "injected_s": 0.0,
+  "largest_position_lag_mm": 0.5121919618606292,
+  "detected_s": 0.3774084316673907,
+  "detection_ms": 377.4084316673907,
+  "request_to_extruder_ms": 0.14536599974235287,
+  "request_to_robot_ms": 0.15176000033534365,
+  "request_s": 0.3774196006670536,
+  "robot_stopped_after_detection_ms": 87.84180242219009,
+  "last_step_after_detection_ms": -313.7524153080449,
+  "robot_path_after_detection_mm": 0.21821139730870823,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 0.32505501953546545,
+  "residual_extrusion_mm": 3.124999999992717e-05,
+  "residual_volume_mm3": 7.516505860622124e-05,
+  "board_stop": [
+   0.37784374766670226,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.82329523133285,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.82328730833342,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -13.022826778333183,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.45282088499971
+    }
+   ],
+   [
+    -12.684274203333189,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.1389826389995505
+    }
+   ],
+   [
+    -12.684267984333019,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.287325706332922,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -2.993941413333232,
+    "armed",
+    "",
+    {
+     "t0": 5519.797082205333,
+     "lead_s": 2.993942934333063
+    }
+   ],
+   [
+    -0.2404598053326481,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5552182631585092,
+     "buffered_s": 1.3680474636235154
+    }
+   ],
+   [
+    0.0015033196668809978,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    0.3774084316673907,
+    "fault",
+    "SYNC_OFFSET: tool +46.5 ms behind the plan on average",
+    {
+     "code": "SYNC_OFFSET"
+    }
+   ],
+   [
+    0.3774147706672011,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    0.3777167266671313,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 0.00014536599974235287,
+     "robot_s": 0.00015176000033534365
+    }
+   ],
+   [
+    0.6791975746673415,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3016032080004152,
+     "feedback_age_s": 0.0019267689476691885
+    }
+   ],
+   [
+    0.6996736496666927,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    1.9861548666667659,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    1.9861610596672108,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 5520.174646408,
+       "acknowledged": 5520.176018333,
+       "result": "accepted",
+       "observed_stop": 5520.476249616,
+       "feedback_age_s": 0.0019267689476691885,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 5520.174501042,
+       "acknowledged": 5520.271101503,
+       "result": "Klipper is shut down",
+       "observed_stop": 5520.274514824,
+       "feedback_age_s": 0.0031197930002235807,
+       "outcome": "stopped"
+      },
+      "retreat": {
+       "requested": 5520.476249616,
+       "height_mm": 10.0,
+       "ended": 5521.783208375,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 8
+      }
+     }
+    }
+   ],
+   [
+    1.9861640276667458,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    1.9861680326666828,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.22421600078814663,
+     "longest_cycle_gap_ms": 10.665870999218896
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 5520.174646408,
+    "acknowledged": 5520.176018333,
+    "result": "accepted",
+    "observed_stop": 5520.476249616,
+    "feedback_age_s": 0.0019267689476691885,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 5520.174501042,
+    "acknowledged": 5520.271101503,
+    "result": "Klipper is shut down",
+    "observed_stop": 5520.274514824,
+    "feedback_age_s": 0.0031197930002235807,
+    "outcome": "stopped"
+   },
+   "retreat": {
+    "requested": 5520.476249616,
+    "height_mm": 10.0,
+    "ended": 5521.783208375,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 8
+   }
+  },
+  "not_as_expected": ""
+ },
+ "robot_start_12ms": {
+  "scenario": "robot starts 12 ms late",
+  "state": "FAULT",
+  "code": "SYNC_OFFSET",
+  "text": "tool +11.6 ms behind the plan on average",
+  "injected_s": 0.0,
+  "largest_position_lag_mm": 0.12423751988790954,
+  "detected_s": 0.3750704943340679,
+  "detection_ms": 375.0704943340679,
+  "request_to_extruder_ms": 0.03641400053311372,
+  "request_to_robot_ms": 0.23301999954128405,
+  "request_s": 0.37508672033345647,
+  "robot_stopped_after_detection_ms": 86.42393718764652,
+  "last_step_after_detection_ms": -311.5396041475833,
+  "robot_path_after_detection_mm": 0.22212905870656646,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 0.3650550195354654,
+  "residual_extrusion_mm": 3.124999999992717e-05,
+  "residual_volume_mm3": 7.516505860622124e-05,
+  "board_stop": [
+   0.3770448563336686,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.828671001666407,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.82866266266592,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -13.114839337666126,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.3723108679996585
+    }
+   ],
+   [
+    -12.873882081666125,
+    "prepared",
+    "",
+    {
+     "robot_s": 1.954754587000025
+    }
+   ],
+   [
+    -12.87387588866659,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.284748588665934,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -3.0086148906666494,
+    "armed",
+    "",
+    {
+     "t0": 5537.872471823666,
+     "lead_s": 3.008617019666417
+    }
+   ],
+   [
+    -0.24398498566642957,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497745828350054,
+     "buffered_s": 1.382391144997765
+    }
+   ],
+   [
+    0.00961566333353403,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    0.3750704943340679,
+    "fault",
+    "SYNC_OFFSET: tool +11.6 ms behind the plan on average",
+    {
+     "code": "SYNC_OFFSET"
+    }
+   ],
+   [
+    0.375079507333794,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    0.37535615433353087,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 3.641400053311372e-05,
+     "robot_s": 0.00023301999954128405
+    }
+   ],
+   [
+    0.6773870823335528,
+    "standstill",
+    "",
+    {
+     "after_s": 0.30220648599970446,
+     "feedback_age_s": 0.0018800943944370374
+    }
+   ],
+   [
+    0.6988057223334181,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    1.9828822923336702,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    1.9828926343334388,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 5538.247594037,
+       "acknowledged": 5538.25016223,
+       "result": "accepted",
+       "observed_stop": 5538.549800523,
+       "feedback_age_s": 0.0018800943944370374,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 5538.247557623,
+       "acknowledged": 5538.332264911,
+       "result": "Klipper is shut down",
+       "observed_stop": 5538.337963779,
+       "feedback_age_s": 0.005319104999216506,
+       "outcome": "stopped"
+      },
+      "retreat": {
+       "requested": 5538.549800523,
+       "height_mm": 10.0,
+       "ended": 5539.855330846,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 12
+      }
+     }
+    }
+   ],
+   [
+    1.9828960993336295,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    1.9829022853336937,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.21543499951803824,
+     "longest_cycle_gap_ms": 10.667460000149731
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 5538.247594037,
+    "acknowledged": 5538.25016223,
+    "result": "accepted",
+    "observed_stop": 5538.549800523,
+    "feedback_age_s": 0.0018800943944370374,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 5538.247557623,
+    "acknowledged": 5538.332264911,
+    "result": "Klipper is shut down",
+    "observed_stop": 5538.337963779,
+    "feedback_age_s": 0.005319104999216506,
+    "outcome": "stopped"
+   },
+   "retreat": {
+    "requested": 5538.549800523,
+    "height_mm": 10.0,
+    "ended": 5539.855330846,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 12
+   }
+  },
+  "not_as_expected": ""
+ },
+ "robot_start_message_late": {
+  "scenario": "trajectory reaches the robot 3.2 s late",
+  "state": "FAULT",
+  "code": "START_NOT_CONFIRMED",
+  "text": "robot has not accepted the trajectory (sent)",
+  "injected_s": 0.0,
+  "detected_s": -0.24965679933302454,
+  "detection_ms": -249.65679933302454,
+  "request_to_extruder_ms": 0.02670499998203013,
+  "request_to_robot_ms": 0.10410300001240103,
+  "request_s": -0.24964456233283272,
+  "board_stop": [
+   -0.24808288933309086,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.815137970333126,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.81512987633323,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -13.110350622333499,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.350278375999551
+    }
+   ],
+   [
+    -9.683777758333235,
+    "prepared",
+    "",
+    {
+     "robot_s": 5.1313249049999285
+    }
+   ],
+   [
+    -9.68377112833332,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.2864206653330257,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -3.02977588133308,
+    "armed",
+    "",
+    {
+     "t0": 5555.922872234333,
+     "lead_s": 3.0297777263331227
+    }
+   ],
+   [
+    -0.24965679933302454,
+    "fault",
+    "START_NOT_CONFIRMED: robot has not accepted the trajectory (sent)",
+    {
+     "code": "START_NOT_CONFIRMED"
+    }
+   ],
+   [
+    -0.24964950233334093,
+    "state",
+    "ABORTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    -0.2495137543328383,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 2.670499998203013e-05,
+     "robot_s": 0.00010410300001240103
+    }
+   ],
+   [
+    0.33950965566691593,
+    "standstill",
+    "",
+    {
+     "after_s": 0.5891002240005037,
+     "feedback_age_s": 0.0007918503333712579
+    }
+   ],
+   [
+    0.33951971366695943,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 5555.67325372,
+       "acknowledged": 5556.146804125,
+       "result": "accepted",
+       "observed_stop": 5556.262353944,
+       "feedback_age_s": 0.0007918503333712579,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 5555.673227015,
+       "acknowledged": 5555.897160769,
+       "result": "Klipper is shut down",
+       "observed_stop": 5555.905428128,
+       "feedback_age_s": 0.008107584000754287,
+       "outcome": "stopped"
+      }
+     }
+    }
+   ],
+   [
+    0.3395239286664946,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    0.3395301626669607,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.177808999978879,
+     "longest_cycle_gap_ms": 0.0
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 5555.67325372,
+    "acknowledged": 5556.146804125,
+    "result": "accepted",
+    "observed_stop": 5556.262353944,
+    "feedback_age_s": 0.0007918503333712579,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 5555.673227015,
+    "acknowledged": 5555.897160769,
+    "result": "Klipper is shut down",
+    "observed_stop": 5555.905428128,
+    "feedback_age_s": 0.008107584000754287,
+    "outcome": "stopped"
+   }
+  },
+  "late_goal_cancelled": true,
+  "arm_moved_mm": 0.0,
+  "not_as_expected": ""
+ },
+ "extruder_start_50ms": {
+  "scenario": "extruder schedule 50 ms late",
+  "state": "FAULT",
+  "code": "EXTRUDER_SCHEDULE",
+  "text": "Klipper is scheduled +50.5 ms from the plan",
+  "injected_s": 0.0,
+  "detected_s": -0.8870340623325319,
+  "detection_ms": -887.0340623325319,
+  "request_to_extruder_ms": 0.02068799949483946,
+  "request_to_robot_ms": 0.22523900042870082,
+  "request_s": -0.8870213983327631,
+  "board_stop": [
+   -0.8867889233324604,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.91280264233228,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.912794177332216,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -13.123893848332955,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.4351287660001617
+    }
+   ],
+   [
+    -13.113842930332794,
+    "prepared",
+    "",
+    {
+     "robot_s": 1.7989260809999905
+    }
+   ],
+   [
+    -13.113837334332857,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.289189612332848,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -3.0132683753327,
+    "armed",
+    "",
+    {
+     "t0": 5572.426213043333,
+     "lead_s": 3.013270030332933
+    }
+   ],
+   [
+    -0.8870340623325319,
+    "fault",
+    "EXTRUDER_SCHEDULE: Klipper is scheduled +50.5 ms from the plan",
+    {
+     "code": "EXTRUDER_SCHEDULE"
+    }
+   ],
+   [
+    -0.8870265443329117,
+    "state",
+    "ABORTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    -0.8867754713328395,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 2.068799949483946e-05,
+     "robot_s": 0.00022523900042870082
+    }
+   ],
+   [
+    -0.5833589813328217,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3036164100003589,
+     "feedback_age_s": 0.0015959001038936549
+    }
+   ],
+   [
+    -0.5833506453327573,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 5571.539211576,
+       "acknowledged": 5571.541940843,
+       "result": "accepted",
+       "observed_stop": 5571.842827986,
+       "feedback_age_s": 0.0015959001038936549,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 5571.539190888,
+       "acknowledged": 5571.632706265,
+       "result": "Klipper is shut down",
+       "observed_stop": 5571.639978181,
+       "feedback_age_s": 0.007061792999593308,
+       "outcome": "stopped"
+      }
+     }
+    }
+   ],
+   [
+    -0.5833473793327357,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    -0.5833427833322276,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.12978599988855422,
+     "longest_cycle_gap_ms": 0.0
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 5571.539211576,
+    "acknowledged": 5571.541940843,
+    "result": "accepted",
+    "observed_stop": 5571.842827986,
+    "feedback_age_s": 0.0015959001038936549,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 5571.539190888,
+    "acknowledged": 5571.632706265,
+    "result": "Klipper is shut down",
+    "observed_stop": 5571.639978181,
+    "feedback_age_s": 0.007061792999593308,
+    "outcome": "stopped"
+   }
+  },
+  "not_as_expected": ""
+ },
+ "extruder_start_3ms": {
+  "scenario": "extruder schedule 3 ms late",
+  "state": "IDLE",
+  "code": null,
+  "text": null,
+  "injected_s": 0.0,
+  "largest_position_lag_mm": 0.21255187630998762,
+  "largest_placement_error_mm": 0.1454980386030421,
+  "detected_s": 19.69930428733369,
+  "detection_ms": 19699.30428733369,
+  "robot_stopped_after_detection_ms": 90.43816547546157,
+  "last_step_after_detection_ms": -52.58073148979747,
+  "robot_path_after_detection_mm": 0.2538347592446511,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 19.69817763738176,
+  "residual_extrusion_mm": -0.011999362076084097,
+  "residual_volume_mm3": -0.028861848118023413,
+  "board_stop": null,
+  "events": [
+   [
+    -14.816278762667025,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.81627033366658,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -13.040647613666806,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.431999123999958
+    }
+   ],
+   [
+    -13.030593961666455,
+    "prepared",
+    "",
+    {
+     "robot_s": 1.7856559549991289
+    }
+   ],
+   [
+    -13.030588591666856,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.2882603466669025,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -3.0028041606665283,
+    "armed",
+    "",
+    {
+     "t0": 5587.908725278667,
+     "lead_s": 3.0028063826666767
+    }
+   ],
+   [
+    -0.24253531566682796,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 3.549776643668401,
+     "buffered_s": 1.3772010952208298
+    }
+   ],
+   [
+    0.0012153603329352336,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    18.108032033333075,
+    "stop",
+    "controlled stop at plan time 19.658 s",
+    {
+     "wait_s": 1.5503410007635559
+    }
+   ],
+   [
+    19.69930428733369,
+    "controlled stop",
+    "",
+    {
+     "plan_t": 19.658370874096736
+    }
+   ],
+   [
+    19.699314864333246,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    19.69955582833336,
+    "controlled stop sent",
+    "",
+    {
+     "extruder_s": 3.0399951356230304e-07,
+     "robot_s": 0.0002338900003451272
+    }
+   ],
+   [
+    20.00279881433289,
+    "standstill",
+    "",
+    {
+     "after_s": 0.30345159500029695,
+     "feedback_age_s": 0.0010450682884766138
+    }
+   ],
+   [
+    20.025275203332967,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    21.3089710773329,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    21.30898201533364,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "ready",
+     "evidence": {
+      "robot": {
+       "requested": 5607.608045954,
+       "acknowledged": 5607.609791315,
+       "result": "accepted",
+       "observed_stop": 5607.911497549,
+       "feedback_age_s": 0.0010450682884766138,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 5607.60804565,
+       "acknowledged": 5607.667991419,
+       "result": "program ended, heater stays on",
+       "observed_stop": 5607.668850516,
+       "feedback_age_s": 0.0006349360000967863,
+       "outcome": "stopped"
+      },
+      "retreat": {
+       "requested": 5607.911497549,
+       "height_mm": 10.0,
+       "ended": 5609.217668548,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 18
+      }
+     }
+    }
+   ],
+   [
+    21.308987206333768,
+    "state",
+    "IDLE",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    21.30899275833326,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.2367610004512244,
+     "longest_cycle_gap_ms": 12.109255000723351
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 5607.608045954,
+    "acknowledged": 5607.609791315,
+    "result": "accepted",
+    "observed_stop": 5607.911497549,
+    "feedback_age_s": 0.0010450682884766138,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 5607.60804565,
+    "acknowledged": 5607.667991419,
+    "result": "program ended, heater stays on",
+    "observed_stop": 5607.668850516,
+    "feedback_age_s": 0.0006349360000967863,
+    "outcome": "stopped"
+   },
+   "retreat": {
+    "requested": 5607.911497549,
+    "height_mm": 10.0,
+    "ended": 5609.217668548,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 18
+   }
+  },
+  "not_as_expected": ""
+ },
+ "speed_80": {
+  "scenario": "robot speed 80 %",
+  "state": "FAULT",
+  "code": "ROBOT_SPEED_SCALING",
+  "text": "80 %",
+  "injected_s": 13.101749583999663,
+  "largest_position_lag_mm": 0.1268280177426533,
+  "largest_placement_error_mm": 0.057004107823167074,
+  "detected_s": 13.132500065000386,
+  "detection_ms": 30.750481000723084,
+  "request_to_extruder_ms": 0.03320100040582474,
+  "request_to_robot_ms": 0.22421100038627628,
+  "request_s": 13.132518818999415,
+  "robot_stopped_after_detection_ms": 113.16410000836186,
+  "last_step_after_detection_ms": -0.6135988069218001,
+  "robot_path_after_detection_mm": 0.3615436671523162,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 13.13558575052277,
+  "residual_extrusion_mm": -0.0014303420214698548,
+  "residual_volume_mm3": -0.003440375739871141,
+  "board_stop": [
+   13.133471686999656,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.565954616000454,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.565946181000072,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -12.757796511999913,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.4672773459997188
+    }
+   ],
+   [
+    -12.40581604900035,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.160107593000248
+    }
+   ],
+   [
+    -12.405810743000075,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.2880290579996654,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -2.9944824060003157,
+    "armed",
+    "",
+    {
+     "t0": 5625.092144444,
+     "lead_s": 2.99448436900002
+    }
+   ],
+   [
+    -0.2470425339997746,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497447506733755,
+     "buffered_s": 1.3668356912433808
+    }
+   ],
+   [
+    0.0049285080003755866,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    13.132500065000386,
+    "fault",
+    "ROBOT_SPEED_SCALING: 80 %",
+    {
+     "code": "ROBOT_SPEED_SCALING"
+    }
+   ],
+   [
+    13.132511916000112,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    13.132776231000207,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 3.320100040582474e-05,
+     "robot_s": 0.00022421100038627628
+    }
+   ],
+   [
+    13.436980612999832,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3044024190003256,
+     "feedback_age_s": 0.0013159157924746978
+    }
+   ],
+   [
+    13.45737691300019,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    14.788418938000177,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    14.78842658800022,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 5638.224695162,
+       "acknowledged": 5638.226007622,
+       "result": "accepted",
+       "observed_stop": 5638.529097581,
+       "feedback_age_s": 0.0013159157924746978,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 5638.224661961,
+       "acknowledged": 5638.348662441,
+       "result": "Klipper is shut down",
+       "observed_stop": 5638.357333178,
+       "feedback_age_s": 0.00834772000052908,
+       "outcome": "stopped"
+      },
+      "retreat": {
+       "requested": 5638.529097581,
+       "height_mm": 10.0,
+       "ended": 5639.880540073,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 22
+      }
+     }
+    }
+   ],
+   [
+    14.788429782000094,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    14.788567523999518,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.25799399918469135,
+     "longest_cycle_gap_ms": 11.907652000445523
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 5638.224695162,
+    "acknowledged": 5638.226007622,
+    "result": "accepted",
+    "observed_stop": 5638.529097581,
+    "feedback_age_s": 0.0013159157924746978,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 5638.224661961,
+    "acknowledged": 5638.348662441,
+    "result": "Klipper is shut down",
+    "observed_stop": 5638.357333178,
+    "feedback_age_s": 0.00834772000052908,
+    "outcome": "stopped"
+   },
+   "retreat": {
+    "requested": 5638.529097581,
+    "height_mm": 10.0,
+    "ended": 5639.880540073,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 22
+   }
+  },
+  "reset_without_repair": [],
+  "reset_after_repair": "already reset",
+  "state_after_reset": "IDLE",
+  "not_as_expected": ""
+ },
+ "speed_50": {
+  "scenario": "robot speed 50 %",
+  "state": "FAULT",
+  "code": "ROBOT_SPEED_SCALING",
+  "text": "50 %",
+  "injected_s": 13.103419242333075,
+  "largest_position_lag_mm": 0.12671717052787557,
+  "largest_placement_error_mm": 0.07615646144722651,
+  "detected_s": 13.134336255332528,
+  "detection_ms": 30.91701299945271,
+  "request_to_extruder_ms": 0.034792999940691516,
+  "request_to_robot_ms": 0.26581700058159186,
+  "request_s": 13.134352852332086,
+  "robot_stopped_after_detection_ms": 128.80226227753155,
+  "last_step_after_detection_ms": -0.3901280379068339,
+  "robot_path_after_detection_mm": 0.33526988130898655,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 13.13558575052277,
+  "residual_extrusion_mm": 0.000725907978530671,
+  "residual_volume_mm3": 0.0017460133039714765,
+  "board_stop": [
+   13.135318695332899,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.570374621667725,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.570365433667575,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -12.705314339666984,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.5203150029992685
+    }
+   ],
+   [
+    -12.248821641666837,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.3214812629994412
+    }
+   ],
+   [
+    -12.248811033667153,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.294403210667042,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -3.0053960236673447,
+    "armed",
+    "",
+    {
+     "t0": 5660.547858491667,
+     "lead_s": 3.005398159667493
+    }
+   ],
+   [
+    -0.24732009966737678,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5662278644966503,
+     "buffered_s": 1.3766801073303014
+    }
+   ],
+   [
+    0.0049108793327832245,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    13.134336255332528,
+    "fault",
+    "ROBOT_SPEED_SCALING: 50 %",
+    {
+     "code": "ROBOT_SPEED_SCALING"
+    }
+   ],
+   [
+    13.134346515333164,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    13.134653462332608,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 3.4792999940691516e-05,
+     "robot_s": 0.00026581700058159186
+    }
+   ],
+   [
+    13.43835721733285,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3039325480003754,
+     "feedback_age_s": 0.001172699046037451
+    }
+   ],
+   [
+    13.438366261332703,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 5673.682245208,
+       "acknowledged": 5673.684048749,
+       "result": "accepted",
+       "observed_stop": 5673.986177756,
+       "feedback_age_s": 0.001172699046037451,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 5673.682210415,
+       "acknowledged": 5673.793901816,
+       "result": "Klipper is shut down",
+       "observed_stop": 5673.803647436,
+       "feedback_age_s": 0.00956602499991277,
+       "outcome": "stopped"
+      }
+     }
+    }
+   ],
+   [
+    13.438369591332957,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    13.438463507332926,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.23273400074685924,
+     "longest_cycle_gap_ms": 12.264718999176694
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 5673.682245208,
+    "acknowledged": 5673.684048749,
+    "result": "accepted",
+    "observed_stop": 5673.986177756,
+    "feedback_age_s": 0.001172699046037451,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 5673.682210415,
+    "acknowledged": 5673.793901816,
+    "result": "Klipper is shut down",
+    "observed_stop": 5673.803647436,
+    "feedback_age_s": 0.00956602499991277,
+    "outcome": "stopped"
+   }
+  },
+  "reset_without_repair": [],
+  "reset_after_repair": "already reset",
+  "state_after_reset": "IDLE",
+  "not_as_expected": ""
+ },
+ "pause": {
+  "scenario": "unexpected robot pause",
+  "state": "FAULT",
+  "code": "ROBOT_SPEED_SCALING",
+  "text": "98 %",
+  "injected_s": 13.10941637399992,
+  "largest_position_lag_mm": 0.12572996813450033,
+  "largest_placement_error_mm": 0.05915542206212874,
+  "detected_s": 13.119494751000275,
+  "detection_ms": 10.078377000354521,
+  "request_to_extruder_ms": 0.025058000574063044,
+  "request_to_robot_ms": 0.1577419998284313,
+  "request_s": 13.119506322999769,
+  "robot_stopped_after_detection_ms": 109.94679849318345,
+  "last_step_after_detection_ms": -2.2648003987342236,
+  "robot_path_after_detection_mm": 0.31663448962375895,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 13.125634059701513,
+  "residual_extrusion_mm": -0.005031994176412979,
+  "residual_volume_mm3": -0.012103364389668065,
+  "board_stop": [
+   13.119930013000157,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.813959424999666,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.813950490000025,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -12.986517217000255,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.4721671019997302
+    }
+   ],
+   [
+    -12.549907466999684,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.264010288999998
+    }
+   ],
+   [
+    -12.549900250999599,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.288658741999825,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -2.9961339450001105,
+    "armed",
+    "",
+    {
+     "t0": 5694.894861553,
+     "lead_s": 2.9961357000001954
+    }
+   ],
+   [
+    -0.24290837599983206,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497792662708667,
+     "buffered_s": 1.3685367891780942
+    }
+   ],
+   [
+    0.009225984000295284,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    13.119494751000275,
+    "fault",
+    "ROBOT_SPEED_SCALING: 98 %",
+    {
+     "code": "ROBOT_SPEED_SCALING"
+    }
+   ],
+   [
+    13.119501467999726,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    13.119689123000171,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 2.5058000574063044e-05,
+     "robot_s": 0.0001577419998284313
+    }
+   ],
+   [
+    13.42337801299982,
+    "standstill",
+    "",
+    {
+     "after_s": 0.303809242999705,
+     "feedback_age_s": 0.0019278587551525561
+    }
+   ],
+   [
+    13.423389436999969,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 5708.014392056,
+       "acknowledged": 5708.017583658,
+       "result": "accepted",
+       "observed_stop": 5708.318201299,
+       "feedback_age_s": 0.0019278587551525561,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 5708.014366998,
+       "acknowledged": 5708.14969662,
+       "result": "Klipper is shut down",
+       "observed_stop": 5708.157288855,
+       "feedback_age_s": 0.007459993999873404,
+       "outcome": "stopped"
+      }
+     }
+    }
+   ],
+   [
+    13.42339621300016,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    13.423536475000219,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.2539489996706834,
+     "longest_cycle_gap_ms": 12.40768399929948
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 5708.014392056,
+    "acknowledged": 5708.017583658,
+    "result": "accepted",
+    "observed_stop": 5708.318201299,
+    "feedback_age_s": 0.0019278587551525561,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 5708.014366998,
+    "acknowledged": 5708.14969662,
+    "result": "Klipper is shut down",
+    "observed_stop": 5708.157288855,
+    "feedback_age_s": 0.007459993999873404,
+    "outcome": "stopped"
+   }
+  },
+  "reset_without_repair": [
+   "the robot controller does not answer: check the network. After a pause from the dashboard it can be busy for about 30 s: try again"
+  ],
+  "program_restarts": 1,
+  "robot_controller_answers_after_s": 30.06705175099978,
+  "reset_after_repair": [],
+  "state_after_reset": "IDLE",
+  "not_as_expected": ""
+ },
+ "feedback_latency_50ms": {
+  "scenario": "robot feedback 50 ms late from here on",
+  "state": "COMPLETED",
+  "code": null,
+  "text": null,
+  "injected_s": 13.109969959333284,
+  "largest_position_lag_mm": 0.1766431302867204,
+  "largest_placement_error_mm": 0.12138556593337287,
+  "board_stop": null,
+  "events": [
+   [
+    -14.821752734666916,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.821744791666788,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -12.988204585666608,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.4878626460003943
+    }
+   ],
+   [
+    -12.517546756666889,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.3041357189995324
+    }
+   ],
+   [
+    -12.517539452666824,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.29137070566685,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -2.9981344986663316,
+    "armed",
+    "",
+    {
+     "t0": 5756.061182894667,
+     "lead_s": 2.9981358806662683
+    }
+   ],
+   [
+    -0.24591956566655426,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497633210879149,
+     "buffered_s": 1.3725834831464887
+    }
+   ],
+   [
+    0.00729313733336312,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    420.34166039833326,
+    "finishing",
+    "",
+    {}
+   ],
+   [
+    420.48261881933377,
+    "finished",
+    "",
+    {
+     "heater_target_c": 0.0,
+     "heater_off_confirmed_s": 0.14165009899988945,
+     "temperature_c": 210.09
+    }
+   ],
+   [
+    420.48262628033353,
+    "state",
+    "COMPLETED",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    420.4826328003337,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.29725600052188383,
+     "longest_cycle_gap_ms": 13.741523000135203
+    }
+   ]
+  ],
+  "evidence": {},
+  "not_as_expected": ""
+ },
+ "feedback_latency_150ms": {
+  "scenario": "robot feedback 150 ms late from here on",
+  "state": "FAULT",
+  "code": "ROBOT_COMMUNICATION",
+  "text": "no joint states for 103 ms",
+  "injected_s": 13.109705047332682,
+  "largest_position_lag_mm": 0.125219482568923,
+  "largest_placement_error_mm": 0.06765432717551659,
+  "detected_s": 13.211906026332144,
+  "detection_ms": 102.20097899946268,
+  "request_to_extruder_ms": 0.0340369988407474,
+  "request_to_robot_ms": 0.16262600001937244,
+  "request_s": 13.211919911333098,
+  "robot_stopped_after_detection_ms": 94.86895267218642,
+  "last_step_after_detection_ms": -2.1402466263680253,
+  "robot_path_after_detection_mm": 0.3426715706949067,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 13.215199277092818,
+  "residual_extrusion_mm": -0.0028046247819242254,
+  "residual_volume_mm3": -0.006745913155273158,
+  "board_stop": [
+   13.212305820332404,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.820771308666735,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.820758857667897,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -13.02286530366655,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.5265910110010736
+    }
+   ],
+   [
+    -12.669156588666738,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.151564968000457
+    }
+   ],
+   [
+    -12.669146635667857,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.2856091006669885,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -2.999033831667475,
+    "armed",
+    "",
+    {
+     "t0": 8767.930229062667,
+     "lead_s": 2.9990352766672004
+    }
+   ],
+   [
+    -0.24357006566788186,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497602126588452,
+     "buffered_s": 1.3715161542874732
+    }
+   ],
+   [
+    0.0004086493318027351,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    13.211906026332144,
+    "fault",
+    "ROBOT_COMMUNICATION: no joint states for 103 ms",
+    {
+     "code": "ROBOT_COMMUNICATION"
+    }
+   ],
+   [
+    13.211914692332357,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    13.212116574331958,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 3.40369988407474e-05,
+     "robot_s": 0.00016262600001937244
+    }
+   ],
+   [
+    18.220623896331745,
+    "stop not confirmed",
+    "",
+    {
+     "confirmed": false,
+     "robot_still": false,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 8781.142182212,
+       "acknowledged": 8781.144760386,
+       "result": "accepted",
+       "observed_stop": null,
+       "feedback_age_s": 0.15389100129505096,
+       "outcome": "unknown",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 8781.142148175,
+       "acknowledged": 8781.184716151,
+       "result": "Klipper is shut down",
+       "observed_stop": 8781.194847782,
+       "feedback_age_s": 0.010001188000387629,
+       "outcome": "stopped"
+      }
+     }
+    }
+   ],
+   [
+    18.220632801332613,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    18.220638088332635,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.2091330006805947,
+     "longest_cycle_gap_ms": 15.187144001174602
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 8781.142182212,
+    "acknowledged": 8781.144760386,
+    "result": "accepted",
+    "observed_stop": null,
+    "feedback_age_s": 0.15389100129505096,
+    "outcome": "unknown",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 8781.142148175,
+    "acknowledged": 8781.184716151,
+    "result": "Klipper is shut down",
+    "observed_stop": 8781.194847782,
+    "feedback_age_s": 0.010001188000387629,
+    "outcome": "stopped"
+   }
+  },
+  "not_as_expected": ""
+ },
+ "host_freeze_250ms": {
+  "scenario": "Klipper host process frozen for 250 ms",
+  "state": "COMPLETED",
+  "code": null,
+  "text": null,
+  "injected_s": 13.104476272333159,
+  "largest_position_lag_mm": 0.17415891993221067,
+  "largest_placement_error_mm": 0.08584504682260702,
+  "board_stop": null,
+  "events": [
+   [
+    -14.828615077667564,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.828607508667119,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -13.020832197667005,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.4248968160000004
+    }
+   ],
+   [
+    -12.579347975666678,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.249236669000311
+    }
+   ],
+   [
+    -12.579342441666995,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.2918830136668475,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -2.9969329286668653,
+    "armed",
+    "",
+    {
+     "t0": 6229.321619027667,
+     "lead_s": 2.996934482666802
+    }
+   ],
+   [
+    -0.24697394966733555,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5592289435555895,
+     "buffered_s": 1.3735617940897953
+    }
+   ],
+   [
+    0.006766122332919622,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    420.3361208223332,
+    "finishing",
+    "",
+    {}
+   ],
+   [
+    420.3454030753328,
+    "finished",
+    "",
+    {
+     "heater_target_c": 0.0,
+     "heater_off_confirmed_s": 0.010081628000079945,
+     "temperature_c": 210.03
+    }
+   ],
+   [
+    420.34541084233297,
+    "state",
+    "COMPLETED",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    420.3454177733329,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.299518999781867,
+     "longest_cycle_gap_ms": 13.245694999568514
+    }
+   ]
+  ],
+  "evidence": {},
+  "not_as_expected": ""
+ },
+ "host_freeze_3s": {
+  "scenario": "Klipper host process frozen for 3 s",
+  "state": "FAULT",
+  "code": "EXTRUDER_COMMUNICATION",
+  "text": "no answer from Klipper for 406 ms",
+  "injected_s": 13.1066635436664,
+  "largest_position_lag_mm": 0.12078271926367279,
+  "largest_placement_error_mm": 0.07543674997676957,
+  "detected_s": 13.390943684667036,
+  "detection_ms": 284.2801410006359,
+  "request_to_extruder_ms": 0.04218100002617575,
+  "request_to_robot_ms": 0.19924900061596418,
+  "request_s": 13.390961420665917,
+  "robot_stopped_after_detection_ms": 94.97276245838293,
+  "last_step_after_detection_ms": 768.5804035118053,
+  "robot_path_after_detection_mm": 0.34054159482867585,
+  "filament_after_detection_mm": 0.518265545833315,
+  "filament_after_request_mm": 0.5182527492880915,
+  "stop_plan_time_s": 13.394329711875427,
+  "residual_extrusion_mm": 0.5169938640070528,
+  "residual_volume_mm3": 1.2435159707915988,
+  "board_stop": [
+   16.108346822667045,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.83987764133326,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.839869678333343,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -12.8362230023331,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.62082165099946
+    }
+   ],
+   [
+    -12.47707625633302,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.362767750000785
+    }
+   ],
+   [
+    -12.477069184333232,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.3047048743337655,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -2.9487383073337696,
+    "armed",
+    "",
+    {
+     "t0": 6668.024342704333,
+     "lead_s": 2.948739910333643
+    }
+   ],
+   [
+    -0.24735658033296204,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497795173944331,
+     "buffered_s": 1.3904890346906207
+    }
+   ],
+   [
+    0.0055293976665780065,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    13.390943684667036,
+    "fault",
+    "EXTRUDER_COMMUNICATION: no answer from Klipper for 406 ms",
+    {
+     "code": "EXTRUDER_COMMUNICATION"
+    }
+   ],
+   [
+    13.390954797666382,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    13.39120285066656,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 4.218100002617575e-05,
+     "robot_s": 0.00019924900061596418
+    }
+   ],
+   [
+    13.693222259666982,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3021911949999776,
+     "feedback_age_s": 0.0012952684301126283
+    }
+   ],
+   [
+    13.712760838666327,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    14.997716183666853,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    16.36611396266653,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 6681.415345328,
+       "acknowledged": 6681.417033781,
+       "result": "accepted",
+       "observed_stop": 6681.717536523,
+       "feedback_age_s": 0.0012952684301126283,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 6681.415303147,
+       "acknowledged": 6684.382519726,
+       "result": "Klipper is shut down",
+       "observed_stop": 6684.390428051,
+       "feedback_age_s": 0.007342416999563284,
+       "outcome": "stopped"
+      },
+      "retreat": {
+       "requested": 6681.717536523,
+       "height_mm": 10.0,
+       "ended": 6683.022024164,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 41
+      }
+     }
+    }
+   ],
+   [
+    16.36611864666702,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    16.366123335666998,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.24682399998710025,
+     "longest_cycle_gap_ms": 12.183455999547732
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 6681.415345328,
+    "acknowledged": 6681.417033781,
+    "result": "accepted",
+    "observed_stop": 6681.717536523,
+    "feedback_age_s": 0.0012952684301126283,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 6681.415303147,
+    "acknowledged": 6684.382519726,
+    "result": "Klipper is shut down",
+    "observed_stop": 6684.390428051,
+    "feedback_age_s": 0.007342416999563284,
+    "outcome": "stopped"
+   },
+   "retreat": {
+    "requested": 6681.717536523,
+    "height_mm": 10.0,
+    "ended": 6683.022024164,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 41
+   }
+  },
+  "not_as_expected": ""
+ },
+ "klipper_killed": {
+  "scenario": "Klipper host process killed",
+  "state": "FAULT",
+  "code": "EXTRUDER_GCODE",
+  "text": "klippy closed the socket",
+  "injected_s": 13.105492660666641,
+  "largest_position_lag_mm": 0.15016652788521867,
+  "largest_placement_error_mm": 0.07085673129347533,
+  "detected_s": 13.116097895666826,
+  "detection_ms": 10.60523500018462,
+  "request_to_extruder_ms": 0.1934709998749895,
+  "request_to_robot_ms": 0.15026300025056116,
+  "request_s": 13.116110605666108,
+  "robot_stopped_after_detection_ms": 95.3259534226163,
+  "last_step_after_detection_ms": 281.54917864958406,
+  "robot_path_after_detection_mm": 0.33779430749975253,
+  "filament_after_detection_mm": 0.20313864855322183,
+  "filament_after_request_mm": 0.2031294782473836,
+  "stop_plan_time_s": 13.115682368880258,
+  "residual_extrusion_mm": 0.20483510366864444,
+  "residual_volume_mm3": 0.49268616230083023,
+  "board_stop": null,
+  "events": [
+   [
+    -14.832199597333783,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.832190877333232,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -13.001306151333665,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.4568935779998355
+    }
+   ],
+   [
+    -12.549032784333576,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.2830936460004523
+    }
+   ],
+   [
+    -12.549022944333956,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.2914876303339042,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -3.004878830333837,
+    "armed",
+    "",
+    {
+     "t0": 6700.5541603813335,
+     "lead_s": 3.004880809333372
+    }
+   ],
+   [
+    -0.244260444333122,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497444433778531,
+     "buffered_s": 1.3856775663695764
+    }
+   ],
+   [
+    0.008747523666897905,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    13.116097895666826,
+    "fault",
+    "EXTRUDER_GCODE: klippy closed the socket",
+    {
+     "code": "EXTRUDER_GCODE"
+    }
+   ],
+   [
+    13.116105667666488,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    13.116454339666234,
+    "abort sent",
+    "[Errno 111] Connection refused",
+    {
+     "extruder_s": 0.0001934709998749895,
+     "robot_s": 0.00015026300025056116
+    }
+   ],
+   [
+    13.41827686666602,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3019391900006667,
+     "feedback_age_s": 0.0008199140029319096
+    }
+   ],
+   [
+    13.437071187666334,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    14.72061684766686,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    18.11665360666666,
+    "stop not confirmed",
+    "",
+    {
+     "confirmed": false,
+     "robot_still": true,
+     "extruder": "disconnected",
+     "evidence": {
+      "robot": {
+       "requested": 6713.670463547,
+       "acknowledged": 6713.671217348,
+       "result": "accepted",
+       "observed_stop": 6713.972402737,
+       "feedback_age_s": 0.0008199140029319096,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 6713.670270076,
+       "acknowledged": null,
+       "result": "",
+       "observed_stop": null,
+       "feedback_age_s": 5.122929498999838,
+       "outcome": "unknown"
+      },
+      "retreat": {
+       "requested": 6713.972402737,
+       "height_mm": 10.0,
+       "ended": 6715.274729127,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 45
+      }
+     }
+    }
+   ],
+   [
+    18.11666110466649,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    18.116666779666048,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.2583109999250155,
+     "longest_cycle_gap_ms": 12.014900000394846
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 6713.670463547,
+    "acknowledged": 6713.671217348,
+    "result": "accepted",
+    "observed_stop": 6713.972402737,
+    "feedback_age_s": 0.0008199140029319096,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 6713.670270076,
+    "acknowledged": null,
+    "result": "",
+    "observed_stop": null,
+    "feedback_age_s": 5.122929498999838,
+    "outcome": "unknown"
+   },
+   "retreat": {
+    "requested": 6713.972402737,
+    "height_mm": 10.0,
+    "ended": 6715.274729127,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 45
+   }
+  },
+  "not_as_expected": ""
+ },
+ "board_link_lost": {
+  "scenario": "serial link to the K2 board lost",
+  "state": "FAULT",
+  "code": "EXTRUDER_BOARD_LINK",
+  "text": "Klipper received nothing from the K2 board for a whole second",
+  "injected_s": 13.107125354000345,
+  "largest_position_lag_mm": 0.11096522003555265,
+  "largest_placement_error_mm": 18.95789093973013,
+  "detected_s": 15.252755762000561,
+  "detection_ms": 2145.6304080002155,
+  "request_to_extruder_ms": 0.022879999960423447,
+  "request_to_robot_ms": 0.15470800008188235,
+  "request_s": 15.252768492000541,
+  "robot_stopped_after_detection_ms": 73.39737018446613,
+  "last_step_after_detection_ms": -1569.4283478378566,
+  "robot_path_after_detection_mm": 0.12167343840102464,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 15.250459041128524,
+  "residual_extrusion_mm": -0.11382125000003462,
+  "residual_volume_mm3": -0.2737721896609888,
+  "board_stop": null,
+  "events": [
+   [
+    -14.826670374999594,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.82666195999991,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -12.983494366999366,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.4557835320001686
+    }
+   ],
+   [
+    -12.5495283679993,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.277099670000098
+    }
+   ],
+   [
+    -12.549521708999237,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.285822836999614,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -3.0055859279991637,
+    "armed",
+    "",
+    {
+     "t0": 6734.8986870319995,
+     "lead_s": 3.0055875209991427
+    }
+   ],
+   [
+    -0.24032835599973623,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497609223169553,
+     "buffered_s": 1.378840428429477
+    }
+   ],
+   [
+    0.004095350000170583,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    15.252755762000561,
+    "fault",
+    "EXTRUDER_BOARD_LINK: Klipper received nothing from the K2 board for a whole second",
+    {
+     "code": "EXTRUDER_BOARD_LINK"
+    }
+   ],
+   [
+    15.252763158000562,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    15.252946080000584,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 2.2879999960423447e-05,
+     "robot_s": 0.00015470800008188235
+    }
+   ],
+   [
+    15.555125611000221,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3023094170002878,
+     "feedback_age_s": 0.0009680542934802361
+    }
+   ],
+   [
+    15.575279530000444,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    16.85978035500011,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    20.2574390460004,
+    "stop not confirmed",
+    "",
+    {
+     "confirmed": false,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 6750.151477461,
+       "acknowledged": 6750.153874322,
+       "result": "accepted",
+       "observed_stop": 6750.453786878,
+       "feedback_age_s": 0.0009680542934802361,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 6750.151454581,
+       "acknowledged": 6750.398031058,
+       "result": "Klipper is shut down, but the board does not answer",
+       "observed_stop": null,
+       "feedback_age_s": 0.2445185649994528,
+       "outcome": "unknown"
+      },
+      "retreat": {
+       "requested": 6750.453786878,
+       "height_mm": 10.0,
+       "ended": 6751.758442551,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 49
+      }
+     }
+    }
+   ],
+   [
+    20.257446911000443,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    20.25745371300036,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.21047500013082754,
+     "longest_cycle_gap_ms": 13.852768000106153
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 6750.151477461,
+    "acknowledged": 6750.153874322,
+    "result": "accepted",
+    "observed_stop": 6750.453786878,
+    "feedback_age_s": 0.0009680542934802361,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 6750.151454581,
+    "acknowledged": 6750.398031058,
+    "result": "Klipper is shut down, but the board does not answer",
+    "observed_stop": null,
+    "feedback_age_s": 0.2445185649994528,
+    "outcome": "unknown"
+   },
+   "retreat": {
+    "requested": 6750.453786878,
+    "height_mm": 10.0,
+    "ended": 6751.758442551,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 49
+   }
+  },
+  "not_as_expected": ""
+ },
+ "motor_fault_line": {
+  "scenario": "motor controller raises its fault line (PB12)",
+  "state": "FAULT",
+  "code": "EXTRUDER_MOTOR_FAULT",
+  "text": "fault line PB12 of the motor controller",
+  "injected_s": 13.107039315999828,
+  "largest_position_lag_mm": 0.12313318913652438,
+  "largest_placement_error_mm": 0.06664444139298166,
+  "detected_s": 13.15785904600034,
+  "detection_ms": 50.81973000051221,
+  "request_to_extruder_ms": 0.021875000129512046,
+  "request_to_robot_ms": 0.15044700012367684,
+  "request_s": 13.157871094000257,
+  "robot_stopped_after_detection_ms": 94.66637142759282,
+  "last_step_after_detection_ms": -1.9049456604989246,
+  "robot_path_after_detection_mm": 0.36273142013362814,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 13.155489132165282,
+  "residual_extrusion_mm": 0.0014604622884171192,
+  "residual_volume_mm3": 0.003512823472041747,
+  "board_stop": [
+   13.158240558000216,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.574466833999395,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.57445823099988,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -12.703771434999908,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.5099404530001266
+    }
+   ],
+   [
+    -12.297438554999644,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.276964462000251
+    }
+   ],
+   [
+    -12.297431033999601,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.2900859909996143,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -2.999347379000028,
+    "armed",
+    "",
+    {
+     "t0": 6771.043613346,
+     "lead_s": 2.999349410999457
+    }
+   ],
+   [
+    -0.24806919999991806,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497401266637558,
+     "buffered_s": 1.3789048846347036
+    }
+   ],
+   [
+    0.005335126000318269,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    13.15785904600034,
+    "fault",
+    "EXTRUDER_MOTOR_FAULT: fault line PB12 of the motor controller",
+    {
+     "code": "EXTRUDER_MOTOR_FAULT"
+    }
+   ],
+   [
+    13.157866078000552,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    13.15804341600051,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 2.1875000129512046e-05,
+     "robot_s": 0.00015044700012367684
+    }
+   ],
+   [
+    13.462014608000572,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3040936609995697,
+     "feedback_age_s": 0.0014563655849997303
+    }
+   ],
+   [
+    13.482404950000273,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    14.763565818000643,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    14.763574692000475,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 6784.201505412,
+       "acknowledged": 6784.202808751,
+       "result": "accepted",
+       "observed_stop": 6784.505599073,
+       "feedback_age_s": 0.0014563655849997303,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 6784.201483537,
+       "acknowledged": 6784.285826665,
+       "result": "Klipper is shut down",
+       "observed_stop": 6784.292795786,
+       "feedback_age_s": 0.006798833000175364,
+       "outcome": "stopped"
+      },
+      "retreat": {
+       "requested": 6784.505599073,
+       "height_mm": 10.0,
+       "ended": 6785.807138008,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 53
+      }
+     }
+    }
+   ],
+   [
+    14.76357853599984,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    14.76368321300015,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.3327129998069722,
+     "longest_cycle_gap_ms": 12.3556059998009
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 6784.201505412,
+    "acknowledged": 6784.202808751,
+    "result": "accepted",
+    "observed_stop": 6784.505599073,
+    "feedback_age_s": 0.0014563655849997303,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 6784.201483537,
+    "acknowledged": 6784.285826665,
+    "result": "Klipper is shut down",
+    "observed_stop": 6784.292795786,
+    "feedback_age_s": 0.006798833000175364,
+    "outcome": "stopped"
+   },
+   "retreat": {
+    "requested": 6784.505599073,
+    "height_mm": 10.0,
+    "ended": 6785.807138008,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 53
+   }
+  },
+  "reset_without_repair": [
+   "the motor controller still reports a fault (PB12)"
+  ],
+  "reset_after_repair": [],
+  "state_after_reset": "IDLE",
+  "not_as_expected": ""
+ },
+ "motor_saturation": {
+  "scenario": "invented motor that cannot follow more than 0.5 mm/s filament",
+  "state": "FAULT",
+  "code": "EXTRUDER_MOTOR_FAULT",
+  "text": "fault line PB12 of the motor controller",
+  "injected_s": 0.04057142866713548,
+  "largest_position_lag_mm": 0.0,
+  "detected_s": 0.09483946666659904,
+  "detection_ms": 54.26803799946356,
+  "request_to_extruder_ms": 0.02222399962192867,
+  "request_to_robot_ms": 0.23369799964712,
+  "request_s": 0.0948533666678486,
+  "robot_stopped_after_detection_ms": 85.23153515943704,
+  "last_step_after_detection_ms": -31.676409712417808,
+  "robot_path_after_detection_mm": 0.18277232651061476,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 0.09505501953546547,
+  "residual_extrusion_mm": 3.124999999992717e-05,
+  "residual_volume_mm3": 7.516505860622124e-05,
+  "board_stop": [
+   0.09561100066639483,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.824658103333604,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.824648608333518,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -12.954608521333284,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.509518197000034
+    }
+   ],
+   [
+    -12.51704482333298,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.3075840700003027
+    }
+   ],
+   [
+    -12.517038543333001,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.2898131843330702,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -3.003788287333009,
+    "armed",
+    "",
+    {
+     "t0": 6808.941489333333,
+     "lead_s": 3.003790303333517
+    }
+   ],
+   [
+    -0.24073281933306134,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497793215439861,
+     "buffered_s": 1.376968143077434
+    }
+   ],
+   [
+    0.003265702666794823,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    0.09483946666659904,
+    "fault",
+    "EXTRUDER_MOTOR_FAULT: fault line PB12 of the motor controller",
+    {
+     "code": "EXTRUDER_MOTOR_FAULT"
+    }
+   ],
+   [
+    0.09484715466714988,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    0.09510928866711765,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 2.222399962192867e-05,
+     "robot_s": 0.00023369799964712001
+    }
+   ],
+   [
+    0.3973053076670112,
+    "standstill",
+    "",
+    {
+     "after_s": 0.30240189300002385,
+     "feedback_age_s": 0.0011663615514407866
+    }
+   ],
+   [
+    0.4163548616670596,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    1.6999838586671103,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    1.699991425666667,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 6809.036363833,
+       "acknowledged": 6809.037186128,
+       "result": "accepted",
+       "observed_stop": 6809.338765726,
+       "feedback_age_s": 0.0011663615514407866,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 6809.036341609,
+       "acknowledged": 6809.155529396,
+       "result": "Klipper is shut down",
+       "observed_stop": 6809.157006284,
+       "feedback_age_s": 0.0012967789998583612,
+       "outcome": "stopped"
+      },
+      "retreat": {
+       "requested": 6809.338765726,
+       "height_mm": 10.0,
+       "ended": 6810.641445885,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 57
+      }
+     }
+    }
+   ],
+   [
+    1.699994387667175,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    1.7000871306663612,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.2508190000298782,
+     "longest_cycle_gap_ms": 10.332664999623375
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 6809.036363833,
+    "acknowledged": 6809.037186128,
+    "result": "accepted",
+    "observed_stop": 6809.338765726,
+    "feedback_age_s": 0.0011663615514407866,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 6809.036341609,
+    "acknowledged": 6809.155529396,
+    "result": "Klipper is shut down",
+    "observed_stop": 6809.157006284,
+    "feedback_age_s": 0.0012967789998583612,
+    "outcome": "stopped"
+   },
+   "retreat": {
+    "requested": 6809.338765726,
+    "height_mm": 10.0,
+    "ended": 6810.641445885,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 57
+   }
+  },
+  "not_as_expected": ""
+ },
+ "filament_runout": {
+  "scenario": "filament sensor opens",
+  "state": "FAULT",
+  "code": "FILAMENT_RUNOUT",
+  "text": "filament sensor PA11",
+  "injected_s": 13.108990580333739,
+  "largest_position_lag_mm": 0.12230586257759413,
+  "largest_placement_error_mm": 0.06031604084951847,
+  "detected_s": 13.251471026334002,
+  "detection_ms": 142.48044600026333,
+  "request_to_extruder_ms": 0.02767000023595756,
+  "request_to_robot_ms": 0.15000199982750928,
+  "request_s": 13.251483320334046,
+  "robot_stopped_after_detection_ms": 98.19052450529853,
+  "last_step_after_detection_ms": -0.21068990008643596,
+  "robot_path_after_detection_mm": 0.3698108093640252,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 13.255006040377843,
+  "residual_extrusion_mm": -0.001335516162151329,
+  "residual_volume_mm3": -0.003212292819132616,
+  "board_stop": [
+   13.251894369333968,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.827986115666135,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.82797797866624,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -13.278022054666508,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.1900652519998403
+    }
+   ],
+   [
+    -13.02043232766664,
+    "prepared",
+    "",
+    {
+     "robot_s": 1.8075190050003584
+    }
+   ],
+   [
+    -13.02042614466609,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.290686322666261,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -3.007929289666208,
+    "armed",
+    "",
+    {
+     "t0": 6826.723311223666,
+     "lead_s": 3.007931018666568
+    }
+   ],
+   [
+    -0.24398722966634523,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497683062450909,
+     "buffered_s": 1.3796817430614006
+    }
+   ],
+   [
+    0.009998922333579685,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    13.251471026334002,
+    "fault",
+    "FILAMENT_RUNOUT: filament sensor PA11",
+    {
+     "code": "FILAMENT_RUNOUT"
+    }
+   ],
+   [
+    13.251478662333284,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    13.25166099233411,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 2.767000023595756e-05,
+     "robot_s": 0.00015000199982750928
+    }
+   ],
+   [
+    13.554166915333553,
+    "standstill",
+    "",
+    {
+     "after_s": 0.30263696299971343,
+     "feedback_age_s": 0.0004952127510478022
+    }
+   ],
+   [
+    13.574444512333685,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    14.86027893433402,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    14.86028681233347,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 6839.974821566,
+       "acknowledged": 6839.976320956,
+       "result": "accepted",
+       "observed_stop": 6840.277458529,
+       "feedback_age_s": 0.0004952127510478022,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 6839.974793896,
+       "acknowledged": 6840.218891632,
+       "result": "Klipper is shut down",
+       "observed_stop": 6840.226863904,
+       "feedback_age_s": 0.007807603000401286,
+       "outcome": "stopped"
+      },
+      "retreat": {
+       "requested": 6840.277458529,
+       "height_mm": 10.0,
+       "ended": 6841.583552793,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 61
+      }
+     }
+    }
+   ],
+   [
+    14.860290204333978,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    14.860294118333513,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.22684999930788763,
+     "longest_cycle_gap_ms": 12.958331999470829
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 6839.974821566,
+    "acknowledged": 6839.976320956,
+    "result": "accepted",
+    "observed_stop": 6840.277458529,
+    "feedback_age_s": 0.0004952127510478022,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 6839.974793896,
+    "acknowledged": 6840.218891632,
+    "result": "Klipper is shut down",
+    "observed_stop": 6840.226863904,
+    "feedback_age_s": 0.007807603000401286,
+    "outcome": "stopped"
+   },
+   "retreat": {
+    "requested": 6840.277458529,
+    "height_mm": 10.0,
+    "ended": 6841.583552793,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 61
+   }
+  },
+  "not_as_expected": ""
+ },
+ "heater_failure": {
+  "scenario": "heater stops working",
+  "state": "FAULT",
+  "code": "TEMPERATURE_LOW",
+  "text": "199.9 degC, target 210",
+  "injected_s": 6.008225773666709,
+  "largest_position_lag_mm": 0.13380430474577842,
+  "largest_placement_error_mm": 0.05609564885875593,
+  "detected_s": 11.24732733766723,
+  "detection_ms": 5239.101564000521,
+  "request_to_extruder_ms": 0.025690000256872736,
+  "request_to_robot_ms": 0.22976199943514075,
+  "request_s": 11.247343399667443,
+  "robot_stopped_after_detection_ms": 94.56612228314043,
+  "last_step_after_detection_ms": -1.342108673270559,
+  "robot_path_after_detection_mm": 0.3446559676334058,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 11.24429397664645,
+  "residual_extrusion_mm": 0.002452379576082464,
+  "residual_volume_mm3": 0.005898664145963776,
+  "board_stop": [
+   11.247687143666553,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.813707989333125,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.813699181333504,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -12.957510337332678,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.4844164310006818
+    }
+   ],
+   [
+    -12.516494372333,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.297180694999952
+    }
+   ],
+   [
+    -12.516488355333422,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.28987430833331,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -2.997394154333051,
+    "armed",
+    "",
+    {
+     "t0": 6857.696477149333,
+     "lead_s": 2.9973958033333474
+    }
+   ],
+   [
+    -0.24230463333333319,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.549761136510063,
+     "buffered_s": 1.3717721072255458
+    }
+   ],
+   [
+    0.0018221456666651648,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    11.24732733766723,
+    "fault",
+    "TEMPERATURE_LOW: 199.9 degC, target 210",
+    {
+     "code": "TEMPERATURE_LOW"
+    }
+   ],
+   [
+    11.247337369666639,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    11.247598851667135,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 2.5690000256872736e-05,
+     "robot_s": 0.00022976199943514075
+    }
+   ],
+   [
+    11.549947572666497,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3025176219998684,
+     "feedback_age_s": 0.0020300840469644754
+    }
+   ],
+   [
+    11.568100571666946,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    12.855221754666672,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    12.855232647666526,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 6868.943845394,
+       "acknowledged": 6868.946033294,
+       "result": "accepted",
+       "observed_stop": 6869.246363016,
+       "feedback_age_s": 0.0020300840469644754,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 6868.943819704,
+       "acknowledged": 6869.193579643,
+       "result": "Klipper is shut down",
+       "observed_stop": 6869.195951137,
+       "feedback_age_s": 0.0021221070001047337,
+       "outcome": "stopped"
+      },
+      "retreat": {
+       "requested": 6869.246363016,
+       "height_mm": 10.0,
+       "ended": 6870.551671503,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 65
+      }
+     }
+    }
+   ],
+   [
+    12.855236549667097,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    12.855242149666992,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.2665940000952105,
+     "longest_cycle_gap_ms": 12.028801000269596
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 6868.943845394,
+    "acknowledged": 6868.946033294,
+    "result": "accepted",
+    "observed_stop": 6869.246363016,
+    "feedback_age_s": 0.0020300840469644754,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 6868.943819704,
+    "acknowledged": 6869.193579643,
+    "result": "Klipper is shut down",
+    "observed_stop": 6869.195951137,
+    "feedback_age_s": 0.0021221070001047337,
+    "outcome": "stopped"
+   },
+   "retreat": {
+    "requested": 6869.246363016,
+    "height_mm": 10.0,
+    "ended": 6870.551671503,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 65
+   }
+  },
+  "not_as_expected": ""
+ },
+ "thermistor_open": {
+  "scenario": "thermistor wire breaks",
+  "state": "FAULT",
+  "code": "TEMPERATURE_LOW",
+  "text": "113.5 degC, target 210",
+  "injected_s": 13.104923487666383,
+  "largest_position_lag_mm": 0.12572794033985701,
+  "largest_placement_error_mm": 0.06708994934535496,
+  "detected_s": 13.25770572566671,
+  "detection_ms": 152.7822380003272,
+  "request_to_extruder_ms": 0.028747000214934815,
+  "request_to_robot_ms": 0.23799199971108465,
+  "request_s": 13.257723332666501,
+  "robot_stopped_after_detection_ms": 96.11976791984489,
+  "last_step_after_detection_ms": -0.3115694744337816,
+  "robot_path_after_detection_mm": 0.34812878615156195,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 13.255006040377843,
+  "residual_extrusion_mm": 0.0029769838378479463,
+  "residual_volume_mm3": 0.007160485268548346,
+  "board_stop": [
+   13.25845050166663,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.823057470333879,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.823048499333709,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -13.037119642333892,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.4250681119992805
+    }
+   ],
+   [
+    -12.631353180333463,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.1916626810007074
+    }
+   ],
+   [
+    -12.6313456233338,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.2917672843332184,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -2.999933945333396,
+    "armed",
+    "",
+    {
+     "t0": 6886.661893443334,
+     "lead_s": 2.9999356853331847
+    }
+   ],
+   [
+    -0.24478097033352242,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497705178271195,
+     "buffered_s": 1.374957340770898
+    }
+   ],
+   [
+    0.007184700666584831,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    13.25770572566671,
+    "fault",
+    "TEMPERATURE_LOW: 113.5 degC, target 210",
+    {
+     "code": "TEMPERATURE_LOW"
+    }
+   ],
+   [
+    13.257716340666775,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    13.257990071666427,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 2.8747000214934815e-05,
+     "robot_s": 0.00023799199971108465
+    }
+   ],
+   [
+    13.560804182666288,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3030289949992948,
+     "feedback_age_s": 0.0009734075965752709
+    }
+   ],
+   [
+    13.578765853666482,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    14.870847669666546,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    14.870865211666569,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 6899.919644497,
+       "acknowledged": 6899.922029291,
+       "result": "accepted",
+       "observed_stop": 6900.222673492,
+       "feedback_age_s": 0.0009734075965752709,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 6899.91961575,
+       "acknowledged": 6900.161138485,
+       "result": "Klipper is shut down",
+       "observed_stop": 6900.161770592,
+       "feedback_age_s": 0.000593111999478424,
+       "outcome": "stopped"
+      },
+      "retreat": {
+       "requested": 6900.222673492,
+       "height_mm": 10.0,
+       "ended": 6901.532655508,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 69
+      }
+     }
+    }
+   ],
+   [
+    14.870871795666062,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    14.870877694665978,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.22429199998441618,
+     "longest_cycle_gap_ms": 12.253558999873349
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 6899.919644497,
+    "acknowledged": 6899.922029291,
+    "result": "accepted",
+    "observed_stop": 6900.222673492,
+    "feedback_age_s": 0.0009734075965752709,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 6899.91961575,
+    "acknowledged": 6900.161138485,
+    "result": "Klipper is shut down",
+    "observed_stop": 6900.161770592,
+    "feedback_age_s": 0.000593111999478424,
+    "outcome": "stopped"
+   },
+   "retreat": {
+    "requested": 6900.222673492,
+    "height_mm": 10.0,
+    "ended": 6901.532655508,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 69
+   }
+  },
+  "not_as_expected": ""
+ },
+ "operator_stop": {
+  "scenario": "operator asks for a normal stop",
+  "state": "IDLE",
+  "code": null,
+  "text": null,
+  "injected_s": 13.102082540333868,
+  "largest_position_lag_mm": 0.16037115291697468,
+  "largest_placement_error_mm": 0.13747346498981325,
+  "detected_s": 14.399997152333526,
+  "detection_ms": 1297.9146119996585,
+  "robot_stopped_after_detection_ms": 92.22324891652534,
+  "last_step_after_detection_ms": -53.7882146973061,
+  "robot_path_after_detection_mm": 0.31230955443744385,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 14.399218600764318,
+  "residual_extrusion_mm": -0.01155545634287769,
+  "residual_volume_mm3": -0.027794129703553817,
+  "board_stop": null,
+  "events": [
+   [
+    -14.825682255666834,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.82567373866641,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -12.949183838666613,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.5054832550003994
+    }
+   ],
+   [
+    -12.506795470666475,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.3188583459996153
+    }
+   ],
+   [
+    -12.50679006766677,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.286570379666955,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -3.0060028666666767,
+    "armed",
+    "",
+    {
+     "t0": 6917.654824972667,
+     "lead_s": 3.0060046776661693
+    }
+   ],
+   [
+    -0.24377029166680586,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497718387651451,
+     "buffered_s": 1.3780941501763735
+    }
+   ],
+   [
+    0.008060474333433376,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    13.102231050333103,
+    "stop",
+    "controlled stop at plan time 14.360 s",
+    {
+     "wait_s": 1.2574142412039286
+    }
+   ],
+   [
+    14.399997152333526,
+    "controlled stop",
+    "",
+    {
+     "plan_t": 14.359643721537264
+    }
+   ],
+   [
+    14.400004862333844,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    14.400171226333441,
+    "controlled stop sent",
+    "",
+    {
+     "extruder_s": 3.029999788850546e-07,
+     "robot_s": 0.0001602259999344824
+    }
+   ],
+   [
+    14.70487906233302,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3048296750002919,
+     "feedback_age_s": 0.00067422193751554
+    }
+   ],
+   [
+    14.724572677333526,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    16.010246812333207,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    16.010261157333844,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "ready",
+     "evidence": {
+      "robot": {
+       "requested": 6932.054834971,
+       "acknowledged": 6932.055958849,
+       "result": "accepted",
+       "observed_stop": 6932.359664646,
+       "feedback_age_s": 0.00067422193751554,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 6932.054834668,
+       "acknowledged": 6932.152165335,
+       "result": "program ended, heater stays on",
+       "observed_stop": 6932.15647653,
+       "feedback_age_s": 0.004208784999718773,
+       "outcome": "stopped"
+      },
+      "retreat": {
+       "requested": 6932.359664646,
+       "height_mm": 10.0,
+       "ended": 6933.664982441,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 73
+      }
+     }
+    }
+   ],
+   [
+    16.01026807733342,
+    "state",
+    "IDLE",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    16.010272867333697,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.23530099952040473,
+     "longest_cycle_gap_ms": 13.916060999690671
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 6932.054834971,
+    "acknowledged": 6932.055958849,
+    "result": "accepted",
+    "observed_stop": 6932.359664646,
+    "feedback_age_s": 0.00067422193751554,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 6932.054834668,
+    "acknowledged": 6932.152165335,
+    "result": "program ended, heater stays on",
+    "observed_stop": 6932.15647653,
+    "feedback_age_s": 0.004208784999718773,
+    "outcome": "stopped"
+   },
+   "retreat": {
+    "requested": 6932.359664646,
+    "height_mm": 10.0,
+    "ended": 6933.664982441,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 73
+   }
+  },
+  "not_as_expected": ""
+ },
+ "operator_abort": {
+  "scenario": "operator abort button (software)",
+  "state": "FAULT",
+  "code": "OPERATOR",
+  "text": "operator",
+  "injected_s": 13.108985671334267,
+  "largest_position_lag_mm": 0.11672300573408734,
+  "largest_placement_error_mm": 0.06948876685980619,
+  "detected_s": 13.108992754333485,
+  "detection_ms": 0.0070829992182552814,
+  "request_to_extruder_ms": 0.031200000194075983,
+  "request_to_robot_ms": 0.23693599996477133,
+  "request_s": 13.109007516333804,
+  "robot_stopped_after_detection_ms": 96.95648767683451,
+  "last_step_after_detection_ms": -1.0733449262261274,
+  "robot_path_after_detection_mm": 0.3420848569821796,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 13.105730678059002,
+  "residual_extrusion_mm": 0.0028584515137008992,
+  "residual_volume_mm3": 0.006875381617627861,
+  "board_stop": [
+   13.1094716923335,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.575377273666163,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.575368893665654,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -12.726485461666016,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.4936810079998395
+    }
+   ],
+   [
+    -12.333339694666392,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.2420058229999995
+    }
+   ],
+   [
+    -12.333334481666498,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.2916838936662316,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -3.0048610626663503,
+    "armed",
+    "",
+    {
+     "t0": 6949.536436860666,
+     "lead_s": 3.0048626106663505
+    }
+   ],
+   [
+    -0.2403577036657225,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.549774677799042,
+     "buffered_s": 1.3796067622625472
+    }
+   ],
+   [
+    0.0037368063340181834,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    13.108992754333485,
+    "fault",
+    "OPERATOR: operator",
+    {
+     "code": "OPERATOR"
+    }
+   ],
+   [
+    13.109001637333677,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    13.109275652333963,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 3.120000019407598e-05,
+     "robot_s": 0.00023693599996477133
+    }
+   ],
+   [
+    13.413257154334133,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3041882759998771,
+     "feedback_age_s": 0.0012877987255706103
+    }
+   ],
+   [
+    13.43560192633413,
+    "retreat",
+    "10 mm up",
+    {}
+   ],
+   [
+    14.721171822334327,
+    "retreat ended",
+    "done",
+    {}
+   ],
+   [
+    14.721182288333694,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 6962.645474606,
+       "acknowledged": 6962.647479625,
+       "result": "accepted",
+       "observed_stop": 6962.949662882,
+       "feedback_age_s": 0.0012877987255706103,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 6962.645443406,
+       "acknowledged": 6962.778797795,
+       "result": "Klipper is shut down",
+       "observed_stop": 6962.787453185,
+       "feedback_age_s": 0.008419990000220423,
+       "outcome": "stopped"
+      },
+      "retreat": {
+       "requested": 6962.949662882,
+       "height_mm": 10.0,
+       "ended": 6964.257573654,
+       "outcome": "done",
+       "result": "",
+       "goal_id": 77
+      }
+     }
+    }
+   ],
+   [
+    14.721186736333948,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    14.721330540333838,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.25500300034764223,
+     "longest_cycle_gap_ms": 13.653592000082426
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 6962.645474606,
+    "acknowledged": 6962.647479625,
+    "result": "accepted",
+    "observed_stop": 6962.949662882,
+    "feedback_age_s": 0.0012877987255706103,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 6962.645443406,
+    "acknowledged": 6962.778797795,
+    "result": "Klipper is shut down",
+    "observed_stop": 6962.787453185,
+    "feedback_age_s": 0.008419990000220423,
+    "outcome": "stopped"
+   },
+   "retreat": {
+    "requested": 6962.949662882,
+    "height_mm": 10.0,
+    "ended": 6964.257573654,
+    "outcome": "done",
+    "result": "",
+    "goal_id": 77
+   }
+  },
+  "reset_without_repair": null,
+  "reset_after_repair": [],
+  "state_after_reset": "IDLE",
+  "not_as_expected": ""
+ },
+ "robot_program_stopped": {
+  "scenario": "External Control program stopped on the robot",
+  "state": "FAULT",
+  "code": "ROBOT_SPEED_SCALING",
+  "text": "96 %",
+  "injected_s": 13.106745496666008,
+  "largest_position_lag_mm": 0.11188441295314533,
+  "largest_placement_error_mm": 0.059911287859844044,
+  "detected_s": 13.116847860665985,
+  "detection_ms": 10.10236399997666,
+  "request_to_extruder_ms": 0.029511000320781022,
+  "request_to_robot_ms": 0.22151599932840327,
+  "request_s": 13.116862123666579,
+  "robot_stopped_after_detection_ms": 38.03380278895929,
+  "last_step_after_detection_ms": 0.16845063419168582,
+  "robot_path_after_detection_mm": 0.44650751969335245,
+  "filament_after_detection_mm": 0.00012153700293282554,
+  "filament_after_request_mm": 0.00011124625898073504,
+  "stop_plan_time_s": 13.145537441344025,
+  "residual_extrusion_mm": -0.01939118986652666,
+  "residual_volume_mm3": -0.046641277528487575,
+  "board_stop": [
+   13.117338676666805,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.566881366333291,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.566872989333206,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -12.671148922333487,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.5356934130004447
+    }
+   ],
+   [
+    -12.232124520333855,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.3347276099993906
+    }
+   ],
+   [
+    -12.23211870533396,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.2911828523338045,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -2.9956921753337156,
+    "armed",
+    "",
+    {
+     "t0": 6984.730771832334,
+     "lead_s": 2.9956938063332927
+    }
+   ],
+   [
+    -0.24332427533317968,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.5497710081264762,
+     "buffered_s": 1.3713568575076067
+    }
+   ],
+   [
+    0.0007995266660145717,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    13.116847860665985,
+    "fault",
+    "ROBOT_SPEED_SCALING: 96 %",
+    {
+     "code": "ROBOT_SPEED_SCALING"
+    }
+   ],
+   [
+    13.116856122665922,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    13.117113150666228,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 2.9511000320781022e-05,
+     "robot_s": 0.00022151599932840327
+    }
+   ],
+   [
+    13.420151170666031,
+    "standstill",
+    "",
+    {
+     "after_s": 0.3032328379995306,
+     "feedback_age_s": 0.0012563155023599393
+    }
+   ],
+   [
+    13.420159235666688,
+    "stopped",
+    "",
+    {
+     "confirmed": true,
+     "robot_still": true,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 6997.847662248,
+       "acknowledged": 6997.84927388,
+       "result": "accepted",
+       "observed_stop": 6998.150895086,
+       "feedback_age_s": 0.0012563155023599393,
+       "outcome": "stopped",
+       "live_feedback": true
+      },
+      "extruder": {
+       "requested": 6997.847632737,
+       "acknowledged": 6997.980304236,
+       "result": "Klipper is shut down",
+       "observed_stop": 6997.989239965,
+       "feedback_age_s": 0.008771515000262298,
+       "outcome": "stopped"
+      }
+     }
+    }
+   ],
+   [
+    13.420162572666413,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    13.420265031666531,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.23145399973145686,
+     "longest_cycle_gap_ms": 12.33040900024207
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 6997.847662248,
+    "acknowledged": 6997.84927388,
+    "result": "accepted",
+    "observed_stop": 6998.150895086,
+    "feedback_age_s": 0.0012563155023599393,
+    "outcome": "stopped",
+    "live_feedback": true
+   },
+   "extruder": {
+    "requested": 6997.847632737,
+    "acknowledged": 6997.980304236,
+    "result": "Klipper is shut down",
+    "observed_stop": 6997.989239965,
+    "feedback_age_s": 0.008771515000262298,
+    "outcome": "stopped"
+   }
+  },
+  "reset_without_repair": [
+   "External Control does not run: start the robot program (or call resend_robot_program)"
+  ],
+  "program_restarts": 1,
+  "reset_after_repair": [],
+  "state_after_reset": "IDLE",
+  "not_as_expected": ""
+ },
+ "robot_link_lost": {
+  "scenario": "network between driver and robot cut",
+  "state": "FAULT",
+  "code": "SYNC_ROBOT_LATE",
+  "text": "tool 1.15 mm behind the plan",
+  "injected_s": 13.105675439666811,
+  "largest_position_lag_mm": 1.1499150280517085,
+  "largest_placement_error_mm": 1.1807090045324617,
+  "detected_s": 13.186355947666925,
+  "detection_ms": 80.68050800011406,
+  "request_to_extruder_ms": 0.022840999918116722,
+  "request_to_robot_ms": 0.14924100014468422,
+  "request_s": 13.186367847666588,
+  "robot_stopped_after_detection_ms": -78.17453882944392,
+  "last_step_after_detection_ms": -1.3571804192906711,
+  "robot_path_after_detection_mm": 0.0,
+  "filament_after_detection_mm": 0.0,
+  "filament_after_request_mm": 0.0,
+  "stop_plan_time_s": 13.105730678059002,
+  "residual_extrusion_mm": 0.05892095151370125,
+  "residual_volume_mm3": 0.14172149675750387,
+  "board_stop": [
+   13.1869385446671,
+   "Command request"
+  ],
+  "events": [
+   [
+    -14.823297891332913,
+    "plan",
+    "towers",
+    {
+     "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+     "duration_s": 420.23209836764624
+    }
+   ],
+   [
+    -14.823289168332849,
+    "state",
+    "PREPARING",
+    {
+     "previous": "IDLE"
+    }
+   ],
+   [
+    -13.023455009333702,
+    "path checked",
+    "",
+    {
+     "checked": true,
+     "states": 2130,
+     "invalid": [],
+     "interval_s": 0.20000000000004547,
+     "largest_tool_step_mm": 15.582909390561554,
+     "largest_joint_step_rad": 0.022179640060965594,
+     "obstacles": "arm, head, print bed",
+     "head": "k2_plus_axial",
+     "bed_origin_base_mm": [
+      -110.0,
+      -810.0,
+      50.0
+     ],
+     "duration_s": 1.4401979139993273
+    }
+   ],
+   [
+    -12.575479418333089,
+    "prepared",
+    "",
+    {
+     "robot_s": 2.2477859190003073
+    }
+   ],
+   [
+    -12.575473832333046,
+    "state",
+    "WAITING_FOR_READINESS",
+    {
+     "previous": "PREPARING"
+    }
+   ],
+   [
+    -3.2950867873332754,
+    "state",
+    "ARMED",
+    {
+     "previous": "WAITING_FOR_READINESS"
+    }
+   ],
+   [
+    -3.0038945333335505,
+    "armed",
+    "",
+    {
+     "t0": 7027.088575669333,
+     "lead_s": 3.0038963193328527
+    }
+   ],
+   [
+    -0.2491123993331712,
+    "start confirmed",
+    "",
+    {
+     "klipper_checked_s": 1.0894763082358345,
+     "klipper_late_ms": 0.549747360248154,
+     "buffered_s": 1.3772552708599441
+    }
+   ],
+   [
+    0.004160901667091821,
+    "state",
+    "PRINTING",
+    {
+     "previous": "ARMED"
+    }
+   ],
+   [
+    13.186355947666925,
+    "fault",
+    "SYNC_ROBOT_LATE: tool 1.15 mm behind the plan",
+    {
+     "code": "SYNC_ROBOT_LATE"
+    }
+   ],
+   [
+    13.186362841666778,
+    "state",
+    "ABORTING",
+    {
+     "previous": "PRINTING"
+    }
+   ],
+   [
+    13.186539929666651,
+    "abort sent",
+    "",
+    {
+     "extruder_s": 2.2840999918116722e-05,
+     "robot_s": 0.00014924100014468422
+    }
+   ],
+   [
+    18.188673410666524,
+    "stop not confirmed",
+    "",
+    {
+     "confirmed": false,
+     "robot_still": false,
+     "extruder": "shutdown",
+     "evidence": {
+      "robot": {
+       "requested": 7040.274965458,
+       "acknowledged": 7040.276294197,
+       "result": "accepted",
+       "observed_stop": null,
+       "feedback_age_s": 5.080472358828956,
+       "outcome": "unknown",
+       "live_feedback": false
+      },
+      "extruder": {
+       "requested": 7040.274942617,
+       "acknowledged": 7040.335884821,
+       "result": "Klipper is shut down",
+       "observed_stop": 7040.346146159,
+       "feedback_age_s": 0.009849625999777345,
+       "outcome": "stopped"
+      }
+     }
+    }
+   ],
+   [
+    18.188678634666758,
+    "state",
+    "FAULT",
+    {
+     "previous": "ABORTING"
+    }
+   ],
+   [
+    18.188683511666568,
+    "pauses",
+    "",
+    {
+     "longest_collection_ms": 0.23046899968903745,
+     "longest_cycle_gap_ms": 12.846552999690175
+    }
+   ]
+  ],
+  "evidence": {
+   "robot": {
+    "requested": 7040.274965458,
+    "acknowledged": 7040.276294197,
+    "result": "accepted",
+    "observed_stop": null,
+    "feedback_age_s": 5.080472358828956,
+    "outcome": "unknown",
+    "live_feedback": false
+   },
+   "extruder": {
+    "requested": 7040.274942617,
+    "acknowledged": 7040.335884821,
+    "result": "Klipper is shut down",
+    "observed_stop": 7040.346146159,
+    "feedback_age_s": 0.009849625999777345,
+    "outcome": "stopped"
+   }
+  },
+  "reset_without_repair": [
+   "no robot data: check the driver"
+  ],
+  "program_restarts": 2,
+  "reset_after_repair": [],
+  "state_after_reset": "IDLE",
+  "not_as_expected": ""
+ }
+}

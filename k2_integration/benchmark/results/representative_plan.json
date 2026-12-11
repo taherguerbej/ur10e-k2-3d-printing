@@ -1,0 +1,519 @@
+{
+ "name": "representative",
+ "gcode_sha256": "a134a238c25a73592e1c21e3d9916dddc3278970d08a7103732c89c8df373d0a",
+ "head": "k2_plus_axial",
+ "joint_names": [
+  "shoulder_pan_joint",
+  "shoulder_lift_joint",
+  "elbow_joint",
+  "wrist_1_joint",
+  "wrist_2_joint",
+  "wrist_3_joint"
+ ],
+ "temperature_c": 210.0,
+ "pressure_advance_s": 0.0,
+ "duration_s": 8.811250923159403,
+ "samples": 895,
+ "path_mm": 154.60257524445353,
+ "net_filament_mm": 5.965356000000002,
+ "print_filament_mm": 4.7653560000000015,
+ "layers": 1,
+ "robot_check": {
+  "tcp_error_mm": 5.466407283409086e-13,
+  "tilt_error_rad": 6.052607632256218e-16,
+  "largest_joint_step_rad": 0.0007342359144453248,
+  "joint_speed_rad_s": 0.07489361688739327,
+  "joint_speed_share": 0.03575906800097785,
+  "joint_acceleration_rad_s2": 1.0059477736401905,
+  "smallest_singular_value": 0.33587139909165314,
+  "distance_to_joint_limit_rad": 0.9844294065541566
+ },
+ "bed_origin_base_mm": [
+  -110.0,
+  -810.0,
+  50.0
+ ],
+ "prepare": [
+  "G21",
+  "G90",
+  "M83",
+  "SET_PRESSURE_ADVANCE ADVANCE=0"
+ ],
+ "finish": [
+  "M104 S0"
+ ],
+ "commands": [
+  {
+   "command": "G0",
+   "treatment": "executed",
+   "reason": "",
+   "count": 6,
+   "first_line": 11
+  },
+  {
+   "command": "G1",
+   "treatment": "executed",
+   "reason": "",
+   "count": 26,
+   "first_line": 13
+  },
+  {
+   "command": "G4",
+   "treatment": "executed",
+   "reason": "",
+   "count": 1,
+   "first_line": 50
+  },
+  {
+   "command": "G90",
+   "treatment": "executed",
+   "reason": "",
+   "count": 1,
+   "first_line": 7
+  },
+  {
+   "command": "G92",
+   "treatment": "executed",
+   "reason": "",
+   "count": 4,
+   "first_line": 9
+  },
+  {
+   "command": "M104",
+   "treatment": "executed",
+   "reason": "",
+   "count": 2,
+   "first_line": 4
+  },
+  {
+   "command": "M106",
+   "treatment": "executed",
+   "reason": "",
+   "count": 1,
+   "first_line": 25
+  },
+  {
+   "command": "M107",
+   "treatment": "executed",
+   "reason": "",
+   "count": 2,
+   "first_line": 10
+  },
+  {
+   "command": "M109",
+   "treatment": "executed",
+   "reason": "",
+   "count": 1,
+   "first_line": 5
+  },
+  {
+   "command": "M221",
+   "treatment": "executed",
+   "reason": "",
+   "count": 2,
+   "first_line": 47
+  },
+  {
+   "command": "M82",
+   "treatment": "executed",
+   "reason": "",
+   "count": 1,
+   "first_line": 8
+  },
+  {
+   "command": "M83",
+   "treatment": "executed",
+   "reason": "",
+   "count": 1,
+   "first_line": 46
+  },
+  {
+   "command": "G21",
+   "treatment": "no effect",
+   "reason": "millimetres are the only unit",
+   "count": 1,
+   "first_line": 6
+  },
+  {
+   "command": "M84",
+   "treatment": "no effect",
+   "reason": "motors are released by the supervisor after the run",
+   "count": 1,
+   "first_line": 57
+  }
+ ],
+ "moves": [
+  {
+   "op": 1,
+   "line": 12,
+   "kind": "lower",
+   "layer": 0,
+   "feature": "",
+   "length_mm": 4.8,
+   "filament_mm": 0.0,
+   "feed_mm_s": 10.0,
+   "duration_s": 0.49999999999999994
+  },
+  {
+   "op": 2,
+   "line": 13,
+   "kind": "prime",
+   "layer": 0,
+   "feature": "",
+   "length_mm": 0.0,
+   "filament_mm": 2.0,
+   "feed_mm_s": 5.0,
+   "duration_s": 0.4062637548838664
+  },
+  {
+   "op": 3,
+   "line": 16,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Perimeter - three feed rates on collinear segments, then a corner",
+   "length_mm": 8.0,
+   "filament_mm": 0.29935,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.42
+  },
+  {
+   "op": 4,
+   "line": 17,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Perimeter - three feed rates on collinear segments, then a corner",
+   "length_mm": 8.0,
+   "filament_mm": 0.29933999999999994,
+   "feed_mm_s": 40.0,
+   "duration_s": 0.2325
+  },
+  {
+   "op": 5,
+   "line": 18,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Perimeter - three feed rates on collinear segments, then a corner",
+   "length_mm": 8.0,
+   "filament_mm": 0.29935,
+   "feed_mm_s": 10.0,
+   "duration_s": 0.81
+  },
+  {
+   "op": 6,
+   "line": 19,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Perimeter - three feed rates on collinear segments, then a corner",
+   "length_mm": 12.0,
+   "filament_mm": 0.44902,
+   "feed_mm_s": 25.0,
+   "duration_s": 0.53
+  },
+  {
+   "op": 7,
+   "line": 21,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Flow change - 100 %, 130 %, 80 % at constant speed",
+   "length_mm": 8.0,
+   "filament_mm": 0.29935,
+   "feed_mm_s": 25.0,
+   "duration_s": 0.345
+  },
+  {
+   "op": 8,
+   "line": 22,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Flow change - 100 %, 130 %, 80 % at constant speed",
+   "length_mm": 8.0,
+   "filament_mm": 0.38915000000000033,
+   "feed_mm_s": 25.0,
+   "duration_s": 0.32
+  },
+  {
+   "op": 9,
+   "line": 23,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Flow change - 100 %, 130 %, 80 % at constant speed",
+   "length_mm": 8.0,
+   "filament_mm": 0.23948000000000036,
+   "feed_mm_s": 25.0,
+   "duration_s": 0.345
+  },
+  {
+   "op": 11,
+   "line": 27,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 1.2553702641053686,
+   "filament_mm": 0.046969999999999956,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.08276851320526843
+  },
+  {
+   "op": 12,
+   "line": 28,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 1.2552975623333331,
+   "filament_mm": 0.046980000000000466,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.06276487811666666
+  },
+  {
+   "op": 13,
+   "line": 29,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 1.2553183381118949,
+   "filament_mm": 0.046969999999999956,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.06276591690559474
+  },
+  {
+   "op": 14,
+   "line": 30,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 1.255425091353519,
+   "filament_mm": 0.04697999999999958,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.06277125456767593
+  },
+  {
+   "op": 15,
+   "line": 31,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 1.2553135863201694,
+   "filament_mm": 0.046969999999999956,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.06276567931600847
+  },
+  {
+   "op": 16,
+   "line": 32,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 1.2553135863201694,
+   "filament_mm": 0.046969999999999956,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.06276567931600847
+  },
+  {
+   "op": 17,
+   "line": 33,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 1.255425091353519,
+   "filament_mm": 0.046980000000000466,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.06277125456767593
+  },
+  {
+   "op": 18,
+   "line": 34,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 1.2553566027229126,
+   "filament_mm": 0.046969999999999956,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.06276783013614563
+  },
+  {
+   "op": 19,
+   "line": 35,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 1.2552742170537905,
+   "filament_mm": 0.04697999999999958,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.06276371085268953
+  },
+  {
+   "op": 20,
+   "line": 36,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 1.2553702641053686,
+   "filament_mm": 0.046969999999999956,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.06276851320526843
+  },
+  {
+   "op": 21,
+   "line": 37,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 8.0,
+   "filament_mm": 0.29935000000000045,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.42
+  },
+  {
+   "op": 22,
+   "line": 39,
+   "kind": "wipe",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 2.0,
+   "filament_mm": -0.20000000000000018,
+   "feed_mm_s": 30.0,
+   "duration_s": 0.12666666666666665
+  },
+  {
+   "op": 23,
+   "line": 40,
+   "kind": "retract",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 0.0,
+   "filament_mm": -0.6000000000000005,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.05505501953546549
+  },
+  {
+   "op": 24,
+   "line": 41,
+   "kind": "lift",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 0.39999999999999997,
+   "filament_mm": 0.0,
+   "feed_mm_s": 10.0,
+   "duration_s": 0.06
+  },
+  {
+   "op": 25,
+   "line": 42,
+   "kind": "travel",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 12.649110640673518,
+   "filament_mm": 0.0,
+   "feed_mm_s": 50.0,
+   "duration_s": 0.35298221281347036
+  },
+  {
+   "op": 26,
+   "line": 43,
+   "kind": "lower",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 0.39999999999999997,
+   "filament_mm": 0.0,
+   "feed_mm_s": 10.0,
+   "duration_s": 0.06
+  },
+  {
+   "op": 27,
+   "line": 44,
+   "kind": "prime",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 0.0,
+   "filament_mm": 0.8000000000000007,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.0650550195354655
+  },
+  {
+   "op": 28,
+   "line": 48,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 20.0,
+   "filament_mm": 0.8231960000000003,
+   "feed_mm_s": 30.0,
+   "duration_s": 0.7266666666666667
+  },
+  {
+   "op": 29,
+   "line": 50,
+   "kind": "dwell",
+   "layer": 0,
+   "feature": "",
+   "length_mm": 0.0,
+   "filament_mm": 0.0,
+   "feed_mm_s": 0.0,
+   "duration_s": 0.3
+  },
+  {
+   "op": 30,
+   "line": 51,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 4.0,
+   "filament_mm": 0.1496700000000004,
+   "feed_mm_s": 15.0,
+   "duration_s": 0.29666666666666663
+  },
+  {
+   "op": 31,
+   "line": 52,
+   "kind": "print",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 20.0,
+   "filament_mm": 0.7483599999999999,
+   "feed_mm_s": 30.0,
+   "duration_s": 0.7266666666666667
+  },
+  {
+   "op": 32,
+   "line": 53,
+   "kind": "retract",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 0.0,
+   "filament_mm": -0.7999999999999998,
+   "feed_mm_s": 20.0,
+   "duration_s": 0.06505501953546546
+  },
+  {
+   "op": 33,
+   "line": 54,
+   "kind": "lift",
+   "layer": 0,
+   "feature": "Arc of 10 chords, radius 8",
+   "length_mm": 9.8,
+   "filament_mm": 0.0,
+   "feed_mm_s": 10.0,
+   "duration_s": 1.0000000000000002
+  }
+ ],
+ "planner": {
+  "dt": 0.01,
+  "robot_accel": 500.0,
+  "robot_vmax": 100.0,
+  "bed_centre": [
+   110.0,
+   110.0
+  ],
+  "base_at_centre": [
+   0.0,
+   -700.0,
+   50.0
+  ],
+  "k_accel": 3000.0,
+  "k_vmax": 300.0,
+  "e_vmax": 20.0,
+  "e_accel": 798.2432411074329,
+  "corner_v_e": 1.0,
+  "max_section": 5.0
+ }
+}

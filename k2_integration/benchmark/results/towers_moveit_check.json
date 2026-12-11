@@ -1,0 +1,16 @@
+{
+ "checked": true,
+ "states": 2130,
+ "invalid": [],
+ "interval_s": 0.20000000000004547,
+ "largest_tool_step_mm": 15.582909390561554,
+ "largest_joint_step_rad": 0.022179640060965594,
+ "obstacles": "arm, head, print bed",
+ "head": "k2_plus_axial",
+ "bed_origin_base_mm": [
+  -110.0,
+  -810.0,
+  50.0
+ ],
+ "duration_s": 1.3456953589993645
+}

@@ -1,0 +1,143 @@
+{
+ "events": [
+  [
+   -14.817157731667066,
+   "plan",
+   "towers",
+   {
+    "sha256": "420bfb2a4d4759002c47c54965321f03146e61daef9817af2cd914ee2afdf7b4",
+    "duration_s": 420.23209836764624
+   }
+  ],
+  [
+   -14.817147948666388,
+   "state",
+   "PREPARING",
+   {
+    "previous": "IDLE"
+   }
+  ],
+  [
+   -13.207324306667033,
+   "path checked",
+   "",
+   {
+    "checked": true,
+    "states": 2130,
+    "invalid": [],
+    "interval_s": 0.20000000000004547,
+    "largest_tool_step_mm": 15.582909390561554,
+    "largest_joint_step_rad": 0.022179640060965594,
+    "obstacles": "arm, head, print bed",
+    "head": "k2_plus_axial",
+    "bed_origin_base_mm": [
+     -110.0,
+     -810.0,
+     50.0
+    ],
+    "duration_s": 1.3456953589993645
+   }
+  ],
+  [
+   -12.791442919667134,
+   "prepared",
+   "",
+   {
+    "robot_s": 2.0256543490004333
+   }
+  ],
+  [
+   -12.791432547666773,
+   "state",
+   "WAITING_FOR_READINESS",
+   {
+    "previous": "PREPARING"
+   }
+  ],
+  [
+   -3.2845648806669487,
+   "state",
+   "ARMED",
+   {
+    "previous": "WAITING_FOR_READINESS"
+   }
+  ],
+  [
+   -2.997510578667061,
+   "armed",
+   "",
+   {
+    "t0": 7823.779515481667,
+    "lead_s": 2.997512271666892
+   }
+  ],
+  [
+   -0.24397021466666047,
+   "start confirmed",
+   "",
+   {
+    "klipper_checked_s": 1.0894763082358345,
+    "klipper_late_ms": 0.5497792994176853,
+    "buffered_s": 1.3703352371251079
+   }
+  ],
+  [
+   0.007865105333621614,
+   "state",
+   "PRINTING",
+   {
+    "previous": "ARMED"
+   }
+  ],
+  [
+   420.3338771643339,
+   "finishing",
+   "",
+   {}
+  ],
+  [
+   420.4963166473335,
+   "finished",
+   "",
+   {
+    "heater_target_c": 0.0,
+    "heater_off_confirmed_s": 0.16339217300082964,
+    "temperature_c": 210.02
+   }
+  ],
+  [
+   420.4963252173329,
+   "state",
+   "COMPLETED",
+   {
+    "previous": "PRINTING"
+   }
+  ],
+  [
+   420.4963320403331,
+   "pauses",
+   "",
+   {
+    "longest_collection_ms": 0.2850820001185639,
+    "longest_cycle_gap_ms": 13.604648999717028
+   }
+  ]
+ ],
+ "state": "COMPLETED",
+ "fault": null,
+ "fired": [],
+ "tick_max_s": {
+  "WAITING_FOR_READINESS": 0.28711656799987395,
+  "PRINTING": 0.003977316000600695,
+  "PREPARING": 0.02233297600014339,
+  "ARMED": 0.00028243100041436264
+ },
+ "late": 0.0005743464764480307,
+ "trims": [
+  420.1220983676463,
+  -0.004683352302890853
+ ],
+ "drift": -0.004884148781457043,
+ "board_stop": null,
+ "evidence": {}
+}

@@ -1,0 +1,328 @@
+{
+ "services": {
+  "calls": [
+   [
+    "start while IDLE",
+    false,
+    "start is only possible in WAITING_FOR_READINESS, not in IDLE"
+   ],
+   [
+    "prepare",
+    true,
+    "PREPARING"
+   ],
+   [
+    "stop",
+    true,
+    "PRINTING"
+   ],
+   [
+    "prepare again",
+    true,
+    "PREPARING"
+   ],
+   [
+    "start",
+    true,
+    "WAITING_FOR_READINESS"
+   ],
+   [
+    "abort",
+    true,
+    "ABORTING"
+   ],
+   [
+    "prepare while in FAULT",
+    false,
+    "cannot load a plan in FAULT"
+   ],
+   [
+    "reset",
+    true,
+    "IDLE"
+   ]
+  ],
+  "klipper_after_controlled_stop": {
+   "state": "ready",
+   "target_c": 210.0,
+   "temperature_c": 210.4
+  },
+  "expected": true
+ },
+ "before_start": {
+  "stop_while_checking": {
+   "stopped_when": "checking",
+   "command": "stop",
+   "klipper_before": {
+    "state": "ready",
+    "target_c": 0.0,
+    "temperature_c": 194.5
+   },
+   "reported_after_s": 1.6538474850003695,
+   "arm_moved_before_the_command": false,
+   "arm_moves_for_s_after_the_command": 0.0,
+   "klipper_when_reported": {
+    "state": "ready",
+    "target_c": 0.0,
+    "temperature_c": 190.5
+   },
+   "klipper_5_s_later": {
+    "state": "ready",
+    "target_c": 0.0,
+    "temperature_c": 179.6
+   },
+   "motion_in_the_5_s_after_the_report_s": 0.0,
+   "states": [
+    "PREPARING",
+    "ABORTING",
+    "IDLE"
+   ],
+   "evidence": [
+    "stopped  {'confirmed': True, 'robot_still': True, 'extruder': 'ready', 'evidence': {'robot': {'requested': 5249.212875975, 'acknowledged': 5250.67903772, 'result': 'nothing to cancel', 'observed_stop': 5250.785220595, 'feedback_age_s': 0.0012372793871691101, 'outcome': 'stopped', 'live_feedback': True}, 'extruder': {'requested': 5249.212422578, 'acknowledged': 5249.21439209, 'result': 'heater target 0', 'observed_stop': 5249.405427838, 'feedback_age_s': 0.0023831409998820163, 'outcome': 'stopped'}}}"
+   ],
+   "expected": true
+  },
+  "stop_while_approach": {
+   "stopped_when": "approach",
+   "command": "stop",
+   "klipper_before": {
+    "state": "ready",
+    "target_c": 210.0,
+    "temperature_c": 174.1
+   },
+   "reported_after_s": 0.33135193399994023,
+   "arm_moved_before_the_command": true,
+   "arm_moves_for_s_after_the_command": 0.2027107439998872,
+   "klipper_when_reported": {
+    "state": "ready",
+    "target_c": 0.0,
+    "temperature_c": 174.4
+   },
+   "klipper_5_s_later": {
+    "state": "ready",
+    "target_c": 0.0,
+    "temperature_c": 168.3
+   },
+   "motion_in_the_5_s_after_the_report_s": 0.0,
+   "states": [
+    "PREPARING",
+    "ABORTING",
+    "IDLE"
+   ],
+   "evidence": [
+    "stopped  {'confirmed': True, 'robot_still': True, 'extruder': 'ready', 'evidence': {'robot': {'requested': 5258.927907649, 'acknowledged': 5258.941791122, 'result': 'accepted', 'observed_stop': 5259.245021236, 'feedback_age_s': 0.0012097260359951179, 'outcome': 'stopped', 'live_feedback': True}, 'extruder': {'requested': 5258.927652751, 'acknowledged': 5258.92887906, 'result': 'heater target 0', 'observed_stop': 5259.185046933, 'feedback_age_s': 0.008803502999398916, 'outcome': 'stopped'}}}"
+   ],
+   "expected": true
+  },
+  "abort_while_approach": {
+   "stopped_when": "approach",
+   "command": "abort",
+   "klipper_before": {
+    "state": "ready",
+    "target_c": 210.0,
+    "temperature_c": 154.1
+   },
+   "reported_after_s": 0.3167501939997237,
+   "arm_moved_before_the_command": true,
+   "arm_moves_for_s_after_the_command": 0.20254853799997363,
+   "klipper_when_reported": {
+    "state": "ready",
+    "target_c": 0.0,
+    "temperature_c": 154.5
+   },
+   "klipper_5_s_later": {
+    "state": "ready",
+    "target_c": 0.0,
+    "temperature_c": 148.5
+   },
+   "motion_in_the_5_s_after_the_report_s": 0.0,
+   "states": [
+    "PREPARING",
+    "ABORTING",
+    "FAULT"
+   ],
+   "evidence": [
+    "stopped  {'confirmed': True, 'robot_still': True, 'extruder': 'ready', 'evidence': {'robot': {'requested': 5272.211473289, 'acknowledged': 5272.220905365, 'result': 'accepted', 'observed_stop': 5272.524782098, 'feedback_age_s': 0.0012786805236828513, 'outcome': 'stopped', 'live_feedback': True}, 'extruder': {'requested': 5272.211251487, 'acknowledged': 5272.215780104, 'result': 'heater target 0', 'observed_stop': 5272.464748095, 'feedback_age_s': 0.004506849999415863, 'outcome': 'stopped'}}}"
+   ],
+   "expected": true,
+   "reset": [
+    true,
+    "IDLE"
+   ]
+  },
+  "stop_while_waiting": {
+   "stopped_when": "waiting",
+   "command": "stop",
+   "klipper_before": {
+    "state": "ready",
+    "target_c": 210.0,
+    "temperature_c": 138.9
+   },
+   "reported_after_s": 0.3261293570003545,
+   "arm_moved_before_the_command": true,
+   "arm_moves_for_s_after_the_command": 0.0,
+   "klipper_when_reported": {
+    "state": "ready",
+    "target_c": 0.0,
+    "temperature_c": 140.2
+   },
+   "klipper_5_s_later": {
+    "state": "ready",
+    "target_c": 0.0,
+    "temperature_c": 138.1
+   },
+   "motion_in_the_5_s_after_the_report_s": 0.0,
+   "states": [
+    "PREPARING",
+    "WAITING_FOR_READINESS",
+    "ABORTING",
+    "IDLE"
+   ],
+   "evidence": [
+    "stopped  {'confirmed': True, 'robot_still': True, 'extruder': 'ready', 'evidence': {'robot': {'requested': 5289.510634219, 'acknowledged': 5289.510640187, 'result': 'nothing to cancel', 'observed_stop': 5289.814404688, 'feedback_age_s': 0.0012338536562310765, 'outcome': 'stopped', 'live_feedback': True}, 'extruder': {'requested': 5289.51013664, 'acknowledged': 5289.510879585, 'result': 'heater target 0', 'observed_stop': 5289.764384907, 'feedback_age_s': 0.004573815000185277, 'outcome': 'stopped'}}}"
+   ],
+   "expected": true
+  },
+  "abort_while_waiting": {
+   "stopped_when": "waiting",
+   "command": "abort",
+   "klipper_before": {
+    "state": "ready",
+    "target_c": 210.0,
+    "temperature_c": 132.8
+   },
+   "reported_after_s": 0.3262990479997825,
+   "arm_moved_before_the_command": true,
+   "arm_moves_for_s_after_the_command": 0.0,
+   "klipper_when_reported": {
+    "state": "ready",
+    "target_c": 0.0,
+    "temperature_c": 134.0
+   },
+   "klipper_5_s_later": {
+    "state": "ready",
+    "target_c": 0.0,
+    "temperature_c": 132.3
+   },
+   "motion_in_the_5_s_after_the_report_s": 0.0,
+   "states": [
+    "PREPARING",
+    "WAITING_FOR_READINESS",
+    "ABORTING",
+    "FAULT"
+   ],
+   "evidence": [
+    "stopped  {'confirmed': True, 'robot_still': True, 'extruder': 'ready', 'evidence': {'robot': {'requested': 5304.801345648, 'acknowledged': 5304.801351168, 'result': 'nothing to cancel', 'observed_stop': 5305.104111889, 'feedback_age_s': 0.0012673071623794385, 'outcome': 'stopped', 'live_feedback': True}, 'extruder': {'requested': 5304.800901352, 'acknowledged': 5304.803342925, 'result': 'heater target 0', 'observed_stop': 5305.054067455, 'feedback_age_s': 0.0055696539993732586, 'outcome': 'stopped'}}}"
+   ],
+   "expected": true,
+   "reset": [
+    true,
+    "IDLE"
+   ]
+  }
+ },
+ "restart": {
+  "aborted_in": "ARMED",
+  "first": [
+   "IDLE",
+   "PREPARING",
+   "WAITING_FOR_READINESS",
+   "ARMED",
+   "ABORTING",
+   "FAULT",
+   "IDLE"
+  ],
+  "reset": [
+   true,
+   "IDLE"
+  ],
+  "second": [
+   "PREPARING",
+   "WAITING_FOR_READINESS",
+   "ARMED",
+   "PRINTING",
+   "ABORTING",
+   "IDLE"
+  ],
+  "confirmations": 2,
+  "expected": true
+ },
+ "refused_path": {
+  "what": "path 5 mm below the bed surface",
+  "states": [
+   "PREPARING",
+   "ABORTING",
+   "FAULT"
+  ],
+  "reason": [
+   "fault PREPARATION: robot: the print path collides at 978 of 2130 checked points, first at 0.2 s: print_bed / printhead_base {'code': 'PREPARATION'}"
+  ],
+  "arm_moved_for_s": 0.0,
+  "klipper": {
+   "state": "ready",
+   "target_c": 0.0,
+   "temperature_c": 189.8
+  },
+  "expected": true
+ },
+ "refused_scene": {
+  "what": "MoveIt refuses the scene with the print bed",
+  "states": [
+   "PREPARING",
+   "ABORTING",
+   "FAULT"
+  ],
+  "reason": [
+   "fault PREPARATION: robot: MoveIt did not accept the print bed: no collision check is possible {'code': 'PREPARATION'}"
+  ],
+  "arm_moved_for_s": 0.0,
+  "klipper": {
+   "state": "ready",
+   "target_c": 0.0,
+   "temperature_c": 203.4
+  },
+  "expected": true
+ },
+ "killed_without_watchdog": {
+  "arm_stops_after_ms": null,
+  "arm_still_moving_after_6_s": true,
+  "last_step_after_ms": 1011.6370939294939,
+  "klipper": "runs dry, no shutdown, heater stays on",
+  "watchdog": [],
+  "expected": true
+ },
+ "killed_with_watchdog": {
+  "arm_stops_after_ms": 377.2700529998474,
+  "arm_still_moving_after_6_s": false,
+  "last_step_after_ms": 282.63504662572814,
+  "klipper": "shut down: Command request",
+  "watchdog": [
+   [
+    0.28317990400046256,
+    "supervisor lost: cancel sent to the robot, emergency stop sent to Klipper"
+   ],
+   [
+    0.4820217500000581,
+    "supervisor lost; robot: stopped, seen 0.20 s after the request; extruder: stopped, Klipper reported its shutdown 0.00 s after the request"
+   ]
+  ],
+  "expected": true
+ },
+ "killed_during_approach": {
+  "arm_stops_after_ms": 1176.5820780001377,
+  "arm_still_moving_after_6_s": false,
+  "last_step_after_ms": 0.0,
+  "klipper": "shut down: Command request",
+  "watchdog": [
+   [
+    0.9807612539998445,
+    "supervisor lost: cancel sent to the robot, emergency stop sent to Klipper"
+   ],
+   [
+    1.279998037999576,
+    "supervisor lost; robot: stopped, seen 0.30 s after the request; extruder: stopped, Klipper reported its shutdown 0.00 s after the request"
+   ]
+  ],
+  "expected": true
+ }
+}

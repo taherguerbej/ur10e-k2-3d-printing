@@ -1,0 +1,439 @@
+{
+ "duration_s": 432.9883365616848,
+ "state": "COMPLETED",
+ "robot_samples": 216470,
+ "robot_rate_hz": 499.99465253516155,
+ "largest_gap_ms": 5.14984130859375,
+ "path_error_mm": {
+  "rms": 0.008241247826228757,
+  "max": 0.06048542283685608,
+  "max_deposit": 0.05559995354906045
+ },
+ "robot_time_error_ms": {
+  "mean": 0.2839105362793055,
+  "rms": 1.917938125034055,
+  "p95": 3.760532028344698,
+  "max": 20.8291819058104,
+  "sd": 1.896808229328612
+ },
+ "robot_along_path_mm": {
+  "rms": 0.02221377647841469,
+  "max": 0.14236418903783488
+ },
+ "filament_vs_schedule_mm": {
+  "rms": 0.0023622637981011306,
+  "max": 0.04135112900041804
+ },
+ "filament_at_position_mm": {
+  "rms": 0.007536420799398888,
+  "max": 0.739519580787686
+ },
+ "placement_mm": {
+  "rms": 0.0387606049002236,
+  "p95": 0.06425649297684186,
+  "max": 0.11792582904941794
+ },
+ "placement_parts_mm": {
+  "robot_rms": 0.021517663319677326,
+  "robot_mean": -0.005137654915968377,
+  "extruder_rms": 0.027544655007611843,
+  "extruder_mean": -0.02444700454374938
+ },
+ "local_flow_percent": {
+  "all": {
+   "n": 7771,
+   "rms": 2.460017019721232,
+   "p95": 4.674336505539989,
+   "max": 10.999437616599462
+  },
+  "acceleration": {
+   "n": 69,
+   "rms": 2.5906610367292227,
+   "p95": 4.427875598648376,
+   "max": 5.697525859973607
+  },
+  "constant speed": {
+   "n": 6835,
+   "rms": 2.4179196999217862,
+   "p95": 4.514704139886001,
+   "max": 10.999437616599462
+  },
+  "deceleration": {
+   "n": 71,
+   "rms": 2.625441922107853,
+   "p95": 4.705111229497638,
+   "max": 5.217395069587005
+  },
+  "corner": {
+   "n": 796,
+   "rms": 2.771769854602587,
+   "p95": 5.435376443649459,
+   "max": 7.704680050457524
+  },
+  "short_segments": {
+   "n": 250,
+   "rms": 2.1005134803020358,
+   "p95": 4.99834402015765,
+   "max": 18.503602140286326
+  },
+  "short_below_one_step": 0
+ },
+ "local_flow_by_feature": {
+  "External perimeter": {
+   "n": 4887,
+   "rms": 2.1419572858985805,
+   "p95": 4.174614690074588,
+   "max": 8.650668938264461
+  },
+  "Perimeter": {
+   "n": 228,
+   "rms": 2.7085406775791583,
+   "p95": 4.57261704554481,
+   "max": 6.643438810831603
+  },
+  "Skirt/Brim": {
+   "n": 108,
+   "rms": 1.2746241168727974,
+   "p95": 2.8269486751322357,
+   "max": 3.6527082645028797
+  },
+  "Solid infill": {
+   "n": 2548,
+   "rms": 2.98860047642285,
+   "p95": 5.290565832547397,
+   "max": 10.999437616599462
+  }
+ },
+ "local_flow_parts_percent": {
+  "robot alone": {
+   "rms": 2.4440323415585903,
+   "p95": 4.625426158117701,
+   "max": 10.928826723185914
+  },
+  "extruder alone": {
+   "rms": 0.8702312628541355,
+   "p95": 2.7052633780315913,
+   "max": 7.433709413251921
+  }
+ },
+ "local_flow_percent_2mm_pieces": {
+  "rms": 1.263471760943306,
+  "p95": 2.5343642746377304,
+  "max": 6.159727607193755
+ },
+ "local_flow_percent_5mm_pieces": {
+  "rms": 0.6485053021130363,
+  "p95": 1.2176803063443262,
+  "max": 2.038292666733321
+ },
+ "cumulative_filament_error": {
+  "max_mm": 0.0620862884890766,
+  "final_mm": -0.05988704336943551,
+  "final_percent": -0.015943220317171856
+ },
+ "flow_changes": 4,
+ "filament_requested_mm": 374.82702000005474,
+ "filament_generated_mm": 374.82740625,
+ "final_filament_error_mm": 0.00038624994527935996,
+ "steps": 173833,
+ "deposited_volume_mm3": 903.3448178984107,
+ "prime": {
+  "n": 39,
+  "largest_amount_error_mm": 0.010269736007273877,
+  "largest_tool_distance_mm": 0.062333106392571606,
+  "median_tool_distance_mm": 0.03821564676486397
+ },
+ "retract": {
+  "n": 40,
+  "largest_amount_error_mm": 0.006395796800120479,
+  "largest_tool_distance_mm": 0.05695257733091203,
+  "median_tool_distance_mm": 0.04904383563777036
+ },
+ "travel": {
+  "time_s": 12.557551665524999,
+  "filament_planned_mm": 0.002446824679751103,
+  "filament_moved_mm": 0.0457486371576632,
+  "path_error_mm": 0.06048542283685608
+ },
+ "layers": [
+  {
+   "layer": 0,
+   "start_s": 1.0176770391680274,
+   "time_error_ms": 0.32266965002271286,
+   "filament_error_mm": -0.002975056867050463
+  },
+  {
+   "layer": 1,
+   "start_s": 86.20546583531572,
+   "time_error_ms": 0.2151283212356074,
+   "filament_error_mm": -0.005644804226832889
+  },
+  {
+   "layer": 2,
+   "start_s": 131.54637428860275,
+   "time_error_ms": 0.21518861621740407,
+   "filament_error_mm": -0.004923907399188465
+  },
+  {
+   "layer": 3,
+   "start_s": 177.17588731501792,
+   "time_error_ms": 0.42275941519496135,
+   "filament_error_mm": -0.0010598979698954736
+  },
+  {
+   "layer": 4,
+   "start_s": 185.57404703364588,
+   "time_error_ms": 0.3665534174862797,
+   "filament_error_mm": -0.002014377982050064
+  },
+  {
+   "layer": 5,
+   "start_s": 194.0773758703352,
+   "time_error_ms": 0.42024767894607107,
+   "filament_error_mm": -0.0010584631914696274
+  },
+  {
+   "layer": 6,
+   "start_s": 202.58070470702452,
+   "time_error_ms": 0.4223037466922667,
+   "filament_error_mm": -0.0030108999395110914
+  },
+  {
+   "layer": 7,
+   "start_s": 211.08403354371384,
+   "time_error_ms": 0.36936828719067494,
+   "filament_error_mm": -0.001269192910513084
+  },
+  {
+   "layer": 8,
+   "start_s": 219.58736238040316,
+   "time_error_ms": 0.38732570830981466,
+   "filament_error_mm": -0.001032442267899114
+  },
+  {
+   "layer": 9,
+   "start_s": 228.09069121709248,
+   "time_error_ms": 0.3912783276029964,
+   "filament_error_mm": -0.0028456816549464747
+  },
+  {
+   "layer": 10,
+   "start_s": 236.5940200537818,
+   "time_error_ms": 0.38496991068811814,
+   "filament_error_mm": -0.0012112369641954501
+  },
+  {
+   "layer": 11,
+   "start_s": 245.09734889047112,
+   "time_error_ms": 0.3788565389559539,
+   "filament_error_mm": -0.0010378455662589658
+  },
+  {
+   "layer": 12,
+   "start_s": 253.60067772716044,
+   "time_error_ms": 0.4120341912751938,
+   "filament_error_mm": -0.0021454215270750865
+  },
+  {
+   "layer": 13,
+   "start_s": 262.1040065638499,
+   "time_error_ms": 0.38899184234310186,
+   "filament_error_mm": -0.0010333036430552056
+  },
+  {
+   "layer": 14,
+   "start_s": 270.60733540053934,
+   "time_error_ms": 0.3927297084937218,
+   "filament_error_mm": -0.003233481913355263
+  },
+  {
+   "layer": 15,
+   "start_s": 279.1106642372288,
+   "time_error_ms": 0.36301960689017,
+   "filament_error_mm": -0.001356445459407496
+  },
+  {
+   "layer": 16,
+   "start_s": 287.6139930739182,
+   "time_error_ms": 0.3577897039123022,
+   "filament_error_mm": -0.0009824502677986402
+  },
+  {
+   "layer": 17,
+   "start_s": 296.11732191060764,
+   "time_error_ms": 0.36835245262030036,
+   "filament_error_mm": -0.0023400894392580085
+  },
+  {
+   "layer": 18,
+   "start_s": 304.6206507472971,
+   "time_error_ms": 0.3814069811035751,
+   "filament_error_mm": -0.0010783361945527759
+  },
+  {
+   "layer": 19,
+   "start_s": 313.1239795839865,
+   "time_error_ms": 0.3634540685299958,
+   "filament_error_mm": -0.0006417343811904175
+  },
+  {
+   "layer": 20,
+   "start_s": 321.62730842067594,
+   "time_error_ms": 0.4147546646991133,
+   "filament_error_mm": -0.0020618591016727805
+  },
+  {
+   "layer": 21,
+   "start_s": 330.1306372573654,
+   "time_error_ms": 0.39908937280031054,
+   "filament_error_mm": -0.0010357974148860194
+  },
+  {
+   "layer": 22,
+   "start_s": 338.6339660940548,
+   "time_error_ms": 0.28373394417716585,
+   "filament_error_mm": -0.0007235795590077032
+  },
+  {
+   "layer": 23,
+   "start_s": 347.13729493074425,
+   "time_error_ms": 0.3834224644538097,
+   "filament_error_mm": -0.0014796579873177507
+  },
+  {
+   "layer": 24,
+   "start_s": 355.6406237674337,
+   "time_error_ms": 0.37225351668155815,
+   "filament_error_mm": -0.0009747056775495366
+  },
+  {
+   "layer": 25,
+   "start_s": 364.1439526041231,
+   "time_error_ms": 0.41964485979957106,
+   "filament_error_mm": -0.002900457609314344
+  },
+  {
+   "layer": 26,
+   "start_s": 372.64728144081255,
+   "time_error_ms": 0.42789953851210893,
+   "filament_error_mm": -0.0012164390242332956
+  },
+  {
+   "layer": 27,
+   "start_s": 381.150610277502,
+   "time_error_ms": 0.41458250612919934,
+   "filament_error_mm": -0.000988243583321946
+  },
+  {
+   "layer": 28,
+   "start_s": 389.6539391141914,
+   "time_error_ms": 0.38184525344167225,
+   "filament_error_mm": -0.0027066844923524513
+  },
+  {
+   "layer": 29,
+   "start_s": 398.15726795088085,
+   "time_error_ms": 0.37601601297632536,
+   "filament_error_mm": -0.0011672778244360416
+  },
+  {
+   "layer": 30,
+   "start_s": 406.6605967875703,
+   "time_error_ms": 0.3879253095759913,
+   "filament_error_mm": -0.0008681697045176406
+  },
+  {
+   "layer": 31,
+   "start_s": 415.1639256242597,
+   "time_error_ms": 0.35620071314069796,
+   "filament_error_mm": -0.001901991064869435
+  },
+  {
+   "layer": 32,
+   "start_s": 423.66725446094915,
+   "time_error_ms": 0.3777431729091546,
+   "filament_error_mm": -0.000967110560452511
+  }
+ ],
+ "drift_ms": 0.09851458003416087,
+ "start_offset_robot_ms": 3.2936249099301538,
+ "start_onset_robot_ms": -6.047093677309488,
+ "start_offset_extruder_ms": 1.6871285242627616,
+ "steps_arrive_before_execution_ms": {
+  "min": 94.12429279564094,
+  "median": 422.891781027829,
+  "max": 700.5607488672467
+ },
+ "klipper_schedule_error_ms": 0.5766134225284855,
+ "checks": {
+  "placement error, 95 % of the path": [
+   0.06425649297684186,
+   0.225
+  ],
+  "largest placement error": [
+   0.11792582904941794,
+   0.225
+  ],
+  "distance from the path while depositing": [
+   0.05559995354906045,
+   0.1
+  ],
+  "local flow, 95 % of 1 mm pieces": [
+   4.674336505539989,
+   5.0
+  ],
+  "cumulative filament error": [
+   0.015943220317171856,
+   1.0
+  ],
+  "final filament error": [
+   0.00038624994527935996,
+   0.05
+  ],
+  "start, robot": [
+   3.2936249099301538,
+   10.0
+  ],
+  "start, extruder": [
+   1.6871285242627616,
+   10.0
+  ]
+ },
+ "geometry": {
+  "cad_volume_mm3": 985.7157393865588,
+  "filament_volume_mm3": 903.4871237988172,
+  "not_assigned_to_a_layer_mm3": 0.0,
+  "executed": {
+   "cad_volume_in_sliced_layers_mm3": 978.8400000000003,
+   "part_volume_mm3": 891.213542480469,
+   "outside_cad_mm3": 0.4428004950284959,
+   "missing_inside_cad_mm3": 156.46117004394532,
+   "void_percent": 18.455666129003827,
+   "overlap": 0.8152935367070326,
+   "outline_mean_mm": -0.07007377205626056,
+   "outline_p95_mm": 0.07500000000000001,
+   "outline_max_mm": 0.275
+  },
+  "planned": {
+   "cad_volume_in_sliced_layers_mm3": 978.8400000000003,
+   "part_volume_mm3": 891.2151818847657,
+   "outside_cad_mm3": 0.0,
+   "missing_inside_cad_mm3": 150.7830346679688,
+   "void_percent": 20.484222526310223,
+   "overlap": 0.7951577747368977,
+   "outline_mean_mm": -0.07526175671611336,
+   "outline_p95_mm": 0.07500000000000001,
+   "outline_max_mm": 0.17500000000000002
+  },
+  "execution_effect": {
+   "moved_volume_mm3": 38.908408203125006,
+   "moved_percent": 4.365768566263825,
+   "outline_shift_mm": 0.005881673681026614,
+   "worst_outline_increase_mm": 0.1
+  },
+  "height_mm": {
+   "cad": 10.0,
+   "deposited": 9.9
+  }
+ }
+}
