@@ -106,7 +106,7 @@ def metrics(R):
     pr = (np.interp(tp, p.t, p.e) - np.interp(R.tau, p.t, p.e))[good] / rate[good]; px = ee[good] / rate[good]; M['placement_parts_mm'] = dict(robot_rms=rms(pr), robot_mean=float(pr.mean()), extruder_rms=rms(px), extruder_mean=float(px.mean()))
     W = windows(R); lf = 100 * (W['act'] / W['ref'] - 1); full = W['mm'] > .8
     g = lambda m: dict(n=int(m.sum()), rms=rms(lf[m]), p95=float(np.percentile(np.abs(lf[m]), 95)), max=float(np.abs(lf[m]).max())) if m.any() else dict(n=0)                                                 # noqa: E731
-    M['local_flow_percent'] = dict(all=g(full), **{k: g(full & (W['phase'] == k) & ~W['corner']) for k in ('acceleration', 'constant speed', 'deceleration')}, corner=g(full & W['corner']), short_segments=g(W['short']))
+    M['local_flow_percent'] = dict(all=g(full), **{k: g(full & (W['phase'] == k) & ~W['corner']) for k in ('acceleration', 'constant speed', 'deceleration')}, corner=g(full & W['corner']), short_segments=g(W['short'] & (W['ref'] > 1 / SPM)), short_below_one_step=int((W['short'] & (W['ref'] <= 1 / SPM)).sum()))      # less filament than one motor step: no percentage possible
     M['local_flow_by_feature'] = {k: g(full & (W['feature'] == k)) for k in np.unique(W['feature'])}
     M['local_flow_parts_percent'] = {}
     for name, a, b in (('robot alone', True, False), ('extruder alone', False, True)):
