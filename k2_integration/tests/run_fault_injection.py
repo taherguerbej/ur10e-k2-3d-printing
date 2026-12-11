@@ -75,7 +75,7 @@ if __name__ == '__main__':
     for n in names:
         patch = scenarios(ros, None, None)[n][2]
         with KlipperBench(a.klipper.absolute(), a.python.absolute(), temp=209.0, motor_limit=patch.get('motor'), ppm=30.0) as b:
-            ext = KlipperExtruder(b.sock); what, hooks, _ = scenarios(ros, b, ext)[n]; stop = None
+            ext = KlipperExtruder(b.sock); what, hooks, _ = scenarios(ros, b, ext)[n]; stop = None; inject = bool(hooks)     # the scenario's own fault hooks; a normal stop may be added below
             if n == 'nominal': hooks = [(T + 5, lambda s: s.stop())]; what = 'no fault for 18 s, then a normal stop'
             if d := patch.get('robot'): ros.robot.start = lambda p, t0, d=d: real(p, t0 + d)
             if d := patch.get('robot_send'): ros.robot.start = lambda p, t0, d=d: later(d, lambda: real(p, t0))
@@ -86,7 +86,7 @@ if __name__ == '__main__':
                 ext.start = start
             if patch and 'motor' not in patch: hooks = hooks + [(T + 5, lambda s: s.stop())]
             sup, R = execute(ros, b, plan, lim, hooks, ext=ext, verbose=False)
-            if hooks and not R['fired']: raise SystemExit(f"{n}: the run ended before the fault was injected: {R['fault']}")
+            if inject and not R['fired']: raise SystemExit(f"{n}: the run ended before the fault was injected: {R['fault']}")
             t_inj = R['fired'][0][0] if hooks and not patch and n != 'nominal' else (0.0 if patch else None)
             if 'motor' in patch: z = b.do('motor')['trip']; t_inj = z - R['t0'] if z else None
             M = measure(n, what, plan, R, t_inj, lim); ros.robot.start = real; ros.robot.latency = 0.0; ros.robot.delay = []
