@@ -11,7 +11,7 @@ import time
 
 import numpy as np
 
-from .interfaces import Extruder, ExtruderStatus, now
+from .interfaces import Attempt, Extruder, ExtruderStatus, now
 
 OBJECTS = {'webhooks': ['state', 'state_message'], 'toolhead': ['print_time', 'estimated_print_time', 'stalls'], 'extruder': ['temperature', 'target', 'can_extrude', 'power'],
            'gcode_button e_motor_stall': ['state'], 'filament_switch_sensor toolhead_filament': ['filament_detected'], 'mcu': ['last_stats']}
@@ -29,8 +29,10 @@ class Api:
             self.buf += r
         m, self.buf = self.buf.split(b'\x03', 1); return json.loads(m)
     def post(self, method, **params): self.n += 1; self.s.sendall(json.dumps(dict(id=self.n, method=method, params=params)).encode() + b'\x03')
-    def call(self, method, timeout=5.0, **params):
-        self.post(method, **params); end = time.monotonic() + timeout
+    def call(self, method, timeout=5.0, **params): self.post(method, **params); return self.answer(timeout)
+    def answer(self, timeout):
+        """The answer to the newest request of this connection."""
+        end = time.monotonic() + timeout
         while True:
             d = self.message(max(.001, end - time.monotonic()))
             if d.get('id') == self.n:
@@ -44,7 +46,7 @@ class KlipperExtruder(Extruder):
         self.path, self.poll, self.block, self.pin = path, poll, block, use_start_pin
         self.st, self.lock = ExtruderStatus(), threading.Lock(); self.t_status = 0.0; self.moves = []; self.polls = []; self.t0 = self.pt0 = None
         self.limit = np.inf; self.halt = threading.Event(); self.alive = True; self.err = None; self.plan = None; self.feeder = None; self.offset = 0.0; self.rate = None
-        self.emergency = None; self.trim, self.follow, self.ref, self.trims = trim, None, None, [(0.0, 0.0)]; self.fault_line = False; self.messages = []; self.slip = 0.0; self.x0 = 0.0; self.link = {}
+        self.emergency = None; self.trim, self.follow, self.ref, self.trims = trim, None, None, [(0.0, 0.0)]; self.fault_line = False; self.messages = []; self.slip = 0.0; self.x0 = 0.0; self.link = {}; self.attempt = None; self.off = None
         for f in (self._poll, self._watch, self._listen): threading.Thread(target=f, daemon=True).start()
 
     # ---- monitoring
@@ -123,23 +125,24 @@ class KlipperExtruder(Extruder):
 
     def status(self):
         with self.lock:
-            s = ExtruderStatus(**self.st.__dict__); s.age = now() - self.t_status; s.error = self.err or ''; s.stall_line |= self.fault_line
+            s = ExtruderStatus(**self.st.__dict__); s.pending |= bool(self.attempt and not self.attempt.done.is_set()); s.age = now() - self.t_status; s.error = self.err or ''; s.stall_line |= self.fault_line
             if s.age > 1.0 and s.state != 'shutdown': s.state = 'disconnected'
             return s
 
     # ---- commands
     def prepare(self, plan):
-        self.plan = plan; self.err = None; self._prep = None
+        self.plan = plan; self.err = None; a = self.attempt = Attempt()
+        with self.lock: self.st.heater_off = None; self.st.off_error = ''
 
         def run():
-            try:
-                c = Api(self.path); c.call('gcode/script', script='\n'.join([*plan.meta['prepare'], f"M104 S{plan.meta['temperature_c']:g}"]), timeout=10.0); c.close(); self._prep = ''
-            except Exception as x: self._prep = f'klipper: {x}'      # noqa: BLE001
-        threading.Thread(target=run, daemon=True).start()
-    def prepared(self): return self._prep
+            c = Api(self.path)
+            with a.lock: a.check(); c.post('gcode/script', script='\n'.join([*plan.meta['prepare'], f"M104 S{plan.meta['temperature_c']:g}"]))       # under the lock: a cancel comes before this or waits for its end
+            c.answer(10.0); c.close()
+        a.run(run, 'klipper')
+    def prepared(self): return self.attempt.result
 
     def start(self, plan, lead=2.0):
-        self.pt0 = None; self.plan, self.limit, self.err = plan, np.inf, None; self.halt.clear(); self.fc = Api(self.path, 30.0)
+        self.pt0 = None; self.plan, self.limit, self.err = plan, np.inf, None; self.halt = threading.Event(); self.fc = Api(self.path, 30.0)
         with self.lock: self.st.fed = self.st.checked = self.st.late = self.st.drift = self.st.trimmed = self.st.rejected = 0.0; self.ref = None; self.b_last = None; self.b_clean = 0.0; self.trims = [(0.0, 0.0)]
         # G4 reserves the lead. Klipper answers this script only when less than about 1 s is left, so it is sent without waiting;
         # the print time at which the dwell ends is already visible in the status.
@@ -154,20 +157,22 @@ class KlipperExtruder(Extruder):
         c.close(); self.offset = r['eventtime'] - th['estimated_print_time']; self.b0 = self.offset; self.b_last, self.t_last = 0.0, r['eventtime']; self.f0 = self.follow() if self.follow else 0.0; self.ref = self.b0 + self.f0; self.pt0 = th['print_time']; self.t0 = r['eventtime'] + left                    # print time -> host clock through Klipper's clock synchronisation
         return self.t0
     def stream(self):
-        self.feeder = threading.Thread(target=self._feed, args=(self.plan,), daemon=True); self.feeder.start()
+        self.feeder = threading.Thread(target=self._feed, args=(self.plan, self.halt, self.fc), daemon=True); self.feeder.start()
 
-    def _feed(self, p):
-        """gcode/script returns when Klipper has taken the block; it waits by itself while about 1 s of motion is queued."""
+    def _feed(self, p, halt, fc):
+        """gcode/script returns when Klipper has taken the block; it waits by itself while about 1 s of motion is queued. halt belongs to this run."""
         i, n = 0, len(p.lines)
         try:
-            while i < n and not self.halt.is_set():
+            while i < n and not halt.is_set():
                 j = int(np.searchsorted(p.line_t, p.line_t[i] + self.block, 'right')); j = min(max(j, i + 1), int(np.searchsorted(p.line_t, self.limit + 1e-6, 'right')))
                 if j <= i: break
                 b = self.rate(p, i, j) if self.rate else self._trimmed(p, i, j) if self.trim else p.lines[i:j]
-                self.fc.call('gcode/script', script='\n'.join(b), timeout=30.0)
-                with self.lock: self.st.fed = float(p.line_t[j - 1])
+                fc.call('gcode/script', script='\n'.join(b), timeout=30.0)
+                with self.lock:
+                    if self.halt is halt: self.st.fed = float(p.line_t[j - 1])
                 i = j
-        except Exception as x: self.err = str(x)                     # noqa: BLE001
+        except Exception as x:                                       # noqa: BLE001
+            if self.halt is halt: self.err = str(x)                  # an answer that belongs to an earlier run says nothing about this one
     def _trimmed(self, p, i, j):
         """The two machines run on different crystals. Their measured difference is corrected by a slightly different feedrate, at most 0.1 %."""
         x = [k for k in range(i, j) if p.lines[k].startswith('G1 X')]; T = sum(p.line_t[k] - (p.line_t[k - 1] if k else 0.0) for k in x); self.st.trimmed = done = self.trims[-1][1]
@@ -179,17 +184,40 @@ class KlipperExtruder(Extruder):
     def feed_until(self, t_plan): self.limit = t_plan
     def kill(self):
         self.halt.set()
+        if self.attempt: self.attempt.cancel()                       # a preparation that has not reached Klipper yet must not heat after the restart
         try: (self.emergency or Api(self.path, 1.0)).post('emergency_stop')                        # do not wait: a frozen Klipper must not delay the robot's stop. status() shows whether it worked
         except Exception as x: return str(x)                         # noqa: BLE001
         return ''
-    def finish(self, plan):
-        c = Api(self.path); c.call('gcode/script', script='\n'.join(['M400', *plan.meta['finish'], 'M84']), timeout=15.0); c.close()
-    def heater_off(self):
-        c = Api(self.path); c.call('gcode/script', script='M104 S0', timeout=5.0); c.close()
+    def finish(self, plan): self._off(['M400', *plan.meta['finish']])
+    def heater_off(self): self._off([])
+    def _off(self, before):
+        """Ends with `M104 S0`, sent on its own: a refused line of the program cannot keep the heater on. If a preparation is still at work in Klipper, its
+        temperature command must come first, so this waits for its answer. The confirmation is the target in the status, read after `heater_off`."""
+        p, o = self.attempt, Attempt(); self.off = o
+        if p: p.cancel()
+        with self.lock: self.st.heater_off = None; self.st.off_error = ''; self.st.pending = True
+
+        def run():
+            why = ''
+            try:
+                if p and not p.done.wait(12.0): raise TimeoutError('the preparation in Klipper does not end')
+                c = Api(self.path)
+                try:
+                    if before: c.call('gcode/script', script='\n'.join(before), timeout=15.0)
+                except Exception as x: why = f'end of the program: {x}'; c.close(); c = Api(self.path)       # noqa: BLE001
+                c.call('gcode/script', script='M104 S0', timeout=5.0); t = now()
+                with self.lock:
+                    if self.off is o: self.st.heater_off = t
+                c.call('gcode/script', script='M84', timeout=5.0); c.close()
+            except Exception as x: why = f'{why}; heater off: {x}' if why else f'heater off: {x}'                                  # noqa: BLE001
+            with self.lock:
+                if self.off is o: self.st.pending = False; self.st.off_error = why
+        o.run(run, 'klipper')
     def reset(self):
         """Recovery after a shutdown: FIRMWARE_RESTART, then Klipper must report ready by itself."""
         self.halt.set(); self.pt0 = None; self.fault_line = False; self.link = {}; self.st.board_silent = False
         if self.status().state == 'disconnected': return 'klippy does not answer: start the Klipper host first'
+        if self.status().pending or (self.attempt and not self.attempt.done.is_set()): return 'an earlier temperature command has no answer yet'
         if self.status().state in ('shutdown', 'error'):
             try: c = Api(self.path); c.call('gcode/firmware_restart', timeout=20.0); c.close()
             except Exception: pass                                   # noqa: BLE001  (klippy drops its connections while restarting)

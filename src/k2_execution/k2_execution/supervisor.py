@@ -33,7 +33,7 @@ class State(str, Enum):
 
 
 S = State
-ALLOWED = {S.IDLE: {S.PREPARING}, S.PREPARING: {S.WAITING_FOR_READINESS, S.ABORTING, S.IDLE}, S.WAITING_FOR_READINESS: {S.ARMED, S.ABORTING, S.IDLE}, S.ARMED: {S.PRINTING, S.ABORTING},
+ALLOWED = {S.IDLE: {S.PREPARING}, S.PREPARING: {S.WAITING_FOR_READINESS, S.ABORTING}, S.WAITING_FOR_READINESS: {S.ARMED, S.ABORTING}, S.ARMED: {S.PRINTING, S.ABORTING},
            S.PRINTING: {S.COMPLETED, S.ABORTING}, S.ABORTING: {S.FAULT, S.IDLE}, S.COMPLETED: {S.IDLE, S.PREPARING}, S.FAULT: {S.IDLE}}
 
 
@@ -62,7 +62,11 @@ class Limits:
     offset_average: float = 0.5       # averaging time constant [s]
     confirm: float = 0.03             # a distance error must last this long [s]
     retreat: float = 10.0             # lift after a stop, if the robot is healthy [mm]
-    stop_timeout: float = 5.0
+    stop_timeout: float = 5.0         # after this long without evidence a stop is reported as not confirmed [s]
+    settle: float = 0.10              # the arm must be still for this long, in fresh joint states, to count as stopped [s]
+    cancel_again: float = 0.5         # a refused cancel request is repeated after this time [s]
+    heater_off: float = 2.0           # before the start: if Klipper has not confirmed heater-off by then, its emergency stop is used [s]
+    finish: float = 20.0              # after the last move: time for the end of the program and for the heater-off confirmation [s]
 
 
 @dataclass
@@ -85,6 +89,7 @@ class Supervisor:
     def __init__(self, robot, extruder, limits=None, clock=now, log=None):
         self.robot, self.ext, self.lim, self.clock, self.log = robot, extruder, limits or Limits(), clock, log or (lambda e: None)
         self.state, self.events, self.samples, self.plan, self.fault = S.IDLE, [], [], None, None; self.autostart = False; self.go_ = False; self.keep = True; self.quiet = False; self.gap_longest = 0.0; self.gc_young = 0.0; self.t_read = None; self.slack = 0.0; self.slack_end = -1.0
+        self.verified = self.heating = self.controlled = self.killed = False; self.finishing = None; self.evidence = {}
 
     # ---- records
     def event(self, kind, text='', **d): e = Event(self.clock(), kind, text, d); self.events.append(e); self.log(e); return e
@@ -108,13 +113,15 @@ class Supervisor:
     def prepare(self, autostart=False):
         if self.plan is None: raise RuntimeError('no plan loaded')
         self.autostart, self.go_, self.fault, self.samples, self.warm = autostart, False, None, [], None
-        self.to(S.PREPARING); self.robot.prepare(self.plan); self.ext.prepare(self.plan)
+        self.verified = self.heating = False; self.finishing = None; self.evidence = {}
+        self.to(S.PREPARING); self.robot.prepare(self.plan)          # the robot side checks the path first; the heater follows in _tick
     def start(self):
         if self.state != S.WAITING_FOR_READINESS: raise RuntimeError(f'start is only possible in WAITING_FOR_READINESS, not in {self.state.value}')
         self.go_ = True
     def stop(self):
-        """Operator's normal stop: both machines end together at the next planned standstill. The heater stays on."""
-        if self.state in (S.PREPARING, S.WAITING_FOR_READINESS): self.event('stop', 'before start'); self.to(S.IDLE); return None
+        """Operator's normal stop. While printing: both machines end together at the next planned standstill and the heater stays on.
+        Before the start: the preparation is cancelled and the heater goes off; IDLE follows when both machines have confirmed it."""
+        if self.state in (S.PREPARING, S.WAITING_FOR_READINESS): self.event('stop', 'before start'); self._halt(kill=False, final=S.IDLE); return None
         if self.state != S.PRINTING: raise RuntimeError(f'nothing to stop in {self.state.value}')
         fed = self.ext.status().fed + 2 * getattr(self.ext, 'block', .1); r = self.plan.rests(); r = r[r >= fed]; self.stop_at = float(r[0]) if len(r) else self.plan.duration
         self.ext.feed_until(self.stop_at); self.event('stop', f'controlled stop at plan time {self.stop_at:.3f} s', wait_s=self.stop_at - (self.clock() - self.t0)); return self.stop_at
@@ -131,11 +138,16 @@ class Supervisor:
     # ---- the stop: the extruder first, because it has the longer tail
     def _abort(self, code, text):
         t = self.clock(); self.fault = dict(code=code, text=text, t=t, plan_t=t - self.t0 if self.state == S.PRINTING else None); self.event('fault', f'{code}: {text}', code=code)
-        was = self.state; self.to(S.ABORTING); a = self.clock()
-        if was in (S.ARMED, S.PRINTING):
-            e = self.ext.kill(); b = self.clock(); self.robot.cancel(); self.event('abort sent', e or '', extruder_s=b - a, robot_s=self.clock() - b)
-        else: self.robot.cancel()
-        self.retreated = self.controlled = False
+        self._halt(kill=self.state in (S.ARMED, S.PRINTING), final=S.FAULT)
+
+    def _halt(self, kill, final, controlled=False):
+        """Ask both machines to stop. kill: Klipper's emergency stop; otherwise only the heater goes off (nothing is queued before the start).
+        evidence: what was asked, what was acknowledged, and what was then SEEN in fresh feedback. A machine that is not seen stays `unknown`."""
+        was_moving = self.state == S.PRINTING; self.to(S.ABORTING); self.final, self.killed, self.controlled = final, kill, controlled; self.may_lift = was_moving; self.still_from = None; self.again = self.clock(); m = lambda: dict(requested=None, acknowledged=None, result='', observed_stop=None, feedback_age_s=None, outcome='unknown')     # noqa: E731
+        R = self.evidence = dict(robot=m(), extruder=m()); a = R['extruder']['requested'] = self.clock(); e = ''
+        if kill: e = self.ext.kill()
+        elif not controlled: e = self.ext.heater_off()
+        b = R['robot']['requested'] = self.clock(); self.robot.cancel(); self.event('abort sent' if kill else 'controlled stop sent' if controlled else 'cancel sent', e or '', extruder_s=b - a, robot_s=self.clock() - b)
 
     # ---- checks
     def ready(self, r, x):
@@ -156,7 +168,7 @@ class Supervisor:
         elif self.clock() - self.warm < L.temp_settle: w.append('extruder: temperature settling')
         return w
 
-    def machine_fault(self, r, x, stale=None, slack=0.0):
+    def machine_fault(self, r, x, stale=None, slack=0.0, hot=True):
         """slack: the supervisor itself has just paused for this long; messages that arrived meanwhile are still queued. The age limits grow by
         the pause only, so lost data are still found, at most one pause later."""
         L, T = self.lim, self.plan.meta['temperature_c']
@@ -169,7 +181,7 @@ class Supervisor:
         if x.stall_line: return 'EXTRUDER_MOTOR_FAULT', 'fault line PB12 of the motor controller'
         if not x.filament: return 'FILAMENT_RUNOUT', 'filament sensor PA11'
         if x.error: return 'EXTRUDER_GCODE', x.error
-        if x.temperature < T - L.temp_low: return 'TEMPERATURE_LOW', f'{x.temperature:.1f} degC, target {T:.0f}'
+        if hot and x.temperature < T - L.temp_low: return 'TEMPERATURE_LOW', f'{x.temperature:.1f} degC, target {T:.0f}'
         if x.temperature > T + L.temp_high: return 'TEMPERATURE_HIGH', f'{x.temperature:.1f} degC, target {T:.0f}'
         if x.stalls > self.stalls0: return 'EXTRUDER_UNDERRUN', 'Klipper ran out of motion and paused'
         if abs(x.late) > L.schedule: return 'EXTRUDER_SCHEDULE', f'Klipper is scheduled {1e3 * x.late:+.1f} ms from the plan'
@@ -184,7 +196,7 @@ class Supervisor:
         try:
             return self._tick(t, L, s)
         except Exception as e:                                                                  # an error must not leave the machines running
-            if self.state not in (S.ARMED, S.PRINTING): raise
+            if self.state == S.ABORTING: raise
             self._abort('SUPERVISOR_ERROR', f'{type(e).__name__}: {e}'); return self.state
 
     def _tick(self, t, L, s):
@@ -194,6 +206,11 @@ class Supervisor:
         slack = self.slack if tr <= self.slack_end else 0.0
         if s == S.PRINTING and self.quiet: self.gap_longest = max(self.gap_longest, gap)
         if s == S.PREPARING:
+            if not self.heating:                                     # no heat before the path has been checked
+                if v := self.robot.validated(): self._abort('PREPARATION', v)
+                elif v == '':
+                    v = self.robot.validation; self.event('path checked' if v.get('checked') else 'path not checked', '', **v); self.heating = True; self.ext.prepare(self.plan)
+                return self.state
             a, b = self.robot.prepared(), self.ext.prepared()
             if a or b: self._abort('PREPARATION', a or b)
             elif a == '' and b == '': self.event('prepared', '', robot_s=t - self.since); self.to(S.WAITING_FOR_READINESS)
@@ -208,8 +225,8 @@ class Supervisor:
         return self.state
 
     def _arm(self, x):
-        self.stop_at = None; self.bad = None; self.mean = self.seen = 0.0; self.stalls0 = x.stalls; self.tr = Tracker(self.plan, self.robot.chain); self.t_last = None
-        self.ext.follow = self.robot.clock_offset; self.rc0 = self.robot.clock_offset(); self.to(S.ARMED); self.t0 = self.ext.start(self.plan, self.lim.lead); self.ext.stream(); self.robot.start(self.plan, self.t0 - self.lim.robot_lag)
+        self.verified = False; self.stop_at = None; self.bad = None; self.mean = self.seen = 0.0; self.stalls0 = x.stalls; self.tr = Tracker(self.plan, self.robot.chain); self.t_last = None
+        self.ext.follow = self.robot.clock_offset; self.rc0 = self.robot.clock_offset(); self.to(S.ARMED); self.t0 = self.ext.start(self.plan, self.lim.lead); self.ext.stream(); self.robot.start(self.plan, self.t0 - self.lim.robot_lag); self.goal_id = self.robot.status().goal_id
         self.event('armed', '', t0=self.t0, lead_s=self.t0 - self.clock())
 
     def _armed(self, t, r, x):
@@ -217,19 +234,18 @@ class Supervisor:
         if f := self.machine_fault(r, x, None if t >= self.t0 - self.lim.verify else 1.0): return self._abort(*f)
         if r.goal in ('rejected', 'aborted', 'canceled'): return self._abort('ROBOT_START', f'trajectory {r.goal}: {r.text}')
         if t < self.t0 - self.lim.verify: return
-        if not getattr(self, 'verified', False):
-            miss = ([] if r.goal == 'accepted' else [f'robot has not accepted the trajectory ({r.goal})']) + ([] if x.checked > .1 else ['Klipper has not confirmed the first moves'])
+        if not self.verified:                                        # for this run only: _arm() clears it, the goal must be the one sent there, and Klipper's `checked` starts at 0
+            miss = ([] if r.goal == 'accepted' and r.goal_id == self.goal_id else [f'robot has not accepted the trajectory ({r.goal})']) + ([] if x.checked > .1 else ['Klipper has not confirmed the first moves'])
             if miss: return self._abort('START_NOT_CONFIRMED', '; '.join(miss))
             self.verified = True; self.event('start confirmed', '', klipper_checked_s=x.checked, klipper_late_ms=1e3 * x.late, buffered_s=x.ahead)
-        if t >= self.t0: self.verified = False; self.to(S.PRINTING)
+        if t >= self.t0: self.to(S.PRINTING)
 
     def _printing(self, t, r, x, gap=0.0, slack=0.0):
         L, pt = self.lim, t - self.t0
         if gap > L.self_late: return self._abort('SUPERVISOR_LATE', f'the supervisor itself did not run for {1e3 * gap:.0f} ms')
         if r.goal == 'succeeded' and pt > self.plan.duration - .05 and self.stop_at is None:
             if x.fed < self.plan.duration - 1e-6 or x.error: return self._abort('EXTRUDER_GCODE', x.error or f'only {x.fed:.2f} s of the program were accepted')
-            if pt > self.plan.duration + .1:
-                self.ext.finish(self.plan); self.robot.record = False; return self.to(S.COMPLETED)
+            if pt > self.plan.duration + .1: self._finish(t, r, x, slack)
             return
         if self.stop_at is not None and pt >= self.stop_at + L.robot_lag: return self._controlled(t)
         f = self.machine_fault(r, x, slack=slack)
@@ -250,16 +266,67 @@ class Supervisor:
             if not f and g and t - self.bad >= L.confirm: f = g
         if f: self._abort(*f)
 
+    def _finish(self, t, r, x, slack):
+        """The last move is done. COMPLETED only when Klipper reports a heater target of zero, read after it has accepted the command."""
+        L = self.lim
+        if self.finishing is None: self.finishing = t; self.ext.finish(self.plan); self.event('finishing', ''); return None
+        if f := self.machine_fault(r, x, slack=slack, hot=False): return self._abort(*f)
+        if self._cold(x) and r.still and r.age < L.robot_stale:
+            self.event('finished', x.off_error, heater_target_c=x.target, heater_off_confirmed_s=t - self.finishing, temperature_c=x.temperature); self.robot.record = False; return self.to(S.COMPLETED)
+        if (x.off_error and not x.pending and x.heater_off is None) or t - self.finishing > L.finish: return self._abort('FINISH_NOT_CONFIRMED', x.off_error or f'Klipper does not confirm that the heater is off (target {x.target:.0f} degC)')
+
+    @staticmethod
+    def _cold(x): return x.heater_off is not None and not x.pending and x.t > x.heater_off and x.target == 0
+
     def _controlled(self, t):
         """Klipper has executed its last line and the robot stands on the same plan point."""
-        self.robot.cancel(); self.event('controlled stop', '', plan_t=self.stop_at); self.to(S.ABORTING); self.retreated = False; self.controlled = True
+        self.event('controlled stop', '', plan_t=self.stop_at); self._halt(kill=False, final=S.IDLE, controlled=True)
+
+    def _observe(self, t, r, x):
+        """Only feedback that is fresh and younger than the request counts. A lost machine stays `unknown`, also after the time-out."""
+        L, R, X = self.lim, self.evidence['robot'], self.evidence['extruder']; fresh = r.age < L.robot_stale and r.t > R['requested'] and r.heard > R['requested']
+        R['result'] = r.cancel_result or R['result']; R['live_feedback'] = r.heard > R['requested']
+        if R['acknowledged'] is None and r.cancel_acknowledged is not None: R['acknowledged'] = r.cancel_acknowledged
+        if R['observed_stop'] is None:
+            self.still_from = (self.still_from or t) if fresh and r.still and not r.pending else None
+            if self.still_from and t - self.still_from >= L.settle and t - self.since > .3:
+                R.update(observed_stop=t, feedback_age_s=r.age, outcome='stopped'); self.event('standstill', '', after_s=t - R['requested'], feedback_age_s=r.age)
+            elif fresh: R['outcome'] = 'unknown' if r.still else 'moving'
+            else: R['outcome'] = 'unknown'
+            R['feedback_age_s'] = r.age
+        if X['observed_stop'] is None:
+            X['feedback_age_s'] = x.age; seen = x.age < L.extruder_stale and x.t > X['requested']
+            if self.killed: ok, how = seen and x.state == 'shutdown' and not x.board_silent, 'Klipper is shut down' if not x.board_silent else 'Klipper is shut down, but the board does not answer'
+            elif self.controlled: ok, how = seen and x.state == 'ready' and x.ahead < .01, 'program ended, heater stays on'
+            else: ok, how = seen and self._cold(x), x.off_error or 'heater target 0'
+            if seen and x.state == 'shutdown' and X['acknowledged'] is None: X['acknowledged'] = x.t
+            if not self.killed and x.heater_off is not None and not self.controlled: X['acknowledged'] = x.heater_off
+            if ok: X.update(acknowledged=X['acknowledged'] or x.t, observed_stop=t, outcome='stopped', result=how)
+            elif seen and x.state == 'shutdown': X['result'] = how
+        return R['outcome'] == X['outcome'] == 'stopped'
 
     def _aborting(self, t, r, x):
-        L, dt = self.lim, t - self.since; healthy = r.safety_normal and r.program_running and r.age < L.robot_stale and r.speed_scaling > .5 and r.goal != 'none'
-        if not self.retreated and L.retreat and healthy and dt > .3 and (self.controlled or self.fault['plan_t'] is not None):
-            if r.still: self.retreated = True; self.t_done = t + self.robot.retreat(L.retreat) + .3; self.event('retreat', f'{L.retreat:g} mm up')
-            elif dt < L.stop_timeout: return
-        if self.retreated and t < self.t_done: return
-        ok = self.controlled or x.state in ('shutdown', 'disconnected', 'error') or self.fault['plan_t'] is None
-        if (ok and (r.still or r.age > L.robot_stale) and dt > .3) or dt > L.stop_timeout + (15 if self.retreated else 0):
-            self.robot.record = False; self.event('stopped', '', confirmed=bool(ok and (r.still or r.age > L.robot_stale)), robot_still=r.still, extruder=x.state); self.to(S.IDLE if self.controlled else S.FAULT)
+        L, dt, V = self.lim, t - self.since, self.evidence; done = self._observe(t, r, x); arm = V['robot']['outcome']; q = V.get('retreat')
+        if arm != 'stopped' and r.cancel_result.startswith('rejected') and t - self.again > L.cancel_again and dt < L.stop_timeout: self.again = t; self.robot.cancel(); self.event('cancel repeated', r.cancel_result)
+        if not self.killed and not self.controlled and V['extruder']['outcome'] != 'stopped' and dt > L.heater_off:
+            self.killed = True; V['extruder'].update(requested=t, acknowledged=None); self.event('abort sent', self.ext.kill() or 'heater-off not confirmed: Klipper emergency stop', extruder_s=self.clock() - t, robot_s=0.0)
+            if self.final == S.IDLE: self._unconfirmed(t, f'heater-off not confirmed within {L.heater_off:g} s ({x.off_error or f"target {x.target:.0f} degC"}): Klipper emergency stop')
+        # the lift is a new movement with its own record: as soon as the arm was seen at rest, with a healthy arm. It does not wait for the extruder: a hot nozzle would stay in the part
+        if q is None and L.retreat and self.may_lift and arm == 'stopped' and r.safety_normal and r.program_running and r.age < L.robot_stale and r.speed_scaling > .5:
+            q = V['retreat'] = dict(requested=t, height_mm=L.retreat, ended=None, outcome='unknown', result='')
+            try: self.t_done = t + self.robot.retreat(L.retreat) + .3; q['goal_id'] = self.robot.status().goal_id; self.event('retreat', f'{L.retreat:g} mm up'); return
+            except Exception as e: q.update(outcome='not possible', result=f'{type(e).__name__}: {e}'); self.event('retreat', q['result'])                              # noqa: BLE001
+        if q and q['outcome'] == 'unknown' and q['ended'] is None:
+            mine = r.goal_id == q['goal_id']
+            if t >= self.t_done and mine and r.goal == 'succeeded' and r.still and r.age < L.robot_stale: q.update(ended=t, outcome='done')
+            elif mine and r.goal in ('rejected', 'aborted', 'canceled'): q.update(ended=t, outcome='failed', result=f'{r.goal} {r.text}'.strip())
+            elif t < self.t_done + L.stop_timeout: return
+            else: q.update(ended=t, result='no end of the movement was seen')
+            self.event('retreat ended', q['outcome'])
+        if not done and dt < L.stop_timeout: return
+        ok = all(V[m]['outcome'] == 'stopped' for m in ('robot', 'extruder')); self.robot.record = False
+        self.event('stopped' if ok else 'stop not confirmed', '', confirmed=ok, robot_still=bool(r.still and r.age < L.robot_stale), extruder=x.state, evidence={k: dict(v) for k, v in V.items()})
+        if not ok and self.final == S.IDLE: self._unconfirmed(t, '; '.join(f'{m}: {V[m]["outcome"]} {V[m]["result"]}'.strip() for m in ('robot', 'extruder') if V[m]['outcome'] != 'stopped'))
+        self.to(self.final)
+
+    def _unconfirmed(self, t, text): self.fault = dict(code='STOP_NOT_CONFIRMED', text=text, t=t, plan_t=None); self.event('fault', f'STOP_NOT_CONFIRMED: {text}', code='STOP_NOT_CONFIRMED'); self.final = S.FAULT

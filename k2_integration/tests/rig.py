@@ -16,7 +16,7 @@ from k2_execution.extruder_klipper import KlipperExtruder            # noqa: E40
 from k2_execution.interfaces import now                              # noqa: E402
 from k2_execution.robot_ur import UrRobot                            # noqa: E402
 from k2_execution.supervisor import Limits, State, Supervisor        # noqa: E402
-from klipper_bench import KlipperBench                               # noqa: E402
+from klipper_bench import KlipperBench                               # noqa: E402,F401
 
 SPM = 200 * 16 / 6.9
 
@@ -24,8 +24,8 @@ SPM = 200 * 16 / 6.9
 class Ros:
     def __init__(self, hardware='ursim', moveit=True, **k):
         rclpy.init(); self.node = rclpy.create_node('k2_rig'); self.ex = MultiThreadedExecutor(4); self.ex.add_node(self.node); self.spin = threading.Thread(target=self.ex.spin, daemon=True); self.spin.start(); atexit.register(self.close)          # also after an exception: a spinning thread at exit aborts Python
-        from std_msgs.msg import Bool
-        self.Bool = Bool; self.hb = self.node.create_publisher(Bool, '/k2_execution/heartbeat', 10); self.hardware = hardware; self.robot = UrRobot(self.node, use_moveit=moveit, status_topics=hardware == 'ursim', **k)
+        from std_msgs.msg import Float32
+        self.hb = self.node.create_publisher(Float32, '/k2_execution/heartbeat', 10); self.hardware = hardware; self.robot = UrRobot(self.node, use_moveit=moveit, status_topics=hardware == 'ursim', **k)
         if hardware == 'ursim':
             from std_srvs.srv import Trigger
             from ur_msgs.srv import SetSpeedSliderFraction
@@ -38,6 +38,10 @@ class Ros:
         if self.hardware == 'ursim': self.sl.call_async(self.SS.Request(speed_slider_fraction=float(v)))
         else: self.pub.publish(self.F(data=[float(v)]))
         return now()
+    def beat(self, state):
+        from k2_execution.watchdog import silence
+        from std_msgs.msg import Float32
+        self.hb.publish(Float32(data=silence(state)))
     def trigger(self, n): return self.trig[n].call_async(self.Trigger.Request())
     def restart_program(self, tries=6):
         """Operator action after a pause, a stop or a lost link: send External Control again until the robot reports it running for 4 s. Returns the number of attempts."""
@@ -60,10 +64,10 @@ def execute(ros, bench, plan, limits=None, hooks=(), on_arm=None, timeout=None, 
         if b != sup.state and sup.state == State.ARMED and on_arm: on_arm(sup)
         while todo and sup.state == State.PRINTING and a - sup.t0 >= todo[0][0]: h = todo.pop(0); fired.append((now() - sup.t0, h[1](sup)))
         if time.monotonic() > end: sup.abort('TEST_TIMEOUT', 'test time-out'); end += 60
-        if len(tick) % 5 == 0: ros.hb.publish(ros.Bool(data=sup.state in (State.ARMED, State.PRINTING)))
+        if len(tick) % 5 == 0: ros.beat(sup.state.value)
         tick.append((b.value, now() - a)); time.sleep(max(0.0, .01 - (now() - a)))
     time.sleep(1.2 if sup.state == State.COMPLETED else .3); t0 = getattr(sup, 't0', now())
-    R = dict(t0=t0, events=[(e.t - t0, e.kind, e.text, e.data) for e in sup.events], state=sup.state.value, fault=sup.fault, fired=fired, tick_max_s={k: max(v for s, v in tick if s == k) for k in {s for s, _ in tick}}, trims=ext.trims[-1], drift=ext.status().drift, late=ext.status().late)
+    R = dict(t0=t0, events=[(e.t - t0, e.kind, e.text, e.data) for e in sup.events], state=sup.state.value, fault=sup.fault, fired=fired, evidence=sup.evidence, tick_max_s={k: max(v for s, v in tick if s == k) for k in {s for s, _ in tick}}, trims=ext.trims[-1], drift=ext.status().drift, late=ext.status().late)
     h = ros.robot.hist; R['rt'] = np.array([x[0] for x in h]) - t0; R['rq'] = np.array([x[2] for x in h]).reshape(-1, 6); R['rage'] = np.array([x[1] - x[0] for x in h]); R['scaling'] = np.array([(a - t0, b) for a, b in ros.robot.scale_hist]).reshape(-1, 2)
     try:
         s = bench.steps(); s = s[s[:, 0] > t0 - .5]; z = bench.do('stopped'); R['board_stop'] = None if z is None or z[0] < t0 - 5 else (z[0] - t0, z[1])
