@@ -61,19 +61,22 @@ def phases(p, corner_mm=0.5, angle=15.0):
     return ph, corner & (p.mode == 'print')
 
 
-def windows(R, width=1.0):
-    """Deposited path cut into pieces of `width` mm: filament that was fed while the tool crossed the piece, against the planned amount."""
+def windows(R, width=1.0, robot=True, extruder=True):
+    """Deposited path cut into pieces of `width` mm: filament that was fed while the tool crossed the piece, against the planned amount.
+    robot=False: an ideal arm, exactly on the plan (paced by the robot-side clock); extruder=False: an ideal extruder. Used to split the error."""
     p = R.p; ph, corner = phases(p); lens = {m['op']: m['length_mm'] for m in p.meta['moves']}; out = []; ok = R.inside & R.moving
     tm, tau = R.t[ok], np.maximum.accumulate(R.tau[ok]); k = np.r_[True, np.diff(tau) > 1e-9]; tm, tau = tm[k], tau[k]
-    when = lambda x: np.interp(x, tau, tm)                                                        # noqa: E731  plan time -> time at which the tool was there
+    gain = (lambda x: np.interp(x, R.t, R.clock)) if np.ndim(R.clock) else (lambda x: 0.0 * x)      # noqa: E731  robot-side clock against the host clock
+    ideal = lambda x: x - np.interp(x, R.t + R.clock, R.clock) if np.ndim(R.clock) else x            # noqa: E731  plan time -> when an ideal arm is there
+    when = (lambda x: np.interp(x, tau, tm)) if robot else ideal                                    # noqa: E731  plan time -> time at which the tool was there
     ops = np.unique(p.op[p.mode == 'print'])
     for o in ops:
         i = np.flatnonzero(p.op == o); i = np.r_[i[0] - 1, i]; s = p.s[i]; n = max(1, int(round((s[-1] - s[0]) / width))); sb = np.linspace(s[0], s[-1], n + 1); tb = np.interp(sb, s, p.t[i])
         if tb[-1] > tau[-1]: break
         ta = when(tb); first, last = i[0], i[-1]                     # next to a rest the tool stands still: there the plan time itself is the boundary
-        if p.v[first] < 1e-9: ta[0] = tb[0]
-        if p.v[last] < 1e-9: ta[-1] = tb[-1]
-        ref = np.diff(np.interp(tb, p.t, p.e)); act = np.diff(R.filament(ta)); m = np.clip(np.searchsorted(p.t, (tb[1:] + tb[:-1]) / 2), 0, len(p.t) - 1)
+        if p.v[first] < 1e-9: ta[0] = ideal(tb[0])
+        if p.v[last] < 1e-9: ta[-1] = ideal(tb[-1])
+        ref = np.diff(np.interp(tb, p.t, p.e)); act = np.diff(R.filament(ta) if extruder else np.interp(ta + gain(ta), p.t, p.e)); m = np.clip(np.searchsorted(p.t, (tb[1:] + tb[:-1]) / 2), 0, len(p.t) - 1)
         for a in range(n): out.append((tb[a], ta[a], ref[a], act[a], sb[a + 1] - sb[a], ph[m[a]], bool(corner[i[0]:i[-1] + 1][(p.s[i[0]:i[-1] + 1] >= sb[a]) & (p.s[i[0]:i[-1] + 1] <= sb[a + 1])].any()), lens[o] < 2.0, str(p.feature[m[a]]), int(p.layer[m[a]]), o))
     return np.array(out, dtype=[('tau', 'f8'), ('t', 'f8'), ('ref', 'f8'), ('act', 'f8'), ('mm', 'f8'), ('phase', 'U16'), ('corner', '?'), ('short', '?'), ('feature', 'U24'), ('layer', 'i4'), ('op', 'i4')])
 
@@ -94,15 +97,20 @@ def metrics(R):
     p = R.p; ok = R.inside; dep = ok & (R.mode == 'print') & R.moving; mv = ok & R.moving; v = np.gradient(p.s, p.t); M = {}
     M['duration_s'] = p.duration; M['state'] = R.ev['state']; M['robot_samples'] = int(ok.sum()); M['robot_rate_hz'] = float(1 / np.mean(np.diff(R.t[ok]))); M['largest_gap_ms'] = float(1e3 * np.diff(R.t[ok]).max())
     M['path_error_mm'] = dict(rms=rms(R.off[mv]), max=float(R.off[mv].max()), max_deposit=float(R.off[dep].max()))
-    tp = R.t + R.clock; te = R.tau - tp; M['robot_time_error_ms'] = dict(mean=float(1e3 * te[dep].mean()), rms=float(1e3 * rms(te[dep])), p95=float(1e3 * np.percentile(np.abs(te[dep]), 95)), max=float(1e3 * np.abs(te[dep]).max()))
+    # time error = position error / speed: meaningless near standstill, so only where the plan moves faster than 5 mm/s
+    tp = R.t + R.clock; te = R.tau - tp; fast = dep & (np.interp(R.tau, p.t, v) > 5.0); M['robot_time_error_ms'] = dict(mean=float(1e3 * te[fast].mean()), rms=float(1e3 * rms(te[fast])), p95=float(1e3 * np.percentile(np.abs(te[fast]), 95)), max=float(1e3 * np.abs(te[fast]).max()), sd=float(1e3 * te[fast].std()))
     along = np.interp(R.tau, p.t, p.s) - np.interp(tp, p.t, p.s); M['robot_along_path_mm'] = dict(rms=rms(along[dep]), max=float(np.abs(along[dep]).max()))
     # filament: against the plan at the same time (extruder alone) and at the same place (what matters for the part)
     ee = R.e - np.interp(tp, p.t, p.e); M['filament_vs_schedule_mm'] = dict(rms=rms(ee[ok]), max=float(np.abs(ee[ok]).max())); ep = R.e - np.interp(R.tau, p.t, p.e); r = np.zeros(len(R.t)); de = np.gradient(p.e, p.s + np.arange(len(p.s)) * 1e-12); rate = np.interp(R.tau, p.t, de)
     M['filament_at_position_mm'] = dict(rms=rms(ep[dep]), max=float(np.abs(ep[dep]).max())); good = dep & (rate > .02) & R.clear; pl = ep[good] / rate[good]; M['placement_mm'] = dict(rms=rms(pl), p95=float(np.percentile(np.abs(pl), 95)), max=float(np.abs(pl).max()))
+    pr = (np.interp(tp, p.t, p.e) - np.interp(R.tau, p.t, p.e))[good] / rate[good]; px = ee[good] / rate[good]; M['placement_parts_mm'] = dict(robot_rms=rms(pr), robot_mean=float(pr.mean()), extruder_rms=rms(px), extruder_mean=float(px.mean()))
     W = windows(R); lf = 100 * (W['act'] / W['ref'] - 1); full = W['mm'] > .8
     g = lambda m: dict(n=int(m.sum()), rms=rms(lf[m]), p95=float(np.percentile(np.abs(lf[m]), 95)), max=float(np.abs(lf[m]).max())) if m.any() else dict(n=0)                                                 # noqa: E731
     M['local_flow_percent'] = dict(all=g(full), **{k: g(full & (W['phase'] == k) & ~W['corner']) for k in ('acceleration', 'constant speed', 'deceleration')}, corner=g(full & W['corner']), short_segments=g(W['short']))
     M['local_flow_by_feature'] = {k: g(full & (W['feature'] == k)) for k in np.unique(W['feature'])}
+    M['local_flow_parts_percent'] = {}
+    for name, a, b in (('robot alone', True, False), ('extruder alone', False, True)):
+        V = windows(R, 1.0, robot=a, extruder=b); x = 100 * (V['act'] / V['ref'] - 1)[V['mm'] > .8]; M['local_flow_parts_percent'][name] = dict(rms=rms(x), p95=float(np.percentile(np.abs(x), 95)), max=float(np.abs(x).max()))
     for w in (2.0, 5.0): V = windows(R, w); M[f'local_flow_percent_{w:g}mm_pieces'] = (lambda x: dict(rms=rms(x), p95=float(np.percentile(np.abs(x), 95)), max=float(np.abs(x).max())))(100 * (V['act'] / V['ref'] - 1)[V['mm'] > .8 * w])
     cum = np.cumsum(W['act'] - W['ref']); M['cumulative_filament_error'] = dict(max_mm=float(np.abs(cum).max()), final_mm=float(cum[-1]), final_percent=float(100 * cum[-1] / W['ref'].sum()))
     ch = np.flatnonzero(np.diff(W['ref'] / W['mm']) / (W['ref'] / W['mm'])[:-1] > .05); M['flow_changes'] = int(len(ch))
@@ -111,7 +119,9 @@ def metrics(R):
     for kind in ('prime', 'retract'):
         k = Q['kind'] == kind
         if k.any(): M[kind] = dict(n=int(k.sum()), largest_amount_error_mm=float(np.abs(Q['got'] - Q['want'])[k].max()), largest_tool_distance_mm=float(Q['away'][k].max()), median_tool_distance_mm=float(np.median(Q['away'][k])))
-    tr = ok & np.isin(R.mode, ['travel', 'lift', 'lower']); k = np.flatnonzero(tr); fed = np.abs(np.diff(R.e))[k[k < len(R.e) - 1]].sum(); M['travel'] = dict(time_s=float(p.t[-1] * np.mean(np.isin(p.mode, ['travel', 'lift', 'lower']))), filament_moved_mm=float(fed), path_error_mm=float(R.off[tr].max()) if tr.any() else 0)
+    # travel away from its end points: next to a standstill the plan time of a sample is only estimated, and retraction and priming happen there
+    tr = ok & R.clear & np.isin(R.mode, ['travel', 'lift', 'lower']); k = np.flatnonzero(tr); k = k[k < len(R.e) - 1]; pe = np.interp(R.tau, p.t, p.e)
+    M['travel'] = dict(time_s=float(p.t[-1] * np.mean(np.isin(p.mode, ['travel', 'lift', 'lower']))), filament_planned_mm=float(np.abs(np.diff(pe))[k].sum()), filament_moved_mm=float(np.abs(np.diff(R.e))[k].sum()), path_error_mm=float(R.off[tr].max()) if tr.any() else 0)
     L = []
     for a in np.unique(W['layer']): w = W[W['layer'] == a]; i = ok & (R.layer == a) & dep; L.append(dict(layer=int(a), start_s=float(w['tau'][0]), time_error_ms=float(1e3 * te[i].mean()), filament_error_mm=float((w['act'] - w['ref']).sum())))
     M['layers'] = L; t1, t2 = L[0]['time_error_ms'], L[-1]['time_error_ms']; M['drift_ms'] = float(np.polyfit(R.t[dep], te[dep], 1)[0] * p.duration * 1e3) if len(L) else t2 - t1

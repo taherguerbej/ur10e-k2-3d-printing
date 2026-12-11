@@ -57,14 +57,14 @@ class KlipperExtruder(Extruder):
                     self.t_status = now(); self.st.t = e; self.st.state = s['webhooks']['state']; self.st.text = s['webhooks']['state_message'].splitlines()[0]
                     if th:
                         self.offset = e - th['estimated_print_time']; self.st.stalls = th['stalls']; self.st.ahead = max(0.0, th['print_time'] - th['estimated_print_time'])
-                        if self.ref is not None: self.st.drift = self._drift()
+                        if self.ref is not None: self._clock(e)
                     self.st.temperature, self.st.target = ex.get('temperature', 0.0), ex.get('target', 0.0)
                     self.st.stall_line = s.get('gcode_button e_motor_stall', {}).get('state') == 'PRESSED'
                     self.st.filament = s.get('filament_switch_sensor toolhead_filament', {}).get('filament_detected', True)
                     m = s.get('mcu', {}).get('last_stats', {})
                     if m and m != self.link:                         # Klipper renews these numbers once per second; a healthy board always sends something in a second
                         self.st.board_silent = bool(self.link) and m.get('bytes_read') == self.link.get('bytes_read'); self.link = m
-                    self.polls.append((self.t_status, self.st.temperature, self.st.target, self.st.ahead, self.st.fed, self.st.stalls, self.st.drift, self.st.trimmed, self.slip))
+                    self.polls.append((self.t_status, self.st.temperature, self.st.target, self.st.ahead, self.st.fed, self.st.stalls, self.st.drift, self.st.trimmed, self.slip, self.st.rejected))
                 if self.emergency is None: self.emergency = Api(self.path)          # opened in advance: the stop must not wait for a connection
             except Exception as x:                                   # noqa: BLE001  (socket gone, time-out, klippy restarting)
                 if c: c.close()
@@ -110,7 +110,16 @@ class KlipperExtruder(Extruder):
             # without the wanted clock correction: what remains is the error of the program itself
             e = m[:, 0] - pt0 - due + np.interp(due, *np.array(self.trims).T); self.slip = float(np.median(e)); self.st.late = max(self.st.late, float(e.max()), key=abs); self.st.checked = max(self.st.checked, float(due[-1]))
 
-    def _drift(self): return self.offset + (self.follow() if self.follow else 0.0) - self.ref
+    def _clock(self, t):
+        """Difference between the board's crystal and the robot-side clock since the start. The robot part is read directly. The board part comes
+        from Klipper's clock estimate, which can jump by milliseconds when replies are delayed (seen with a loaded PC). A crystal drifts slowly, so a
+        change faster than 200 ppm plus 0.1 ms of noise is not followed; it is counted in `rejected`."""
+        b = self.offset - self.b0
+        if self.b_last is not None:
+            inc = b - self.b_last
+            if abs(inc) > 2e-4 * (t - self.t_last) + 1e-4: self.st.rejected += inc; inc = 0.0
+            self.b_clean += inc
+        self.b_last, self.t_last = b, t; self.st.drift = self.b_clean + ((self.follow() - self.f0) if self.follow else 0.0)
 
     def status(self):
         with self.lock:
@@ -131,7 +140,7 @@ class KlipperExtruder(Extruder):
 
     def start(self, plan, lead=2.0):
         self.pt0 = None; self.plan, self.limit, self.err = plan, np.inf, None; self.halt.clear(); self.fc = Api(self.path, 30.0)
-        with self.lock: self.st.fed = self.st.checked = self.st.late = self.st.drift = self.st.trimmed = 0.0; self.ref = None; self.trims = [(0.0, 0.0)]
+        with self.lock: self.st.fed = self.st.checked = self.st.late = self.st.drift = self.st.trimmed = self.st.rejected = 0.0; self.ref = None; self.b_last = None; self.b_clean = 0.0; self.trims = [(0.0, 0.0)]
         # G4 reserves the lead. Klipper answers this script only when less than about 1 s is left, so it is sent without waiting;
         # the print time at which the dwell ends is already visible in the status.
         self.fc.post('gcode/script', script='\n'.join(['M83', 'G92 X0 E0'] + (['SET_PIN PIN=robot_start VALUE=1'] if self.pin else []) + [f'G4 P{1000 * lead:.3f}']))
@@ -142,7 +151,7 @@ class KlipperExtruder(Extruder):
             if time.monotonic() > end: raise TimeoutError('Klipper did not take the start command')
             time.sleep(.004)
         self.x0 = th['position'][0]                                  # G92 moves only the G-code origin: Klipper's motion queue goes on counting from the last print
-        c.close(); self.offset = r['eventtime'] - th['estimated_print_time']; self.ref = self.offset + (self.follow() if self.follow else 0.0); self.pt0 = th['print_time']; self.t0 = r['eventtime'] + left                    # print time -> host clock through Klipper's clock synchronisation
+        c.close(); self.offset = r['eventtime'] - th['estimated_print_time']; self.b0 = self.offset; self.b_last, self.t_last = 0.0, r['eventtime']; self.f0 = self.follow() if self.follow else 0.0; self.ref = self.b0 + self.f0; self.pt0 = th['print_time']; self.t0 = r['eventtime'] + left                    # print time -> host clock through Klipper's clock synchronisation
         return self.t0
     def stream(self):
         self.feeder = threading.Thread(target=self._feed, args=(self.plan,), daemon=True); self.feeder.start()
@@ -162,7 +171,7 @@ class KlipperExtruder(Extruder):
     def _trimmed(self, p, i, j):
         """The two machines run on different crystals. Their measured difference is corrected by a slightly different feedrate, at most 0.1 %."""
         x = [k for k in range(i, j) if p.lines[k].startswith('G1 X')]; T = sum(p.line_t[k] - (p.line_t[k - 1] if k else 0.0) for k in x); self.st.trimmed = done = self.trims[-1][1]
-        c = float(np.clip(self._drift() - done, -1e-3 * T, 1e-3 * T))
+        c = float(np.clip(self.st.drift - done, -1e-3 * T, 1e-3 * T))
         if not x or abs(c) < 1e-7: return p.lines[i:j]
         self.trims.append((float(p.line_t[j - 1]), done + c)); f = 1 / (1 - c / T); out = list(p.lines[i:j])
         for k in x: a, b = out[k - i].rsplit(' F', 1); out[k - i] = f'{a} F{float(b) * f:.6f}'

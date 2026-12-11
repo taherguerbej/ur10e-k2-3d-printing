@@ -25,4 +25,4 @@ if __name__ == '__main__':
         print(f"{'FAIL' if w > 1e-3 else 'PASS'} {Path(f).name}: {t[-1]:.1f} s, largest schedule error {1e3 * w:.3f} ms, at the end {1e3 * e[-1]:+.3f} ms")
         if w > 1e-3:
             j = np.flatnonzero(np.abs(np.diff(e)) > 1e-4); print('   steps:', [(round(float(t[i]), 2), str(mode[i + 1]), round(1e3 * float(e[i + 1] - e[i]), 3)) for i in j[:12]], len(j))
-    raise SystemExit(bad)
+    raise SystemExit(int(bad))                                       # a NumPy integer would be printed and give exit status 1

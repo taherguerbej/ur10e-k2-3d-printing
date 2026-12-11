@@ -109,3 +109,49 @@ def test_unreachable():
 
 def test_plan_file(tmp_path):
     PLAN.save(tmp_path); q = Plan.load(tmp_path); assert np.array_equal(q.q, PLAN.q) and q.meta['gcode_sha256'] == PLAN.meta['gcode_sha256']
+
+
+def test_clock_estimate_jump_is_not_followed():
+    """Klipper's clock estimate jumps by 2.5 ms (delayed replies on a loaded PC); a real crystal cannot do that."""
+    from k2_execution.extruder_klipper import KlipperExtruder
+    x = KlipperExtruder.__new__(KlipperExtruder); from k2_execution.interfaces import ExtruderStatus
+    x.st = ExtruderStatus(); x.follow = None; x.b0 = 0.0; x.f0 = 0.0; x.b_last = None; x.b_clean = 0.0
+    for i in range(400):                                             # 100 s at 0.25 s, board 30 ppm fast, noise 0.03 ms, jump at 50 s
+        t = .25 * i; x.offset = -30e-6 * t + 3e-5 * ((i * 7919) % 13 - 6) / 6 - (2.5e-3 if t >= 50 else 0.0); x._clock(t)
+    assert abs(x.st.drift + 30e-6 * 100) < 2e-4 and abs(x.st.rejected + 2.5e-3) < 2e-4
+
+
+def test_own_pause_is_not_a_robot_fault():
+    """The supervisor process pauses for 150 ms (a garbage collection, a busy PC): the joint states queued meanwhile are not yet read."""
+    c, r, x, s = rig(); run(c, s, (State.PRINTING,)); [(s.tick(), c.advance(.01)) for _ in range(100)]
+    r.frozen = True; c.advance(.15); s.tick(); assert s.state == State.PRINTING                  # first cycle after the pause: the age checks wait
+    r.frozen = None; c.advance(.01); s.tick(); assert s.state == State.PRINTING
+
+
+def test_long_own_pause_stops_the_print():
+    c, r, x, s = rig(); run(c, s, (State.PRINTING,)); [(s.tick(), c.advance(.01)) for _ in range(100)]
+    c.advance(.3); s.tick(); assert s.state in (State.ABORTING, State.FAULT) and s.fault['code'] == 'SUPERVISOR_LATE'
+
+
+def test_no_full_garbage_collection_while_printing():
+    import gc
+    c, r, x, s = rig(); run(c, s, (State.PRINTING,)); assert not gc.isenabled()
+    run(c, s, (State.COMPLETED,), limit=400); assert gc.isenabled() and any(e.kind == 'pauses' for e in s.events)
+
+
+def test_repeated_pauses_do_not_hide_lost_robot_data():
+    """The supervisor is late on every cycle (60 ms) while the robot data stop: still found, after at most one extra pause."""
+    c, r, x, s = rig(); run(c, s, (State.PRINTING,)); [(s.tick(), c.advance(.01)) for _ in range(100)]; r.frozen = True; n = 0
+    while s.state == State.PRINTING and n < 20: c.advance(.06); s.tick(); n += 1
+    assert s.fault['code'] == 'ROBOT_COMMUNICATION' and n <= 3
+
+
+def test_error_while_printing_stops_both_machines():
+    import gc
+    c, r, x, s = rig(); run(c, s, (State.PRINTING,)); real, calls = x.status, []
+
+    def broken():
+        calls.append(1)
+        if len(calls) == 1: raise RuntimeError('test')
+        return real()
+    x.status = broken; s.tick(); run(c, s, (State.FAULT,)); assert s.fault['code'] == 'SUPERVISOR_ERROR' and gc.isenabled()

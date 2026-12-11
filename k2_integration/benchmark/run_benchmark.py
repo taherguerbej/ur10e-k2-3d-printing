@@ -16,7 +16,7 @@ def save(R, plan, d):
     m = [x for x in R['moves'] if x[1] > -.5]; q = {n: np.array([x[1:] for x in m if x[0] == n]).reshape(-1, 6) for n in ('toolhead', 'extruder')}
     np.savez_compressed(d / 'record.npz', robot_t=R['rt'], robot_q=R['rq'], robot_age=R['rage'], speed_scaling=R['scaling'], step_t=R['st'], step_arrival=R['sarr'], step_sign=R['sg'].astype(np.int8),
                         klipper_moves=q['toolhead'], klipper_extruder_moves=q['extruder'], klipper_poll=R['polls'], supervisor=R['samples'],
-                        columns=json.dumps(dict(klipper_moves='time, duration, start velocity, acceleration, start position, direction', klipper_poll='t, temperature, target, scheduled ahead, plan time fed, stalls, clock drift, trimmed, schedule error', supervisor='t, plan t, robot plan t, lag mm, off path mm, scaling, temperature, e plan, robot-side clock gain')))
+                        columns=json.dumps(dict(klipper_moves='time, duration, start velocity, acceleration, start position, direction', klipper_poll='t, temperature, target, scheduled ahead, plan time fed, stalls, clock drift, trimmed, schedule error, clock estimate jumps ignored', supervisor='t, plan t, robot plan t, lag mm, off path mm, scaling, temperature, e plan, robot-side clock gain')))
     (d / 'events.json').write_text(json.dumps({k: R[k] for k in ('events', 'state', 'fault', 'fired', 'tick_max_s', 'late', 'trims', 'drift', 'board_stop')}, indent=1, default=str) + '\n')
 
 

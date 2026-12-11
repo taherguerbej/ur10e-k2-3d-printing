@@ -4,12 +4,27 @@ NOT a safety controller. It is ordinary software on an ordinary PC. Personnel an
 system, the hardware supply cut-off and the independent heater limiter (docs/staged_validation_protocol.md).
 
 tick() is called at about 100 Hz. It does not block, except for about 0.1 to 0.3 s while arming, before anything moves. Strategy S2: planned synchronisation, monitored, with a coordinated stop."""
-from dataclasses import dataclass, field
+import gc
+import time
+from dataclasses import dataclass
 from enum import Enum
 
 import numpy as np
 
 from .interfaces import Event, now
+
+# Python's full garbage collection stops every thread of this process. With the samples recorded during a long print it took 60 to over 100 ms
+# (cube benchmark, 2026-12-11: 'no joint states for 100 ms' at 281 s although the driver had sent every message). While the machines move,
+# only young objects are collected, once a second; the length of every collection is measured.
+GC = dict(t=0.0, longest=0.0, on=False)
+
+
+def _gc_watch(phase, info):
+    if phase == 'start': GC['t'] = time.perf_counter()
+    elif GC['on']: GC['longest'] = max(GC['longest'], time.perf_counter() - GC['t'])
+
+
+gc.callbacks.append(_gc_watch)
 
 
 class State(str, Enum):
@@ -35,6 +50,8 @@ class Limits:
     ready_timeout: float = 600.0
     robot_stale: float = 0.10         # no joint state for this long [s]
     extruder_stale: float = 0.40      # no answer from Klipper for this long [s]
+    tick_gap: float = 0.04            # the supervisor itself paused this long: for 50 ms the age limits are raised by the pause, while the queued messages are read [s]
+    self_late: float = 0.25           # the supervisor itself paused this long: it could not watch, so the print stops [s]
     scaling: float = 0.99             # any speed scaling below this ends the run
     path_lag: float = 0.60            # along-path distance between tool and plan [mm] (about 1.3 bead widths)
     off_path: float = 0.60            # distance from the planned path [mm]
@@ -67,13 +84,22 @@ class Tracker:
 class Supervisor:
     def __init__(self, robot, extruder, limits=None, clock=now, log=None):
         self.robot, self.ext, self.lim, self.clock, self.log = robot, extruder, limits or Limits(), clock, log or (lambda e: None)
-        self.state, self.events, self.samples, self.plan, self.fault = S.IDLE, [], [], None, None; self.autostart = False; self.go_ = False; self.keep = True
+        self.state, self.events, self.samples, self.plan, self.fault = S.IDLE, [], [], None, None; self.autostart = False; self.go_ = False; self.keep = True; self.quiet = False; self.gap_longest = 0.0; self.gc_young = 0.0; self.t_read = None; self.slack = 0.0; self.slack_end = -1.0
 
     # ---- records
     def event(self, kind, text='', **d): e = Event(self.clock(), kind, text, d); self.events.append(e); self.log(e); return e
     def to(self, s):
         if s not in ALLOWED[self.state]: raise RuntimeError(f'transition {self.state.value} -> {s.value} is not allowed')
         self.event('state', s.value, previous=self.state.value); self.state = s; self.since = self.clock()
+        if s == S.ARMED: self._quiet(True)
+        elif s in (S.COMPLETED, S.FAULT, S.IDLE): self._quiet(False)
+
+    def _quiet(self, on):
+        """No full garbage collection while the machines move (see GC above). The full collection runs here, before the start time is fixed."""
+        if on:
+            gc.collect(); gc.freeze(); gc.disable(); GC.update(on=True, longest=0.0); self.quiet = True; self.gap_longest = 0.0; self.gc_young = self.clock()
+        elif self.quiet:
+            self.quiet = GC['on'] = False; gc.unfreeze(); gc.enable(); self.event('pauses', '', longest_collection_ms=1e3 * GC['longest'], longest_cycle_gap_ms=1e3 * self.gap_longest)
 
     # ---- operator commands
     def load(self, plan):
@@ -130,13 +156,15 @@ class Supervisor:
         elif self.clock() - self.warm < L.temp_settle: w.append('extruder: temperature settling')
         return w
 
-    def machine_fault(self, r, x, stale=None):
+    def machine_fault(self, r, x, stale=None, slack=0.0):
+        """slack: the supervisor itself has just paused for this long; messages that arrived meanwhile are still queued. The age limits grow by
+        the pause only, so lost data are still found, at most one pause later."""
         L, T = self.lim, self.plan.meta['temperature_c']
         if not r.safety_normal: return 'ROBOT_SAFETY', r.text
         if not r.program_running: return 'ROBOT_PROGRAM_STOPPED', 'External Control is not running'
-        if r.age > (stale or L.robot_stale): return 'ROBOT_COMMUNICATION', f'no joint states for {1e3 * r.age:.0f} ms'
+        if r.age > (stale or L.robot_stale) + slack: return 'ROBOT_COMMUNICATION', f'no joint states for {1e3 * r.age:.0f} ms'
         if x.state in ('shutdown', 'error', 'startup'): return 'EXTRUDER_SHUTDOWN', x.text
-        if x.state == 'disconnected' or x.age > L.extruder_stale: return 'EXTRUDER_COMMUNICATION', f'no answer from Klipper for {1e3 * x.age:.0f} ms'
+        if x.state == 'disconnected' or x.age > L.extruder_stale + slack: return 'EXTRUDER_COMMUNICATION', f'no answer from Klipper for {1e3 * x.age:.0f} ms'
         if x.board_silent: return 'EXTRUDER_BOARD_LINK', 'Klipper received nothing from the K2 board for a whole second'
         if x.stall_line: return 'EXTRUDER_MOTOR_FAULT', 'fault line PB12 of the motor controller'
         if not x.filament: return 'FILAMENT_RUNOUT', 'filament sensor PA11'
@@ -151,8 +179,20 @@ class Supervisor:
     # ---- the cycle
     def tick(self):
         t, L, s = self.clock(), self.lim, self.state
-        if s in (S.IDLE, S.COMPLETED, S.FAULT): return s
+        if self.quiet and t - self.gc_young > 1.0: gc.collect(1); self.gc_young = t
+        if s in (S.IDLE, S.COMPLETED, S.FAULT): self.t_read = None; return s
+        try:
+            return self._tick(t, L, s)
+        except Exception as e:                                                                  # an error must not leave the machines running
+            if self.state not in (S.ARMED, S.PRINTING): raise
+            self._abort('SUPERVISOR_ERROR', f'{type(e).__name__}: {e}'); return self.state
+
+    def _tick(self, t, L, s):
         r, x = self.robot.status(), self.ext.status()
+        tr = self.clock(); gap = tr - (self.t_read if self.t_read is not None else tr); self.t_read = tr       # time between two readings: did this process pause?
+        if gap > L.tick_gap: self.slack, self.slack_end = gap, tr + .05
+        slack = self.slack if tr <= self.slack_end else 0.0
+        if s == S.PRINTING and self.quiet: self.gap_longest = max(self.gap_longest, gap)
         if s == S.PREPARING:
             a, b = self.robot.prepared(), self.ext.prepared()
             if a or b: self._abort('PREPARATION', a or b)
@@ -163,7 +203,7 @@ class Supervisor:
             elif t - self.since > L.ready_timeout: self._abort('NOT_READY', '; '.join(self.missing))
             elif not self.missing and (self.autostart or self.go_): self._arm(x)
         elif s == S.ARMED: self._armed(t, r, x)
-        elif s == S.PRINTING: self._printing(t, r, x)
+        elif s == S.PRINTING: self._printing(t, r, x, gap, slack)
         elif s == S.ABORTING: self._aborting(t, r, x)
         return self.state
 
@@ -183,15 +223,16 @@ class Supervisor:
             self.verified = True; self.event('start confirmed', '', klipper_checked_s=x.checked, klipper_late_ms=1e3 * x.late, buffered_s=x.ahead)
         if t >= self.t0: self.verified = False; self.to(S.PRINTING)
 
-    def _printing(self, t, r, x):
+    def _printing(self, t, r, x, gap=0.0, slack=0.0):
         L, pt = self.lim, t - self.t0
+        if gap > L.self_late: return self._abort('SUPERVISOR_LATE', f'the supervisor itself did not run for {1e3 * gap:.0f} ms')
         if r.goal == 'succeeded' and pt > self.plan.duration - .05 and self.stop_at is None:
             if x.fed < self.plan.duration - 1e-6 or x.error: return self._abort('EXTRUDER_GCODE', x.error or f'only {x.fed:.2f} s of the program were accepted')
             if pt > self.plan.duration + .1:
                 self.ext.finish(self.plan); self.robot.record = False; return self.to(S.COMPLETED)
             return
         if self.stop_at is not None and pt >= self.stop_at + L.robot_lag: return self._controlled(t)
-        f = self.machine_fault(r, x)
+        f = self.machine_fault(r, x, slack=slack)
         if not f and self.stop_at is None and x.fed < min(pt + L.reserve, self.plan.duration - 1e-6): f = ('EXTRUDER_UNDERRUN', f'only {x.fed - pt:.2f} s of G-code left in Klipper')
         if not f and r.goal in ('rejected', 'aborted', 'canceled', 'succeeded') and pt < self.plan.duration - .05: f = ('ROBOT_TRAJECTORY', f'trajectory {r.goal}: {r.text}')
         if not f and r.speed_scaling < L.scaling: f = ('ROBOT_SPEED_SCALING', f'{100 * r.speed_scaling:.0f} %')

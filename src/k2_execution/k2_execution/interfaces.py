@@ -41,6 +41,7 @@ class ExtruderStatus:
     stalls: int = 0
     drift: float = 0.0                # clock of the extruder board against the robot's clock since arming [s], + = extruder late
     trimmed: float = 0.0              # part of it already corrected in the commands sent
+    rejected: float = 0.0             # jumps of Klipper's clock estimate that were not followed [s]
 
 
 class Robot(ABC):
