@@ -1,227 +1,150 @@
-# robotic_3d_printing_ws
+# UR10e × Creality K2: robotic 3D printing
 
-SIGMA Clermont S9 project: an FDM print head on a Universal Robots arm, **simulation only**.
-This workspace mounts any head from a catalogue on a UR3e or UR10e, using one launch argument for each
-(`ur_type:=ur10e|ur3e`, `head:=<name>`). **The project robot is the UR10e** (default everywhere); UR3e stays supported for comparison.
+**SIGMA Clermont · Projet 3A, semester 9 (2026–2027)**
+Students: Guerbej Mohamed Taher, Jomaa Mohamed Ali · Supervisors: A. Babut, C. Bouzgarrou
 
-Tested on ROS 2 **Humble** (Ubuntu 22.04): ur_description 2.9.0, ur_robot_driver 2.11.0, MoveIt 2.5.9.
+A Universal Robots **UR10e** arm carrying the print head of a **Creality K2** printer (original extruder, hotend and toolhead board), driven by **ROS 2** on the robot side and by **unmodified Klipper** on the extruder side, with one supervisor that starts, watches and stops both together.
 
-> **Simulation only.** Nothing here may connect to a real robot. The only allowed `robot_ip` values are
-> `localhost` / `127.0.0.1` (mock hardware) or a local URSim container.
+![status](https://img.shields.io/badge/status-simulation%20verified%2C%20hardware%20not%20started-orange)
+![ROS 2](https://img.shields.io/badge/ROS%202-Humble-blue)
+![robot](https://img.shields.io/badge/robot-UR10e-lightgrey)
+![extruder](https://img.shields.io/badge/extruder-Creality%20K2%20%2B%20Klipper-green)
+![final validation](https://img.shields.io/badge/final%20validation-5%20March%202027-red)
 
-## Three-layer virtual print
+<p align="center">
+  <img src="k2_integration/mechanical_design/figures/mounting_axial.png" width="44%" alt="K2 print head on the A1 axial carrier (CAD)">
+  <img src="docs/readme/cube.gif" width="54%" alt="Virtual print of the hollow cube on the UR10e">
+</p>
+<p align="center"><sub>Left: the K2 head on the A1 axial carrier (CAD, before measurement of the real parts). Right: replay of the hollow-cube print, recorded from URSim joint states and Klipper's decoded motor steps (sped up).</sub></p>
 
-The Phase 2 demo publishes simulated UR10e motion and filament deposition in RViz. The runbook covers the mock extruder, the two synchronization strategies, the archived trajectories and the measured interpolation discrepancy. [Phase 2 runbook and results](docs/phase2_virtual_print.md)
+> **Simulation only so far.** Nothing has been bought, powered, flashed or heated. Every result below is a software result. The physical work starts with the inventory and the purchase of the toolhead board (December 2026).
 
-## Native K2 head: from CAD to a supervised virtual print
+## Where the project stands (12 December 2026)
 
-Branch `feature/k2-integration`. A supervisor (`src/k2_execution`) starts, monitors and stops the UR10e (official driver, URSim) and the
-Creality K2 extruder (unmodified Klipper, virtual board) together. Three parts were sliced and printed this way **in simulation**.
-Start at [`k2_integration/PLAN_A_STATUS.md`](k2_integration/PLAN_A_STATUS.md); evidence in
-[`k2_integration/final_verification/`](k2_integration/final_verification/README.md).
+| Done (in simulation and on paper) | Next (hardware) |
+|---|---|
+| Strategy chosen: **Plan A, native K2**, kept through the whole implementation (a failed test leads to correction, not to a change of plan) | Inventory and measurement of the recovered motor, hotend and nozzles |
+| Execution supervisor (8 states, watchdog, 103 unit tests), UR10e and Klipper interfaces | Buy the K2 toolhead board (4002010056) and an RS-232 cable |
+| Three parts sliced and printed virtually on URSim with unmodified Klipper: all **COMPLETED** | Staged bench protocol: identification, power, Klipper link, motor, protections, heating, extrusion |
+| 24 fault scenarios, common start within −5.9 ± 1.0 ms | CAD from measured dimensions, prototype, manufacturing |
+| CAD of the complete head and three carriers (173 automatic consistency checks; no real part measured yet) | Mounting on the UR10e, calibration, synchronised tests, first real prints |
+| Feasibility report (French, 60 pages) and implementation roadmap (English) | Final validation, **Friday 5 March 2027** |
 
-## Quick start
+The goal for 5 March 2027 is a **functional** printing system, not an optimised one. It is meant as a technical foundation that future SIGMA student groups can take over: functional integration, safe operation, modularity and clear documentation come first, and measured limitations are documented rather than hidden.
+
+## Virtual prints
+
+Three benchmark parts went from CAD to slicer G-code to a supervised virtual print: robot in URSim, extruder in Klipper with a virtual board, deposit reconstructed from the recorded data.
+
+| Square, one layer | Hollow cube | Two towers |
+|---|---|---|
+| ![square](docs/readme/square.gif) | ![cube](docs/readme/cube.gif) | ![towers](docs/readme/towers.gif) |
+| [full video (WebM)](k2_integration/final_verification/media/square.webm) | [full video (WebM)](k2_integration/final_verification/media/cube.webm) | [full video (WebM)](k2_integration/final_verification/media/towers.webm) |
+
+| Check | Limit | Square | Hollow cube | Two towers |
+|---|---|---|---|---|
+| Duration | – | 180 s | 433 s | 420 s |
+| Filament | – | 118.79 mm | 374.83 mm | 235.50 mm |
+| Placement error, 95 % of the path | 0.225 mm | 0.033 mm | 0.064 mm | 0.036 mm |
+| Local flow error, 95 % of 1 mm pieces | 5 % | 2.9 % | 4.7 % | 3.3 % |
+| Final state | – | COMPLETED | COMPLETED | COMPLETED |
+
+Open point: a fourth, hand-written file with fast curves misses the 5 % flow limit as recorded (6.2 %). Details, figures and fault tests: [`k2_integration/final_verification/`](k2_integration/final_verification/README.md).
+
+<p align="center">
+  <img src="k2_integration/final_verification/figures/cube_whole.png" width="70%" alt="Placement and flow errors along the hollow-cube print">
+</p>
+
+## Print head and carrier
+
+<p align="center">
+  <img src="k2_integration/mechanical_design/figures/toolhead_exploded.png" width="49%" alt="K2 toolhead, exploded">
+  <img src="k2_integration/mechanical_design/figures/section_filament_path.png" width="40%" alt="Section through the filament path">
+</p>
+<p align="center">
+  <img src="k2_integration/mechanical_design/figures/mountings_side_view.png" width="70%" alt="Three carriers: A1 axial bridge, A2 L-bracket, A3 offset backplate">
+</p>
+
+The original K2 extruder, hotend and toolhead board are kept; a custom carrier replaces the moulded K2 housing and fixes the head to the UR10e flange through the SIGMA coupling plate. Three carriers were designed; **A1, the axial bridge**, is recommended (nozzle on the flange axis, wrist free at every angle, about 0.66 kg); A2 is the fallback if the filament drags in the tube bend. Geometry is conceptual until the recovered parts are measured. STEP files, parameters, regeneration scripts and SolidWorks macros: [`k2_integration/mechanical_design/`](k2_integration/mechanical_design/README.md).
+
+## Architecture
+
+<p align="center">
+  <img src="k2_integration/final_verification/figures/architecture.png" width="55%" alt="Software architecture">
+</p>
+
+- **One plan, two machines.** The slicer G-code becomes one common print plan: joint path for the robot, filament amount along the path for the extruder.
+- **Robot side:** ROS 2 Humble, MoveIt 2, `ur_robot_driver`, External Control on the UR10e (URSim in simulation).
+- **Extruder side:** standard Klipper host and the K2 toolhead board's factory firmware over RS-232; a virtual path axis keeps the extrusion rate proportional to the tool speed.
+- **Supervisor** (`src/k2_execution`): state machine, common start, monitoring, coordinated stop, recording. It is a watchdog, **not a safety controller**: safety relies on the robot's own safety functions and on independent hardware protections.
+
+## Plan to the final validation
+
+<p align="center">
+  <img src="docs/readme/gantt.png" width="80%" alt="Provisional Gantt chart, December 2026 to 5 March 2027">
+</p>
+
+- **December 2026:** inventory, laboratory confirmation, first purchase, first software tasks.
+- **W1–W7, 4 January – 19 February 2027:** bench tests, mechanics, integration on the robot; target: an operational system before the holiday week.
+- **Holiday, 22–26 February:** nothing scheduled.
+- **W8, 1–5 March:** final prints, evaluation, corrections, handover documentation, demonstration. **Final validation on Friday 5 March 2027.**
+
+Every powered step needs verified electrical compatibility and the laboratory's approval; no firmware is flashed during the initial characterisation. The dates are a planning target: delays extend the schedule, they never shorten a safety gate. Full plan: [implementation roadmap](reports/plan_A_implementation_roadmap/roadmap.pdf).
+
+## Documents
+
+| Document | Language | Content |
+|---|---|---|
+| [Implementation roadmap](reports/plan_A_implementation_roadmap/roadmap.pdf) | English | work packages, Gantt chart, purchases, decision gates, responsibilities, project handover |
+| [Feasibility report](reports/plan_A_feasibility/report.pdf) | French | design, electrical and software architecture, numerical verification, test protocol; the technical reference |
+| [Plan A status](k2_integration/PLAN_A_STATUS.md) | English | index of the K2 integration work |
+| [Software verification](k2_integration/final_verification/README.md) | English | supervisor, synchronisation, faults, limitations |
+| [Staged validation protocol](k2_integration/docs/staged_validation_protocol.md) | English | bench and robot test stages with pass criteria |
+| [Purchasing list](k2_integration/procurement/purchasing_list_plan_a.md) | English | parts, references, conditions |
+| [Workspace reference](docs/workspace_reference.md) | English | packages, frames, head catalogue, commands |
+
+## Repository layout
+
+| Path | Content |
+|---|---|
+| `src/` | ROS 2 packages: head catalogue and description, bring-up, printing interfaces, `k2_execution` supervisor |
+| `k2_integration/` | native K2 work: Klipper configuration, CAD, benchmark, tests, verification, procurement |
+| `reports/` | LaTeX sources and PDFs of the reports (`make` in each folder rebuilds the PDF) |
+| `hardware/`, `docs/` | earlier head studies (SIGMA V3, Sprite Pro) and phase notes |
+| `media/` | videos, including the first UR10e cube simulation of November 2026 |
+| `scripts/`, `results/` | analysis scripts and their results |
+
+| Branch | Content |
+|---|---|
+| `main` | current state (same as `feature/k2-integration`) |
+| `feature/k2-integration` | Plan A, native K2: active branch |
+| `feature/printing-pipeline` | three-layer virtual print and Sprite Pro study (frozen) |
+| `investigation/sigma-v3-1-hybrid-k2` | Plan B study, SIGMA V3.1 hybrid (documented, not pursued) |
+
+## Quick start (simulation)
 
 ```bash
-cd robotic_3d_printing_ws
-./scripts/fetch_third_party_heads.sh        # optional: MECA500 and UR_Slicer meshes -> third_party/
 source /opt/ros/humble/setup.bash
 colcon build --symlink-install
 source install/setup.bash
-python3 scripts/check_heads.py              # headless validation of every head on ur3e + ur10e
-ros2 launch printing_bringup view_head.launch.py ur_type:=ur10e head:=sigma_v3
+python3 -m pytest src/k2_execution/test                      # supervisor tests, no simulator needed
+ros2 launch printing_bringup view_head.launch.py ur_type:=ur10e head:=k2_plus_axial
 ```
 
-## Packages
+Klipper, URSim and the full campaign: [`k2_integration/final_verification/README.md`](k2_integration/final_verification/README.md#reproduce).
 
-| Package | Content | Status |
-|---|---|---|
-| `printhead_catalog` | `config/heads/*.yaml`: one file per head (the single source of truth) | Phase 1 |
-| `printhead_description` | `printhead.xacro` (generic macro reading a head YAML), `ur_with_printhead.urdf.xacro`, `srdf/ur_with_printhead.srdf.xacro` (UR's SRDF + head), `meshes/sprite_pro/` (our generated meshes) | Phase 1 (+ SRDF preview of Phase 2) |
-| `printing_bringup` | `view_head.launch.py`, `moveit_head.launch.py` (move_group for any head, planning only) | Phase 1 (+ MoveIt preview) |
-| `printing_moveit_config` | MoveIt 2 config with the nozzle as the tool tip | Phase 2 |
-| `printing_interfaces`, `mock_extruder`, `printing_demos` | Mock extruder and test-square demo | Phase 3 |
-| `k2_execution` | Execution supervisor, UR10e and Klipper interfaces, watchdog (not a safety controller) | tested in simulation |
+## Safety
 
-`third_party/` (gitignored) holds fetched meshes. It is never copied into the packages.
-`hardware/` holds the Sprite Pro + SKR Mini E3 V3.0 integration: parameters, parametric CAD, wiring,
-firmware notes. Third-party downloads go in its gitignored `original/` folders
-(`scripts/fetch_hardware_resources.sh`). Start at `docs/sprite_pro_integration.md`.
+- Nothing in this repository may connect to a real robot without the laboratory's approval and the staged protocol. The default `robot_ip` values are `localhost` or a local URSim container.
+- The K2 toolhead board talks **RS-232**: never connect a 3.3 V USB-UART to it.
+- No firmware is flashed during the initial characterisation; firmware changes would follow a separate, laboratory-approved procedure.
 
-## Frame convention
+## History
 
-```
-world -> base_link ... wrist_3_link -> flange -> printhead_mount -> printhead_base -> nozzle_tcp
-                                          \-> tool0   (UR's own frame, same pose as printhead_mount)
-```
+<p align="center"><img src="docs/readme/first_cube_v1.gif" width="45%" alt="First cube simulation, November 2026"></p>
 
-- The head is attached to the UR **`flange`** frame, as UR recommends for end effectors. `flange` has
-  +x out of the flange, so `printhead_mount` is rotated by rpy (π/2, 0, π/2) from it (the
-  `flange -> tool0` rotation of `ur_description`).
-- **`printhead_mount`** = the flange face, **+z out of the flange**. It coincides exactly with `tool0`;
-  `check_heads.py` verifies this.
-- **`printhead_base`** = the head's own origin: `printhead_mount` + `mount_offset` (e.g. an adapter plate).
-  All visuals, collisions and the inertial are attached here.
-- **`nozzle_tcp`** = the nozzle tip. **Its +z points out of the nozzle, towards the bed.** The
-  deposition direction is +z of `nozzle_tcp`. When printing on a horizontal bed, `nozzle_tcp` +z = world −z.
-- Optional `correction` block: if a head's upstream placement turns out to be wrong, the correction is
-  added as an extra fixed transform (`*_uncorrected` frames), and the upstream values stay untouched.
+The project started in November 2026 with a catalogue of candidate heads in simulation (SIGMA V3, MECA500 head, UR_Slicer, Sprite Pro). The native K2 head was chosen on 10 December 2026. Earlier work stays on its branches and in [`docs/`](docs/).
 
-## Head YAML schema (`printhead_catalog/config/heads/<name>.yaml`)
+## Licences and third-party material
 
-All values are SI (m, kg, rad). Unknown values are written as best guesses and commented
-`# PLACEHOLDER: measure/verify`. A head must load even when it is full of placeholders.
-
-```yaml
-name: <name>                 # must equal the file name
-description: "..."
-source: "..."                # where the geometry comes from
-license: "..."
-status: placeholder|estimated|measured
-warning: "..."               # optional, printed by launch files and check_heads.py when loaded
-mount_offset: {xyz: [x, y, z], rpy: [r, p, y]}    # printhead_mount -> printhead_base
-visuals:                     # list, attached to printhead_base
-  - name: <unique>
-    geometry: {type: box, size: [x, y, z]}
-            | {type: cylinder, radius: r, length: l}       # axis = local z
-            | {type: sphere, radius: r}
-            | {type: mesh, third_party: <repo dir>, path: <path in repo>, scale: [sx, sy, sz]}
-            | {type: mesh, uri: "package://..." or "file://...", scale: [...]}
-    origin: {xyz: [...], rpy: [...]}
-    color: [r, g, b, a]
-    collision_padding: 0.0   # optional per-item override (e.g. the nozzle)
-    parent: <frame name>     # optional: attach to a named frame (see `frames`) instead of printhead_base
-collisions: from_visuals     # or a list with the same item format
-collision_padding: 0.005     # grows primitive collisions on every side; meshes are not padded
-frames:                      # optional named intermediate frames (fixed joints), e.g. coupling_plate
-  - {name: <frame>, parent: printhead_base|<frame>, xyz: [...], rpy: [...]}
-nozzle_tcp: {xyz: [...], rpy: [...], parent: <frame>}   # nozzle tip; parent defaults to printhead_base
-correction:                  # optional
-  mount: {xyz: [...], rpy: [...]}                # applied after mount_offset
-  nozzle_tcp: {xyz: [...], rpy: [...]}           # applied after nozzle_tcp
-inertial: {mass: m, cog: [x, y, z], box_size: [x, y, z]}   # inertia = solid box about the CoG
-```
-
-## Head catalogue
-
-`tool0 -> nozzle_tcp` as computed by `scripts/check_heads.py`. It is the same on ur3e and ur10e.
-
-| Head | Source / licence | Status | Fits UR10e | Mass (est.) | tool0 → nozzle_tcp xyz [m] | rpy [rad] |
-|---|---|---|---|---|---|---|
-| `sigma_v3` | Previous SIGMA team (2A 2025-26) **STEP CAD**, converted by `scripts/convert_sigma_cad.py` into `third_party/sigma_v3_cad/` (internal, gitignored) | estimated (CAD geometry, mass est.) | yes | 0.47 kg | (−0.0050, 0.0110, 0.1378) | (0, 0, π): nozzle along tool0 +z |
-| `meca500_ender3` | [MECA500_3D_Printing](https://github.com/rishika2024/MECA500_3D_Printing) @ `b0b7110`, Apache-2.0 + our adapter plate | estimated | yes | 0.235 kg | (0, 0.0250, 0.0805) | (0, 0, 0) |
-| `ur_slicer_endeffector` | [UR_Slicer](https://github.com/jbliv/UR_Slicer) @ `6b0389c`, **licence unclear: local evaluation only** | placeholder | **no** (bore Ø75.5 vs wrist Ø92–103) | 0.35 kg | (−0.0002, 0.1735, −0.0043) | (π/2, 0, π): **side-mounted**, nozzle along tool0 +y |
-| `ur_slicer_endeffector_ur10e` | same mesh + our Ø63 × 40 mm spacer | placeholder | yes | 0.47 kg | (−0.0002, 0.1735, 0.0357) | (π/2, 0, π): side-mounted |
-| `ur_slicer_toolhead2` | UR_Slicer `Toolhead2.stl` (mm, scale 0.001), **no licence**; lower half of the EndEffector housing, no nozzle | estimated (TCP assumed) | **no** | 0.28 kg | (−0.0002, 0.1735, −0.0043) | (π/2, 0, π) |
-| `wasp_ldm3` | LDM WASP Extruder 3.0 (**clay, not FDM**) on the [WASP_Clay_Kit_on_UR10e](https://github.com/cxlso/WASP_Clay_Kit_on_UR10e) @ `daedea9` mount, **CC BY-NC-SA 4.0**; extruder = our primitives | estimated | yes | 0.95 kg | (0, 0.1493, 0.0380) | (−π/2, 0, 0): side-mounted, nozzle along tool0 +y |
-| `sprite_pro_axial` | **Creality Sprite Extruder Pro**, configuration A: on the flange axis under an L-bracket on the SIGMA plate tab. Our parametric CAD (`hardware/mechanical/`), **estimated envelope** | estimated (hole pattern = placeholder) | yes | 0.54 kg | (0, 0, 0.1303) | (0, 0, π): nozzle along tool0 +z |
-| `sprite_pro_offset` | Sprite Pro, configuration B: beside wrist 3, top 42 mm behind the flange face | estimated (hole pattern = placeholder) | yes (8 % of the q5 × q6 grid collides with wrist 1/forearm) | 0.50 kg | (0, 0.0807, 0.0363) | (0, 0, 0): nozzle along tool0 +z |
-| `generic_box` | Parametric placeholder (donor Ender-3 V3 SE / commercial head) | placeholder | yes | placeholder | (0, 0, 0.115) | (0, 0, 0) |
-
-"Fits UR10e" = no head vertex inside the convex hull of the UR10e wrist collision meshes. All heads fit the UR3e.
-Masses are estimated from mesh volumes × material densities (see each YAML), not weighed.
-
-Head notes (details and the measurements behind them are in each YAML):
-- **`sigma_v3`**: built from the team's final-prototype CAD (head assembly + coupling plate STEP files,
-  meshed with gmsh). Direct-drive extruder with a NEMA 14, heat block + nozzle, two 3010 fans, a stainless
-  bracket bolted under the coupling plate's side tab. Placement from the CAD: the bracket's 4 holes land
-  on the tab holes, and the plate's dowel hole sits on the UR pin hole (tool0 −y). The nozzle points straight
-  down, 137.8 mm from the flange and 12 mm off its axis. The plate's 3 mm centring boss sits in the flange
-  recess (hence 3 mm "behind the flange face" in `check_heads.py`). To regenerate the meshes:
-  `python3 -m venv /tmp/cadvenv && /tmp/cadvenv/bin/pip install gmsh numpy`, then
-  `/tmp/cadvenv/bin/python scripts/convert_sigma_cad.py "General/Annexes_rapport/Dossier technique/Prototype_final"`.
-- **`meca500_ender3`**: upstream, the assembly starts 11 mm above the Meca500 flange. The adapter plate is
-  ours, so the e_plate is seated directly on it (head origin moved 11 mm towards the flange). The model
-  tip is exactly the end of `nozzle.stl`; upstream measured 14–20 mm instead of 8 mm on their physical rig,
-  so the real TCP must be calibrated before printing.
-- **`ur_slicer_endeffector`** (TCP corrected): a Ø75.5 mm bore slips 36.8 mm over a UR5e wrist, with the
-  bolting floor exactly on upstream's flange plane, so the upstream mount is kept. Side mount: the nozzle is
-  perpendicular to the flange axis (tool0 +y). Only the TCP is corrected (+90° about x), so its +z points
-  out of the nozzle. Does not fit the UR10e wrist: use `ur_slicer_endeffector_ur10e`.
-- **`ur_slicer_endeffector_ur10e`**: the same head on a 40 mm spacer (36.8 mm skirt + 3.2 mm clearance),
-  so nothing is behind the flange face. Costs 40 mm of extra lever arm. Alternative (not modelled): cut
-  the skirt off and bolt the floor straight to the flange.
-- **`wasp_ldm3`**: a clay/paste (LDM) extruder, not FDM. A stepper-driven screw meters clay that a
-  pressurised 3 l tank (compressor ≥ 8 bar) pushes through a Ø12 mm hose. The 3D-printed mount is real
-  CAD from a working UR10e setup. WASP gives no CAD for the extruder, so it is modelled with primitives
-  placed from the reference shapes in the mount's Rhino file (Ø32 × 75.3 mm body, NEMA 17 motor, axis
-  38 mm in front of the flange). Side-mounted, tip 149 mm from the flange axis (the nozzle length is
-  estimated from photos). The 685k-triangle mount mesh is used for visuals only; collisions use boxes.
-  In that setup the UR controller drives the extruder through an analogue output (0–5 V) read by an Arduino
-  that generates step/direction pulses: the same interface our mock extruder will simulate.
-- **`sprite_pro_axial` / `sprite_pro_offset`** (generated by `hardware/mechanical/adapters/sprite_adapters.py`
-  from `hardware/mechanical/sprite_pro/sprite_pro_params.yaml`; do not edit by hand): the selected head
-  for the project. Both reuse the SIGMA V3 coupling plate and add an aluminium L-bracket on its tab.
-  Frames: `tool0 → coupling_plate → sprite_adapter → sprite_pro_link (filament inlet) → nozzle_tcp`.
-  No manufacturer CAD of the Sprite Pro is available, so the body is an **estimated envelope**: the
-  nozzle position is ±5 mm and the back-face hole pattern is a placeholder. **The adapters are not
-  released for manufacture**; see `hardware/mechanical/README.md` for the measurements needed.
-- **`ur_slicer_toolhead2`**: matched against EndEffector (62 % of vertices within 0.5 mm after a pure
-  shift): it is the lower 52.5 mm of the same housing, without the nozzle cone and the top cover. It gets
-  the EndEffector placement; its TCP assumes the same hot end.
-
-**Licences.** WASP_Clay_Kit_on_UR10e is CC BY-NC-SA 4.0: non-commercial use only, with credit, and any
-derived file must keep the same licence. Its mount mesh stays in `third_party/` like the others.
-MECA500 files are Apache-2.0: see `THIRD_PARTY_NOTICES.md` and
-`third_party/MECA500_3D_Printing/msr_meca500_robot/LICENSE` (the repo has no top-level LICENSE; each
-package carries its own). UR_Slicer has **no top-level licence**. Its `ur_printer_description` package, which holds the
-meshes, has a BSD-3-Clause `LICENSE` that reads "Copyright (c) 2022, Universal Robots A/S" and looks
-copied from UR's template, so it is unclear whether it covers the authors' own meshes. Until that is
-settled, its meshes are used for local evaluation only, and must never be committed, copied into a
-package or redistributed. Loading a UR_Slicer head prints a warning.
-
-## Adding a head
-
-1. `cp src/printhead_catalog/config/heads/generic_box.yaml src/printhead_catalog/config/heads/<name>.yaml`
-2. Edit it (`name` must equal `<name>`). Mark every unmeasured value `# PLACEHOLDER: measure/verify`.
-3. If it uses third-party meshes, add the repo (pinned commit, sparse paths) to
-   `scripts/fetch_third_party_heads.sh` and reference meshes with `third_party:` + `path:`.
-4. `colcon build --symlink-install && source install/setup.bash` (new files must be installed once).
-5. `python3 scripts/check_heads.py --head <name>`, then view it in RViz.
-
-No xacro or code changes are needed.
-
-## Values still to measure on the real heads
-
-The CAD resolved the SIGMA V3 geometry (bracket, tab direction and attachment, nozzle position, part sizes).
-What CAD cannot give:
-
-| Head | Value | Current value | How |
-|---|---|---|---|
-| `sprite_pro_*` | Back-face hole pattern, nozzle position, body height, mass | placeholder / estimates | Caliper, height gauge, scale; see `hardware/mechanical/README.md` |
-| `sigma_v3` | TCP on the real robot | (−5.0, 11.0, 137.8) mm from CAD | UR TCP calibration (4-point) with the head mounted; the nozzle length depends on how far it is screwed in |
-| `sigma_v3` | Mass / CoG | 0.47 kg, CoG from CAD volumes | Weigh the head; the UR payload wizard estimates the CoG |
-| `meca500_ender3` | TCP | 80.5 mm from CAD | Upstream measured 14–20 mm instead of 8 mm for the tip gap on their rig: calibrate |
-| `wasp_ldm3` | Nozzle length, mass | ~30 mm (photos), 0.95 kg | Measure the extruder once available |
-| all | Mass / CoG | estimates from mesh volumes | Weigh |
-
-## Commands
-
-| Purpose | Command |
-|---|---|
-| Fetch third-party meshes | `./scripts/fetch_third_party_heads.sh` (`--force` to re-fetch) |
-| Build | `colcon build --symlink-install && source install/setup.bash` |
-| Render all heads to PNG (headless) | `python3 scripts/render_heads.py` → `renders/<head>.png` (gitignored) |
-| Render every head on the arm in a printing pose | `python3 scripts/render_robot.py [--ur ur10e] [--head NAME]` → `renders/robot/` (gitignored) |
-| Validate all heads (headless) | `python3 scripts/check_heads.py [--head NAME] [--ur-type ur10e]` |
-| View a head | `ros2 launch printing_bringup view_head.launch.py ur_type:=ur10e head:=sigma_v3` |
-| View with a custom start pose | `ros2 launch printing_bringup view_head.launch.py initial_positions_file:=/abs/pose.yaml` (default: UR default pose) |
-| View a YAML outside the catalogue | `ros2 launch printing_bringup view_head.launch.py head_yaml:=/abs/path.yaml` |
-| MoveIt move_group for a head (headless) | `ros2 launch printing_bringup moveit_head.launch.py ur_type:=ur10e head:=sprite_pro_axial [launch_rviz:=true]` |
-| MoveIt/TF compatibility check (IK on `nozzle_tcp`, validity, FCL vs MoveIt) | `python3 scripts/moveit_check.py [--head NAME]` → `results/moveit_check/<date>/` |
-| Head comparison (reach, tilt, wrist clearance, singularities) | `<venv>/bin/python scripts/analyze_heads.py [--step 0.05] [--region x0,x1,y0,y1]` → `results/head_comparison/<date>/` (needs `python-fcl`, `matplotlib`) |
-| Sprite Pro CAD + head YAMLs | `<venv>/bin/python hardware/mechanical/adapters/sprite_adapters.py` (needs `cadquery`) |
-| Fetch hardware datasheets, pinouts, firmware references | `./scripts/fetch_hardware_resources.sh` → `hardware/**/original/` (gitignored) |
-| Raw URDF | `xacro install/printhead_description/share/printhead_description/urdf/ur_with_printhead.urdf.xacro ur_type:=ur10e name:=ur10e head:=sigma_v3` (`name:=` is required, as upstream) |
-
-## Roadmap
-
-| Phase | Content | Gate |
-|---|---|---|
-| 0 | Environment audit | done |
-| 1 | Head catalogue, description, headless checks, viewer | ⛔ visual check of each head |
-| 2 | MoveIt 2 with the nozzle as tool tip (mock hardware), print bed, IK check. *Preview done for the head comparison: `moveit_head.launch.py`, IK on `nozzle_tcp` with UR's `ur_manipulator` group* | ⛔ |
-| 2b | Sprite Pro integration (hardware research, CAD, URDF, simulation, wiring and firmware on paper): `docs/sprite_pro_integration.md`. Next: measure the part, release the adapter, safety approval before hot tests | ⛔ |
-| 3 | Mock extruder + 3-layer test square; trajectory test (TCP error, speed, timing) and extrusion-synchronisation test (Ė = dE/ds · v_TCP, including a forced slowdown) | ⛔ |
-| 4 | G-code-driven printing: parse G-code (building on MECA500 `msr_gcode`, Apache-2.0), bed frame, MoveIt trajectories, synchronised mock extrusion; square, then calibration cube | ⛔ |
-| 5 | URSim (optional, on request) | ⛔ |
+See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). The reports contain Creality product photos and images from the previous SIGMA team: check the rights before making this repository public.
