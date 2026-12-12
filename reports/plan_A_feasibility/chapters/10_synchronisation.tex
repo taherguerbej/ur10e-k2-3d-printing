@@ -1,0 +1,128 @@
+\chapter{Synchronisation du robot et de l'extrudeur}\label{ch-synchro}
+\section{La relation entre vitesse et extrusion}
+Le filament et le cordon contiennent le même volume de matière. Cette seule idée donne toutes les équations.
+
+\begin{align}
+A_f &= \frac{\pi d_f^2}{4} & &\text{section du filament}\label{eq-af}\\
+Q &= A_f\,v_f \;\approx\; A_c\,v_{\tcp} & &\text{débit volumique, conservation du volume}\label{eq-q}\\
+\frac{\mathrm dE}{\mathrm ds} &= \frac{A_c}{A_f} & &\text{filament nécessaire par millimètre de parcours}\label{eq-des}\\
+\frac{\mathrm dE}{\mathrm dt} &= \frac{\mathrm dE}{\mathrm ds}\;v_{\tcp} & &\text{\textbf{vitesse du filament à chaque instant}}\label{eq-det}
+\end{align}
+où $d_f$ est le diamètre du filament, $A_c$ la section du cordon, $v_f$ et $v_\tcp$ les vitesses du filament et de la buse, $E$ la longueur de filament et $s$ le chemin parcouru par la buse.
+
+\textbf{Section du cordon.} L'approximation la plus simple est le rectangle $A_c=w\,h$. PrusaSlicer utilise un rectangle à bords arrondis, plus réaliste \cite{prusaflow} :
+\begin{equation}
+A_c = h\,(w-h) + \frac{\pi h^2}{4}\label{eq-cordon}
+\end{equation}
+
+\textbf{Exemple.} Avec $d_f=\qty{1.75}{mm}$, $w=\qty{0.45}{mm}$ et $h=\qty{0.30}{mm}$ : $A_f=\qty{2.405}{mm^2}$. Le rectangle donne $A_c=\qty{0.135}{mm^2}$, le cordon arrondi \qty{0.1157}{mm^2}, soit \qty{14}{\percent} de moins. Il faut donc $\mathrm dE/\mathrm ds=\num{0.0481}$ : \qty{48}{\micro m} de filament par millimètre de cordon. La ligne de G-code de la \cref{fig-ligne} donne la même valeur : $0{,}897/18{,}65=\num{0.0481}$.
+
+La \cref{fig-theorie} traduit cette relation en pas du moteur.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[c]{.60\linewidth}\includegraphics[width=\linewidth]{results/debit_theorique.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{.385\linewidth}\footnotesize\centering
+\begin{tabular}{@{}cccc@{}}\toprule
+buse & filament & débit & pas\\ {[mm/s]} & [mm/s] & [mm\textsuperscript{3}/s] & [pas/s]\\\midrule
+5 & 0,240 & 0,58 & 112\\10 & 0,481 & 1,16 & 223\\15 & 0,721 & 1,74 & 335\\20 & 0,962 & 2,31 & 446\\30 & 1,443 & 3,47 & 669\\\bottomrule\end{tabular}\end{minipage}
+\caption[{Vitesse du filament et fréquence des pas en fonction de la vitesse de la buse (calcul, \num{463.8} pas par millimètre de filament)}]{Vitesse du filament et fréquence des pas en fonction de la vitesse de la buse (calcul, \num{463.8} pas par millimètre de filament). Quand le robot freine de 30 à \qty{5}{mm/s}, le moteur doit ralentir six fois, au même instant.}\label{fig-theorie}
+\end{figure}
+
+Envoyer deux programmes indépendants, même parfaits, ne suffit donc pas. Un retard constant $\tau$ entre les deux machines décale la matière de $v_\tcp\,\tau$ : \qty{10}{ms} de retard font \qty{0.15}{mm} à \qty{15}{mm/s}.
+
+\section{L'axe X virtuel}\label{sec-xvirtuel}
+\textbf{Problème.} Klipper sait synchroniser son extrudeur avec des axes cartésiens, mais pas avec un robot.
+
+\textbf{Solution.} On lui présente un seul axe fictif, dont la position est le \emph{chemin parcouru} $s$ par la buse. Aucun moteur n'est relié à cet axe. Klipper croit piloter une imprimante qui avance en ligne droite, et calcule les pas d'extrusion en conséquence.
+
+La \cref{fig-xvirtuel} montre le principe, et le \cref{tab-xvirtuel} le traitement de chaque situation.
+
+\begin{figure}[!htbp]\centering
+\input{figures/architecture/fig-xvirtuel}
+\caption[{Principe de l'axe X virtuel}]{Principe de l'axe X virtuel. Le freinage au coin B est imposé par le plan : Klipper ne voit qu'une ligne droite.}\label{fig-xvirtuel}
+\end{figure}
+
+\textbf{Les coins ne sont pas visibles pour Klipper}, qui les passerait à pleine vitesse. Le plan commun calcule donc lui-même les freinages et lui transmet, toutes les \qty{10}{ms}, un petit segment avec la bonne vitesse.
+
+\begin{table}[!htbp]\centering\small
+\caption[{Ce que représente l'axe virtuel}]{Ce que représente l'axe virtuel.}\label{tab-xvirtuel}
+\begin{tabularx}{\linewidth}{@{}L{5.5cm}Y@{}}\toprule
+Situation & Traitement\\\midrule
+Accélération, freinage, segments courts & par petits segments de \qty{10}{ms}, même loi de temps que le robot\\
+Coins et courbes & ralentissement calculé dans le plan ; Klipper ne voit que $s$\\
+Montée de couche & chemin parcouru sans filament\\
+Rétraction, réamorçage, attente & mouvement de filament seul, $s$ constant ; robot à l'arrêt\\
+Essuyage (rétraction en mouvement) & $E$ diminue pendant que $s$ augmente ; accélération adaptée\\
+Limites des axes du robot & non vues par Klipper, vérifiées dans le plan\\\bottomrule
+\end{tabularx}
+\end{table}
+Contrôle : le planificateur de Klipper, exécuté sur les programmes complets, reproduit le plan à moins de \qty{0.001}{ms} près sur \qty{433}{s}.
+
+\section{Le départ commun}\label{sec-depart}
+Quatre instants sont à distinguer : l'\textbf{envoi} de la commande, son \textbf{acceptation}, l'\textbf{heure prévue} et le \textbf{mouvement réel}.
+
+La \cref{fig-depart} les place dans le temps, et la \cref{fig-departs} donne les écarts mesurés.
+
+\begin{figure}[!htbp]\centering
+\input{figures/architecture/fig-depart}
+\caption[{Départ commun}]{Départ commun. Le bras simulé réagit \qty{33.6}{ms} après sa consigne ; son heure de départ est avancée d'autant.}\label{fig-depart}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.95\linewidth]{results/depart_commun.pdf}
+\caption[{Écart mesuré entre le départ du robot et celui de l'extrudeur, 20 départs par cas (simulation)}]{Écart mesuré entre le départ du robot et celui de l'extrudeur, 20 départs par cas (simulation). Trait noir : moyenne. Noter les deux échelles très différentes.}\label{fig-departs}
+\end{figure}
+
+Envoyer les deux commandes au même instant donne \qty{-307.1\pm3.3}{ms} : le robot part tout de suite, alors que Klipper remplit d'abord sa réserve. Avec une date commune, l'écart tombe à \textbf{\qty{-5.9\pm1.0}{ms}} (de \num{-7.5} à \qty{-4.3}{ms}), et reste à \qty{-5.8\pm1.3}{ms} quand le PC est chargé. La limite fixée est \qty{10}{ms}. Le retard du bras réel devra être mesuré ; si la dispersion dépasse \qty{3}{ms}, un fil de synchronisation matériel sera justifié.
+
+\section{Deux horloges qui dérivent}
+Trois horloges interviennent (\cref{tab-horloges}).
+
+\begin{table}[!htbp]\centering\small
+\caption[{Trois horloges}]{Trois horloges.}\label{tab-horloges}
+\begin{tabularx}{\linewidth}{@{}L{4.3cm}L{4.4cm}Y@{}}\toprule
+Horloge & Utilisée par & Particularité\\\midrule
+Système du PC & trajectoire du robot & corrigée par le réseau (NTP)\\
+Monotone brute du PC & Klipper, superviseur & jamais corrigée : référence de comparaison\\
+Quartz de la carte & exécution des pas & écart propre, quelques dizaines de ppm\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Un écart de \qty{50}{ppm} paraît faible, mais donne \qty{22}{ms} après \qty{433}{s}, soit \qty{0.5}{mm} à \qty{25}{mm/s}. Le superviseur mesure l'écart entre les horloges et corrige la vitesse des commandes \emph{pas encore envoyées}, d'au plus \qty{0.1}{\percent}.
+
+\textbf{Essai.} La carte virtuelle avait un quartz faux de \qty{30}{ppm}. Sans correction, le dernier pas du cube serait venu \qty{13.0}{ms} trop tôt. Avec correction, l'écart non compensé est resté sous \qty{0.17}{ms}. La limite vient de l'estimation de Klipper, qui s'est trompée d'au plus \qty{1.8}{ms} en fin de pièce. La dérive du vrai quartz, qui varie avec la température, reste à mesurer.
+
+\section{Ce qui ne peut plus être changé}\label{sec-file}
+Les mouvements déjà envoyés ne sont plus modifiables (\cref{fig-file}).
+
+\begin{figure}[!htbp]\centering
+\input{figures/architecture/fig-file}
+\caption[{Mouvements déjà engagés}]{Mouvements déjà engagés. Le robot peut changer de vitesse tout de suite, l'extrudeur seulement après environ une seconde : c'est la limite centrale du plan A avec Klipper non modifié.}\label{fig-file}
+\end{figure}
+
+Les variations de vitesse \textbf{prévues} dans le plan (coins, couches) ne posent aucun problème : elles sont connues à l'avance. Un ralentissement \textbf{imprévu} du robot, par exemple avec le curseur de vitesse, est différent.
+
+\section{Trois stratégies face à un ralentissement imprévu}
+Trois réactions ont été essayées (\cref{fig-strategies,tab-strategies}).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{results/strategies.pdf}
+\caption[{Position de la matière quand la vitesse du robot chute pendant \qty{5}{s} (simulation)}]{Position de la matière quand la vitesse du robot chute pendant \qty{5}{s} (simulation). Bande grise : tolérance de \qty{\pm0.225}{mm}. S2 s'arrête aussitôt, sans matière mal placée.}\label{fig-strategies}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\caption[{Comparaison des stratégies (simulation)}]{Comparaison des stratégies (simulation).}\label{tab-strategies}
+\begin{tabularx}{\linewidth}{@{}L{5.2cm}ccccY@{}}\toprule
+& \multicolumn{2}{c}{Décalage maximal} & \multicolumn{2}{c}{Décalage restant} &\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Stratégie & à \qty{80}{\percent} & à \qty{50}{\percent} & à \qty{80}{\percent} & à \qty{50}{\percent} & Issue\\\midrule
+S1 : boucle ouverte & \qty{16.49}{mm} & \qty{35.29}{mm} & \qty{14.08}{mm} & \qty{24.56}{mm} & pièce ratée, matière mal placée\\
+\textbf{S2 : suivi et arrêt coordonné} & \textbf{\qty{0.02}{mm}} & \textbf{\qty{0.01}{mm}} & -- & -- & pièce perdue, arrêt propre\\
+S3 : adaptation continue (essai) & \qty{3.13}{mm} & \qty{16.85}{mm} & \qty{-0.08}{mm} & \qty{1.36}{mm} & défaut visible à chaque fois\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{S2 est la stratégie réalisée.} S3 réagit vite (\qty{0.04}{s}), mais sa correction n'agit qu'après \qtyrange{1.2}{1.4}{s} de mouvements déjà en file. Elle exigerait de modifier Klipper. Un robot maintenu à \qty{100}{\percent} n'en a pas besoin.
+
+\begin{limite}[Règle d'utilisation]
+\textbf{Klipper ne suit pas un ralentissement imprévu du robot.} Le curseur de vitesse doit rester à \qty{100}{\percent} pendant une impression. Pour imprimer plus lentement, il faut trancher à nouveau. L'équipe doit encore approuver cette règle et les seuils du \cref{tab-seuils}.
+\end{limite}

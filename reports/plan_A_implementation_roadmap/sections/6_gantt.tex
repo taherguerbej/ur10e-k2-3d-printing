@@ -1,0 +1,47 @@
+\section{Gantt chart, team organisation and milestones}\label{sec-gantt}
+\Cref{fig-gantt} gives the provisional schedule, one column per working day. It \textbf{continues the current work}: inspection, measurements, laboratory confirmation, the first order and the first software tasks are placed in \textbf{December 2026}, so that the board is delivered before the scheduled period starts. \textbf{W1--W7} (4 January -- 19 February 2027) aim at an \textbf{operational integrated system before the holiday week}; the holiday week (22--26 February) has nothing scheduled; \textbf{W8} (1--5 March) is reserved for the final printing experiments, evaluation, corrective actions, handover documentation and demonstration preparation, before the \textbf{final validation on Friday 5 March 2027}.
+
+The eight orange links are the critical dependencies: laboratory and motor cables before the first order; board identification before the communication equipment; motor test before the extrusion kit; final measurements before manufacturing; protections before heating; bench extrusion before mounting the head; TCP calibration with the retained head before synchronised tests; coordinated stops before printing.
+
+\textbf{Two persons, one task each per day.} Bars carry a badge: \rA{} Person 1, \rB{} Person 2, \rAB{} both persons. Every powered experiment (stages 2--10) and all work on the robot need both persons, so Person 1 interrupts WP1 on those days; the two \emph{Team availability} rows show each person's own work and the joint sessions. The software lane is part of Person 2's time, placed between electrical tasks and during deliveries.
+
+\textbf{Contingency and limits of the plan.} Hatched bars are reserves: one day after each delivery, two days of technical adaptations after the motor test, and three days of corrections in W7 before the holiday. They absorb one short correction loop. A longer delivery, a failed gate that needs more than one loop, or workshop lead time for the selected carrier material will \textbf{extend the schedule}: W8 is used first, then the dates are re-planned. Validation prerequisites and safety gates are never shortened to keep the dates. Person 2 is the most loaded resource: its days are fully used until W5.
+
+\begin{figure}[p]\centering
+\adjustbox{max width=\linewidth}{\input{figures/gantt}}
+\caption[Provisional schedule]{Provisional schedule (working days; 24 December -- 3 January not shown). Badges: \rA{} Person 1, \rB{} Person 2, \rAB{} both persons. Green: can start now; orange: purchases or tasks that need purchased parts; blue: tests after a previous gate; purple: software tasks of Person 2; hatched: reserves; grey band: holiday week, nothing scheduled; red line: final validation, 5 March 2027. Red marks: decision gates; blue marks: milestones (\cref{tab-milestones}).}\label{fig-gantt}
+\end{figure}
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Responsibility allocation. R: responsible; S: supports; B: both persons required (``lead'' names who leads).}\label{tab-raci}
+\begin{tabularx}{\linewidth}{@{}L{6.2cm}C{1.9cm}C{1.9cm}Y@{}}\toprule
+\textbf{Activity} & \textbf{Person 1} & \textbf{Person 2} & \textbf{Note}\\\midrule
+P0 inventory and laboratory confirmation & R (mechanical parts) & R (electrical parts, laboratory) & December 2026\\
+Purchases P1--P4, P6 & S & R & Person 1 checks mechanical references\\
+WP1 measurements, CAD, prototype, cold fit, corrections, material selection & R & S & Person 2 checks space for cables and connectors\\
+P5 manufacturing & R & -- & workshop or laboratory printer\\
+WP2 bench setup, board identification, wiring, harness & S & R & unpowered work\\
+WP2 powered stages 2--10 (power, communication, motor, protections, heating, extrusion, timing) & B & B (lead) & protocol: two people present\\
+WP2 software tasks S1--S7, straight-line G-code & -- & R & part of WP2\\
+Head assembly, mass and centre of gravity & B (lead) & B & G4\\
+WP3 mounting, payload & B (lead) & B & retained head only\\
+WP3 calibration, robot-only paths, synchronisation, stops, safety checks & B & B (lead) & G7, G8\\
+WP4 prints and evaluation & B (dimensions, surface) & B (timing, flow) & G9, M8\\
+Gate reviews, handover documentation, demonstration & B & B & each person documents own package\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\caption{Milestones, linked to the decision gates; provisional dates.}\label{tab-milestones}
+\begin{tabularx}{\linewidth}{@{}L{4.6cm}L{2.3cm}L{1.3cm}Y@{}}\toprule
+\textbf{Milestone} & \textbf{Target date} & \textbf{Gates} & \textbf{Evidence}\\\midrule
+M1 Complete inventory and laboratory readiness & Tue 15 Dec 2026 & G1 & inventory with photos; laboratory confirmation; motor cables located\\
+M2 Functional standalone motor control & Wed 13 Jan 2027 & G2, G3 & 30-minute communication log (11 Jan); motor test record and video\\
+M3 Manufacturing-ready mechanical design & Thu 28 Jan & -- & final measurements; CAD checks pass; material choice justified\\
+M4 Functional standalone extrusion subsystem & Tue 2 Feb & G5, G6 & protection test record (25 Jan); heating and extrusion logs\\
+M5 Complete printing head mounted on the UR10e & Mon 8 Feb & G4 & head assembled and weighed (4 Feb); payload entered\\
+M6 Calibrated and synchronised robotic printing system & Fri 12 Feb & G7, G8 & calibration files; robot-only runs (10 Feb); 20-start record; stop records; safety checklist\\
+M7 First successful physical print & Tue 16 Feb & G9 & line and square meet their criteria; \textbf{operational system before the holiday}\\
+M8 Experimental assessment and final validation & Fri 5 Mar 2027 & -- & five prints evaluated; limitations documented; handover package complete\\\bottomrule
+\end{tabularx}
+\end{table}

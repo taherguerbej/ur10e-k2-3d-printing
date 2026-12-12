@@ -1,0 +1,38 @@
+\documentclass[11pt,a4paper,oneside]{report}
+\input{preamble}
+\title{Étude de faisabilité, conception et vérification numérique d'un système d'impression 3D robotisée intégrant une tête Creality K2 sur un robot UR10e}
+\author{Guerbej Mohamed Taher, Jomaa Mohamed Ali}
+\begin{document}
+\input{chapters/front}
+\input{chapters/00_vue_ensemble}
+\part{Contexte, objectifs et choix de la stratégie}
+\input{chapters/01_introduction}
+\input{chapters/02_existant}
+\input{chapters/03_strategies}
+\part{Architecture du système retenu}
+\input{chapters/04_architecture}
+\input{chapters/05_tete_k2}
+\input{chapters/06_mecanique}
+\part{Architecture électrique et commande}
+\input{chapters/07_electrique}
+\input{chapters/08_klipper}
+\input{chapters/09_robot_gcode}
+\part{Synchronisation et supervision}
+\input{chapters/10_synchronisation}
+\input{chapters/11_superviseur}
+\part{Expériences numériques et résultats}
+\input{chapters/12_methode}
+\input{chapters/13_preliminaire}
+\input{chapters/14_campagne}
+\input{chapters/15_robustesse}
+\part{Faisabilité, achats et mise en œuvre}
+\input{chapters/16_discussion}
+\input{chapters/17_achats}
+\input{chapters/18_protocole}
+\input{chapters/19_conclusion}
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Bibliographie}
+\printbibliography
+\appendix\crefalias{chapter}{appendix}
+\part*{Annexes}\addcontentsline{toc}{part}{Annexes}
+\input{appendices/annexes}
+\end{document}

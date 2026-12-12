@@ -1,0 +1,29 @@
+\begin{longtable}{@{}L{4.7cm}L{1.4cm}L{1.6cm}L{1.3cm}rL{4.4cm}L{2.2cm}L{2.2cm}@{}}
+\caption[Les 24 scénarios de défaut]{Les 24 scénarios de défaut sur URSim et Klipper. La détection est comptée depuis le défaut ; l’arrêt du robot et le dernier pas sont comptés depuis la détection (valeur négative : avant). Le résidu est le filament en trop ($+$) ou en moins ($-$).}\label{tab-defauts}\\\toprule
+Défaut & Détection & Robot immobile & Dernier pas & Résidu [mm] & Code & État & Arrêt vu : robot / extr.\\\midrule\endfirsthead\toprule
+Défaut & Détection & Robot immobile & Dernier pas & Résidu [mm] & Code & État & Arrêt vu : robot / extr.\\\midrule\endhead\bottomrule\endfoot
+robot parti 50 ms trop tard & \num{377} ms & \num{88} ms & \num{-314} ms & \num{+0.000} & \code{SYNC_OFFSET} & FAULT & vu / vu\\
+robot parti 12 ms trop tard & \num{375} ms & \num{86} ms & \num{-312} ms & \num{+0.000} & \code{SYNC_OFFSET} & FAULT & vu / vu\\
+trajectoire reçue 3,2 s trop tard & avant départ & -- & -- & -- & \code{START_NOT_CONFIRMED} & FAULT & vu / vu\\
+calendrier de l'extrudeur décalé de 50 ms & avant départ & -- & -- & -- & \code{EXTRUDER_SCHEDULE} & FAULT & vu / vu\\
+calendrier de l'extrudeur décalé de 3 ms & toléré & \num{90} ms & \num{-53} ms & \num{-0.012} & -- & IDLE & vu / vu\\
+vitesse du robot à 80 \% & \num{31} ms & \num{113} ms & \num{-1} ms & \num{-0.001} & \code{ROBOT_SPEED_SCALING} & FAULT & vu / vu\\
+vitesse du robot à 50 \% & \num{31} ms & \num{129} ms & \num{-0} ms & \num{+0.001} & \code{ROBOT_SPEED_SCALING} & FAULT & vu / vu\\
+pause inattendue du robot & \num{10} ms & \num{110} ms & \num{-2} ms & \num{-0.005} & \code{ROBOT_SPEED_SCALING} & FAULT & vu / vu\\
+programme External Control arrêté & \num{10} ms & \num{38} ms & \num{0} ms & \num{-0.019} & \code{ROBOT_SPEED_SCALING} & FAULT & vu / vu\\
+réseau du robot coupé & \num{81} ms & non visible & \num{-1} ms & \num{+0.059} & \code{SYNC_ROBOT_LATE} & FAULT & \textbf{inconnu} / vu\\
+retour du robot retardé de 50 ms & toléré & -- & -- & -- & -- & COMPLETED & pièce finie\\
+retour du robot retardé de 150 ms & \num{102} ms & \num{95} ms & \num{-2} ms & \num{-0.003} & \code{ROBOT_COMMUNICATION} & FAULT & \textbf{inconnu} / vu\\
+Klipper figé 250 ms & toléré & -- & -- & -- & -- & COMPLETED & pièce finie\\
+Klipper figé 3 s & \num{284} ms & \num{95} ms & \num{769} ms & \num{+0.517} & \code{EXTRUDER_COMMUNICATION} & FAULT & vu / vu\\
+Klipper tué & \num{11} ms & \num{95} ms & \num{282} ms & \num{+0.205} & \code{EXTRUDER_GCODE} & FAULT & vu / \textbf{inconnu}\\
+liaison série de la carte perdue & \num{2.1} s & \num{73} ms & \num{-1.6} s & \num{-0.114} & \code{EXTRUDER_BOARD_LINK} & FAULT & vu / \textbf{inconnu}\\
+défaut du moteur (PB12) & \num{51} ms & \num{95} ms & \num{-2} ms & \num{+0.001} & \code{EXTRUDER_MOTOR_FAULT} & FAULT & vu / vu\\
+moteur fictif limité à 0,5 mm/s & \num{54} ms & \num{85} ms & \num{-32} ms & \num{+0.000} & \code{EXTRUDER_MOTOR_FAULT} & FAULT & vu / vu\\
+fin de filament & \num{142} ms & \num{98} ms & \num{-0} ms & \num{-0.001} & \code{FILAMENT_RUNOUT} & FAULT & vu / vu\\
+chauffe en panne & \num{5.2} s & \num{95} ms & \num{-1} ms & \num{+0.002} & \code{TEMPERATURE_LOW} & FAULT & vu / vu\\
+fil de thermistance coupé & \num{153} ms & \num{96} ms & \num{-0} ms & \num{+0.003} & \code{TEMPERATURE_LOW} & FAULT & vu / vu\\
+arrêt normal demandé & -- & \num{92} ms & \num{-54} ms & \num{-0.012} & -- & IDLE & vu / vu\\
+arrêt immédiat demandé & \num{0} ms & \num{97} ms & \num{-1} ms & \num{+0.003} & \code{OPERATOR} & FAULT & vu / vu\\
+aucun défaut, puis arrêt normal & -- & \num{90} ms & \num{-52} ms & \num{-0.012} & -- & IDLE & vu / vu\\
+\end{longtable}

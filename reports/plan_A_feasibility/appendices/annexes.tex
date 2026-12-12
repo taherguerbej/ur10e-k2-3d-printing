@@ -1,0 +1,113 @@
+\chapter{Preuves internes et reproduction}\label{ann-preuves}
+Les résultats se trouvent dans le dépôt du projet, branche \code{feature/k2-integration}, commits \code{7a889b4} (corrections), \code{67944f2} (analyse) et \code{0f33606} (documents et résultats).
+\begin{table}[H]\centering\footnotesize
+\caption[{Où trouver chaque preuve}]{Où trouver chaque preuve. Chemins relatifs à \texttt{k2\_integration/}, sauf mention.}\label{tab-sources}
+\begin{tabularx}{\linewidth}{@{}L{5.0cm}Y@{}}\toprule
+Sujet & Fichier\\\midrule
+Plan commun, superviseur, chien de garde & \code{src/k2_execution/} (racine du dépôt)\\
+Campagne : métriques et figures & \code{final_verification/results/}, \code{benchmark/results/}\\
+Départ commun, défauts, stratégies & \code{final_verification/docs/04}, \code{06}, \code{07}\\
+Échantillons répétés & \code{benchmark/robot_sampling.py}\\
+Essai préliminaire & \code{results/xe_sync_study/2026-12-10/metrics.json}\\
+CAO, calculs, robot & \code{mechanical_design/cad/}, \code{validation/}, \code{docs/}\\
+Carte, moteur, blocages & \code{docs/board_revision_assessment.md}, \code{motor_control_assessment.md}\\
+Protocole et mesures & \code{docs/staged_validation_protocol.md}, \code{mechanical_design/docs/measurement_checklist.md}\\
+Achats & \code{procurement/purchasing_list_plan_a.md}\\\bottomrule
+\end{tabularx}
+\end{table}
+Les enregistrements bruts (angles, pas, événements) sont conservés hors du dépôt dans \code{results_2026-12-11_fixes/campaign/}. Les graphiques de ce rapport en sont recalculés par \code{tools/make_figures.py} et \code{tools/make_parts.py}.
+
+\begin{table}[H]\centering\footnotesize
+\caption[{Versions des logiciels}]{Versions des logiciels.}\label{tab-versions}
+\begin{tabular}{@{}ll@{\hspace{1cm}}ll@{}}\toprule
+ROS~2 & Humble & Klipper & \texttt{e6c3e65}, non modifié\\Pilote UR, \texttt{ur\_controllers} & 2.11.0 (à mettre à jour) & PrusaSlicer \cite{prusaslicer} & 2.8.1\\MoveIt~2 & 2.5.9 & Système & Ubuntu 22.04, noyau standard\\URSim & 5.21.3 & & \\\bottomrule
+\end{tabular}
+\end{table}
+
+\chapter{Programme transmis à Klipper}\label{ann-programme}
+Début de la ligne 681 du cube (\cref{fig-ligne}) : le plan accélère, puis atteint \qty{19.7}{mm/s}. Chaque ligne couvre au plus \qty{10}{ms}. \code{F} est en mm/min.
+\begin{lstlisting}
+G1 X3726.233328491 E0.001191104 F149.292968
+G1 X3726.307623125 E0.003573313 F478.042208
+...
+G1 X3735.827919581 E0.009438331 F1183.000000
+\end{lstlisting}
+L'axe X est virtuel : sa valeur est le chemin parcouru depuis le début de la pièce. Le filament (\code{E}) est relatif.
+
+\textbf{Commandes exécutées :} \code{G0}, \code{G1}, \code{G90}, \code{M82}, \code{M83}, \code{G92}, \code{M204}, \code{M104}, \code{M109}, \code{M106}, \code{M107}, et aussi \code{G4} (attente), \code{G91} (relatif), \code{M220} et \code{M221} (vitesse et débit en \unit{\percent}). \textbf{Refusées avec un message :} arcs \code{G2}/\code{G3}, pouces \code{G20}, origine \code{G28}, palpage \code{G29}, plateau chauffant, changement d'outil, pauses, rétraction interne \code{G10}/\code{G11} et toute commande inconnue.
+
+\chapter{Calcul mécanique simplifié}\label{ann-meca}
+Théorie des poutres, sans éléments finis ni essai. Charges supposées : \qty{10}{N} à la buse dans la pire direction et poids de la tête avec \qty{5}{m/s^2} d'accélération. Aluminium 6061-T6, $E=\qty{69}{GPa}$, limite d'élasticité \qty{240}{MPa}.
+\begin{table}[H]\centering\footnotesize
+\caption[{Contraintes et flèches estimées}]{Contraintes et flèches estimées.}\label{tab-calcul}
+\begin{tabularx}{\linewidth}{@{}YcccL{3.1cm}cc@{}}\toprule
+Support & Moment & Support & Languette & Flèche du support & Flèche languette & Coefficient\\\midrule
+A1, joues \qtyproduct{5x32}{mm} & \qty{1.95}{N.m} & \qty{7.3}{MPa} & \qty{6.7}{MPa} & \qtyrange{0.002}{0.16}{mm} selon la liaison des joues & \qty{0.08}{mm} & 33\\
+A2, plaque \qtyproduct{72x6}{mm} & \qty{1.56}{N.m} & \qty{2.9}{MPa} & \qty{6.2}{MPa} & \qty{0.01}{mm} & \qty{0.07}{mm} & 39\\
+A3, plaque \qtyproduct{72x6}{mm} & \qty{0.81}{N.m} & \qty{1.4}{MPa} & \qty{6.8}{MPa} & \qty{0.00}{mm} & \qty{0.06}{mm} & 36\\\bottomrule
+\end{tabularx}
+\end{table}
+Structure porteuse, vis et bride sont supposées rigides. Vibrations, glissement des vis et chaleur ne sont pas couverts. Un support imprimé en PA12-carbone fléchirait environ dix fois plus.
+
+\begin{table}[H]\centering\footnotesize
+\caption[{Principales mesures à relever sur les pièces récupérées}]{Principales mesures à relever sur les pièces récupérées. Outils : pied à coulisse, balance, sans alimentation.}\label{tab-releve}
+\begin{tabularx}{\linewidth}{@{}lYL{3.4cm}L{2.6cm}@{}}\toprule
+Code & Mesure & Valeur du modèle & Valeur mesurée\\\midrule
+H1 & Dissipateur : largeur, profondeur, hauteur & 19,0 ; 24,3 ; \qty{30.0}{mm} & \\
+H2 & Axe du filament -- face arrière du dissipateur & \qty{12.15}{mm} &\\
+H5 & Dessous du dissipateur -- pointe de la buse & \qty{34.8}{mm} &\\
+M1, M2 & Moteur : diamètre ; longueur et carte & \qty{36.0}{mm} ; $18+5$ mm &\\
+M3 & Oreilles : entraxe, épaisseur, filetage & \qty{44.0}{mm} ; \qty{2.0}{mm} &\\
+M4, M5 & Centrage ; pignon : dents, diamètre, longueur & Ø16 $\times$ 2 ; Ø6,5 $\times$ \qty{5}{mm} &\\
+R1 & Languette SIGMA : 4 trous, épaisseur & $\pm15$ ; 35,16 et \qty{51.16}{mm} &\\
+W1 & Masses : moteur ; tête chauffante ; buse & 110 ; 65 ; \qty{12}{g} (hypothèses) &\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{landscape}
+\chapter{Matrice complète des défauts}\label{ann-defauts}
+{\footnotesize\input{tables/defauts}}
+\end{landscape}
+
+\chapter{Traçabilité détaillée}\label{ann-trace}
+\begin{footnotesize}
+\begin{longtable}{@{}lL{4.3cm}L{5.6cm}L{2.4cm}L{2.4cm}@{}}
+\caption[{Exigences, preuves et suites}]{Exigences, preuves et suites. « Simulation » ne signifie jamais « validé sur matériel ».}\label{tab-trace-detail}\\\toprule
+& Exigence & Résultat & Niveau & Reste à faire\\\midrule\endfirsthead\toprule & Exigence & Résultat & Niveau & Reste à faire\\\midrule\endhead\bottomrule\endfoot
+R1 & Tête K2 native & configuration conforme à la liste de commandes d'usine & hors ligne & étapes 1 à 5\\
+R2 & Klipper sans logiciel Creality & 30 contrôles sur 30 et 22 sur 22 & hors ligne & étapes 3, 5\\
+R3 & G-code complet, rien d'ignoré & profil standard refusé, trois fichiers exécutés & simulation & étape 12\\
+R4 & Superviseur à huit états & 103 tests unitaires & simulation & étape 11c\\
+R5 & Interfaces échangeables & même code du robot fictif à URSim & simulation & étape 11a\\
+R6 & Pilote officiel et MoveIt & tracé à \qty{0.056}{mm} au plus pendant le dépôt & simulation & étape 11a\\
+R7 & Départ commun & \qty{-5.9\pm1.0}{ms} ; 20 départs & simulation & étape 11b\\
+R8 & Extrusion suit la buse & placement P95 \qty{0.064}{mm}, maximum \qty{0.118}{mm} & simulation & étapes 9 à 12\\
+R9 & Bonne quantité de filament & total à \qty{0.0011}{mm} ; débit local ouvert pour les courbes & simulation & étape 9\\
+R10 & Détecter et arrêter & 19 arrêts sur 19 avec le bon code & simulation & étape 11c\\
+R11 & Suivre un ralentissement (S3) & rejeté, avec justification & étudié & --\\
+R12 & Survivre à la mort du superviseur & bras arrêté en \qty{0.38}{s} & simulation & étape 11c\\
+R13 & Trois pièces de bout en bout & trois pièces terminées & simulation & étape 12\\
+R14 & Montage sur la bride & plateau atteint, aucune collision & CAO, simulation & mesures\\
+R15 & Premiers achats complets & deux commandes, appareils listés & documenté & accord du laboratoire\\
+R16 & Sécurité des personnes & trois fonctions spécifiées & documenté & étapes 6, 11c\\
+R17 & Superviseur à temps sur un PC & \qty{14}{ms} au plus entre deux cycles & simulation & étape 11a\\
+R18 & Annuler avant le départ & bras arrêté en \qty{0.20}{s}, consigne de chauffe 0 & simulation & étape 11c\\
+R19 & N'annoncer que ce qui est vu & 4 cas sur 22 déclarés inconnus & simulation & étape 11c\\
+R20 & Contrôle avant mouvement et chauffe & plan \qty{5}{mm} sous le plateau refusé & simulation & étape 11a\\
+R21 & Buse au bon endroit & impossible en simulation & -- & étape 11-0\\
+\end{longtable}
+\end{footnotesize}
+
+\chapter{Étalonnage de la cellule (étape 11-0)}\label{ann-calib}
+\begin{table}[H]\centering\footnotesize
+\caption[{Mesures d'étalonnage, dans l'ordre}]{Mesures, dans l'ordre. Robot déplacé uniquement au boîtier de commande, par une personne formée ; tête froide et non alimentée.}\label{tab-calib}
+\begin{tabularx}{\linewidth}{@{}cL{2.6cm}YL{4.0cm}L{3.2cm}@{}}\toprule
+& Grandeur & Méthode & Logiciel à compléter & Contrôle\\\midrule
+1 & Géométrie du bras & lecture des valeurs d'usine par l'outil \code{ur_calibration} & transmettre le fichier au plan & message d'étalonnage correct du pilote\\
+2 & Pointe de la buse & toucher un point fixe depuis quatre directions au moins & saisir une valeur mesurée & pointe stable à \qty{0.3}{mm}\\
+3 & Masse, centre de gravité & pesée, ou estimation du boîtier & -- & pas de dérive en mode libre\\
+4 & Plateau & cinq points au moins, cale d'épaisseur connue & saisir la position ; mise à niveau mécanique & \qty{\pm0.05}{mm}\\
+5 & Nouveau plan & recalcul avec ces valeurs & -- & MoveIt et plan d'accord à \qty{0.05}{mm}\\\bottomrule
+\end{tabularx}
+\end{table}
+Refaire 2 après chaque changement de buse ou choc, et 4 après chaque déplacement du plateau.

@@ -1,0 +1,40 @@
+\chapter{Architecture générale}\label{ch-archi}
+La \cref{fig-archi} a montré les composants. Ce chapitre décrit les \emph{fonctions} et justifie le découpage.
+
+\section{Vue fonctionnelle}
+Chaque bloc de la \cref{fig-fonctions} correspond à une fonction.
+
+\begin{figure}[!htbp]\centering
+\input{figures/architecture/fig-fonctions}
+\caption[{Flux d'information et de matière}]{Flux d'information et de matière. Couleurs de la \cref{fig-archi}. Les étapes du haut se font avant l'impression ; celles du bas se déroulent pendant l'impression.}\label{fig-fonctions}
+\end{figure}
+
+\section{Origine des composants}
+Le \cref{tab-origine} sépare ce qui existe, ce qui est récupéré et ce que nous avons développé.
+
+\begin{table}[!htbp]\centering\small
+\caption[{Qui fournit quoi ?}]{Qui fournit quoi ?}\label{tab-origine}
+\begin{tabularx}{\linewidth}{@{}L{3.3cm}Y@{}}\toprule
+Origine & Composants\\\midrule
+Du commerce & UR10e, carte K2, extrudeur K2, ventilateurs, câble USB--RS-232, alimentation\\
+Récupérés & moteur K2, tête céramique, buses, plaque d'accouplement SIGMA\\
+Conçus par l'équipe & support A1, structure porteuse, plateau et capot de la carte, conduit d'air\\
+Logiciels existants & PrusaSlicer, ROS~2, pilote UR, MoveIt~2, Klipper (tous utilisés sans modification)\\
+Logiciels développés & plan commun, superviseur, chien de garde, interfaces robot et Klipper, outils d'essai\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Pourquoi séparer le robot et l'extrusion ?}
+Trois découpages étaient possibles (\cref{tab-archis}).
+
+\begin{table}[!htbp]\centering\small
+\caption[{Trois architectures possibles}]{Trois architectures possibles.}\label{tab-archis}
+\begin{tabularx}{\linewidth}{@{}L{3.9cm}YY@{}}\toprule
+Option & Avantage & Limite\\\midrule
+Tout dans le contrôleur UR (URScript et sorties) & une seule horloge & pas de calcul de pas, de température ni de profils d'extrusion ; c'est le prototype SIGMA\\
+Le robot comme axes de l'imprimante (Klipper commande tout) & synchronisation native & Klipper commande des moteurs pas à pas, pas un robot industriel\\
+\textbf{Deux contrôleurs spécialisés et un plan commun} (retenu) & chaque machine garde un logiciel éprouvé et ses protections & deux horloges à maintenir d'accord, deux arrêts à coordonner\\\bottomrule
+\end{tabularx}
+\end{table}
+
+La troisième solution laisse au robot ce qu'il fait le mieux et à Klipper ce qu'il fait le mieux. Son prix est le travail de synchronisation et de supervision des \cref{ch-synchro,ch-superviseur}. La preuve qu'elle fonctionne est donnée au \cref{ch-campagne}, en simulation.

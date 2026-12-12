@@ -1,0 +1,85 @@
+\chapter{Superviseur d'exécution et gestion des défauts}\label{ch-superviseur}
+\section{Rôle}
+Le superviseur est un programme ROS~2 que nous avons développé. Il prépare les deux machines, donne l'heure de départ, compare en continu leurs retours au plan et les arrête ensemble. Deux interfaces séparées le relient au robot et à Klipper ; le \textbf{même code} sert pour les simulateurs et servira pour le matériel.
+
+\begin{limite}[Ce n'est pas un contrôleur de sécurité]
+Le superviseur et le chien de garde sont des programmes ordinaires sur un PC ordinaire. Ils ne sont ni certifiés ni redondants. La protection des personnes et du matériel repose sur la sécurité du robot, la coupure du \qty{24}{V} et le limiteur thermique indépendant.
+\end{limite}
+
+\section{Les huit états}
+Le superviseur est toujours dans un état connu (\cref{fig-etats,tab-etats}).
+
+\begin{figure}[!htbp]\centering
+\input{figures/architecture/fig-etats}
+\caption[{Machine à huit états}]{Machine à huit états. Toute transition hors de ce schéma est refusée. Une annulation pendant PREPARING ou WAITING passe aussi par l'arrêt ; FAULT ne se quitte que par une commande explicite.}\label{fig-etats}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\caption[{Ce qui se passe dans chaque état}]{Ce qui se passe dans chaque état.}\label{tab-etats}
+\begin{tabularx}{\linewidth}{@{}L{2.5cm}Y@{}}\toprule
+État & Actions et condition de sortie\\\midrule
+PREPARING & \textbf{contrôles d'abord} : plateau, tête et collisions sur tout le parcours. Seulement ensuite : approche du robot et chauffe\\
+WAITING & liste ce qui manque : position, vitesse \qty{100}{\percent}, température à \qty{\pm3}{\celsius} pendant \qty{2}{s}, filament, défaut moteur. Attend l'\textbf{autorisation de l'opérateur}\\
+ARMED & date $t_0$ réservée, programmes transmis. À \qty{-0.25}{s}, les deux machines doivent avoir confirmé \emph{ce} départ\\
+PRINTING & toutes les \qty{10}{ms} : position, calendrier, états, température. À la fin : chauffe coupée, toujours\\
+ABORTING & extrudeur arrêté d'abord, puis robot. La buse monte de \qty{10}{mm} seulement si le bras est \emph{vu} à l'arrêt\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Surveillance et seuils}
+Pendant l'impression, chaque grandeur est comparée à une limite (\cref{tab-seuils}).
+
+\begin{table}[H]\centering\small
+\caption[{Seuils de surveillance actuels}]{Seuils de surveillance actuels. \textbf{Propositions à approuver par l'équipe.}}\label{tab-seuils}
+\begin{tabularx}{\linewidth}{@{}L{5.7cm}L{3.7cm}Y@{}}\toprule
+Grandeur & Arrêt si & Raison\\\midrule
+Écart de la buse au plan & $>$ \qty{0.60}{mm} pendant \qty{30}{ms} & défaut visible ; normal : $<$ \qty{0.25}{mm}\\
+Décalage moyen & $>$ \qty{8}{ms} & \qty{0.2}{mm} à \qty{25}{mm/s}\\
+Vitesse du robot & $<$ \qty{99}{\percent} & Klipper ne peut pas suivre\\
+Âge des mesures du robot & $>$ \qty{0.10}{s} & 50 mesures manquées\\
+Âge des réponses de Klipper & $>$ \qty{0.40}{s} & une réponse attendue toutes les \qty{0.25}{s}\\
+Calendrier de Klipper, horloges & $>$ \qty{5}{ms} & vu jusqu'à \qty{1}{s} avant le mouvement\\
+Réserve de programme & $<$ \qty{0.30}{s} & Klipper va manquer d'ordres\\
+Température & \num{-10} ou \qty{+15}{\celsius} & le PLA coule encore\\
+Pause du superviseur lui-même & $>$ \qty{0.25}{s} & personne ne surveillait\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Communiquer avec Klipper}
+Le superviseur utilise l'\textbf{interface JSON de Klipper}, par un \emph{socket Unix}, un canal entre deux programmes du même PC \cite{klipperapi}. Elle donne l'état, le calendrier des mouvements à venir et un arrêt d'urgence. Le port texte classique ne donne que du G-code ; un serveur web intermédiaire (Moonraker) ajouterait un maillon.
+
+L'\textbf{arrêt d'urgence a sa propre connexion}, ouverte d'avance : une commande de G-code en attente ne peut pas le retarder.
+
+\section{Arrêt demandé, acquitté, constaté}
+Envoyer un ordre d'arrêt ne prouve pas l'arrêt. Nous distinguons trois niveaux (\cref{tab-arret}).
+
+\begin{table}[!htbp]\centering\small
+\caption[{Trois niveaux de preuve pour un arrêt}]{Trois niveaux de preuve pour un arrêt.}\label{tab-arret}
+\begin{tabularx}{\linewidth}{@{}L{2.4cm}YY@{}}\toprule
+Niveau & Robot & Extrudeur\\\midrule
+Demandé & annulation envoyée & arrêt d'urgence envoyé\\
+Acquitté & le contrôleur accepte l'annulation & Klipper accepte la commande\\
+\textbf{Constaté} & mesures \emph{récentes} : immobile pendant \qty{0.1}{s} & Klipper signale l'arrêt et la carte répond encore\\\bottomrule
+\end{tabularx}
+\end{table}
+Si les retours manquent, l'état est déclaré \textbf{inconnu}, jamais « arrêté ». C'est important : quand le réseau est coupé, le pilote répète les dernières valeurs avec de nouvelles dates, et un bras en mouvement semblerait immobile.
+
+\section{Chien de garde}
+Le contrôleur possède toute la trajectoire. Si le superviseur meurt, \textbf{le bras continuerait jusqu'à la fin de la pièce}. Un processus séparé écoute donc un battement : après \qty{0.3}{s} de silence (\qty{1}{s} en préparation), il annule la trajectoire et arrête Klipper. En essai, le bras était à l'arrêt après \qty{0.38}{s} et le dernier pas après \qty{0.28}{s}. Sans lui, le bras bougeait encore après \qty{6}{s} et la chauffe restait active. Il ne protège pas d'une panne du PC entier.
+
+\section{Défauts trouvés et corrigés}
+Les essais ont servi à chercher les erreurs. Les plus instructives sont au \cref{tab-corrections}.
+\begin{table}[H]\centering\small
+\caption[{Principaux problèmes découverts pendant la vérification}]{Principaux problèmes découverts pendant la vérification.}\label{tab-corrections}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm}YY@{}}\toprule
+Sujet & Comportement observé & Correction\\\midrule
+Annulation en préparation & repos annoncé, mais bras en mouvement jusqu'à \qty{2.4}{s} et chauffe active & préparation entièrement annulable ; repos annoncé après constat : bras arrêté en \qty{0.20}{s}\\
+Acceptation tardive & une trajectoire acceptée après l'annulation était exécutée pendant \qty{1.0}{s} & annulation mémorisée, envoyée dès l'acceptation\\
+Autorisation réutilisée & après un départ annulé, le suivant partait sans nouvelle confirmation & une confirmation vaut pour un seul départ\\
+Fin de pièce & chauffe non coupée si le fichier l'oubliait & coupure systématique et confirmée\\
+Mesures répétées & arrêt « confirmé » avec d'anciennes valeurs & fraîcheur et vitalité des mesures exigées\\
+Perte de communication & Klipper bloqué retardait l'arrêt du robot de \qty{1}{s} & arrêts envoyés sans attendre de réponse\\
+Pauses de Python & nettoyage mémoire de \qty{0.1}{s} : arrêt intempestif après \qty{281}{s} & nettoyage avant le départ ; nettoyage le plus long ensuite : \qty{0.4}{ms}\\
+Corrections d'horloge & bras jusqu'à \qty{3.2}{\percent} trop rapide & surveillance de l'horloge ; réglage du PC exigé\\\bottomrule
+\end{tabularx}
+\end{table}

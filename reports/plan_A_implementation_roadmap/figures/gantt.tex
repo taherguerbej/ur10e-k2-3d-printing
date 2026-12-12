@@ -1,0 +1,96 @@
+% Provisional schedule, one column per working day.
+% Columns:  1-5 = 14-18 Dec 2026, 6-8 = 21-23 Dec (current phase; 24 Dec - 3 Jan break not shown)
+%           W1  9-13 = 4-8 Jan    W2 14-18 = 11-15 Jan   W3 19-23 = 18-22 Jan   W4 24-28 = 25-29 Jan
+%           W5 29-33 = 1-5 Feb    W6 34-38 = 8-12 Feb    W7 39-43 = 15-19 Feb
+%           holiday 44-48 = 22-26 Feb (nothing scheduled)  W8 49-53 = 1-5 Mar (final validation on 53)
+% Badges: \rA Person 1 (WP1), \rB Person 2 (WP2, software included), \rAB both persons.
+\begin{ganttchart}[
+  x unit=.245cm, y unit title=.42cm, y unit chart=.385cm,
+  hgrid={*1{draw=black!7}}, vgrid={*1{draw=none}},
+  title/.style={fill=sig,draw=white}, title label font=\tiny\sffamily\bfseries\color{white},
+  bar height=.62, bar top shift=.19, bar/.style={fill=fsoft,draw=com},
+  bar label font=\scriptsize, bar label node/.append style={align=right},
+  group height=.32, group top shift=.34, group/.style={fill=sig,draw=sig}, group peaks width=.2, group peaks height=.15, group label font=\scriptsize\sffamily\bfseries\color{sig},
+  milestone/.style={fill=com,draw=com}, milestone label font=\tiny\sffamily\bfseries, milestone height=.62, milestone top shift=.19,
+  link/.style={->,cmd,line width=.8pt}, link bulge=1.0,
+  vrule/.style={draw=black!13,line width=1.225cm,opacity=.75}, vrule label font=\scriptsize\sffamily\bfseries\color{meca}, vrule offset=.5,
+  canvas/.style={draw=none,fill=none}]{1}{53}
+\gantttitle{Dec 2026}{8}\gantttitle{January 2027}{20}\gantttitle{February 2027}{20}\gantttitle{March}{5}\\
+\gantttitle{now}{5}\gantttitle{now}{3}\gantttitle{W1}{5}\gantttitle{W2}{5}\gantttitle{W3}{5}\gantttitle{W4}{5}\gantttitle{W5}{5}\gantttitle{W6}{5}\gantttitle{W7}{5}\gantttitle{holiday}{5}\gantttitle{W8}{5}\\
+\gantttitle{14--18}{5}\gantttitle{21--23}{3}\gantttitle{4--8}{5}\gantttitle{11--15}{5}\gantttitle{18--22}{5}\gantttitle{25--29}{5}\gantttitle{1--5}{5}\gantttitle{8--12}{5}\gantttitle{15--19}{5}\gantttitle{22--26}{5}\gantttitle{1--5}{5}\\
+% ------------------------------------------------------------------ procurement
+\ganttgroup{Procurement}{1}{23}\\
+\ganttbar[name=p0,bar/.style={fill=frec,draw=ret}]{P0 Inventory, lab, suppliers \rAB}{1}{2}\ganttmilestone[inline,milestone/.style={fill=pui,draw=pui}]{G1}{2}\\
+\ganttbar[name=p1,bar/.style={fill=fcus,draw=cmd}]{P1 Board: order, delivery \rB}{3}{8}\ganttbar[inline,bar/.style={pattern=north east lines,pattern color=cmd,draw=cmd}]{}{9}{9}\\
+\ganttbar[name=p2,bar/.style={fill=fcus,draw=cmd}]{P2 RS-232 cable, J4 plug \rB}{10}{11}\ganttbar[inline,bar/.style={pattern=north east lines,pattern color=cmd,draw=cmd}]{}{12}{12}\\
+\ganttbar[bar/.style={fill=fcus,draw=cmd}]{P6 Protections not held by the lab \rB}{11}{19}\\
+\ganttbar[name=p3,bar/.style={fill=fcus,draw=cmd}]{P3--P4 Kit, fans, accessories \rB}{17}{21}\ganttbar[inline,bar/.style={pattern=north east lines,pattern color=cmd,draw=cmd}]{}{22}{23}\\
+% ------------------------------------------------------------------ WP1, Person 1
+\ganttgroup{WP1 Mechanics (Person 1)}{2}{32}\\
+\ganttbar[bar/.style={fill=frec,draw=ret}]{Critical and full measurements \rA}{2}{5}\\
+\ganttbar[bar/.style={fill=frec,draw=ret}]{Interface study \rA}{6}{7}\\
+\ganttbar[bar/.style={fill=frec,draw=ret}]{CAD: carrier, bracket, filament, cooling \rA}{8}{12}\ganttbar[inline,bar/.style={fill=frec,draw=ret}]{}{15}{15}\\
+\ganttbar[bar/.style={fill=frec,draw=ret}]{Polymer prototype for cold fit \rA}{17}{18}\\
+\ganttbar{Cold-fit and clearance check \rA}{19}{20}\\
+\ganttbar{Design corrections, material selection \rA}{21}{23}\\
+\ganttbar[name=fm,bar/.style={fill=fcus,draw=cmd}]{Final measurements with the kit \rA}{27}{27}\\
+\ganttbar[name=man]{Manufacturing, selected material \rA}{28}{31}\\
+\ganttbar[name=asm]{Assembly, harness, mass, CoG \rAB}{32}{32}\ganttmilestone[inline,milestone/.style={fill=pui,draw=pui}]{G4}{32}\\
+% ------------------------------------------------------------------ WP2, Person 2
+\ganttgroup{WP2 Electrical, control (Person 2)}{8}{31}\\
+\ganttbar[bar/.style={fill=frec,draw=ret}]{Bench and Klipper test setup \rB}{8}{8}\ganttbar[inline,bar/.style={fill=frec,draw=ret}]{}{11}{11}\\
+\ganttbar[name=id,bar/.style={fill=fcus,draw=cmd}]{Board identification, unpowered (1) \rB}{9}{10}\\
+\ganttbar{First power, characterisation (2) \rAB}{13}{13}\\
+\ganttbar{Klipper communication (3) \rAB}{14}{14}\ganttmilestone[inline,milestone/.style={fill=pui,draw=pui}]{G2}{14}\\
+\ganttbar[name=mot]{Motor tests (5) \rAB}{16}{16}\ganttmilestone[inline,milestone/.style={fill=pui,draw=pui}]{G3}{16}\\
+\ganttbar[bar/.style={pattern=north east lines,pattern color=com,draw=com}]{Technical adaptations (reserve) \rB}{17}{18}\\
+\ganttbar[bar/.style={fill=fcus,draw=cmd}]{Protection wiring, head harness \rB}{20}{22}\\
+\ganttbar[name=prot]{Protection dry tests (6) \rAB}{24}{24}\ganttmilestone[inline,milestone/.style={fill=pui,draw=pui}]{G5}{24}\\
+\ganttbar[name=heat]{Heating 60 and 210 \textdegree C (7--8) \rAB}{25}{26}\\
+\ganttbar{Bench extrusion setup \rB}{27}{27}\\
+\ganttbar[name=ext]{Extrusion, flow, bench timing (9--10) \rAB}{29}{30}\ganttmilestone[inline,milestone/.style={fill=pui,draw=pui}]{G6}{30}\\
+% ------------------------------------------------------------------ WP2 software tasks, Person 2 (not an extra resource)
+\ganttgroup{WP2 software tasks (Person 2)}{4}{31}\\
+\ganttbar[bar/.style={fill=fsw,draw=fil}]{S1 UR driver, regression \rB}{4}{5}\\
+\ganttbar[bar/.style={fill=fsw,draw=fil}]{S2--S3 Latency, PC clock \rB}{6}{7}\\
+\ganttbar[bar/.style={fill=fsw,draw=fil}]{S4--S5 Calibration, TCP, bed \rB}{12}{12}\ganttbar[inline,bar/.style={fill=fsw,draw=fil}]{}{15}{15}\\
+\ganttbar[bar/.style={fill=fsw,draw=fil}]{S6 RTDE timestamps \rB}{19}{19}\\
+\ganttbar[bar/.style={fill=fsw,draw=fil}]{S7 Link-loss detection study \rB}{23}{23}\ganttbar[inline,bar/.style={fill=fsw,draw=fil}]{}{28}{28}\\
+\ganttbar[bar/.style={fill=fsw,draw=fil}]{Software readiness, straight-line G-code \rB}{31}{31}\\
+% ------------------------------------------------------------------ WP3, both persons
+\ganttgroup{WP3 Integration (both persons)}{33}{43}\\
+\ganttbar{Preliminary cell calibration (arm, bed) \rAB}{33}{33}\\
+\ganttbar[name=mnt]{Mount retained head, cables, payload \rAB}{34}{34}\\
+\ganttbar[name=tcp]{Nozzle TCP, retained head (11-0) \rAB}{35}{35}\\
+\ganttbar{Robot-only paths under ROS (11a) \rAB}{36}{36}\ganttmilestone[inline,milestone/.style={fill=pui,draw=pui}]{G7}{36}\\
+\ganttbar[name=sync]{Cold sync, start, drift (11b) \rAB}{37}{37}\\
+\ganttbar[name=stop]{Speed, stops, safety (11c) \rAB}{38}{38}\ganttmilestone[inline,milestone/.style={fill=pui,draw=pui}]{G8}{38}\\
+\ganttbar[bar/.style={pattern=north east lines,pattern color=com,draw=com}]{Corrections, repeats (reserve) \rAB}{39}{39}\ganttbar[inline,bar/.style={pattern=north east lines,pattern color=com,draw=com}]{}{42}{43}\\
+% ------------------------------------------------------------------ WP4, both persons
+\ganttgroup{WP4 Printing, evaluation (both persons)}{40}{53}\\
+\ganttbar[name=pr,bar/.style={fill=frec,draw=ret}]{First prints: line, square, cube \rAB}{40}{41}\ganttmilestone[inline,milestone/.style={fill=pui,draw=pui}]{G9}{40}\\
+\ganttbar[bar/.style={fill=frec,draw=ret}]{Towers, curve, repeats, corrections \rAB}{49}{50}\\
+\ganttbar[bar/.style={fill=frec,draw=ret}]{Evaluation against the simulation \rAB}{51}{51}\\
+\ganttbar[bar/.style={fill=frec,draw=ret}]{Handover documentation, demonstration \rAB}{52}{53}\\
+% ------------------------------------------------------------------ team load
+\ganttgroup{Team availability}{1}{53}\\
+\ganttbar[bar/.style={fill=frec,draw=ret}]{Person 1: own tasks / joint}{2}{12}\ganttbar[inline,bar/.style={fill=frec,draw=ret}]{}{15}{15}\ganttbar[inline,bar/.style={fill=frec,draw=ret}]{}{17}{23}\ganttbar[inline,bar/.style={fill=frec,draw=ret}]{}{27}{28}\ganttbar[inline,bar/.style={fill=frec,draw=ret}]{}{31}{31}%
+ \ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{1}{1}\ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{13}{14}\ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{16}{16}\ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{24}{26}\ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{29}{30}\ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{32}{43}\ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{49}{53}\\
+\ganttbar[bar/.style={fill=fsoft,draw=com}]{Person 2: own tasks / joint}{2}{12}\ganttbar[inline,bar/.style={fill=fsoft,draw=com}]{}{15}{15}\ganttbar[inline,bar/.style={fill=fsoft,draw=com}]{}{17}{23}\ganttbar[inline,bar/.style={fill=fsoft,draw=com}]{}{27}{28}\ganttbar[inline,bar/.style={fill=fsoft,draw=com}]{}{31}{31}%
+ \ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{1}{1}\ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{13}{14}\ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{16}{16}\ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{24}{26}\ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{29}{30}\ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{32}{43}\ganttbar[inline,bar/.style={fill=pui!70,draw=pui}]{}{49}{53}\\
+% ------------------------------------------------------------------ milestones
+\ganttbar[bar/.style={draw=none,fill=none}]{Milestones M1, M3, M5, M7}{1}{1}\ganttmilestone[inline]{M1}{2}\ganttmilestone[inline]{M3}{27}\ganttmilestone[inline]{M5}{34}\ganttmilestone[inline]{M7}{40}\\
+\ganttbar[bar/.style={draw=none,fill=none}]{Milestones M2, M4, M6, M8}{1}{1}\ganttmilestone[inline]{M2}{16}\ganttmilestone[inline]{M4}{30}\ganttmilestone[inline]{M6}{38}\ganttmilestone[inline]{M8}{53}
+% ------------------------------------------------------------------ holiday week and final validation
+\ganttvrule{holiday: nothing scheduled}{46}
+\ganttvrule[vrule/.style={draw=pui,line width=1.2pt},vrule offset=1]{final validation}{53}
+% ------------------------------------------------------------------ critical dependencies
+\ganttlink{p0}{p1}
+\ganttlink{id}{p2}
+\ganttlink{mot}{p3}
+\ganttlink{fm}{man}
+\ganttlink{prot}{heat}
+\ganttlink{ext}{mnt}
+\ganttlink{tcp}{sync}
+\ganttlink{stop}{pr}
+\end{ganttchart}%

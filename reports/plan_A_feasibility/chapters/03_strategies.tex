@@ -1,0 +1,41 @@
+\chapter{Comparaison des stratégies}\label{ch-strategies}
+Trois solutions ont été étudiées pour obtenir une extrusion commandée à vitesse variable.
+
+\begin{description}[style=nextline,leftmargin=1.2em,font=\sffamily\color{sig}]
+\item[Plan A : tête Creality K2 native] Le moteur K2 récupéré, sa carte d'origine et le logiciel libre Klipper.
+\item[Plan B : hybride SIGMA V3.1] Le support et la tête SIGMA, avec un moteur pas à pas \emph{classique}, un pilote indépendant et des engrenages adaptés.
+\item[Plan C : Creality Sprite Pro] Une tête du commerce complète, la carte SKR Mini E3 V3.0 et le logiciel Marlin.
+\end{description}
+
+Le \cref{tab-plans} les compare.
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption[{Comparaison des trois plans}]{Comparaison des trois plans.}\label{tab-plans}
+\begin{tabularx}{\linewidth}{@{}L{2.9cm}YYY@{}}\toprule
+Critère & \textbf{A : K2 native} & B : SIGMA V3.1 & C : Sprite Pro\\\midrule
+Réutilisation & \textbf{forte} : moteur, chauffe, buses, plaque & moyenne : support, chauffe & nulle pour les pièces K2\\
+Mécanique & structure porteuse à fabriquer & engrenages à identifier et à adapter & support simple\\
+Électricité & \textbf{une carte, un câble} ; brochage inconnu & pilote et câblage séparés & carte et câblage complets, documentés\\
+Souplesse de commande & \textbf{forte} : pas datés, vitesse variable & forte, si même logiciel & moyenne\\
+Intégration logicielle & \textbf{faite et vérifiée en simulation} & à adapter & préparée ; deux versions de Marlin compilées\\
+Coût avant le 1\textsuperscript{er} test & \textbf{\qty{12.99}{€} + câbles (\qtyrange{35}{60}{€})} & non chiffré & tête et carte complètes\\
+Coût estimé & \qtyrange{105}{130}{€} (pièces K2) & non chiffré & \qtyrange{171}{490}{€}\\
+Incertitude principale & le moteur tourne-t-il sans le logiciel Creality ? & moteur et engrenages non identifiés & faible\\
+Faisabilité de l'essai & \textbf{un test court et bon marché tranche} & après identification & après achat complet\\
+Développement restant & essais sur banc & conception à reprendre & assemblage, réglages\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Décision}
+\textbf{Le plan A est retenu et sera maintenu pendant toute la mise en œuvre.} Il réutilise les composants déjà présents, simplifie le câblage vers le poignet, et son risque principal se vérifie pour environ \qtyrange{50}{75}{€} avant tout autre achat. Les plans B et C restent documentés, sans développement : le plan C est gelé, avec sa CAO, son câblage et ses logiciels terminés sur le papier. \textbf{Ce ne sont pas des replis automatiques.} Un essai en échec déclenche une investigation et des corrections dans le plan A ; un changement de stratégie demanderait une décision explicite de l'équipe et des encadrants.
+
+La \cref{fig-portes-plans} montre les portes de décision du plan A et la boucle de correction.
+
+\begin{figure}[!htbp]\centering
+\input{figures/architecture/fig-portes-plans}
+\caption[{Portes de décision du plan A}]{Portes de décision du plan A. Un « non » déclenche une investigation et des corrections, puis l'essai est refait ; il n'entraîne pas l'abandon du plan A. Un défaut électrique non résolu bloque toute mise sous tension. La coupure fiable de la chauffe (B5) est une quatrième porte, plus tardive (\cref{ch-protocole}).}\label{fig-portes-plans}
+\end{figure}
+
+\begin{limite}[Moteur K2 et commande intégrée]
+Le moteur K2 contient son propre contrôleur. Si l'essai B3 échoue et que les premières corrections (câblage, configuration, étalonnage) ne suffisent pas, changer seulement la carte de tête peut ne rien résoudre : la difficulté peut venir de la commande intégrée au moteur. Les corrections suivantes devront traiter cette commande elle-même, par une procédure séparée approuvée par le laboratoire (\cref{tab-abandon}). Pour la même raison, le plan B, s'il était un jour repris, n'aurait de sens qu'avec un moteur classique indépendant.
+\end{limite}

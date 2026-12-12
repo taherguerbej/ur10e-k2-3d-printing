@@ -1,0 +1,24 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[soft,minimum width=11.2cm,minimum height=1.25cm,line width=1.3pt] (S) at (6.0,16.95) {\textbf{Superviseur} (PC, \qty{100}{Hz})\\{\footnotesize compare en permanence les deux retours au plan commun}};
+\node[soft,minimum width=3.7cm,minimum height=1.25cm] (W) at (14.95,16.95) {\textbf{Chien de garde}\\{\footnotesize arrête tout sans battement}}; \draw[lcom] (S) -- node[lab,above]{\qty{0.3}{s}} (W);
+% noms de colonnes
+\node[ttl] at (4.1,16.02) {Chaîne du robot}; \node[ttl] at (12.9,16.02) {Chaîne de l'extrusion};
+\foreach \n/\x/\y/\s/\t in {
+ R1/4.1/13.0/soft/{\textbf{Contrôleur de trajectoire}\\{\footnotesize + pilote UR officiel (PC, ROS 2)}},
+ R2/4.1/9.5/ach/{\textbf{Contrôleur UR10e}\\{\footnotesize programme External Control (URScript)}},
+ R3/4.1/6.0/ach/{\textbf{Moteurs du bras}\\{\footnotesize six axes}},
+ E1/12.9/13.0/soft/{\textbf{Klipper, programme hôte}\\{\footnotesize calcule la date de chaque pas (PC)}},
+ E2/12.9/9.5/ach/{\textbf{Carte K2}\\{\footnotesize microcontrôleur GD32, micrologiciel d'usine}},
+ E3/12.9/6.0/recu/{\textbf{Moteur d'extrusion}\\{\footnotesize régulation interne en boucle fermée}}} \node[\s,minimum width=5.6cm,minimum height=1.2cm] (\n) at (\x,\y) {\t};
+\foreach \a/\b/\ta/\tb in {
+ R1/R2/{une consigne articulaire\\toutes les \qty{2}{ms}\\{\scriptsize (Ethernet, port 50001)}}/{RTDE, \qty{500}{Hz} :\\positions, vitesses,\\état, sécurité},
+ R2/R3/{\texttt{servoj}, puis boucle\\interne du robot}/{codeurs\\des axes},
+ E1/E2/{pas \textbf{datés} à l'avance\\{\scriptsize (USB--RS-232,}\\{\scriptsize \num{230400} bauds)}}/{horloge, température,\\capteurs, défauts},
+ E2/E3/{STEP, DIR, ENABLE}/{\textbf{un seul} signal\\de défaut (PB12)}} {
+ \draw[lcom] ([xshift=-5mm]\a.south) -- node[lab,left]{\ta} ([xshift=-5mm]\b.north); \draw[lret] ([xshift=5mm]\b.north) -- node[lab,right]{\tb} ([xshift=5mm]\a.south);}
+\draw[lcom] (3.6,15.75) -- node[lab,left]{\textbf{une} trajectoire datée,\\\numrange{18000}{44000} points\\{\scriptsize (\texttt{FollowJointTrajectory})}} ([xshift=-5mm]R1.north); \draw[lret] ([xshift=5mm]R1.north) -- node[lab,right]{positions, échelle\\de vitesse, résultat} (4.6,15.75);
+\draw[lcom] (12.4,15.75) -- node[lab,left]{G-code par blocs\\de \qty{0.1}{s} ; arrêt\\d'urgence à part\\{\scriptsize (socket Unix, JSON)}} ([xshift=-5mm]E1.north); \draw[lret] ([xshift=5mm]E1.north) -- node[lab,right]{calendrier prévu, état\\toutes les \qty{0.25}{s}} (13.4,15.75);
+% rencontre a la buse
+\node[blk,fill=white,draw=fil,line width=1.1pt,minimum width=6.4cm] (N) at (8.5,4.0) {\textbf{Pointe de la buse} : la matière est déposée};
+\draw[lmec,->] (R3.south) |- (N.west); \draw[lfil] (E3.south) |- (N.east); \node[lab] at (3.0,4.35) {mouvement}; \node[lab] at (14.1,4.35) {filament};
+\end{tikzpicture}\end{adjustbox}%

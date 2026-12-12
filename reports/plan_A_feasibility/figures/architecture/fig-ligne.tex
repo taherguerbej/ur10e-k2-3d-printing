@@ -1,0 +1,16 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{st/.style={blk,align=left,inner sep=5pt}}
+\node[soft,align=center] (g) at (8.5,13.1) {Ligne 681 du fichier du cube (paroi extérieure, couche 6)\\[2pt]{\ttfamily\normalsize G1 \textcolor{com}{X100.675 Y100.675} \textcolor{fil}{E.897}}\quad{\footnotesize à la vitesse \texttt{F1183}}};
+\node[st,fill=white] (d) at (8.5,11.5) {\textcolor{com}{\textbf{où aller}} : \qty{18.65}{mm} en ligne droite \quad \textcolor{fil}{\textbf{combien pousser}} : \qty{0.897}{mm} de filament \quad \textbf{à} \qty{19.7}{mm/s}};
+\node[soft,line width=1.3pt] (p) at (8.5,9.85) {\textbf{Plan commun} : une seule loi de temps\\{\footnotesize accélération \qty{500}{mm/s^2}, freinage au coin ; \qty{0.985}{s} de \qtyrange{195.063}{196.048}{s}, un point toutes les \qty{10}{ms}}};
+\node[ttl] at (1.6,7.95) {Pour le robot}; \node[ttl] at (15.2,7.95) {Pour l'extrudeur};
+\node[st,text width=7.2cm] (r1) at (4.1,7.0) {\textbf{Position de la buse}, repère du robot\\{\footnotesize $y$ : \num{-690.675} $\rightarrow$ \qty{-709.325}{mm}\\($x=\num{-9.325}$ et $z=\num{51.8}$ constants)}};
+\node[st,text width=7.2cm] (r2) at (4.1,5.2) {\textbf{Angles des six axes} en degrés, au début\\{\footnotesize $-105{,}4$ ; $-72{,}8$ ; $122{,}8$ ; $-140{,}0$ ; $-90{,}0$ ; $-15{,}4$}};
+\node[st,text width=7.2cm] (r3) at (4.1,3.4) {\textbf{99 points datés} de la trajectoire unique\\{\footnotesize interpolés à \qty{500}{Hz}, exécutés par \texttt{servoj}}};
+\node[st,text width=7.2cm] (e1) at (12.9,7.0) {\textbf{Chemin parcouru} $s$ = « axe X virtuel »\\{\footnotesize $s$ : \num{3726.21} $\rightarrow$ \qty{3744.86}{mm}\\$E$ : \num{170.909} $\rightarrow$ \qty{171.806}{mm}}};
+\node[st,text width=7.2cm] (e2) at (12.9,5.2) {\textbf{99 petites commandes} pour Klipper\\{\footnotesize\ttfamily G1 X3735.827919581 E0.009438331 F1183}};
+\node[st,text width=7.2cm] (e3) at (12.9,3.4) {\textbf{416 pas} du moteur, chacun avec sa date\\{\footnotesize un pas = \qty{0.0022}{mm} de filament}};
+\node[blk,fill=white,draw=fil,line width=1.1pt] (f) at (8.5,1.6) {\textbf{Cordon déposé} : \qty{18.65}{mm} de long,\\\qty{0.45}{mm} de large, \qty{0.30}{mm} de haut};
+\draw[lcom] (g) -- (d); \draw[lcom] (d) -- (p); \draw[lcom] (p.south) -- ++(0,-.35) -| (r1.north); \draw[lcom] (p.south) -- ++(0,-.35) -| (e1.north);
+\draw[lcom] (r1) -- (r2); \draw[lcom] (r2) -- (r3); \draw[lcom] (e1) -- (e2); \draw[lcom] (e2) -- (e3); \draw[lmec,->] (r3.south) |- (f.west); \draw[lfil] (e3.south) |- (f.east);
+\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,27 @@
+\chapter{Conclusion et perspectives}\label{ch-conclusion}
+\textbf{Le choix.} Le plan A associe une tête Creality K2, sa carte d'origine, Klipper et le robot UR10e. Il réutilise le matériel récupéré, et son risque principal peut être levé par un essai court et peu coûteux.
+
+\textbf{Le travail réalisé.} Nous avons conçu l'intégration mécanique avec trois montages, défini l'architecture électrique, et développé la chaîne logicielle complète : plan commun, superviseur à huit états, arrêt coordonné et chien de garde.
+
+\textbf{Ce qui est démontré numériquement.}
+\begin{itemize}
+\item Les deux machines partent à \qty{-5.9\pm1.0}{ms} l'une de l'autre.
+\item Trois pièces issues d'un vrai trancheur ont été imprimées virtuellement ; pendant \qty{95}{\percent} du parcours, la matière est à moins de \qty{0.064}{mm} de sa place, pour une limite de \qty{0.225}{mm}.
+\item 24 scénarios de perturbation ont eu l'issue attendue.
+\end{itemize}
+
+\textbf{Ce qui reste incertain.} Le fonctionnement du moteur sans le logiciel Creality, le brochage et la compatibilité électrique de la carte, la communication fiable entre Klipper standard et le micrologiciel d'usine, la chauffe et ses protections, le comportement du plastique, la position absolue de la buse. Un critère de débit reste ouvert pour les courbes rapides. Un échec sur l'un de ces points bloque les étapes concernées jusqu'à sa correction, sans remettre en cause le choix du plan A (\cref{tab-abandon}). La version \texttt{0f33606} est la référence de la campagne de simulation et le point de départ des essais sur banc ; cinq développements restent à faire avant le robot réel (\cref{tab-restant}).
+
+\begin{cle}[Conclusion]
+\textbf{Faisabilité logicielle démontrée en simulation. Faisabilité matérielle conditionnelle, à confirmer expérimentalement.}
+
+Le plan A est retenu pour toute la mise en œuvre et passe aux essais physiques contrôlés, dans l'ordre du protocole, avec une boucle de correction à chaque porte. La première dépense proposée est de \qty{12.99}{€}, une fois la liste de contrôle de la \cref{sec-checklist} remplie. La première question décisive est : \emph{le moteur tourne-t-il ?}
+\end{cle}
+
+\section*{Perspectives}
+\begin{itemize}
+\item \textbf{À court terme} : étalonnage du débit, réglage de l'avance de pression, détection plus rapide d'une liaison perdue, reprise d'une pièce à une couche donnée.
+\item \textbf{Horloges} : estimation plus robuste du quartz de la carte, ou signal matériel commun.
+\item \textbf{Synchronisation adaptative} : elle permettrait de suivre un ralentissement du robot, mais demande une file plus courte ou une modification de Klipper.
+\item \textbf{Impression non plane} : c'est la vraie promesse du robot. La tête A1 autorise déjà \ang{22.5} d'inclinaison ; il faudra un trancheur multiaxe et un plan qui oriente la buse \cite{dai2018,zhang2022s3}.
+\end{itemize}

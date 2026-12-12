@@ -1,0 +1,19 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=.965cm,y=1cm]
+\def\yS{6.6}\def\yK{4.9}\def\yC{3.2}\def\yR{1.5}
+\fill[fsoft!60] (2.2,.35) rectangle (8.0,8.0); \fill[frec!60] (8.0,.35) rectangle (12.9,8.0); \fill[fcus!55] (12.9,.35) rectangle (17.1,8.0);
+\node[ttl] at (5.1,7.7) {1. Préparer le départ}; \node[ttl] at (10.45,7.7) {2. Suivre le plan}; \node[ttl] at (15.0,7.7) {3. Arrêter ensemble};
+\foreach \y/\t in {\yS/{Superviseur},\yK/{Klipper (PC)},\yC/{Carte K2},\yR/{Robot UR10e}} {\node[lab,anchor=east,font=\small\bfseries] at (2.1,\y) {\t}; \draw[meca!50] (2.2,\y-.62) -- (17.1,\y-.62);}
+\foreach \x/\t in {2.7/{\qty{-3}{s}},6.9/{\qty{-0.25}{s}},8.0/{$t_0$},13.5/{défaut},14.6/{\qty{0.13}{s}}} {\draw[meca] (\x,.45) -- (\x,.25); \node[lab] at (\x,.02) {\t};} \draw[->,meca] (2.2,.35) -- (17.3,.35) node[lab,above=0mm,pos=.975]{temps};
+\tikzset{act/.style={draw,rounded corners=1.5pt,font=\scriptsize,align=center,inner sep=2pt,minimum height=.95cm}}
+% superviseur
+\node[act,draw=com,fill=white,text width=1.9cm] (s1) at (3.55,\yS) {réserve une heure commune $t_0$}; \node[act,draw=com,fill=white,text width=1.45cm] (s2) at (6.75,\yS) {contrôle : tout est prêt ?};
+\node[act,draw=com,fill=white,text width=4.4cm] (s3) at (10.45,\yS) {vérifie toutes les \qty{10}{ms} position,\\calendrier, température, liaisons}; \node[act,draw=pui,fill=white,text width=1.35cm] (s4) at (13.9,\yS) {\textbf{stop} aux deux machines}; \node[act,draw=com,fill=white,text width=1.35cm] (s5) at (16.05,\yS) {vérifie l'arrêt réel};
+% klipper
+\node[act,draw=com,fill=fsoft,text width=3.7cm] (k1) at (5.35,\yK) {attend $t_0$ ; reçoit déjà le début du programme}; \node[act,draw=com,fill=fsoft,text width=4.4cm] (k2) at (10.45,\yK) {garde environ \qty{1}{s} de mouvement d'avance : \textbf{non modifiable}}; \node[act,draw=pui,fill=white,text width=1.35cm] (k3) at (14.3,\yK) {vide sa file};
+% carte
+\node[act,draw=ret,fill=frec,text width=4.4cm] (c2) at (10.45,\yC) {exécute chaque pas à sa date, reçue \qtyrange{0.1}{0.7}{s} avant}; \node[act,draw=pui,fill=white,text width=2.2cm] (c3) at (14.75,\yC) {plus de pas, chauffe coupée};
+\node[act,draw=meca!60,fill=white,text width=1.45cm] (c1) at (6.75,\yC) {pas déjà reçus};
+% robot
+\node[act,draw=com,fill=fsoft,text width=3.7cm] (r1) at (5.35,\yR) {a toute la trajectoire ; partira à $t_0-\qty{33.6}{ms}$}; \node[act,draw=ret,fill=frec,text width=4.4cm] (r2) at (10.45,\yR) {suit la trajectoire, une consigne toutes les \qty{2}{ms}}; \node[act,draw=pui,fill=white,text width=1.35cm] (r3) at (14.3,\yR) {s'arrête sur place}; \node[act,draw=meca!60,fill=white,text width=1.35cm] (r4) at (16.05,\yR) {monte de \qty{10}{mm}};
+\draw[pui,line width=1.3pt,dashed] (8.0,.35) -- (8.0,7.4); \draw[pui,line width=1pt,dashed] (13.0,.35) -- (13.0,7.4);
+\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,72 @@
+\begin{titlepage}
+\newgeometry{margin=2.2cm}\centering
+\begin{flushleft}\includegraphics[height=1.7cm]{logo_sigma.png}\end{flushleft}
+\vspace{.6cm}
+{\sffamily\large Projet 3A -- Semestre 9\par}{\sffamily Année universitaire 2026--2027\par}
+\vspace{.9cm}{\color{sig}\rule{\linewidth}{1.4pt}}\vspace{.35cm}
+{\sffamily\bfseries\LARGE\color{sig} Étude de faisabilité, conception et vérification numérique d'un système d'impression 3D robotisée\par}\vspace{.3cm}
+{\sffamily\Large intégrant une tête Creality K2 sur un robot UR10e\par}
+\vspace{.35cm}{\color{sig}\rule{\linewidth}{1.4pt}}\vspace{.7cm}
+
+\includegraphics[height=8.4cm]{mechanical/montage_axial.png}\hspace{.8cm}\includegraphics[height=8.4cm]{simulation/cube_depot.png}\par
+{\footnotesize\color{meca} À gauche : tête K2 sur son support A1 (CAO). À droite : cube imprimé virtuellement, rejeu des données enregistrées.\par}
+\vfill
+\begin{minipage}[t]{.48\linewidth}\raggedright\sffamily\textbf{\color{sig}Étudiants}\\Guerbej Mohamed Taher\\Jomaa Mohamed Ali\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\raggedleft\sffamily\textbf{\color{sig}Encadrants}\\A. Babut\\C. Bouzgarrou\end{minipage}
+\vspace{.8cm}
+
+{\sffamily Rapport technique et scientifique -- état des résultats au 11 décembre 2026\\ révision du 12 décembre 2026\par}
+\restoregeometry
+\end{titlepage}
+\pagenumbering{roman}
+\chapter*{Résumé}\addcontentsline{toc}{chapter}{Résumé}
+Ce rapport étudie l'impression 3D par dépôt de filament avec un robot industriel UR10e et une tête du commerce, celle de la Creality K2. La difficulté est de coordonner deux machines indépendantes : la quantité de plastique poussée doit suivre, à chaque instant, la vitesse réelle de la buse.
+
+Trois stratégies sont comparées. La solution retenue réutilise le moteur et la tête chauffante récupérés, avec la carte électronique d'origine et le logiciel libre Klipper. Le rapport décrit l'intégration mécanique, l'architecture électrique et la chaîne logicielle : un plan commun calcule une seule loi de temps pour le robot et l'extrudeur, et un superviseur assure le départ commun, le suivi et l'arrêt coordonné.
+
+La chaîne complète a été vérifiée en simulation avec de vrais logiciels (PrusaSlicer, pilote officiel Universal Robots, URSim, MoveIt~2, Klipper) et une carte virtuelle. Trois pièces ont été imprimées virtuellement : l'erreur de placement de la matière reste sous \qty{0.064}{mm} pendant \qty{95}{\percent} du parcours, pour une limite de \qty{0.225}{mm}. Les 24 scénarios de perturbation ont eu l'issue attendue. Un critère de débit reste ouvert pour les trajectoires courbes.
+
+\textbf{Faisabilité logicielle démontrée en simulation. Faisabilité matérielle conditionnelle, à confirmer expérimentalement :} aucun composant n'a encore été alimenté, chauffé ou mesuré. La première question à trancher est le fonctionnement du moteur d'extrusion sans le logiciel du fabricant.
+
+\textbf{Mots-clés :} fabrication additive, dépôt de filament, robot UR10e, Creality K2, Klipper, ROS~2, synchronisation, supervision, simulation.
+
+\begin{otherlanguage}{english}
+\chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
+This report studies filament-based 3D printing with an industrial UR10e robot and a commercial print head, the one of the Creality K2. The difficulty is to coordinate two independent machines: the amount of plastic must follow the actual nozzle speed at every instant.
+
+Three strategies are compared. The selected one reuses the recovered motor and hot end with the original electronic board and the open-source software Klipper. The report describes the mechanical integration, the electrical architecture and the software chain: a common plan computes one time law for the robot and the extruder, and a supervisor handles the common start, the monitoring and the coordinated stop.
+
+The complete chain was verified in simulation with real software (PrusaSlicer, the official Universal Robots driver, URSim, MoveIt~2, Klipper) and a virtual board. Three parts were printed virtually: for 95\,\% of the path, the material is placed within 0.064\,mm of its target, against a limit of 0.225\,mm. All 24 disturbance scenarios ended as expected. One flow criterion remains open for curved paths.
+
+\textbf{Software feasibility is demonstrated in simulation. Hardware feasibility is conditional and must be confirmed by experiments:} no component has been powered, heated or measured yet. The first question to settle is whether the extrusion motor runs without the manufacturer's software.
+
+\textbf{Keywords:} additive manufacturing, fused filament fabrication, UR10e robot, Creality K2, Klipper, ROS~2, synchronisation, supervision, simulation.
+\end{otherlanguage}
+
+{\setlength{\parskip}{0pt}\small\clearpage\tableofcontents
+\clearpage\listoffigures
+\listoftables}
+\clearpage
+\chapter*{Abréviations et symboles}\addcontentsline{toc}{chapter}{Abréviations et symboles}
+\begin{small}
+\begin{tabularx}{\linewidth}{@{}L{2.2cm}Y@{\hspace{.6cm}}L{1.6cm}Y@{}}\toprule
+\multicolumn{2}{@{}l}{\textbf{Abréviations}} & \multicolumn{2}{l}{\textbf{Symboles}}\\\midrule
+CAO, STL & conception assistée ; fichier de maillage & $d_f$ & diamètre du filament [mm]\\
+FDM, FFF & dépôt de filament fondu & $A_f,\ A_c$ & section du filament, du cordon [mm\textsuperscript{2}]\\
+G-code & langage des machines à commande numérique & $w,\ h$ & largeur et hauteur du cordon [mm]\\
+JSON & format de texte structuré & $Q$ & débit volumique [mm\textsuperscript{3}/s]\\
+MCU & microcontrôleur & $v_\tcp$ & vitesse de la buse [mm/s]\\
+P95 & 95\textsuperscript{e} centile & $v_f$ & vitesse du filament [mm/s]\\
+PID & régulation proportionnelle, intégrale, dérivée & $s$ & chemin parcouru par la buse [mm]\\
+PLA, PTFE & plastique imprimé ; plastique du tube & $E$ & longueur de filament poussée [mm]\\
+RMS & moyenne quadratique & $t_0$ & heure de départ commune [s]\\
+ROS 2 & Robot Operating System 2 & $\tau$ & retard, ou instant du plan [s]\\
+RTDE & échange de données temps réel d'UR & $\mathbf q,\ \dot{\mathbf q}$ & angles et vitesses des axes\\
+STEP, DIR, EN & signaux de pas, de sens, d'activation & $J$ & matrice jacobienne\\
+TCP & point de l'outil : pointe de la buse & $e$ & erreur\\
+UART, TTL & liaison série ; niveau logique \qty{3.3}{V} & ppm & millionième\\
+URDF & description du robot & B1--B7 & points de blocage\\
+URSim & simulateur officiel d'UR & S1--S3 & stratégies de synchronisation\\\bottomrule
+\end{tabularx}
+\end{small}
+\clearpage\pagenumbering{arabic}

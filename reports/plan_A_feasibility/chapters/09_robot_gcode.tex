@@ -1,0 +1,72 @@
+\chapter{Commande du robot et traitement du G-code}\label{ch-robot}
+\section{Lire un G-code}
+Le trancheur découpe la pièce en couches, dessine les cordons et écrit un fichier texte, le \textbf{G-code}. Les lignes du \cref{tab-gcode} viennent du fichier des deux tours : la chauffe au début, puis la fin d'un cordon et le passage au suivant.
+
+\begin{table}[!htbp]\centering\small
+\caption[{G-code réel de PrusaSlicer, commenté}]{G-code réel de PrusaSlicer, commenté. Coordonnées absolues (\texttt{G90}), filament relatif (\texttt{M83}).}\label{tab-gcode}
+\begin{tabularx}{\linewidth}{@{}L{5.3cm}Y@{}}\toprule
+Ligne & Signification\\\midrule
+\code{M109 S210} & chauffer à \qty{210}{\celsius} et attendre\\
+\code{G1 F900} & vitesse : $F=900$ mm/min, soit \qty{15}{mm/s}\\
+\code{G1 X93.175 Y114.325 E.41604} & tracer un cordon jusqu'à $(X,Y)$ en poussant \qty{0.416}{mm} de filament\\
+\code{G1 E-.4 F1200} & \textbf{rétraction} de \qty{0.4}{mm} à \qty{20}{mm/s}, buse à l'arrêt\\
+\code{G1 X94.528 Y105.675 E-.38219} & \textbf{essuyage} : la buse repasse sur le cordon et rétracte le reste\\
+\code{G1 Z.7 F600} & monter de \qty{0.4}{mm}\\
+\code{G1 X102.275 Y105.225 F4800} & \textbf{déplacement à vide} à \qty{80}{mm/s} (pas de E)\\
+\code{G1 Z.3 F600} & redescendre à la hauteur de couche\\
+\code{G1 E.8 F1200} & \textbf{réamorçage} : rendre les \qty{0.8}{mm}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Avec des \textbf{E absolus}, chaque valeur est un total depuis le début ; avec des \textbf{E relatifs}, elle ne concerne que la ligne. Notre interpréteur accepte les deux formes ; PrusaSlicer écrit ici la forme relative.
+
+Chaque commande du fichier est soit exécutée, soit déclarée sans effet, soit \textbf{refusée avec son numéro de ligne}. Rien n'est ignoré en silence. Le profil standard de PrusaSlicer est par exemple refusé, car il contient une recherche d'origine (\texttt{G28}) sans objet pour un robot.
+
+\section{Le plan commun}\label{sec-plan}
+Le plan est le cœur de l'architecture. À partir du G-code, il calcule toutes les \qty{10}{ms} : la position de la buse, le chemin parcouru $s$, la longueur de filament $E$ et les six angles du robot.
+\begin{enumerate}
+\item \textbf{Loi de temps} : accélération de \qty{500}{mm/s^2}, freinage avant les coins, arrêt pour les rétractions.
+\item \textbf{Changement de repère} : le centre du plateau virtuel du trancheur est placé à \qty{700}{mm} devant la base du robot, \qty{50}{mm} au-dessus.
+\item \textbf{Cinématique inverse} : elle trouve les angles qui placent la buse à l'endroit voulu. La \textbf{cinématique directe} fait le calcul opposé et sert de contrôle. La \textbf{jacobienne} relie les vitesses des axes à celle de la buse, $\dot{\mathbf{x}}=J(\mathbf q)\,\dot{\mathbf q}$ ; elle détecte aussi les singularités.
+\item \textbf{Contrôles} : limites d'axes, vitesses, accélérations, continuité. Un chemin irréalisable est refusé.
+\end{enumerate}
+
+\section{Du plan aux moteurs du robot}
+La \cref{fig-robot} montre le trajet du plan jusqu'aux axes, et le \cref{tab-ros} le rôle de chaque logiciel.
+
+\begin{figure}[!htbp]\centering
+\input{figures/architecture/fig-robot}
+\caption[{Chaîne du robot}]{Chaîne du robot. Tous les éléments ROS~2 et UR sont officiels et non modifiés.}\label{fig-robot}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\caption[{Rôle de chaque composant}]{Rôle de chaque composant.}\label{tab-ros}
+\begin{tabularx}{\linewidth}{@{}L{4.4cm}Y@{}}\toprule
+Composant & Rôle\\\midrule
+ROS~2 Humble \cite{ros2} & fait communiquer les programmes par messages, services et actions\\
+URDF & description du robot, de la tête et du plateau : longueurs, axes, formes\\
+MoveIt~2 \cite{moveit2} & calcule l'approche jusqu'au point de départ et contrôle les collisions\\
+\texttt{FollowJointTrajectory} & action ROS~2 standard : « suis ces points, à ces dates »\\
+Contrôleur de trajectoire \cite{urros2driver} & (\texttt{\small scaled\_joint\_trajectory\_controller}) interpole ; ralentit si le robot ralentit\\
+\texttt{ur\_robot\_driver} \cite{urros2driver} & passerelle officielle entre ROS~2 et le contrôleur UR\\
+External Control \cite{externalcontrol} & programme URScript sur le robot : reçoit les consignes, appelle \texttt{servoj}\\
+RTDE \cite{rtde} & flux de mesures du robot : angles, vitesses, modes\\
+URSim & logiciel de contrôle officiel d'UR, sur un robot simulé sans dynamique\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{cle}[Le G-code devient-il de l'URScript ?]
+\textbf{Non, pas directement.} Le G-code est interprété en un plan commun. Ce plan devient une trajectoire articulaire datée, transmise par le pilote officiel. De l'URScript est bien utilisé, mais c'est le \emph{petit programme External Control} du pilote : il exécute des consignes reçues toutes les \qty{2}{ms} et ne connaît ni la pièce ni le filament. Nous ne générons pas de programme \texttt{movel} ou \texttt{movep}, car leur lissage des coins changerait la durée du parcours et ferait perdre l'accord avec l'extrudeur.
+\end{cle}
+
+\textbf{Rôle limité de MoveIt.} MoveIt planifie l'approche et vérifie la trajectoire toutes les \qty{0.2}{s}. Il ne génère pas la trajectoire d'impression : il la redaterait, et l'accord avec le filament serait perdu.
+
+\section{Retours disponibles}
+Le pilote fournit à \qty{500}{Hz} les angles et vitesses des axes, l'échelle de vitesse et les états de sécurité. Il ne publie pas la vitesse de la buse. Nous la calculons par dérivation de la position obtenue par cinématique directe ; la jacobienne donne le même résultat à partir des vitesses d'axes.
+
+\begin{limite}[Deux défauts logiciels importants]
+\begin{itemize}
+\item \textbf{Version 2.11.0 du contrôleur.} En dessous de \qty{100}{\percent} de vitesse, il peut sauter au \emph{dernier point} de la trajectoire \cite{ur1749}. Nos essais l'ont reproduit deux fois. La correction existe depuis la version 2.14.0 : \textbf{mise à jour obligatoire avant tout mouvement réel sous ROS.}
+\item \textbf{Horloge du PC.} Le bras suit l'horloge système. Une correction rapide de l'heure l'a fait avancer \qty{3.2}{\percent} trop vite ; le superviseur a arrêté l'impression après \qty{0.33}{s}. Le PC doit être synchronisé avant l'impression et sa correction d'horloge limitée.
+\end{itemize}
+\end{limite}

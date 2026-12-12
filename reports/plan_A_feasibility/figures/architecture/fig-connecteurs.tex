@@ -1,0 +1,17 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[inner sep=0] (B) at (0,0) {\includegraphics[width=7.2cm]{hardware/carte_4002010056.jpg}};
+% coord photo: 582x602 -> x=(px-291)*7.2/582 ; y=(301-py)*7.2/582
+\newcommand{\pin}[7]{\draw[#6,-{Circle[length=1.6mm]}] (#4,#5) -- (#1,#2); \node[#7,font=\footnotesize,align=center,text width=3.35cm,inner sep=3pt] at (#4,#5) {#3};}
+\pin{-2.0}{2.15}{\textbf{J1 FILAMENT}, 3 contacts\\capteur de filament}{-6.6}{3.6}{ret,line width=1.1pt}{ach}
+\pin{-2.85}{1.4}{\textbf{J5 « E »}, 8 contacts\\moteur : 24 V, STEP, DIR, ENABLE, défaut, série}{-6.6}{1.85}{cmd,line width=1.1pt}{recu}
+\pin{-2.85}{-.35}{\textbf{J8 FAN1}, 4 contacts\\ventilateur}{-6.6}{.05}{cmd,line width=1.1pt}{ach}
+\pin{-2.85}{-1.45}{\textbf{J9 FAN2}, 4 contacts\\ventilateur}{-6.6}{-1.3}{cmd,line width=1.1pt}{ach}
+\pin{-1.65}{-1.65}{\textbf{J3}, 8 contacts\\carte d'adaptation : chauffe et thermistance}{-6.6}{-3.0}{pui,line width=1.1pt}{recu}
+\pin{0}{2.7}{\textbf{J4}, 14 contacts\\24 V et liaison RS-232}{0}{4.75}{pui,line width=1.4pt}{ach,line width=1.2pt}
+\pin{1.85}{2.35}{\textbf{U6}, circuit 3232E\\adaptation RS-232}{6.6}{3.6}{com,line width=1.1pt}{soft}
+\pin{1.55}{-.1}{\textbf{U4}, microcontrôleur\\(sous le dissipateur blanc)}{6.6}{2.15}{com,line width=1.1pt}{soft}
+\pin{3.1}{.7}{\textbf{J14 FAN3}, $\approx$ 6 contacts\\ventilateur}{6.6}{.7}{cmd,line width=1.1pt}{ach}
+\pin{3.1}{-.85}{\textbf{J13 CAMERA}\\non utilisé}{6.6}{-.7}{meca!70,line width=.8pt}{blk,fill=white}
+\pin{2.2}{-2.1}{\textbf{J16 CUT}\\non utilisé}{6.6}{-1.95}{meca!70,line width=.8pt}{blk,fill=white}
+\pin{.6}{-2.95}{\textbf{J15 SG} (jauge)\\non utilisé}{6.6}{-3.2}{meca!70,line width=.8pt}{blk,fill=white}
+\end{tikzpicture}\end{adjustbox}%

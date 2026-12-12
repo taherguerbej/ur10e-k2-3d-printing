@@ -1,0 +1,13 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{f/.style={soft,minimum width=2.75cm,minimum height=1.3cm,font=\footnotesize}}
+\node[f] (a) at (1.4,6) {\textbf{Concevoir}\\CAO, STL}; \node[f] (b) at (5.1,6) {\textbf{Trancher}\\STL $\rightarrow$ G-code}; \node[f] (c) at (8.8,6) {\textbf{Planifier}\\plan commun}; \node[f] (d) at (12.5,6) {\textbf{Vérifier}\\MoveIt 2, limites};
+\node[f,line width=1.3pt,minimum width=3.2cm] (e) at (12.5,3.6) {\textbf{Superviser}\\départ, suivi, arrêt};
+\node[f] (r) at (8.0,4.5) {\textbf{Déplacer}\\pilote UR}; \node[f] (k) at (8.0,2.5) {\textbf{Extruder}\\Klipper}; \node[ach,minimum width=2.4cm,font=\footnotesize] (ro) at (4.2,4.5) {bras UR10e}; \node[ach,minimum width=2.4cm,font=\footnotesize] (hd) at (4.2,2.5) {tête K2};
+\node[blk,fill=white,draw=fil,line width=1.1pt,font=\footnotesize] (p) at (.9,3.5) {\textbf{Dépôt}\\synchronisé};
+\draw[lcom] (a)--(b); \draw[lcom] (b)-- (c); \draw[lcom] (c)--(d); \draw[lcom] (d)--(e);
+\draw[lcom] ([yshift=4mm]e.west) -| ++(-.5,0) |- ([yshift=1.5mm]r.east); \draw[lret] ([yshift=-1.5mm]r.east) -- ++(.95,0) |- ([yshift=1mm]e.west);
+\draw[lcom] ([yshift=-4mm]e.west) -| ++(-.5,0) |- ([yshift=-1.5mm]k.east); \draw[lret] ([yshift=1.5mm]k.east) -- ++(.95,0) |- ([yshift=-1mm]e.west);
+\draw[lcmd] ([yshift=1.5mm]r.west) -- ([yshift=1.5mm]ro.east); \draw[lret] ([yshift=-1.5mm]ro.east) -- ([yshift=-1.5mm]r.west); \draw[lcmd] ([yshift=1.5mm]k.west) -- ([yshift=1.5mm]hd.east); \draw[lret] ([yshift=-1.5mm]hd.east) -- ([yshift=-1.5mm]k.west);
+\draw[lmec,->] (ro.west) -| ([xshift=2mm]p.north); \draw[lfil] (hd.west) -| ([xshift=2mm]p.south); \draw[lmec] (ro) -- node[lab,right]{support A1} (hd);
+\node[ach,font=\footnotesize] (pw) at (4.2,.9) {alimentation \qty{24}{V} protégée}; \draw[lpui] (pw) -- (hd); \node[ach,font=\footnotesize] (bo) at (.9,1.1) {bobine}; \draw[lfil] (bo.north) -- ++(0,.35) -| ([xshift=-5mm]hd.south);
+\end{tikzpicture}\end{adjustbox}%

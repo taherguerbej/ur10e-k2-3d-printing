@@ -1,0 +1,36 @@
+% Decision gates with iterative correction loops
+\begin{tikzpicture}[x=1cm,y=1cm,
+  gt/.style={diamond,aspect=1.9,draw=com,fill=fsoft,line width=.9pt,font=\scriptsize,align=center,inner sep=.5pt},
+  gs/.style={gt,draw=pui,line width=1.2pt},
+  lp/.style={->,pui,line width=.9pt},
+  wk/.style={blk,font=\scriptsize,fill=white}]
+% row 1: WP2 electrical chain
+\node[gt] (g1) at (0.9,0) {\textbf{G1}\\inventory};
+\node[gs] (g2) at (3.75,0) {\textbf{G2}\\board link};
+\node[gt] (g3) at (6.6,0) {\textbf{G3}\\motor};
+\node[gs] (g5) at (9.45,0) {\textbf{G5}\\protections};
+\node[gt] (g6) at (12.3,0) {\textbf{G6}\\extrusion};
+% row 2: WP1
+\node[gt] (g4) at (12.3,-2.6) {\textbf{G4}\\mechanics};
+\node[wk] (w1) at (5.0,-2.6) {WP1: measurements, CAD, prototype,\\fit check, final measurements (with kit)};
+% row 3: integration and printing
+\node[gt] (g7) at (15.4,-1.3) {\textbf{G7}\\robot ready};
+\node[gs] (g8) at (15.4,-4.3) {\textbf{G8}\\sync, stops};
+\node[gt] (g9) at (12.0,-4.3) {\textbf{G9}\\first print};
+\node[blk,fill=frec,draw=ret,font=\scriptsize] (pr) at (7.9,-4.3) {print sequence and evaluation (M8)};
+% forward path
+\draw[lcom] (g1) -- node[lab,above]{P1} (g2); \draw[lcom] (g2) -- (g3); \draw[lcom] (g3) -- node[lab,above]{P3, P4} (g5); \draw[lcom] (g5) -- node[lab,above]{heat} (g6);
+\draw[lcom] (g1.west) -- ++(-.25,0) |- (w1.west); \draw[lcom] (w1) -- (g4);
+\draw[->,cmd,line width=1pt,dashed] (g3.south east) -- node[lab,right,text=cmd]{kit} (g3.south east |- w1.north);
+\draw[lcom] (g6.east) -| (g7.north); \draw[lcom] (g4.east) -| (g7.south); \draw[lcom] (g7) -- (g8); \draw[lcom] (g8) -- (g9); \draw[lret] (g9) -- (pr);
+% correction loops
+\foreach \g in {g1,g2,g3,g5,g6} {\draw[lp] ([xshift=-2mm]\g.south) .. controls +(-.5,-1.05) and +(.5,-1.05) .. ([xshift=2mm]\g.south);}
+\draw[lp] ([xshift=-2mm]g4.south) .. controls +(-.5,-1.05) and +(.5,-1.05) .. ([xshift=2mm]g4.south);
+\draw[lp] ([xshift=-2mm]g8.south) .. controls +(-.5,-1.05) and +(.5,-1.05) .. ([xshift=2mm]g8.south);
+\draw[lp] ([xshift=-2mm]g9.south) .. controls +(-.5,-1.05) and +(.5,-1.05) .. ([xshift=2mm]g9.south);
+\draw[lp] ([yshift=2mm]g7.east) .. controls +(1.0,.5) and +(1.0,-.5) .. ([yshift=-2mm]g7.east);
+% legend and rules
+\node[anchor=north west,font=\scriptsize,align=left] at (-.1,-5.6) {\begin{minipage}{16.6cm}\raggedright \tikz\draw[lp](0,0) .. controls (.15,-.25) and (.45,-.25) .. (.6,0);~test failed: investigate, correct (component, configuration, parameter), repeat the test\\[1pt]
+\tikz\node[gs,minimum width=.6cm,minimum height=.35cm]{};~electrical or safety gate: while a problem is unresolved, the affected powered operations (power, heating, robot motion with the head) stay \textbf{blocked}\\[1pt]
+No gate leads to another strategy. Firmware flashing is excluded during the initial characterisation; it may be studied later under a separate, laboratory-approved procedure.\end{minipage}};
+\end{tikzpicture}%

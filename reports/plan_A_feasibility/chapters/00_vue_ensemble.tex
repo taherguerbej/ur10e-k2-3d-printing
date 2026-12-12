@@ -1,0 +1,42 @@
+\chapter*{Le système en quatre schémas}\addcontentsline{toc}{chapter}{Le système en quatre schémas}\markboth{}{}
+\label{ch-vue}
+Cette ouverture montre l'ensemble avant les détails : \textbf{de quoi} le système est fait (\cref{fig-archi}), \textbf{qui parle à qui} (\cref{fig-comm}), \textbf{comment les deux machines restent synchronisées} (\cref{fig-synchro}) et \textbf{ce que devient une ligne de G-code} (\cref{fig-ligne}). Les chapitres suivants expliquent et justifient chaque élément.
+
+\begin{cle}[L'idée en trois phrases]
+Le robot UR10e déplace la buse et la tête Creality K2 pousse le plastique : ce sont deux machines indépendantes, avec deux commandes et deux horloges. Un programme unique, le \emph{plan commun}, calcule à l'avance où est la buse et combien de filament est poussé à chaque instant. Un \emph{superviseur} donne aux deux machines la même heure de départ, vérifie en continu qu'elles suivent le plan et les arrête ensemble dès qu'un écart dépasse les seuils de surveillance définis (\cref{tab-seuils}).
+\end{cle}
+
+\begin{figure}[H]\centering
+\input{figures/architecture/fig-archi}
+\caption[{Architecture complète du système}]{Architecture complète du système. Le PC porte tous les logiciels. À gauche, la chaîne du robot ; à droite, la chaîne de l'extrusion. Les deux ne se rencontrent qu'à deux endroits : dans le superviseur et à la pointe de la buse.}\label{fig-archi}
+\src{photos Creality \cite{cr_board,cr_parts174,cr_parts175} ; CAO et simulation de l'équipe. Aucun composant n'est encore assemblé ni alimenté.}
+\end{figure}
+
+\begin{figure}[H]\centering
+\input{figures/architecture/fig-comm}
+\caption[{Qui parle à qui}]{Qui parle à qui. Bleu : ordres. Vert : retours. Il n'y a aucune liaison directe entre le robot et la tête d'impression, et \textbf{aucun retour de la position du moteur d'extrusion} : la quantité de filament est commandée, pas mesurée.}\label{fig-comm}
+\end{figure}
+
+Le \cref{tab-liaisons} résume chaque liaison et son comportement en cas de coupure.
+
+\begin{table}[H]\centering\footnotesize
+\caption[{Les liaisons en chiffres (simulation)}]{Les liaisons en chiffres (simulation ; les liaisons physiques restent à mesurer).}\label{tab-liaisons}
+\begin{tabularx}{\linewidth}{@{}L{3.9cm}L{4.1cm}L{3.1cm}Y@{}}\toprule
+Liaison & Support et format & Cadence & Que se passe-t-il si elle est coupée ?\\\midrule
+Superviseur $\rightarrow$ robot & action ROS 2, une seule trajectoire & une fois, \qty{3}{s} avant & chien de garde : trajectoire annulée\\
+Pilote UR $\leftrightarrow$ contrôleur UR & Ethernet : consignes, RTDE & \qty{2}{ms} & vu en \qty{81}{ms} ; le bras n'est plus visible du PC\\
+Superviseur $\leftrightarrow$ Klipper & socket Unix, JSON & blocs \qty{0.1}{s} ; état \qty{0.25}{s} & vu en \qty{11}{ms} (arrêt) à \qty{0.28}{s} (blocage)\\
+Klipper $\leftrightarrow$ carte K2 & USB puis RS-232, \num{230400} bauds & pas envoyés \qtyrange{0.1}{0.7}{s} avant & vu en \qtyrange{1}{2.3}{s} : le point le plus faible\\
+Carte $\rightarrow$ moteur & STEP, DIR, ENABLE & jusqu'à \num{669} pas/s à \qty{30}{mm/s} & \textbf{non détecté}, sauf signal PB12\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]\centering
+\input{figures/architecture/fig-synchro}
+\caption[{Comment les deux machines restent synchronisées}]{Comment les deux machines restent synchronisées. (1) Elles reçoivent la même heure de départ, trois secondes à l'avance. (2) Chacune exécute sa partie du même plan sur sa propre horloge, et le superviseur corrige la lente dérive entre ces horloges. (3) Si l'une s'écarte, les deux s'arrêtent : Klipper ne peut pas ralentir les mouvements déjà en file. Échelle de temps non linéaire ; durées mesurées en simulation.}\label{fig-synchro}
+\end{figure}
+
+\begin{figure}[H]\centering
+\input{figures/architecture/fig-ligne}
+\caption[{Ce que devient une ligne de G-code}]{Ce que devient une ligne de G-code. Valeurs réelles extraites du plan du cube creux. La ligne se divise en deux, mais les deux branches partagent les mêmes \qty{0.985}{s} : c'est le principe de la synchronisation.}\label{fig-ligne}
+\end{figure}

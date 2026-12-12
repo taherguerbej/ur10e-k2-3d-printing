@@ -1,0 +1,38 @@
+\section{Current status and implementation objectives}\label{sec-status}
+
+\textbf{Selected strategy.} Plan A is the implementation strategy and is \textbf{maintained throughout the implementation phase}. The architecture is fixed: a UR10e robot moves the nozzle; a Creality K2 extrusion system (original motor, hotend and toolhead board) pushes the filament; Klipper controls the extrusion; ROS~2 controls the robot and coordinates the cell; a common printing plan and an execution supervisor keep both machines synchronised.
+
+\begin{table}[H]\centering\small
+\caption{Starting point on 12 December 2026 (details in the feasibility report).}\label{tab-status}
+\begin{tabularx}{\linewidth}{@{}YY@{}}\toprule
+\textcolor{ret}{\ding{51}}~\textbf{Done} & \textcolor{cmd}{\ding{109}}~\textbf{Pending}\\\midrule
+Software feasibility demonstrated in integrated simulation (URSim, Klipper, real G-code); reference software: \texttt{feature/k2-integration}, commit \texttt{0f33606} & Characterisation of the real board, motor and hotend: \textbf{nothing has been powered, heated or measured}\\
+Conceptual mechanical design; A1 axial mounting initially recommended & Dimensions of the recovered parts; final choice of mounting\\
+Electrical architecture investigated; standalone Klipper configuration prepared & Connector map, signal levels, independent protections\\
+Execution supervisor implemented and tested in simulation (124 tests, 24 fault scenarios) & Seven software tasks (S1--S7) before the real robot moves (\cref{sec-wp2})\\
+Purchasing strategy and protocol with pass criteria & \textbf{No purchase made yet}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Objective of the phase.} Deliver a \textbf{functional robotic 3D printing system by 5 March 2027}, not a fully optimised one: first successful physical prints (line, square, hollow cube, two towers, curve), compared with the numerical verification. The system is the \textbf{technical foundation for future student groups at SIGMA Clermont}, who will take it over. Priority therefore goes to \textbf{functional integration, safe operation, modularity and clear documentation}. Performance limitations are acceptable if they are identified and documented; advanced improvements must not delay the functional system (\cref{sec-handover}). Work is organised in four work packages: \textbf{WP1 mechanics} and \textbf{WP2 electrics, control and software} run in parallel from day one; \textbf{WP3 system integration} and \textbf{WP4 physical printing} are carried out jointly by both team members.
+
+\textbf{Calendar.} The work continues from the current status; nothing restarts from zero.
+\begin{itemize}
+\item \textbf{December 2026, current phase:} inspection, measurements, laboratory confirmation, supplier checks, first order and early software tasks, wherever possible.
+\item \textbf{W1--W7, 4 January -- 19 February 2027:} scheduled implementation and experimental development. Target: an \textbf{operational integrated system before the holiday}.
+\item \textbf{Holiday week, 22--26 February:} nothing scheduled.
+\item \textbf{W8, 1--5 March:} final printing experiments, evaluation, corrective actions, documentation and demonstration preparation. \textbf{Final project validation on Friday 5 March 2027.}
+\end{itemize}
+This calendar is a \textbf{provisional planning target}. Experimental difficulties, procurement delays and correction loops may extend it; validation prerequisites and safety gates are never shortened to keep the dates.
+
+\textbf{Team.} The project has \textbf{two people}, named anonymously here. \textbf{Person 1} leads WP1 (mechanics); \textbf{Person 2} leads WP2 (electrics, control and the software tasks, which are part of WP2 and not an extra resource); \textbf{both persons} carry out WP3 and WP4. Every powered experiment and all work on the robot need both persons (\cref{sec-gantt}).
+
+\begin{cle}[Implementation philosophy]
+Every task follows the loop \textbf{Design $\rightarrow$ Implement $\rightarrow$ Test $\rightarrow$ Evaluate $\rightarrow$ Refine}. Nine decision gates (G1--G9, \cref{sec-gates}) decide whether the project is \emph{ready to proceed} to the next stage. A failed test triggers technical investigation, adaptation of a component or of the configuration, and a repeated test; \textbf{it does not trigger a change of strategy}.
+
+Two rules are not negotiable:
+\begin{itemize}
+\item an \textbf{unresolved electrical incompatibility or safety failure blocks the affected operations} (powering, heating, robot motion) until it is corrected;
+\item \textbf{no powered operation} without verified electrical compatibility and the \textbf{written approval of the laboratory}. No board is flashed during the initial characterisation; firmware modification or replacement of the controller may be studied later, under a separate laboratory-approved procedure.
+\end{itemize}
+\end{cle}

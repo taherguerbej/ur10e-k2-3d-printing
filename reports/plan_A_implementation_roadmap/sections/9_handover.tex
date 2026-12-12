@@ -1,0 +1,47 @@
+\section{Project handover and future improvements}\label{sec-handover}
+The project is a \textbf{technical foundation for future student groups at SIGMA Clermont}. They must be able to \textbf{understand, reproduce, operate, modify and improve} the system without restarting from scratch. The handover package is therefore a deliverable of the final validation (M8). It is \textbf{written as the work proceeds}: each gate review adds its records, and W8 only completes and checks the package.
+
+\textbf{Design rules for a system others can take over.}
+\begin{itemize}
+\item \textbf{Modular}: print head and carrier, Klipper configuration, common printing plan, supervisor and robot interface stay separate modules, each with a short README, so one can be changed without the others.
+\item \textbf{Reproducible}: every generated file (CAD, figures, configuration) can be rebuilt by a script; versions of ROS~2, the UR driver, Klipper and the firmware are recorded.
+\item \textbf{Traceable}: one Git repository (branch \nolinkurl{feature/k2-integration}, reference \texttt{0f33606} for the simulation campaign); the version used for the final validation is tagged; hardware adaptations are separate commits.
+\item \textbf{Honest}: measured limitations and open issues are listed with their evidence, not hidden.
+\end{itemize}
+
+\begin{small}\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}L{2.6cm}L{5.0cm}L{5.0cm}L{3.8cm}@{}}
+\caption{Handover package: what already exists in the repository and what is added during the implementation. Lead: Person 1 (mechanics), Person 2 (electrics and software), both persons (procedures, results).}\label{tab-handover}\\\toprule
+\textbf{Content} & \textbf{Already available (12 Dec. 2026)} & \textbf{To add by 5 March 2027} & \textbf{Lead}\\\midrule\endfirsthead
+\toprule\textbf{Content} & \textbf{Already available (12 Dec. 2026)} & \textbf{To add by 5 March 2027} & \textbf{Lead}\\\midrule\endhead\bottomrule\endfoot
+System architecture and operating principles & feasibility report (French, \nolinkurl{reports/plan_A_feasibility/}); this roadmap; \nolinkurl{k2_integration/README.md}, \nolinkurl{docs/hardware_architecture.md} & English system overview of the \emph{as-built} cell: diagram, data flows, start and stop sequence & both\\
+Mechanical CAD and manufacturing documentation & \nolinkurl{k2_integration/mechanical_design/}: STEP assemblies, \nolinkurl{parameters/dimensions.yaml}, regeneration scripts, SolidWorks macros & measured dimensions; as-built drawings; selected material and its justification; manufacturing and assembly notes; mass and centre of gravity & Person 1\\
+Electrical diagrams and component references & \nolinkurl{docs/electrical_architecture.md}, \nolinkurl{docs/diagrams/}, \nolinkurl{procurement/} (bill of materials, purchasing list) & J4 connector map (stage 1); as-built wiring and protection diagrams; final bill of materials with suppliers and prices paid & Person 2\\
+Software source code and configuration files & \nolinkurl{src/} (supervisor \nolinkurl{k2_execution}, printing pipeline, bring-up, head descriptions); \nolinkurl{k2_integration/klipper_config/}; tests & hardware Klipper configuration; calibration integration (S4--S6); tagged release; change log of hardware adaptations & Person 2\\
+Installation, calibration and operating procedures & \nolinkurl{docs/staged_validation_protocol.md}, \nolinkurl{docs/bench_validation_procedure.md}, \nolinkurl{docs/measurement_checklist.md}; protocol of the feasibility report & installation guide (PC, ROS~2, UR driver, Klipper); calibration procedure (TCP, payload, bed); operating checklist (start, print, stop, emergency) and safety sheet & both\\
+Experimental results and known limitations & simulation campaign and verification documents (\nolinkurl{k2_integration/final_verification/}, \nolinkurl{results/}) & physical results of WP4 with raw data; comparison with the simulation; list of measured limitations & both\\
+Unresolved technical issues & \nolinkurl{docs/blockers_and_questions.md} & updated issue list: status, evidence, suggested next step & both\\
+Recommended directions for future improvements & perspectives of the feasibility report & prioritised list below, updated with the experimental evidence & both\\
+\end{longtable}
+\end{small}
+
+\textbf{Known limitations and open issues to document} (already identified; the list will be completed by the experiments):
+\begin{itemize}
+\item a lost board link is detected after up to about \qty{2.1}{s} in simulation; the arm travels without extrusion meanwhile;
+\item the flow criterion for fast curves is not met as recorded in simulation (\qty{6.2}{\percent} for a \qty{5}{\percent} limit);
+\item no measurement of the filament actually extruded: flow is commanded, not measured;
+\item a slowdown of the robot stops the print: Klipper cannot follow speed changes it has already planned;
+\item the supervisor runs on an ordinary PC and is not a safety controller: safety relies on the robot's safety functions and independent hardware protections;
+\item planar printing only, with a fixed nozzle orientation.
+\end{itemize}
+
+\textbf{Recommended directions for future groups}, after the functional system is delivered:
+\begin{enumerate}
+\item \textbf{Process quality}: flow calibration per material, pressure advance, part cooling, first-layer adhesion.
+\item \textbf{Robustness}: faster link-loss detection, resuming a print at a given layer, a hardware synchronisation signal if the measured start dispersion exceeds \qty{3}{ms}.
+\item \textbf{Synchronisation}: adaptive synchronisation that follows robot speed changes (shorter Klipper queue or a modified Klipper).
+\item \textbf{Measurement}: a filament flow or motion sensor to close the extrusion loop.
+\item \textbf{Usability}: an operator interface and a one-command start-up of the complete cell.
+\item \textbf{Robot capabilities}: non-planar printing with nozzle tilt (the A1 carrier allows \ang{22.5}), which needs a multi-axis slicer and an oriented plan.
+\item \textbf{Safety integration}: a certified safety chain reviewed with the laboratory if the cell is to be used routinely by students.
+\end{enumerate}

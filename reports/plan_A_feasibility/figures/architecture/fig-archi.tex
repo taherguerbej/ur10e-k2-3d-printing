@@ -1,0 +1,43 @@
+\begin{adjustbox}{max width=\linewidth,max totalheight=15.4cm}\begin{tikzpicture}[x=1cm,y=1cm]
+% ---- PC
+\fill[fsoft!45] (0,12.05) rectangle (17,18.2); \draw[com,dashed,line width=.7pt] (0,12.05) rectangle (17,18.2); \node[ttl,anchor=north west] at (.15,18.15) {1. PC Linux (logiciels)};
+\node[soft,minimum width=2.6cm,minimum height=1.25cm] (cao) at (1.75,16.55) {Pièce CAO\\(fichier STL)};
+\node[soft,minimum width=2.8cm,minimum height=1.25cm] (sli) at (5.55,16.55) {PrusaSlicer\\{\footnotesize écrit le G-code}};
+\node[soft,minimum width=3.4cm,minimum height=1.25cm] (pla) at (9.75,16.55) {\textbf{Plan commun}\\{\footnotesize une seule loi de temps}};
+\node[soft,minimum width=3.4cm,minimum height=1.25cm] (wat) at (15.05,15.35) {Chien de garde\\{\footnotesize processus séparé}};
+\node[soft,minimum width=3.4cm,minimum height=1.25cm,line width=1.3pt] (sup) at (9.75,14.35) {\textbf{Superviseur}\\{\footnotesize ROS 2, 8 états}};
+\node[soft,minimum width=4.4cm,minimum height=1.0cm] (urd) at (3.2,12.95) {MoveIt 2, pilote UR (ROS 2)};
+\node[soft,minimum width=3.4cm,minimum height=1.0cm] (kli) at (14.6,12.95) {Klipper (programme hôte)};
+\draw[lcom] (cao) -- node[lab,above]{STL} (sli); \draw[lcom] (sli) -- (pla); \draw[lcom] (pla) -- (sup);
+\draw[lcom] (sup.west) -| node[lab,pos=.25,above]{trajectoire datée} ([xshift=-6mm]urd.north); \draw[lret] ([xshift=6mm]urd.north) |- ([yshift=-3.5mm]sup.west);
+\draw[lcom] ([yshift=-2mm]sup.east) -| node[lab,pos=.22,below]{programme} ([xshift=-10mm]kli.north); \draw[lret] ([xshift=-13.5mm]kli.north) |- ([yshift=2mm]sup.east);
+\draw[lcom] ([yshift=4.5mm]sup.east) -- ++(1.15,0) |- node[lab,pos=.75,above]{vie} (wat.west);
+% ---- robot
+\node[ach,minimum width=4.4cm,minimum height=1.0cm] (ctl) at (3.2,10.55) {Contrôleur UR10e};
+\draw[lcom] ([xshift=-6mm]urd.south) -- node[lab,left]{Ethernet, \qty{2}{ms}} ([xshift=-6mm]ctl.north); \draw[lret] ([xshift=6mm]ctl.north) -- node[lab,right]{RTDE \qty{500}{Hz}} ([xshift=6mm]urd.south);
+\node[inner sep=0,anchor=north] (arm) at (2.35,9.35) {\includegraphics[width=4.5cm]{simulation/ur10e_rviz.png}}; \node[ttl,anchor=north west] at (0,10.0) {2. Robot};
+\draw[lcmd] ([xshift=-8mm]ctl.south) -- ([xshift=.5mm,yshift=-.5mm]arm.north); \node[lab,anchor=west] at (2.5,9.72) {moteurs du bras};
+\node[lab] at (2.35,5.3) {Bras UR10e, plateau};
+% ---- tete montee
+\node[inner sep=0] (hd) at (7.75,7.35) {\includegraphics[height=5.2cm]{mechanical/montage_axial.png}}; \node[cust,inner sep=3pt] (sa) at (7.75,10.45) {Support A1\\{\footnotesize + plaque SIGMA}};
+\draw[lmec] (3.0,7.55) -- node[lab,above=1pt,text=meca]{bride} (5.75,7.55);
+\node[lab] at (7.75,4.35) {Tête K2 sur la bride\\(vue CAO)};
+% ---- carte et composants
+\node[ttl,anchor=north west] at (10.25,11.75) {3. Tête d'impression K2};
+\node[ach,minimum width=3.4cm] (ada) at (14.6,10.75) {Câble USB--RS-232};
+\draw[lcom,<->] (kli.south) -- node[lab,right]{USB} (ada.north);
+\node[inner sep=1pt,draw=meca,fill=white] (pcb) at (14.6,8.4) {\includegraphics[height=2.35cm]{hardware/carte_4002010056.jpg}}; \node[lab,anchor=east] at (13.2,8.4) {Carte K2\\\refp{4002010056}\\\textbf{à acheter}};
+\draw[lcom,<->] (ada) -- node[lab,right]{RS-232} (pcb);
+\foreach \x/\im/\t/\n/\c in {10.65/moteur_4004100081/{Moteur\\(récupéré)}/mot/ret,12.5/kit_4001020083/{Extrudeur\\(à acheter)}/ext/meca,14.35/tete_chauffante_4001030145/{Chauffe\\(récupérée)}/hot/ret,16.05/ventilateur_dissipateur_4004110136/{Ventilateurs\\(à acheter)}/fan/meca} {\node[inner sep=2pt,draw=\c,rounded corners=1pt,line width=.7pt] (\n) at (\x,4.55) {\includegraphics[height=1.5cm]{hardware/\im.jpg}}; \node[lab,anchor=north,font=\scriptsize] at (\x,3.75) {\t};}
+\coordinate (bus) at (14.6,6.15); \draw[lcmd,-] ([xshift=-2mm]pcb.south) -- ([xshift=-2mm]bus); \draw[lcmd] ([xshift=-2mm]bus) -| (mot.north); \draw[lcmd] ([xshift=-2mm]bus) -| ([xshift=-2mm]hot.north); \draw[lcmd] ([xshift=-2mm]bus) -| (fan.north); \draw[lret] ([xshift=3.5mm]hot.north) -- ([xshift=3mm]pcb.south); \node[lab,anchor=south west] at (15.0,6.2) {température}; \node[lab,anchor=south east] at (14.2,6.2) {pas, chauffe, air};
+\draw[lmec] (mot) -- (ext);
+% ---- filament et energie
+\node[ach] (bob) at (7.75,2.5) {Bobine de filament \qty{1.75}{mm}}; \draw[lfil] (bob.east) -| (12.5,3.02);
+\node[ach,minimum width=4.2cm] (psu) at (2.35,1.35) {Alimentation \qty{24}{V}\\{\footnotesize séparée du robot}}; \node[cust,minimum width=5.4cm] (pro) at (8.3,1.35) {\textbf{Protections matérielles}\\{\footnotesize fusible, coupure 24~V, limiteur thermique}};
+\draw[lpui] (psu) -- (pro); \draw[lpui] (pro.east) -- (17,1.35) |- (pcb.east);
+% ---- legende
+\begin{scope}[yshift=-.15cm]
+\foreach \x/\s/\t in {0/lcom/communication,3.4/lcmd/commande,6.1/lret/{retour, mesure},9.3/lpui/{puissance \qty{24}{V}},12.6/lfil/filament} {\draw[\s] (\x,0.1) -- +(.75,0); \node[lab,anchor=west] at (\x+.8,.1) {\t};} \draw[lmec] (14.75,.1) -- +(.55,0); \node[lab,anchor=west] at (15.3,.1) {mécanique};
+\foreach \x/\s/\t in {0/soft/logiciel,3.0/ach/{du commerce},6.1/recu/{récupéré},9.3/cust/{conçu sur mesure}} {\node[\s,minimum width=.6cm,minimum height=.32cm,inner sep=0] at (\x+.38,-.45) {}; \node[lab,anchor=west] at (\x+.8,-.45) {\t};}
+\end{scope}
+\end{tikzpicture}\end{adjustbox}%

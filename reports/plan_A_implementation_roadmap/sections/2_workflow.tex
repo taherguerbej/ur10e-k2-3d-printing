@@ -1,0 +1,13 @@
+\section{Overall implementation workflow}\label{sec-workflow}
+\Cref{fig-workflow} shows the complete workflow. \textbf{WP1} and \textbf{WP2} start on day one and progress in parallel; the software tasks are drawn as a third lane for readability, but they belong to WP2 and are carried out by Person 2. They meet at three points:
+\begin{itemize}
+\item \textbf{G3 $\rightarrow$ WP1.} The final measurements and the manufacturing of the carrier wait until the motor test confirms the retained K2 configuration and the extrusion kit has been bought (P3). The kit contains parts that the carrier holds.
+\item \textbf{WP1 + WP2 $\rightarrow$ WP3.} Integration on the robot starts when the head is assembled and weighed (G4), the bench extrusion is calibrated (G6) and the software for the real robot is ready.
+\item \textbf{WP3 $\rightarrow$ WP4.} Printing starts only after synchronisation and coordinated stopping have been verified on the real cell (G8).
+\end{itemize}
+Each box is one iteration of the Design--Implement--Test--Evaluate--Refine loop; a failed test sends the work back to the previous box, never to another strategy.
+
+\begin{figure}[p]\centering
+\input{figures/workflow}
+\caption{Implementation workflow. Box colours give the start condition; red tags are the decision gates of \cref{sec-gates}. Dashed orange arrows are the dependencies between work packages.}\label{fig-workflow}
+\end{figure}

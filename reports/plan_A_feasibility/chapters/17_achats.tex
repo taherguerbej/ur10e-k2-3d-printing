@@ -1,0 +1,65 @@
+\chapter{Stratégie d'achat}\label{ch-achats}
+\textbf{Principe : ne payer que ce qui lève le risque suivant.} Rien n'a été commandé à ce jour.
+
+La \cref{fig-achats} donne l'ordre des dépenses.
+
+\begin{figure}[H]\centering
+\input{figures/architecture/fig-achats}
+\caption[{Feuille de route des achats}]{Feuille de route des achats.}\label{fig-achats}
+\end{figure}
+
+\section{Nomenclature illustrée}
+Le \cref{tab-nomenclature} liste les pièces, et le \cref{tab-budget} le total.
+
+\newcommand{\bimg}[1]{\raisebox{-.5\height}{\includegraphics[width=1.4cm,height=1.12cm,keepaspectratio]{hardware/#1}}}
+\begin{small}
+\begin{longtable}{@{}C{1.7cm}L{4.6cm}cL{3.0cm}L{3.1cm}L{1.3cm}@{}}
+\caption[{Pièces nécessaires au plan A}]{Pièces nécessaires au plan A. Prix TTC relevés le 11 décembre 2026 sur la boutique européenne de Creality, hors livraison, sauf mention.}\label{tab-nomenclature}\\\toprule
+& Pièce et référence & Qté & Situation & Prix & Étape\\\midrule\endfirsthead\toprule & Pièce et référence & Qté & Situation & Prix & Étape\\\midrule\endhead\bottomrule\endfoot
+\multicolumn{6}{@{}l}{\sffamily\bfseries\color{ret} Déjà en notre possession}\\
+\bimg{moteur_4004100081.jpg} & Moteur d'extrusion \refp{4004100081} & 1 & récupéré, à tester & -- & 5\\
+\bimg{tete_chauffante_4001030145.jpg} & Tête céramique (famille \refp{4001030145}) & 1 & récupérée, à identifier & -- & 4\\
+\bimg{recup_buses.jpg} & Buses Unicorn K2P & lot & récupérées & -- & 9\\
+\bimg{sigma_cad_render.png} & Plaque d'accouplement SIGMA & 1 & récupérée & -- & 11\\\midrule
+\multicolumn{6}{@{}l}{\sffamily\bfseries\color{cmd} À acheter d'abord}\\
+\bimg{carte_4002010056.jpg} & \textbf{Carte de tête} \refp{4002010056} \cite{cr_board} & 1 & en stock & \textbf{\qty{12.99}{€}} & 1\\
+-- & Câble USB--RS-232 à fils nus, FTDI USB-RS232-WE-1800 \cite{ftdi} & 1 & RS, Farnell & $\approx$ \qty{26}{€} HT & 3\\
+-- & Connecteur J4 et contacts & 1 & famille à mesurer & 5 à \qty{15}{€} (estimation) & 2\\
+-- & Câbles du moteur & 1 & \textbf{à chercher avec le moteur} & non chiffré & 5\\
+-- & Carte d'adaptation de la tête chauffante \refp{4004010288} et son câble & 1 & \textbf{seulement si absents} de la tête récupérée & à vérifier & 4\\\midrule
+\multicolumn{6}{@{}l}{\sffamily\bfseries\color{com} À acheter après la réussite de l'essai moteur}\\
+\bimg{kit_4001020083.jpg} & \textbf{Extrudeur sans moteur} \refp{4001020083} \cite{cr_kit} & 1 & en stock & \textbf{\qty{37.99}{€}} & 9\\
+\bimg{ventilateur_dissipateur_4004110136.jpg} & Ventilateur du dissipateur \refp{4004110136} & 1 & en stock & \qty{8.99}{€} & 7\\
+\bimg{ventilateur_moteur_4004110135.jpg} & Ventilateur du moteur \refp{4004110135} & 1 & en stock ; facultatif en PLA & \qty{8.99}{€} & 9\\
+\bimg{jauge_4001010038.jpg} & Plaque à jauge \refp{4001010038} & 1 & \textbf{rupture de stock} ; entretoise possible & \qty{6.99}{€} & 9\\
+\bimg{ptfe_4004010261.jpg} & Tube PTFE et raccord \refp{4004010261} & 1 & en ligne & \qty{6.99}{€} & 9\\
+-- & Turbine \qty{24}{V} 4010, pour la pièce & 1 & générique & à chiffrer & 12\\\midrule
+\multicolumn{6}{@{}l}{\sffamily\bfseries\color{meca} À fabriquer ou à emprunter}\\
+\bimg{../mechanical/montage_axial.png} & Support A1, structure porteuse, plateau, capot, conduit & 1 & après les mesures & à chiffrer & 11\\
+-- & Alimentation \qty{24}{V} réglable de 0,1 à \qty{1.5}{A}, oscilloscope, multimètre & 1 & laboratoire, \textbf{à confirmer} & prêt & 1 à 5\\
+-- & Limiteur thermique, fusibles, contacteur & 1 & avec le laboratoire & à chiffrer & 6\\
+\end{longtable}
+\end{small}
+
+\begin{table}[H]\centering\small
+\caption[{Ordre de grandeur du budget}]{Ordre de grandeur du budget.}\label{tab-budget}
+\begin{tabularx}{.88\linewidth}{@{}Yr@{}}\toprule
+Poste & Montant\\\midrule
+Carte & \qty{12.99}{€}\\Câbles et connecteur (estimation) & \qtyrange{35}{60}{€}\\Extrudeur et deux ventilateurs, après l'essai & \qty{55.97}{€}\\\midrule
+\textbf{Achats spécifiques K2} & \textbf{\qtyrange{105}{130}{€}}\\\bottomrule
+\end{tabularx}
+\end{table}
+Ce total \textbf{n'est pas le coût du projet}. Il manque la plaque à jauge, le tube, la turbine, les câbles manquants, la carte d'adaptation \refp{4004010288} si elle est absente, la fabrication, la livraison et surtout les protections. Les prix sont à revérifier au moment de la commande.
+
+\section{Liste de contrôle avant la première commande}\label{sec-checklist}
+La commande de la carte n'est passée que lorsque chaque point est coché.
+\begin{enumerate}[label=$\square$,leftmargin=1.6em]
+\item \textbf{Laboratoire} : confirmer la disponibilité d'une alimentation \qty{24}{V} réglable de 0,1 à \qty{1.5}{A}, d'un oscilloscope et d'un multimètre.
+\item \textbf{Moteur récupéré} : l'inspecter et identifier ses câbles. Sans eux, l'essai B3 est impossible.
+\item \textbf{Tête chauffante récupérée} : vérifier la présence de la carte d'adaptation \refp{4004010288} et de son câble.
+\item \textbf{Fournisseurs} : revérifier références, disponibilité et frais de livraison ; pour une carte à \qty{12.99}{€}, la livraison peut coûter autant que la pièce.
+\item \textbf{Commander} la carte de tête K2 \refp{4002010056}.
+\item \textbf{Différer} l'extrudeur \refp{4001020083} et les ventilateurs jusqu'à la réussite de l'essai moteur à froid (étape 5, B3).
+\end{enumerate}
+
+\textbf{À ne pas acheter :} un adaptateur USB--UART \qty{3.3}{V} (mauvais niveau), un lot d'engrenages séparé (déjà dans l'extrudeur), un programmateur, un second moteur.

@@ -1,0 +1,7 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[lab,anchor=east,font=\small\bfseries] at (2.7,3.1) {Extrudeur}; \node[lab,anchor=east,font=\small\bfseries] at (2.7,1.2) {Robot};
+\draw[pui,fill=pui!25] (2.9,2.6) rectangle (6.0,3.6); \node[lab] at (4.45,3.1) {pas déjà sur la carte\\\qtyrange{0.1}{0.7}{s}}; \draw[cmd,fill=cmd!25] (6.0,2.6) rectangle (9.4,3.6); \node[lab] at (7.7,3.1) {file de Klipper\\jusqu'à $\approx$ \qty{1}{s}}; \draw[ret,fill=ret!20] (9.4,2.6) rectangle (17,3.6); \node[lab] at (13.2,3.1) {programme pas encore envoyé\\(reste de la pièce)};
+\draw[pui,fill=pui!25] (2.9,.7) rectangle (3.2,1.7); \draw[ret,fill=ret!20] (3.2,.7) rectangle (17,1.7); \node[lab] at (10,1.2) {trajectoire : annulable à tout instant, ralentit toute seule}; \node[lab,anchor=north] at (3.05,.65) {\qty{0.03}{s}};
+\draw[decorate,decoration={brace,amplitude=4pt},pui] (2.9,3.7) -- (9.35,3.7) node[lab,midway,above=3pt]{\textbf{figé} : seul l'arrêt d'urgence peut le supprimer}; \draw[decorate,decoration={brace,amplitude=4pt},ret] (9.45,3.7) -- (17,3.7) node[lab,midway,above=3pt]{modifiable};
+\draw[->,meca] (2.9,.1) -- (17,.1) node[lab,above,pos=.93]{futur}; \node[lab] at (2.9,-.1) {maintenant};
+\end{tikzpicture}\end{adjustbox}%

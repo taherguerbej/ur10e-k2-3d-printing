@@ -1,0 +1,8 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{b/.style={minimum width=3.6cm,minimum height=1.3cm,font=\footnotesize}}
+\node[soft,b] (p) at (1.8,4.4) {\textbf{Plan commun}\\six angles, \qty{10}{ms}}; \node[soft,b] (s) at (6.6,4.4) {\textbf{Superviseur}\\heure de départ}; \node[soft,b] (c) at (11.4,4.4) {\textbf{Contrôleur ROS 2}\\\scriptsize\texttt{scaled\_joint\_trajectory}\\\scriptsize interpole à \qty{500}{Hz}};
+\node[soft,b] (d) at (15.2,2.2) {\textbf{Pilote UR}\\\texttt{ur\_robot\_driver}}; \node[ach,b] (e) at (11.0,0) {\textbf{External Control}\\programme URScript}; \node[ach,b] (v) at (6.2,0) {\texttt{servoj}\\toutes les \qty{2}{ms}}; \node[ach,b] (a) at (1.8,0) {\textbf{Bras UR10e}\\ou URSim};
+\node[soft,b] (m) at (6.6,2.2) {\textbf{MoveIt 2}\\approche, collisions};
+\draw[lcom] (p)--(s); \draw[lcom] (s)-- (c); \draw[lcom] (c.east) -| (d.north); \draw[lcom] (d.south) |- (e.east); \draw[lcom] (e)--(v); \draw[lcmd] (v)--(a); \draw[lcom,<->] (s)--(m);
+\draw[lret] (a.north) -- (1.8,1.15) -- node[lab,above,pos=.78]{RTDE, \qty{500}{Hz}} (12.6,1.15) -- (12.6,2.2) -- (d.west);
+\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,4 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\node[lab] (c) at (0,1.5) {consigne\\\qty{210}{\celsius}}; \node[circle,draw=com,inner sep=1.5pt,fill=white] (s) at (1.9,1.5) {$-$}; \node[soft,font=\footnotesize] (p) at (4.2,1.5) {régulateur PID\\(PC)}; \node[ach,font=\footnotesize] (m) at (7.4,1.5) {transistor PB8\\(carte)}; \node[cust,font=\footnotesize] (l) at (10.3,1.5) {limiteur\\indépendant}; \node[recu,font=\footnotesize] (h) at (13.2,1.5) {chauffe et\\buse}; \node[lab] (o) at (15.9,1.5) {température\\réelle}; \node[recu,font=\footnotesize] (n) at (9.0,-.2) {thermistance, convertisseur PA0};
+\draw[lcom] (c)--(s); \draw[lcom] (s)-- node[lab,above]{écart} (p); \draw[lcmd] (p)-- node[lab,above]{\%} (m); \draw[lpui] (m)--(l); \draw[lpui] (l)--(h); \draw[lret] (h)--(o); \draw[lret] (14.65,1.5) |- (n); \draw[lret] (n) -| (s);
+\end{tikzpicture}\end{adjustbox}%

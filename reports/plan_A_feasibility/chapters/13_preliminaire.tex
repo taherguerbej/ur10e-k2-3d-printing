@@ -1,0 +1,29 @@
+\chapter{Essai préliminaire de synchronisation}\label{ch-prelim}
+Cet essai est une \textbf{étape intermédiaire}, antérieure au superviseur. Ses valeurs ne doivent pas être mélangées avec celles du \cref{ch-campagne}.
+
+\textbf{Question posée :} si l'on présente à Klipper le parcours du robot comme un axe virtuel, produit-il le bon nombre de pas, au bon moment ?
+
+\textbf{Essai.} Une trajectoire de trois couches, calculée pour l'UR10e, a été convertie en G-code à axe virtuel. Klipper l'a traitée hors ligne et ses pas ont été décodés.
+
+La \cref{fig-prelim} donne le résultat, rejoué en image sur la \cref{fig-rviz-prelim}.
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[c]{.36\linewidth}\footnotesize\centering
+\begin{tabular}{@{}lr@{}}\toprule
+Points de trajectoire & \num{1827}\\Durée de référence & \qty{73.04}{s}\\Chemin virtuel & \qty{739.661}{mm}\\Filament & \qty{33.859}{mm}\\Pas attendus & \num{15702.6}\\Pas générés & \num{15703}\\\midrule Retard final initial & \qty{98}{ms}\\Retard final corrigé & \textbf{\qty{1.3}{ms}}\\\bottomrule\end{tabular}\end{minipage}\hfill
+\begin{minipage}[c]{.62\linewidth}\includegraphics[width=\linewidth]{results/essai_preliminaire.pdf}\end{minipage}
+\caption[{Essai préliminaire : retard de Klipper à la fin de chaque trait}]{Essai préliminaire : retard de Klipper à la fin de chaque trait. Le nombre de pas est juste dès le début ; c'est leur date qui dérivait.}\label{fig-prelim}
+\end{figure}
+
+\textbf{Explication du retard.} La trajectoire change de vitesse à chaque point. Klipper prend la vitesse du segment comme un \emph{maximum} et met du temps à l'atteindre. Le temps perdu à chaque changement vaut
+\begin{equation}
+\Delta t=\frac{(\Delta v)^2}{2\,a\,v}\label{eq-retard}
+\end{equation}
+avec $\Delta v$ le changement de vitesse, $a$ l'accélération limite et $v$ la plus grande des deux vitesses. Cette formule prédit le retard à \qty{0.01}{ms} près. La correction est donc exacte : on raccourcit les pauses du retard prévu.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.50\linewidth]{simulation/rviz_tete.png}
+\caption[{Le même essai rejoué dans RViz avec la tête K2 : la matière est dessinée quand les pas arrivent}]{Le même essai rejoué dans RViz avec la tête K2 : la matière est dessinée quand les pas arrivent.}\label{fig-rviz-prelim}\src{simulation de l'équipe. Texte d'écran en anglais : couche 3/3, 15703 pas sur 15703, aucun matériel.}
+\end{figure}
+
+\textbf{Ce que l'essai montre :} l'axe virtuel est viable, et la quantité de filament est juste. \textbf{Ce qu'il ne montre pas :} il suppose un départ commun parfait, ne contient ni rétraction ni vrai fichier de trancheur, et aucune des deux machines ne fonctionne en temps réel. Il a conduit à l'architecture actuelle : une seule loi de temps, calculée \emph{avant} la séparation entre robot et extrudeur, avec compensation de chaque segment au lieu des seules pauses.

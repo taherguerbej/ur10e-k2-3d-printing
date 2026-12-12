@@ -1,0 +1,225 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm,top=21mm,bottom=19mm,headheight=14pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,graphicx,booktabs,tabularx,array,amsmath,caption,titlesec,fancyhdr,tikz}
+\usepackage{enumitem}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Integration of an FDM Printing Head on a UR10e Robot},pdfauthor={Guerbej Mohamed Taher and Jomaa Mohamed Ali}}
+\definecolor{ink}{HTML}{153949}
+\definecolor{accent}{HTML}{006C72}
+\definecolor{tint}{HTML}{EDF5F4}
+\color{ink}
+\graphicspath{{figures/}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily SIGMA Clermont\enspace/\enspace Projet 3A -- S9}
+\fancyhead[R]{\small\sffamily Robotic additive manufacturing}
+\fancyfoot[L]{\small\sffamily Technical progress report\enspace|\enspace 3 December 2026}
+\fancyfoot[R]{\small\sffamily\thepage\,/\,5}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\color{accent}\thesection}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{accent}}{\thesubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titlespacing*{\subsection}{0pt}{6pt}{1pt}
+\captionsetup{font=small,labelfont={bf,sf,color=accent},justification=raggedright,singlelinecheck=false,skip=3pt}
+\newcommand{\key}[1]{\textbf{\sffamily #1}}
+\newcommand{\decision}[1]{\par\noindent\colorbox{tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\strut\sffamily\bfseries\color{accent}#1\strut}}\par}
+% Each diagram has a common supervisory node and two independently controlled endpoints.
+\newcommand{\arch}[3]{\begin{tikzpicture}[font=\sffamily\small,
+ box/.style={draw=accent,fill=tint,rounded corners=1.5pt,inner sep=3pt,align=center,minimum height=7mm},
+ flow/.style={-{Stealth[length=1.8mm]},draw=accent,thick},baseline=(current bounding box.center)]
+\node[box,text width=17mm] (ros) at (0,0) {ROS 2\\print plan};
+\node[box,text width=31mm] (ur) at (3.15,.52) {UR controller};
+\node[box,text width=31mm] (host) at (3.15,-.52) {#1};
+\node[box,text width=39mm] (robot) at (7,.52) {UR10e motion};
+\node[box,text width=39mm] (head) at (7,-.52) {#2};
+\draw[flow] (ros.east) -- ++(.35,0) |- (ur.west);
+\draw[flow] (ros.east) -- ++(.35,0) |- (host.west);
+\draw[flow] (ur) -- (robot);\draw[flow] (host) -- (head);
+\end{tikzpicture}\hfill\includegraphics[width=31mm,height=26mm,keepaspectratio]{#3}\par}
+\begin{document}
+\begin{minipage}{.76\linewidth}{\Large\bfseries\sffamily Integration of an FDM Printing Head\\[2pt]on a UR10e Robot}\par
+{\large\sffamily\color{accent}Technical Progress and Hardware Strategies}\end{minipage}\hfill
+\includegraphics[width=30mm]{logo_sigma}\par
+\smallskip
+\key{Guerbej Mohamed Taher \enspace$\cdot$\enspace Jomaa Mohamed Ali}\\
+Supervisors: A.~Babut and C.~Bouzgarrou \hfill 3 December 2026
+
+\section{Project objectives and hardware decision}
+The UR10e carries the nozzle and follows the deposition path. A separate controller drives the filament, regulates the hot end and reports its state. Separating these functions allows the team to change heads while keeping the robot trajectory and deposition model. The immediate objective is a repeatable planar bead. Non-planar printing will also require continuous wrist motion and clearance for the tilted head.
+\[
+ \dot{E}(t)=\frac{dE}{ds}\,v_{\mathrm{TCP}}(t)
+\]
+Here \(E\) is the input filament length, \(s\) is distance along the nozzle path and \(v_{\rm TCP}\) is the speed of the nozzle tool centre point (TCP). The ratio \(dE/ds\) sets the filament needed per millimetre of printed path. Travel commands advance the robot with zero requested deposition.
+
+\decision{Preferred next step: bench-test the native K2 controller. Keep two fallback paths open.}
+
+\section{Recovered prototype and unresolved identities}
+The recovered SIGMA V3 includes its installed extrusion motor, custom gear drive, mounting bracket and robot coupling plate. The inventory also contains a spare original K2 motor (4004100081), a K2 ceramic hot end, Unicorn K2P nozzles, an Arduino and a power stabilizer of unknown rating. The previous team assembled the head and mounted it on the robot (Fig.~\ref{fig:legacy}). Its spring-loaded lever presses the filament between two wheels and guides it towards the heater inlet.~[1,4]
+
+\begin{center}
+\includegraphics[height=38mm]{sigma_photo_on_ur}\hspace{12mm}
+\includegraphics[height=38mm]{sigma_extruder_photo}\hspace{12mm}
+\includegraphics[height=38mm]{sigma_cad_render}
+\captionof{figure}{Previous team's prototype mounted on the robot (left), adjustable feed mechanism (centre) and assembly CAD (right). The photographs document the historical build.~[1]}\label{fig:legacy}
+\end{center}
+The previous team enlarged the guide bore to 4.5\,mm, relocated fastening holes, adapted the pressure screw to M4 and shortened the lever by 6\,mm. These corrections establish assembly interference. The record lacks measured feed length, thrust or slip that could isolate the cause of poor extrusion.~[1,4]
+
+Two identifications govern reuse. The slides describe a NEMA~14 motor with an A4988 driver, while the purchasing record lists K2 parts. The archive also lists a PT100/MAX31865 circuit, while the final Arduino sketch assumes a 240\,k$\Omega$ NTC at 25\,$^\circ$C. Read the installed motor label and trace its wiring. Identify the installed and spare sensors separately and verify their curves before heating.~[1,4]
+
+\newpage
+\section{Hardware strategies}
+\subsection{Plan A \enspace Original K2 assembly and native Klipper board}
+The original K2 transmission would pair the recovered motor, ceramic hot end and Unicorn nozzle with Creality's toolhead board (2101020285). Upstream Klipper runs on a Linux computer. Keeping motor, heater, sensor and fan connections local to the wrist could reduce conductors along the arm. The moving harness would still need a verified power and communication interface.~[3,5]
+
+\arch{Linux / Klipper}{K2 board $\to$ K2 head}{4004100081.jpg}
+\captionof{figure}{Proposed native K2 control paths and Creality's reference photograph of the recovered motor type (4004100081). The two branches require a coordinated start.~[3,5]}
+
+The published Creality sources identify a dedicated GD32F303CBT6 toolhead microcontroller. The team rebuilt its firmware and matched the stock protocol dictionary (75 commands and 32 responses). Offline decoding confirmed compatible upstream host commands and E-step generation using a virtual X axis. A preliminary standalone configuration and staged bench procedure are ready. The factory board has yet to exchange a live command with the project host.~[3,5]
+
+\key{Five conditions for accepting Plan A}\par
+{\small\begin{tabularx}{\linewidth}{@{}lY lY@{}}
+\toprule
+B1 & Determine the physical serial signalling level and transceiver type. &
+B4 & Demonstrate live identification, clock synchronization and queued commands.\\
+B2 & Trace connector pins and verify power rails, polarity and voltage. &
+B5 & Identify the temperature sensor and prove an independent heater cutoff.\\
+B3 & Establish closed-loop motor initialization and cold rotation with the native drive. & & \\
+\bottomrule
+\end{tabularx}}
+\decision{Conditional go. Prefer Plan A if the board, motor and thermal chain pass bench validation.}
+
+\subsection{Plan B \enspace SIGMA V3.1 hybrid}
+Retain the SIGMA bracket, coupling and filament path where their dimensions permit. The original K2 motor has an inclined-tooth pinion. SIGMA's archived CAD contains two nominal module-1, 14-tooth spur gears. The installed motor and actual mating gears still need identification. Measure tooth form, centre distance, shaft support and alignment before buying the cover kit.~[1,4,5]
+
+\arch{Independent driver\\and controller}{SIGMA motor $\to$ matched gears / hot end}{4001020081.jpg}
+\captionof{figure}{Proposed B2 control paths. The illustrated K2 front kit (4001020081) contains a cover, idler and screws. The rear transmission must be identified separately.~[4,5]}
+
+\key{B1. Cover replacement only.} No-go as an assumed drop-in repair. The kit supplies neither a verified mating transmission nor evidence that a replacement cover cures the fault.
+
+\key{B2. Existing motor and matched commercial gearing.} Conditional go if the installed motor accepts an independent driver and a stock gear set aligns with the hot end using at most a simple plate or spacer. Requiring a custom gearbox defeats the minimal-repair objective.
+
+\key{B3. Original K2 motor on the SIGMA structure.} This could provide a mechanical mounting variant for Plan A. The original motor retains its native closed-loop control dependency.
+\decision{B2 is the most promising independent hybrid alternative, subject to physical identification.}
+
+\newpage
+\subsection{Plan C \enspace Sprite Pro, SKR Mini E3 V3.0 and Marlin}
+A commercial Sprite Extruder Pro would fit the SIGMA coupling through a custom rigid adapter. The SKR Mini E3 V3.0 would run Marlin and control heating and extrusion. The project produced parametric axial and offset assemblies, robot descriptions for MoveIt, wiring and power architecture, and a diagnostic tool. Two Marlin 2.1.3 configurations compiled reproducibly. Ten mock diagnostic scenarios produced their expected outcomes. Flashing, wiring checks and bench operation remain pending.~[2,6]
+
+\arch{SKR Mini E3 V3.0\\Marlin}{Sprite Pro motor, heater and sensors}{sprite_pro_axial.png}
+\captionof{figure}{Proposed Sprite control paths and project CAD views of the axial adapter and head envelope. The SKR would accept commands from the head-control interface.~[2]}
+
+\key{Physical checks.} Measure mounting holes, nozzle TCP and clearance under load. Verify harness assignments, motor coil pairs, heater rating, sensor curve and cooling. Check filament pull and cable loads at the wrist, calibrate feed length and prove the independent cutoff before printing.
+\decision{Preserved commercial fallback. The axial layout has the lower simulated wrist-collision risk.}
+
+\section{Mechanical and robotic simulation}
+A configurable head catalogue drives the generic URDF/Xacro robot description, nozzle frame and MoveIt collision model. The team reconstructed the SIGMA V3 from the previous assembly and evaluated four heads on the same UR10e. Accepted grid poses meet joint limits, collision checks and elbow, wrist and base singularity margins.~[1,2]
+
+\captionof{table}{Corrected v2 results for the same $1.0\times0.8$\,m window. The vertical nozzle tip is 0.3\,mm above the plane. Mass is estimated. Tilt limits include a 1\,mm contact margin.~[2]}
+{\small\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+&\textbf{SIGMA V3}&\textbf{Ender-3}$^{a}$&\textbf{Sprite axial}&\textbf{Sprite offset}\\\midrule
+Estimated assembly mass (kg)&0.467&0.235&0.540&0.499\\
+Lateral TCP offset (mm)&12.1&25.0&0.0&80.7\\
+Minimum wrist/forearm gap (mm)&6.2&8.0&6.1&0.0\\
+Wrist joint grid in collision (\%)&0.0&0.0&0.0&8.1\\
+Reachable vertical area (m$^2$)&0.800&0.800&0.800&0.800\\
+Flat-bed tilt, worst/best ($^\circ$)&23/36&6/24.5&16.5/25.5&14.5/25.5\\\bottomrule
+\end{tabularx}\\[-1pt]\footnotesize $^{a}$Ender-3 head from the MECA500 setup, modelled here on the UR10e.}
+
+\smallskip
+\begin{minipage}{.62\linewidth}
+\key{Path feasibility.} All four heads reached every vertical sample on a 50\,mm grid. In continuous-path checks, each completed the fixed-orientation circle. Making the nozzle follow its tangent exhausted the $\pm180^\circ$ wrist rotation window. A feasible pose at every waypoint therefore gives insufficient evidence for a continuous print.
+
+\key{Geometry sensitivity.} Changing the assumed axial Sprite nozzle protrusion from 9 to 14 to 19\,mm moved its worst-direction flat-plane tilt limit from $10^\circ$ to $16.5^\circ$ to $22^\circ$. Measuring tip protrusion matters before selecting a head for inclined surfaces.
+\end{minipage}\hfill
+\begin{minipage}{.34\linewidth}
+\centering\includegraphics[width=.94\linewidth]{fig_accessibility}
+\captionof{figure}{Flat-plane tilt limit by direction for the four modelled heads.~[2]}
+\end{minipage}
+
+\newpage
+\section{ROS 2 printing and extrusion synchronization}
+Five packages implement the hardware-independent printing pipeline. The interface exposes capabilities, readiness, command acceptance and status. A simulated extruder implements heating, drive limits, feedback and a watchdog. The same planner can be retained when a physical adapter implements the required capabilities.~[2]
+
+{\small\begin{tabularx}{\linewidth}{@{}lY@{}}\toprule
+\textbf{ROS 2 package}&\textbf{Responsibility}\\\midrule
+\texttt{printhead\_catalog} & Selects head geometry and nozzle parameters from YAML.\\
+\texttt{printhead\_description} & Builds robot and head frames, collision geometry and semantic description.\\
+\texttt{printing\_bringup} & Launches the robot, planning components and visualization.\\
+\texttt{printing\_interfaces} & Defines extruder commands, status and capability messages.\\
+\texttt{printing\_pipeline} & Generates timed paths, drives the mock extruder and records execution.\\\bottomrule
+\end{tabularx}}
+
+\subsection{Three-layer virtual print}
+Each layer contains a 24\,mm square, five raster lines and a 4\,mm-radius circle. Travel and lift moves link the strokes and layers. ROS~2 and RViz completed the demonstration with \textbf{1,827 samples over 73.04\,s} of simulated time at 40\,ms intervals. The project recorded 15 passing pipeline tests and six passing virtual-axis converter tests.~[2]
+
+\begin{center}\includegraphics[width=.83\linewidth]{material_by_layer}
+\captionof{figure}{Archived three-layer simulation. Colour represents simulated filament delivery relative to the ideal amount along the path. This is a drive-model output.~[2]}
+\end{center}
+\subsection{Disturbed-motion comparison}
+With a $0.45\times0.30$\,mm rectangular bead and 1.75\,mm filament, the target ratio is 0.0561\,mm/mm. At 24\,mm/s nozzle speed the target is 1.35\,mm/s, above the modelled 0.9\,mm/s filament limit. Both controllers face 60\,ms transport delay, 40\,ms response delay and a 4\,mm/s$^2$ drive acceleration limit.~[2]
+
+{\small\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+\textbf{Rate source} &\textbf{Requested E (mm)}&\textbf{Simulated E (mm)}&\textbf{Rate RMSE$^{b}$ (mm/s)}\\\midrule
+Planned TCP speed&33.859&28.237&0.374\\
+Feedback from simulated motion&33.482&26.993&0.487\\\bottomrule
+\end{tabularx}\\[-1pt]\footnotesize $^{b}$ Against the ideal rate for the simulated motion.}
+
+Feedback estimated velocity from noisy positions after motion occurred. Filtering delayed that estimate further, and both drives saturated. The lower planned-rate error applies to this disturbance and mock actuator. Physical slip, melt pressure and delay require measurement.
+
+\subsection{From the robot trajectory to Klipper}
+The offline converter accumulates TCP path length as virtual X and assigns relative E to printing intervals. Travel advances only X. A dwell preserves a stationary interval. For the archived trajectory the result is \textbf{739.661\,mm virtual X, 33.859\,mm filament and 73.04\,s reference duration}. G-code feed rates encode interval averages. Klipper look-ahead can change velocities and arrival times. A scheduled interface still needs a common start, buffer and cancellation semantics. Measure start skew, drift, queue drain and residual flow after a stop before coupled execution.~[2,3]
+
+\newpage
+\section{Comparative assessment and next steps}
+\captionof{table}{Decision matrix for the three viable routes. Costs are incremental hardware estimates from project bills of materials (BOMs). Plan B2 awaits identification and a quotation.~[2--4]}
+{\small\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{27mm}YYY@{}}\toprule
+Criterion&\key{A \enspace Native K2}&\key{B2 \enspace SIGMA hybrid}&\key{C \enspace Sprite Pro}\\\midrule
+Hardware reuse & K2 motor, hot end, nozzles, coupling & Installed drive motor, bracket, coupling, selected hot end & Existing robot coupling\\
+Mechanical effort & Fit matched kit to measured mount & Match gear pair, centres, guides and inlet & Make adapter and measure TCP\\
+Electronics & Native PCB, closed-loop drive and serial link & Identify motor and size independent driver & SKR and conventional motor/heater wiring\\
+Additional cost & EUR 143--390 specific & Open pending motor and gear identification & EUR 171--490 specific\\
+Software maturity & Firmware rebuild and host protocol checked offline & Archived Arduino sketch, control changes depend on drive & Two Marlin builds and ten mock scenarios\\
+Native K2 board & Required & Independent if motor qualifies & Independent\\
+Principal risk & Motor initialization and missing electrical pinout & Gear mesh and filament alignment & Unmeasured envelope, harness and thermal setup\\
+Validation status & Offline bench preparation & Historical prototype, hybrid fit untested & CAD, simulation and software checks\\\bottomrule
+\end{tabularx}}
+
+The K2 BOM records supplier listings of CAD~29 for the native board and USD~36.51 for the extruder kit. The B2 investigation records EUR~9.99 for a gear kit whose fit is unknown. These individual prices are distinct from the estimated head-specific ranges above. Shared supply, enclosure and safety items add an estimated EUR~216--820 once for the selected route. Kit contents, shipping and local quotes remain open.~[3,4]
+
+\subsection{Bench sequence and decision points}
+\begin{minipage}[t]{.49\linewidth}\small
+\begin{enumerate}[leftmargin=*,nosep]
+\item Identify the installed SIGMA motor and gears.
+\item Identify the actual sensor and its curve.
+\item Characterize the Arduino and power stabilizer.
+\item Acquire and inspect one K2 toolhead board.
+\item Verify supply pins, voltage and serial interface.
+\end{enumerate}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\small
+\begin{enumerate}[start=6,leftmargin=*,nosep]
+\item Establish live standalone Klipper communication.
+\item Test cold motor control and fault reporting.
+\item Validate electrical and thermal safety with the laboratory.
+\item Demonstrate standalone filament extrusion.
+\item Measure extrusion dynamics and integrate robot motion.
+\end{enumerate}
+\end{minipage}
+
+The project has a shared trajectory pipeline, comparative head models and offline firmware evidence. Physical validation is the next major milestone. Establishing safe standalone feed and heat control will determine whether to couple the native K2 head to live robot motion or advance a fallback.
+
+\subsection*{References and project records}
+{\footnotesize\raggedright
+[1] SIGMA Clermont, Projet 2A. \textit{Final presentation}, slides 25--28 and 36. Final prototype STEP assembly, electrical schematic and archived Arduino sketch.\par
+[2] SIGMA Clermont, Projet 3A. \textit{Sprite Pro integration}, v2 head comparison, engineering checkpoints, \textit{Phase 2 virtual print}, consolidation and \textit{ROS trajectory to Klipper virtual X/E}. Project revision 75b3d81.\par
+[3] SIGMA Clermont, Projet 3A. \textit{K2 technical investigation}, hardware handover and minimum standalone BOM. Project revision c233e70.\par
+[4] SIGMA Clermont, Projet 3A. \textit{SIGMA V3.1 hybrid K2 feasibility}. Project revision 6250133.\par
+[5] Creality, \href{https://github.com/CrealityOfficial/K2_Series_Klipper}{K2 Series Klipper sources} and \href{https://wiki.creality.com/en/k2-flagship-series/k2-plus/parts-list}{K2 Plus illustrated parts list}. Klipper project, \href{https://github.com/Klipper3d/klipper}{upstream host and firmware}.\par
+[6] BIGTREETECH, \href{https://github.com/bigtreetech/BIGTREETECH-SKR-mini-E3}{SKR Mini E3 board resources}. Marlin project, \href{https://github.com/MarlinFirmware/Marlin}{firmware sources}.\par}
+\end{document}

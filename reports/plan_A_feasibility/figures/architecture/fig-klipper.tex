@@ -1,0 +1,11 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{b/.style={blk,fill=white,minimum width=3.3cm,minimum height=1.15cm,font=\footnotesize}}
+\fill[fsoft] (0,3.9) rectangle (17,9.3); \draw[com] (0,3.9) rectangle (17,9.3); \node[ttl,anchor=north west] at (.1,9.25) {PC Linux : programme hôte (\texttt{klippy})};
+\fill[frec!70] (0,-.1) rectangle (17,2.7); \draw[ret] (0,-.1) rectangle (17,2.7); \node[ttl,anchor=south west] at (.1,-.05) {Carte K2 : microcontrôleur};
+\node[b] (g) at (2.0,7.7) {\textbf{1. Lire} le G-code\\par l'interface JSON}; \node[b] (l) at (6.1,7.7) {\textbf{2. Anticiper}\\vitesses et freinages}; \node[b] (i) at (10.2,7.7) {\textbf{3. Calculer}\\la date de chaque pas}; \node[b] (c) at (14.6,7.7) {\textbf{4. Comprimer}\\et dater les ordres};
+\node[b] (t) at (2.0,5.1) {Régulation de\\température (PID)}; \node[b] (h) at (14.6,5.1) {\textbf{Horloge estimée}\\de la carte}; \node[b,fill=fach] (cfg) at (8.2,5.1) {Fichier de configuration\\broches, pas, limites};
+\node[b] (x) at (14.6,1.75) {\textbf{5. Exécuter}\\chaque pas à sa date}; \node[b] (pw) at (9.2,1.75) {Sorties : chauffe,\\ventilateurs}; \node[b] (ad) at (2.0,1.75) {Entrées : température,\\filament, défaut};
+\draw[lcom] (g)--(l); \draw[lcom] (l)--(i); \draw[lcom] (i)--(c); \draw[lcom] (c.east) -- ++(.45,0) |- node[lab,pos=.27,left,font=\scriptsize]{} (x.east); \draw[lret] (x.north) -- node[lab,left,pos=.45]{horloge} (h.south); \draw[lcom] (h)--(c);
+\draw[lret] (ad.north) -- node[lab,right,pos=.45]{mesures} (t.south); \draw[lcmd] (t.east) -- ++(.5,0) -- ++(0,-1.8) -| (pw.north); \draw[meca,->] (cfg.north) -- ++(0,.45) -| (i.south); \draw[meca,->] (cfg.west) -- (t.east |- cfg.west);
+\node[labw] at (5.6,3.3) {liaison série, \num{230400} bauds : messages numérotés, acquittés, renvoyés en cas d'erreur};
+\end{tikzpicture}\end{adjustbox}%

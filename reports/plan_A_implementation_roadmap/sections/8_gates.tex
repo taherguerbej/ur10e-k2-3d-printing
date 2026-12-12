@@ -1,0 +1,44 @@
+\section{Decision gates and immediate actions}\label{sec-gates}
+A gate checks that the project is \textbf{ready to proceed} to the next stage. It is passed when its evidence exists and its acceptance criteria, taken from the experimental protocol of the feasibility report, are met. A failed gate starts an investigation and a correction loop (\cref{fig-gates}); it does not reopen the choice of strategy. Gates G2, G5 and G8 are \textbf{electrical or safety gates}: while one of them is not passed, the corresponding powered operations stay blocked. The other gates check function: since the goal is a functional system by 5 March, a measured and documented performance limitation does not block progress, as long as operation stays safe.
+
+\begin{figure}[H]\centering
+\adjustbox{max width=\linewidth}{\input{figures/gates}}
+\caption{Decision gates and correction loops. G1--G3, G5, G6 follow WP2; G4 closes WP1; G7--G9 are joint.}\label{fig-gates}
+\end{figure}
+
+\begin{small}\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}L{1.75cm}L{2.85cm}L{4.0cm}L{4.55cm}L{3.0cm}@{}}
+\caption{Decision gates: evidence, criteria, corrective actions and conditions for proceeding.}\label{tab-gates}\\\toprule
+\textbf{Gate} & \textbf{Required evidence} & \textbf{Acceptance criteria (protocol)} & \textbf{Corrective actions if the test fails} & \textbf{Proceed when}\\\midrule\endfirsthead
+\toprule\textbf{Gate} & \textbf{Required evidence} & \textbf{Acceptance criteria (protocol)} & \textbf{Corrective actions if the test fails} & \textbf{Proceed when}\\\midrule\endhead\bottomrule\endfoot
+\textbf{G1} Preparation and inventory & photos; critical dimensions; laboratory confirmation; motor cables located & stage 0: thermistor 90--110 or 230--\qty{290}{k\ohm}; heater 8--\qty{12}{\ohm}; insulation $>$ \qty{1}{M\ohm} & borrow or plan missing equipment; ask Creality support for missing cables and add them to P2; replace a part out of range & laboratory confirmed in writing $\rightarrow$ order P1\\
+\textbf{G2} Standalone board communication & connector map; level measurements; 30-minute log & stage 1: each contact identified twice, no short; stage 2: \qty{-5}{V} idle on transmit, current limit not reached; stage 3: \qty{30}{min} without growing errors, reconnection & check levels, cable (loop-back), baud rate, Klipper version against the factory firmware, J4 wiring. \textbf{Power stays off} while compatibility is unresolved. No flashing; a separate laboratory procedure may follow later & three stages passed, with laboratory approval for powered tests\\
+\textbf{G3} Motor control & test record, video, motor temperature & stage 5: \ang{36} $\pm$ \ang{5} and back; motor below \qty{50}{\celsius}; forward, reverse and speeds & check ribbons and control wire, enable signal, configuration, motor calibration (B7); logic analyser on step and enable. Later, if needed: separate procedure (firmware or controller) & criteria met $\rightarrow$ order P3, P4; WP1 final measurements\\
+\textbf{G4} Mechanical dimensions and assembly & final measurements; CAD check report; assembled head; mass and CoG & every dimension measured; automatic CAD checks pass; parts fit without forcing; filament path free & redesign the failing part; reprint or re-machine; measure again & head assembled and weighed\\
+\textbf{G5} Electrical and thermal protections & protection test record, signed by the laboratory & stage 6: every protective action cuts the power, even with the PC off; no path stays powered & correct the limiter, wiring or fuse rating; repeat the dry test. \textbf{Heating stays blocked} until passed & written laboratory approval for heating\\
+\textbf{G6} Standalone extrusion calibrated & heating, extrusion and timing logs & stages 7--8: \qty{\pm2}{\celsius} at \qty{210}{\celsius}, cut-off $\le$ \qty{5}{s} after link loss; stage 9: error $<$ \qty{1}{\percent} over \qty{100}{mm}, dispersion $<$ \qty{2}{\percent}; stage 10: steps within \qty{2}{ms} after \qty{7}{min} & tune the regulation; check heater and thermistor; correct the feed calibration; check filament slip and nozzle clogging. A failed cut-off \textbf{blocks all heating} & all bench criteria met\\
+\textbf{G7} Robot and software readiness & S1--S6 done; regression report; calibration files made with the \textbf{retained head}; robot-only recordings under ROS & regression suite passes; stage 11-0: tip stable to \qty{0.3}{mm}, bed \qty{\pm0.05}{mm}; stage 11a: delay stable to \qty{\pm2}{ms}, path within \qty{0.10}{mm}, variation $\le$ \qty{0.05}{mm} per mm & repeat the calibration; check TCP and payload; reduce speed or acceleration if vibrations appear; correct the software and rerun the regression & criteria met with the head mounted, cold\\
+\textbf{G8} Physical synchronisation and coordinated stopping & 20-start record; drift log; stop records; safety checklist & stage 11b: $\le$ \qty{10}{ms} for 20 starts, standard deviation $\le$ \qty{3}{ms}; stage 11c: both machines stopped within \qty{0.5}{s}, board cable cut within \qty{2.5}{s}; a machine that continues stops the campaign & adjust the start offset and clock service; correct supervisor thresholds; faster link-loss detection (S7) if \qty{2.5}{s} is exceeded; hardware synchronisation line if the dispersion exceeds \qty{3}{ms} & all stop tests passed; laboratory approval for printing\\
+\textbf{G9} Successful physical print & print measurements, mass, photos, supervisor log & stage 12: mass within \qty{3}{\percent}; square \qty{30.0\pm0.3}{mm}; height \qty{9.9\pm0.2}{mm}; no unexplained supervisor fault & adjust temperature, flow, first-layer height, cooling or bed calibration; repeat the print & line and square meet their criteria $\rightarrow$ rest of the sequence. A safe print that misses a \emph{performance} criterion may be accepted as a documented limitation\\
+\end{longtable}
+\end{small}
+
+\subsection*{Immediate action checklist (December 2026)}
+\begin{minipage}[t]{.49\linewidth}\small
+\begin{itemize}[label=\cbox,leftmargin=1.6em,itemsep=2pt]
+\item Inspect and photograph the recovered components.
+\item Identify the motor cables (control wire, two ribbons).
+\item Inspect the hotend: adapter PCB \refp{4004010288} and its cable.
+\item Measure the recovered mechanical parts, starting with heatsink depth and height and motor length.
+\item Confirm the laboratory instruments and the current-limited \qty{24}{V} supply, in writing.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\linewidth}\small
+\begin{itemize}[label=\cbox,leftmargin=1.6em,itemsep=2pt]
+\item Verify supplier references, stock and delivery costs.
+\item Order the K2 toolhead board \refp{4002010056} once G1 is passed, so that it arrives before 4 January.
+\item Begin the CAD refinement (WP1) in parallel.
+\item Prepare the standalone electrical test environment: bench, PC with standard Klipper, configuration, logging.
+\item Start S1: UR driver update and regression tests.
+\end{itemize}
+\end{minipage}

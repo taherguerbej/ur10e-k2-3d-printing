@@ -1,0 +1,21 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+% --- puissance
+\node[ach,minimum width=2.7cm] (psu) at (1.5,11.6) {Alimentation\\\qty{24}{V} continu}; \node[cust,minimum width=2.0cm] (fus) at (5.0,11.6) {Fusible}; \node[cust,minimum width=3.0cm] (con) at (8.8,11.6) {Contacteur de\\coupure}; \node[ach,minimum width=3.0cm] (es) at (14.6,11.6) {Arrêt d'urgence,\\sortie sécurité UR};
+\draw[lpui] (psu)--(fus); \draw[lpui] (fus)--(con); \draw[lcmd] (es)-- node[lab,above]{ouvre} (con);
+% --- carte
+\draw[meca,fill=fach,line width=1pt] (4.4,3.1) rectangle (12.0,9.5); \node[ttl,anchor=north west] at (4.5,9.45) {Carte K2 \refp{4002010056}};
+\node[blk,fill=white,minimum width=2.1cm] (u6) at (5.8,6.2) {U6 (3232E)\\{\footnotesize RS-232 / TTL}}; \node[blk,fill=white,minimum width=2.8cm,minimum height=2.5cm] (mcu) at (9.1,6.2) {\textbf{Microcontrôleur}\\GD32F303\\{\footnotesize micrologiciel}\\{\footnotesize d'usine}}; \node[blk,fill=white] (reg) at (9.1,8.45) {régulateur \qty{3.3}{V}}; \node[blk,fill=white] (mos) at (9.1,3.8) {transistor de chauffe};
+\draw[lcom,<->] (u6)--(mcu); \draw[lpui,line width=1pt] (reg)--(mcu); \draw[lcmd] (mcu)-- node[lab,right]{PB8} (mos);
+\draw[lpui] (con.south) -- node[lab,right,pos=.35]{J4 : \qty{24}{V}, masse} (8.8,9.0) -- (8.8,8.8); \draw[lpui,line width=1pt] (8.8,9.0) -- (4.65,9.0) -- (4.65,3.8) -- (mos.west);
+% --- communication
+\node[soft,minimum width=2.6cm] (pc) at (1.5,8.5) {\textbf{PC Linux}\\ROS 2, Klipper}; \node[ach,minimum width=2.6cm] (ada) at (1.5,6.2) {Câble\\USB--RS-232};
+\draw[lcom,<->] (pc)-- node[lab,right]{USB} (ada); \draw[lcom,<->] (ada)-- node[lab,above]{J4} node[lab,below,font=\scriptsize]{TX, RX,\\masse} (u6);
+% --- peripheriques
+\node[recu,minimum width=3.0cm] (mot) at (15.4,8.6) {\textbf{Moteur} et son\\contrôleur}; \node[lab,anchor=south,font=\scriptsize] at (15.4,9.25) {J5 : STEP, DIR, ENABLE, défaut}; \node[ach,minimum width=3.0cm] (fan) at (15.4,6.9) {Ventilateurs \scriptsize(J8, J9, J14)}; \node[ach,minimum width=3.0cm] (sen) at (15.4,5.6) {Capteur de filament};
+\node[recu,minimum width=3.0cm] (ntc) at (15.4,4.4) {Thermistance}; \node[recu,minimum width=3.0cm] (hea) at (15.4,1.9) {\textbf{Chauffe}\\céramique}; \node[cust,minimum width=3.6cm] (lim) at (9.1,1.9) {\textbf{Limiteur thermique}\\indépendant};
+\draw[lcmd] ([yshift=5mm]mcu.east) -- ++(1.9,0) |- ([yshift=2mm]mot.west); \draw[lret] ([yshift=-2.5mm]mot.west) -- ++(-.8,0) |- ([yshift=2mm]mcu.east);
+\draw[lcmd] ([yshift=-1mm]mcu.east) -- ++(2.3,0) |- (fan.west); \draw[lret] (sen.west) -- node[lab,above,pos=.35]{\scriptsize J1} (12.5,5.6) |- ([yshift=-4mm]mcu.east); \draw[lret] (ntc.west) -- node[lab,above,pos=.3]{\scriptsize J3} (11.4,4.4) |- ([yshift=-8mm]mcu.east);
+\draw[lpui] (mos)-- node[lab,right]{J3} (lim); \draw[lpui] (lim)--(hea); \draw[lret,dashed] (hea.south) |- node[lab,below,pos=.75]{capteur propre au limiteur} (9.1,.8) -- (lim.south);
+% legende
+\foreach \x/\s/\t in {0/lpui/puissance,3.3/lcom/communication,7.2/lcmd/commande,10.3/lret/{mesure, retour}} {\draw[\s] (\x,0) -- +(.8,0); \node[lab,anchor=west] at (\x+.85,0) {\t};} \node[cust,minimum width=.6cm,minimum height=.32cm,inner sep=0] at (14.0,0) {}; \node[lab,anchor=west] at (14.35,0) {protection à réaliser};
+\end{tikzpicture}\end{adjustbox}%

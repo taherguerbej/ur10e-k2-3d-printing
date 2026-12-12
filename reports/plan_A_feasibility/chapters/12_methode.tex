@@ -1,0 +1,65 @@
+\chapter{Méthode de simulation et de vérification}\label{ch-methode}
+\section{Six niveaux d'essai}
+Les essais vont du plus simple au plus complet (\cref{tab-niveaux}). Le niveau 5 réunit toute la chaîne (\cref{fig-simu}) ; le \cref{tab-reel} précise ce qui y est réel.
+
+\begin{table}[!htbp]\centering\small
+\caption[{Niveaux de vérification}]{Niveaux de vérification.}\label{tab-niveaux}
+\begin{tabularx}{\linewidth}{@{}clYL{4.6cm}@{}}\toprule
+& Niveau & Ce qui est testé & Ne montre pas\\\midrule
+1 & Tests unitaires & chaque règle du code, sur des machines idéales & le comportement des vrais logiciels\\
+2 & Robot fictif ROS~2 & les échanges avec les contrôleurs & le logiciel UR\\
+3 & Klipper hors ligne & les pas calculés pour un programme complet & le temps réel\\
+4 & CAO et collisions & encombrement, accès, trajectoires & l'ajustement réel\\
+5 & \textbf{URSim + Klipper} & \textbf{toute la chaîne, en temps réel} & moteurs, plastique, vibrations\\
+6 & Dépôt reconstruit & la forme obtenue, comparée à la CAO & la fusion, l'adhérence\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]\centering
+\input{figures/architecture/fig-simu}
+\caption[{Environnement de simulation intégrée (niveau 5)}]{Environnement de simulation intégrée (niveau 5).}\label{fig-simu}
+\end{figure}
+
+La \cref{fig-captures} montre ces outils en fonctionnement.
+
+\begin{figure}[!htbp]\centering
+\begin{subfigure}[b]{.31\linewidth}\centering\includegraphics[width=\linewidth]{simulation/polyscope.png}\caption[{interface PolyScope}]{interface PolyScope d'URSim, limites de sécurité}\end{subfigure}\hfill
+\begin{subfigure}[b]{.335\linewidth}\centering\includegraphics[width=\linewidth]{simulation/cube.png}\caption[{cube}]{cube creux terminé, dans RViz}\end{subfigure}\hfill
+\begin{subfigure}[b]{.335\linewidth}\centering\includegraphics[width=\linewidth]{simulation/towers.png}\caption[{deux tours}]{deux tours terminées, dans RViz}\end{subfigure}
+\caption[{Captures du simulateur du robot et de RViz}]{Captures du simulateur du robot et de RViz. La matière orange est dessinée aux positions enregistrées de la buse.}\label{fig-captures}\src{simulation de l'équipe.}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\caption[{Réel, simulé, non modélisé}]{Réel, simulé, non modélisé.}\label{tab-reel}
+\begin{tabularx}{\linewidth}{@{}YYY@{}}\toprule
+Logiciels réels & Matériel simulé & Non modélisé\\\midrule
+PrusaSlicer, ROS~2, MoveIt~2.5.9, pilote UR, programme External Control, Klipper (version \texttt{e6c3e65}), superviseur & contrôleur et bras UR10e (géométrie nominale) ; carte K2, avec un quartz décalé de \qty{30}{ppm} ; température et capteurs & moteur K2, glissement ; fusion, pression, coulures, adhérence ; vibrations ; liaison série réelle ; étalonnage du bras et du plateau\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Grandeurs mesurées}
+Soit $\mathbf x(t)$ la position de la buse calculée depuis les angles enregistrés, $E(t)$ le filament déduit des pas, et $\tau(t)$ l'instant du plan dont la position est la plus proche de $\mathbf x(t)$.
+\begin{align}
+e_{\text{chemin}}(t) &= \min_{\tau}\lVert \mathbf x(t)-\mathbf x_{\text{plan}}(\tau)\rVert &&\text{distance au tracé}\label{eq-chemin}\\
+e_{\text{place}}(t) &= \frac{E(t)-E_{\text{plan}}(\tau(t))}{(\mathrm dE/\mathrm ds)_{\text{plan}}} &&\text{\textbf{erreur de placement}, en mm le long du tracé}\label{eq-place}\\
+e_{\text{débit},i} &= \frac{\Delta E_i}{\Delta E_{i,\text{plan}}}-1 &&\text{erreur de débit local sur le \emph{i}\textsuperscript{e} millimètre}\label{eq-debit}\\
+e_{\text{cumul}}(n) &= \sum_{i\le n}\left(\Delta E_i-\Delta E_{i,\text{plan}}\right) &&\text{écart cumulé de filament}\label{eq-cumul}
+\end{align}
+L'\textbf{erreur de placement} est la mesure principale. Elle répond à la question utile : \emph{de combien la matière est-elle en avance ou en retard sur sa place ?} Elle réunit les erreurs des deux machines.
+
+Pour chaque grandeur, nous donnons la moyenne quadratique (RMS) $\sqrt{\frac1N\sum e^2}$, la valeur maximale et le \textbf{95\textsuperscript{e} centile} (P95), valeur non dépassée pendant \qty{95}{\percent} du parcours. On mesure aussi l'erreur de départ, l'erreur de chaque rétraction, le temps de détection d'un défaut et l'\textbf{extrusion résiduelle}, filament poussé après l'arrêt du bras.
+
+Le \cref{tab-criteres} fixe les limites.
+
+\begin{table}[!htbp]\centering\small
+\caption[{Critères d'acceptation, fixés avant les résultats}]{Critères d'acceptation, fixés avant les résultats. Propositions de l'équipe.}\label{tab-criteres}
+\begin{tabularx}{\linewidth}{@{}L{5.6cm}cY@{}}\toprule
+Critère & Limite & Justification\\\midrule
+Erreur de placement (P95 et maximum) & \qty{0.225}{mm} & demi-largeur de cordon : il touche encore sa place\\
+Distance au tracé pendant le dépôt & \qty{0.10}{mm} & un quart de la buse\\
+Débit local par millimètre (P95) & \qty{5}{\percent} & \qty{0.02}{mm} sur la largeur du cordon\\
+Écart cumulé de filament & \qty{1}{\percent} & sous la tolérance de section du filament\\
+Filament total & \qty{0.05}{mm} & une goutte d'un demi-millimètre\\
+Départ de chaque machine & \qty{10}{ms} & \qty{0.15}{mm} à \qty{15}{mm/s}\\\bottomrule
+\end{tabularx}
+\end{table}

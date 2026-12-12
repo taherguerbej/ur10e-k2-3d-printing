@@ -1,0 +1,95 @@
+% Overall implementation workflow: WP1 and WP2 in parallel, then WP3 and WP4 jointly
+\begin{tikzpicture}[x=1cm,y=1cm,
+  t/.style={blk,font=\fontsize{7.4}{8.4}\selectfont,minimum height=.56cm,inner sep=2pt},
+  w1/.style={t,minimum width=5.85cm},ws/.style={t,minimum width=3.95cm},w3/.style={t,minimum width=2.12cm,minimum height=.95cm},
+  nw/.style={fill=frec,draw=ret},by/.style={fill=fcus,draw=cmd},ts/.style={fill=fsoft,draw=com},
+  g/.style={fill=pui,text=white,font=\sffamily\bfseries\tiny,inner sep=1.6pt,rounded corners=1pt},
+  hd/.style={font=\sffamily\bfseries\footnotesize,text=white,minimum height=.8cm,inner sep=3pt,align=center},
+  dep/.style={->,cmd,line width=1.1pt,dashed},seq/.style={->,meca,line width=.7pt}]
+\def\rowstep{-.9}
+% ---------- lane headers and backgrounds
+\node[hd,fill=sig,minimum width=6.0cm] at (3.0,0) {WP1 -- Mechanical design\\and integration (Person 1)};
+\node[hd,fill=sig,minimum width=6.0cm] at (9.3,0) {WP2 -- Electrical integration, control\\and validation (Person 2)};
+\node[hd,fill=fil,minimum width=4.1cm] at (14.65,0) {WP2 software tasks\\(Person 2, part of WP2)};
+\begin{scope}[on background layer]
+\fill[fach] (0,-.4) rectangle (6.0,-15.3); \fill[fach] (6.3,-.4) rectangle (12.3,-15.3); \fill[fsw!80] (12.6,-.4) rectangle (16.7,-15.3);
+\end{scope}
+% ---------- WP1
+\foreach \n/\k/\s/\txt in {
+ 1/1/nw/{1.1 Inventory and inspection of parts},
+ 2/2/nw/{1.2 Dimensional measurements},
+ 3/3/nw/{1.3 Mechanical interface study},
+ 4/4/nw/{1.4 Refinement of the CAD assemblies},
+ 5/5/nw/{1.5 Structural carrier, mounting bracket},
+ 6/6/nw/{1.6 Filament path and cooling integration},
+ 7/7/nw/{1.7 Preliminary prototyping (printed)},
+ 8/8/nw/{1.8 Fit and clearance verification},
+ 9/9/ts/{1.9 Design corrections},
+ 10/11/by/{1.10 Final measurements (with the kit)},
+ 11/12/ts/{1.11 Manufacturing},
+ 12/13/ts/{1.12 Mechanical assembly},
+ 13/14/ts/{1.13 Mass and centre of gravity}}
+ {\node[w1,\s] (a\n) at (3.0,\k*\rowstep-.55) {\txt};}
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,12} {\draw[seq] (a\i) -- (a\j);}
+% ---------- WP2
+\foreach \n/\s/\txt in {
+ 1/nw/{2.1 Laboratory equipment availability},
+ 2/nw/{2.2 Electrical parts and cable inventory},
+ 3/by/{2.3 Initial procurement (P1: board)},
+ 4/by/{2.4 Board identification, unpowered},
+ 5/by/{2.5 Connector mapping, characterisation},
+ 6/ts/{2.6 Standalone Klipper communication},
+ 7/ts/{2.7 Motor initialisation},
+ 8/ts/{2.8 Motor tests: forward, reverse, speeds},
+ 9/ts/{2.9 Technical adaptations if necessary},
+ 10/by/{2.10 Remaining procurement (P3, P4)},
+ 11/by/{2.11 Electrical assembly},
+ 12/by/{2.12 Independent protections},
+ 13/ts/{2.13 Heating regulation (60, then 210 °C)},
+ 14/ts/{2.14 Extrusion calibration},
+ 15/ts/{2.15 Variable flow, retraction, re-priming},
+ 16/ts/{2.16 Bench synchronisation and timing}}
+ {\node[w1,\s] (b\n) at (9.3,\n*\rowstep-.55) {\txt};}
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,15} {\draw[seq] (b\i) -- (b\j);}
+% ---------- software lane
+\foreach \n/\k/\txt in {
+ 1/1/{S1 UR driver 2.14+,\\regression tests},
+ 2/2/{S2 Low-latency execution\\environment},
+ 3/3/{S3 PC clock configuration},
+ 4/5/{S4 Integrate measured\\robot calibration},
+ 5/6/{S5 Integrate measured\\nozzle TCP and bed},
+ 6/8/{S6 Record native\\RTDE timestamps},
+ 7/10/{S7 Faster link-loss\\detection (study)}}
+ {\node[ws,nw] (s\n) at (14.65,\k*\rowstep-.55) {\txt};}
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,6} {\draw[seq] (s\i) -- (s\j);}
+% ---------- gates
+\node[g] at (a1.east) {G1}; \node[g] at (b2.east) {G1};
+\node[g] at (b6.east) {G2}; \node[g] at (b8.east) {G3}; \node[g] at (b12.east) {G5}; \node[g] at (b15.east) {G6}; \node[g] at (a13.east) {G4};
+% ---------- cross-package dependency: G3 passed and kit bought -> final measurements
+\draw[dep] (b10.west) -- ++(-.15,0) |- (a10.east);
+\node[font=\fontsize{7}{8}\selectfont\bfseries,text=cmd,align=right,anchor=east] at (5.9,10*\rowstep-.55) {G3 passed, K2 kept;\\kit \refp{4001020083} in};
+% ---------- WP3 (joint)
+\node[hd,fill=com,minimum width=16.7cm,minimum height=.6cm] (h3) at (8.35,-15.75) {WP3 -- System integration and synchronisation (both persons)};
+\draw[lcom] (a13.south) -- (a13.south |- h3.north); \draw[lcom] (b16.south) -- (b16.south |- h3.north); \draw[lfil] (s7.south) -- (s7.south |- h3.north);
+\foreach \n/\txt [count=\c] in {
+ 1/{Complete\\print-head\\assembly},2/{Mounting\\on the UR10e},3/{Cable\\routing},4/{Robot payload\\configuration},5/{Robot and\\nozzle TCP\\calibration},6/{Printing-bed\\calibration},7/{Robot-only\\trajectory\\tests}}
+ {\node[w3,ts] (c\n) at (\c*2.33-.85,-16.8) {\txt};}
+\foreach \n/\txt [count=\c] in {
+ 8/{Cold sync.\\robot and\\extruder test},9/{Common-start\\verification},10/{Timing and\\clock drift},11/{Speed-\\variation\\tests},12/{Coordinated\\stopping},13/{Hardware\\safety\\verification}}
+ {\node[w3,ts] (c\n) at (17.79-\c*2.33,-18.15) {\txt};}
+\node[w3,cust,draw=pui] (c14) at (1.48,-18.15) {Corrections\\and repeated\\tests};
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,6,8,9,...,12} {\draw[seq] (c\i) -- (c\j);}
+\draw[seq] (c7) -- (c8); \draw[lpui] (c13) -- node[lab,above,font=\tiny,text=pui]{fail} (c14);
+\draw[->,pui,line width=.9pt,dashed] (c14.south) -- ++(0,-.3) -| node[lab,pos=.25,below,font=\tiny,text=pui,fill=white]{repeat the failed test until G8 is passed} (c8.south);
+\node[g] at (c7.north east) {G7}; \node[g] at (c13.north east) {G8};
+% ---------- WP4 (joint)
+\node[hd,fill=ret,minimum width=16.7cm,minimum height=.6cm] (h4) at (8.35,-19.6) {WP4 -- Physical printing and experimental evaluation (both persons)};
+\draw[lret] ([xshift=3mm]c13.south) -- ([xshift=3mm]c13.south |- h4.north);
+\foreach \n/\txt [count=\c] in {1/{1. Single\\straight line},2/{2. Single-\\layer square},3/{3. Hollow\\calibration\\cube},4/{4. Two\\separated\\towers},5/{5. Curved\\trajectory}}
+ {\node[w3,ts] (d\n) at (\c*2.33-.85,-20.65) {\txt};}
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,4} {\draw[seq] (d\i) -- (d\j);}
+\node[t,soft,align=left] (ev) at (14.5,-20.65) {\textbf{Evaluation}: dimensions, material,\\bead width, layer thickness, sync.,\\flow, retraction, surface, repeatability;\\\textbf{comparison with the simulation}};
+\draw[seq] (d5) -- (ev); \node[g] at (d1.north east) {G9};
+% ---------- legend
+\node[anchor=north west,font=\scriptsize,align=left] at (0,-21.55) {\tikz\node[t,nw,minimum height=.3cm,minimum width=.5cm]{};~can start now\qquad \tikz\node[t,by,minimum height=.3cm,minimum width=.5cm]{};~needs purchased components\qquad \tikz\node[t,ts,minimum height=.3cm,minimum width=.5cm]{};~needs a previous successful test\\[2pt] \tikz\node[g]{Gx};~decision gate (\cref{sec-gates})\qquad \tikz\draw[dep](0,0)--(.7,0);~dependency between work packages\qquad \tikz\draw[seq](0,0)--(.6,0);~sequence within a package};
+\end{tikzpicture}%

@@ -1,0 +1,51 @@
+\chapter{Protocole expérimental et prochaines étapes}\label{ch-protocole}
+\begin{limite}[Aucune étape sous tension n'est autorisée par ce rapport]
+À partir de l'étape 2, chaque essai exige une compatibilité électrique vérifiée et l'\textbf{accord écrit du laboratoire}. Deux personnes sont présentes. Les branchements se font hors tension. Aucune carte n'est reprogrammée pendant ce protocole de caractérisation initial ; une modification du micrologiciel ou un remplacement de l'électronique ne serait étudié que plus tard, par une procédure séparée approuvée par le laboratoire. Une étape en échec bloque la suivante \textbf{jusqu'à sa correction} : elle déclenche une investigation, pas l'abandon du plan A.
+\end{limite}
+
+La \cref{fig-etapes} donne l'ordre des étapes, et le \cref{tab-etapes} leurs critères.
+
+\begin{figure}[H]\centering
+\input{figures/architecture/fig-etapes}
+\caption[{Étapes et portes de décision}]{Étapes et portes de décision. Un « non » arrête la progression jusqu'à la correction.}\label{fig-etapes}
+\end{figure}
+
+\begin{small}
+\begin{longtable}{@{}L{3.4cm}L{6.6cm}L{6.0cm}@{}}
+\caption[{Critères de réussite et conditions d'arrêt}]{Critères de réussite et conditions d'arrêt. \textbf{Valeurs proposées}, à approuver par l'équipe et le laboratoire.}\label{tab-etapes}\\\toprule
+Étape & Réussite & Arrêt immédiat si\\\midrule\endfirsthead\toprule Étape & Réussite & Arrêt immédiat si\\\midrule\endhead\bottomrule\endfoot
+0. Pièces récupérées & thermistance 90--110 ou 230--\qty{290}{k\ohm} ; chauffe 8--\qty{12}{\ohm} ; isolement $>$ \qty{1}{M\ohm} & valeur hors plage, dommage\\
+1. Carte hors tension & chaque contact identifié deux fois ; aucun court-circuit & contact inconnu, circuit inattendu\\
+2. Première tension & \qty{-5}{V} au repos sur l'émission ; chauffe et moteur désactivés dès le départ & limite de courant atteinte, échauffement\\
+3. Communication & \qty{30}{min} sans erreurs croissantes ; reconnexion & micrologiciel différent, carte muette\\
+4. Capteurs & écart $\le$ \qty{3}{\celsius} avec un thermomètre & température absurde\\
+\textbf{5. Moteur à froid} & \textbf{\ang{36} $\pm$ \ang{5} et retour} ; moteur $<$ \qty{50}{\celsius} & défaut, bruit, échauffement\\
+6. Protections à blanc & chaque action coupe la puissance, même PC éteint & un chemin reste alimenté\\
+7--8. Chauffe & \qty{\pm 2}{\celsius} à \qty{210}{\celsius} ; coupure $\le$ \qty{5}{s} après perte de liaison & \textbf{chauffe non coupée : toute chauffe bloquée jusqu'à correction}\\
+9. Extrusion & erreur $<$ \qty{1}{\percent} sur \qty{100}{mm}, dispersion $<$ \qty{2}{\percent} & glissement, bouchage\\
+10. Horloge & pas à moins de \qty{2}{ms} du plan après \qty{7}{min} & écart croissant\\
+11-0. Étalonnage & pointe stable à \qty{0.3}{mm} ; plateau à \qty{\pm0.05}{mm} & alerte d'étalonnage, tête desserrée\\
+11a. Robot seul & retard stable à \qty{\pm2}{ms} ; tracé à \qty{0.10}{mm} ; variation $\le$ \qty{0.05}{mm} par millimètre & vibration, arrêt de protection\\
+11b. Départ commun & $\le$ \qty{10}{ms} pour 20 essais, écart-type $\le$ \qty{3}{ms} & un départ au-delà de \qty{20}{ms}\\
+11c. Arrêts & deux machines arrêtées en \qty{0.5}{s} ; câble de carte coupé : \qty{2.5}{s} & \textbf{une machine continue}\\
+12. Impression & masse à \qty{3}{\percent} ; carré de \qty{30.0\pm0.3}{mm} ; hauteur \qty{9.9\pm0.2}{mm} & défaut du superviseur non compris\\
+\end{longtable}
+\end{small}
+
+\section{Pourquoi étalonner la cellule ?}
+Tous nos résultats utilisent des valeurs nominales, et le simulateur a exactement le même bras nominal. Il ne peut donc pas révéler ces erreurs.
+\begin{description}[font=\sffamily\color{sig},style=nextline,leftmargin=1em]
+\item[Géométrie du bras] Chaque UR10e est mesuré en usine. Sans ces valeurs, la buse peut être à plusieurs \emph{centimètres} de la position calculée \cite{urcalib}.
+\item[Pointe de la buse (TCP)] Toute erreur déplace la pièce ou change la hauteur de la première couche.
+\item[Masse et centre de gravité] Le robot s'en sert pour compenser le poids ; une erreur fausse ses détections d'effort.
+\item[Plateau] \qty{0.05}{mm} est un sixième de la première couche. Le plan suppose un plateau horizontal.
+\end{description}
+
+\section{Actions immédiates, sans achat ni tension}
+\begin{enumerate}
+\item Photographier le moteur, ses câbles et la tête chauffante ; chercher la petite carte d'adaptation.
+\item Mesurer la profondeur et la hauteur du dissipateur, puis la longueur du moteur.
+\item Mesurer les résistances de la thermistance et de la chauffe.
+\item Essayer à la main le glissement du filament dans un tube courbé à \qty{25}{mm} de rayon.
+\item Confirmer avec le laboratoire l'alimentation limitée en courant et l'oscilloscope, puis décider de l'achat de la carte selon la liste de contrôle de la \cref{sec-checklist}.
+\end{enumerate}

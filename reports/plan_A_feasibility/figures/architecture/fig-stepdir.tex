@@ -1,0 +1,15 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\node[ttl,anchor=west] at (0,4.0) {a) Signaux};
+\foreach \y/\t/\c in {2.9/EN/pui,1.9/DIR/com,.9/STEP/cmd} \node[lab,anchor=east,text=\c,font=\small\ttfamily] at (.9,\y+.25) {\t};
+\draw[pui,line width=1pt] (1,3.4) -- (1.5,3.4) -- (1.5,2.9) -- (8.0,2.9); \draw[com,line width=1pt] (1,1.9) -- (2.0,1.9) -- (2.0,2.4) -- (6.3,2.4) -- (6.3,1.9) -- (8.0,1.9);
+\draw[cmd,line width=1pt] (1,.9) foreach \x in {2.4,3.0,3.45,3.75,4.0,4.25,4.5,4.8,5.25,5.85,6.7,7.2,7.6} { -- (\x,.9) -- (\x,1.4) -- (\x+.09,1.4) -- (\x+.09,.9)} -- (8.0,.9);
+\draw[->,meca] (1,.45) -- (8.2,.45) node[lab,below,pos=.97]{temps}; \draw[decorate,decoration={brace,mirror,amplitude=3pt},meca] (2.3,.35) -- (6.1,.35) node[lab,midway,below=3pt]{filament poussé : accélère, constant, freine}; \node[lab,anchor=west] at (6.35,1.65) {\scriptsize rétraction};
+\node[lab,anchor=west] at (1.6,3.2) {\scriptsize front descendant : moteur activé};
+\end{scope}
+\begin{scope}[xshift=9.0cm]
+\node[ttl,anchor=west] at (0,4.0) {b) Dans le moteur}; \draw[ret,fill=frec!50,rounded corners=2pt] (1.0,.2) rectangle (8.0,3.6);
+\node[blk,fill=white,font=\footnotesize] (cnt) at (2.1,2.7) {compteur\\de pas}; \node[blk,fill=white,font=\footnotesize] (reg) at (4.5,2.7) {position,\\vitesse, courant}; \node[blk,fill=white,font=\footnotesize] (m) at (6.9,2.7) {bobines}; \node[blk,fill=white,font=\scriptsize] (en) at (5.2,1.0) {codeur magnétique\\\num{32768} points/tour};
+\draw[lcmd] (0,2.7) node[lab,above right,xshift=-1mm]{\scriptsize STEP} -- (cnt); \draw[lcmd] (cnt)--(reg); \draw[lcmd] (reg)--(m); \draw[lret] (m.south) |- (en.east); \draw[lret] ([xshift=3mm]reg.south |- en.north) -- ([xshift=3mm]reg.south); \draw[lret,dashed] ([xshift=-9mm]reg.south) |- node[lab,above,pos=.93]{\scriptsize défaut} (0,.75);
+\end{scope}
+\end{tikzpicture}\end{adjustbox}%

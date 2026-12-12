@@ -1,0 +1,73 @@
+\chapter{Intégration mécanique sur l'UR10e}\label{ch-meca}
+\begin{limite}[Nature de ces résultats]
+La géométrie est \textbf{conceptuelle}. Les dimensions K2 viennent de la CAO de l'équipe précédente et d'images officielles ; aucune pièce récupérée n'a encore été mesurée. Les contrôles portent sur nos propres fichiers.
+\end{limite}
+
+\section{Chaîne d'assemblage}
+L'effort passe par quatre pièces : \textbf{bride de l'UR10e} (ISO 9409-1-50-4-M6 \cite{iso9409}), \textbf{plaque d'accouplement SIGMA}, \textbf{support} (A1, A2 ou A3), puis \textbf{structure porteuse} qui reçoit tous les composants K2. La structure porteuse est une plaque d'aluminium de \qty{62}{mm} de large et \qty{6}{mm} d'épaisseur, traversée par le moteur. Son interface est identique pour les trois supports : \emph{changer de montage ne change pas la tête}.
+
+La \cref{fig-a1-eclate} montre toutes les pièces du montage A1.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.82\linewidth]{mechanical/montage_a1_eclate.png}
+\caption[{Montage A1 éclaté}]{Montage A1 éclaté. Orange : support. Bleu foncé : structure porteuse. Bleu clair : pièces imprimées. Le reste est d'origine ou du commerce.}\label{fig-a1-eclate}\src{CAO de l'équipe.}
+\end{figure}
+
+\section{Trois montages étudiés}
+Les trois supports placent la tête différemment par rapport à l'axe de la bride (\cref{fig-trois-montages}). Le \cref{tab-montages} compare les conséquences.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.85\linewidth]{mechanical/montages_profil.png}
+\caption[{Les trois montages vus de profil, à la même échelle}]{Les trois montages vus de profil, à la même échelle. Trait bleu : axe de la bride.}\label{fig-trois-montages}\src{CAO de l'équipe.}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\caption[{Comparaison des montages (valeurs de CAO et de simulation)}]{Comparaison des montages (valeurs de CAO et de simulation).}\label{tab-montages}
+\begin{tabularx}{\linewidth}{@{}L{5.4cm}YYY@{}}\toprule
+Critère & \textbf{A1, pont axial} & A2, en L & A3, plaque déportée\\\midrule
+Buse dans le repère de la bride & (0 ; 0 ; 159,5) mm & (0 ; 68 ; 135,5) mm & (0 ; 106,5 ; 82,5) mm\\
+Masse estimée & \qty{0.66}{kg} & \qty{0.65}{kg} & \qty{0.70}{kg}\\
+Moment autour de l'axe de bride & \textbf{\qty{0.14}{N.m}} & \qty{0.29}{N.m} & \qty{0.52}{N.m}\\
+Angles du poignet bloqués par la tête & \textbf{\qty{0}{\percent}} & \qty{1.9}{\percent} & \qty{9.6}{\percent}\\
+Rayon de courbure du tube & \qty{25}{mm}, \textbf{serré} & \qty{60}{mm} & \qty{60}{mm}\\
+Contrainte calculée (\qty{10}{N} à la buse) & \qty{7}{MPa} & \qty{6}{MPa} & \qty{7}{MPa}\\
+Accès aux vis & libre & turbine à démonter & carte à démonter\\
+Plateau de \qtyproduct{1.0x0.8}{m} & entièrement atteint & entièrement atteint & entièrement atteint\\
+Collisions & aucune & aucune & moins de \qty{10}{mm} du poignet\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Choix du montage A1}
+Nous retenons A1 (\cref{fig-a1}).
+
+\begin{figure}[!htbp]\centering
+\begin{subfigure}[b]{.60\linewidth}\centering\includegraphics[width=\linewidth]{mechanical/montage_a1_legende.png}\caption[{montage A1}]{montage A1}\end{subfigure}\hfill
+\begin{subfigure}[b]{.37\linewidth}\centering\includegraphics[width=\linewidth]{simulation/ur10e_rviz.png}\caption[{sur le robot, en position d'impression}]{sur le robot, en position d'impression}\end{subfigure}
+\caption[{Solution retenue : A1 sur l'UR10e}]{Solution retenue : A1 sur l'UR10e.}\label{fig-a1}\src{CAO et simulation de l'équipe.}
+\end{figure}
+
+\textbf{Pourquoi A1 ?} La buse est sur l'axe de la bride. Tourner la tête autour de la buse ne demande donc aucun mouvement du bras, et le poignet reste libre à tous les angles. Le moment sur la bride est le plus faible et toutes les vis sont accessibles.
+
+\textbf{Son point faible} est le tube PTFE, qui tourne de 90° avec un rayon de \qty{25}{mm}. \emph{Si le filament ne glisse pas librement dans cette courbe, le montage A2 devient préférable.} Un essai à la main avec le tube et un morceau de filament suffira à trancher. A3 n'apporte rien de plus que A2.
+
+\textbf{Inclinaison.} Le conduit d'air reste \qty{8}{mm} au-dessus de la pointe, ce qui autorise \ang{22.5} d'inclinaison dans la direction la plus défavorable. La buse reste verticale dans tous les essais de ce rapport.
+
+\section{Calculs et contrôles}
+Le calcul de poutre (\cref{ann-meca}) avec \qty{10}{N} à la buse donne moins de \qty{10}{MPa}, très en dessous des limites de l'aluminium. La \textbf{raideur} est plus importante : la flèche estimée à la buse est d'environ \qty{0.1}{mm}, surtout due à la languette de \qty{6}{mm} de la plaque SIGMA.
+
+La CAO a passé 173 contrôles automatiques : interférences, accès des vis, alignement du filament, cohérence entre fichiers. MoveIt~2 et la CAO donnent la même position de buse. \textbf{Ces contrôles ne prouvent pas que les pièces réelles s'emboîtent.}
+
+Quatre dimensions restent à mesurer avant de fabriquer (\cref{tab-mesures}).
+
+\begin{table}[H]\centering\small
+\caption[{Mesures à faire avant toute fabrication}]{Mesures à faire avant toute fabrication.}\label{tab-mesures}
+\begin{tabularx}{\linewidth}{@{}L{4.6cm}L{4.6cm}Y@{}}\toprule
+À mesurer & Valeurs actuelles & Conséquence\\\midrule
+Profondeur du dissipateur & \qty{24.3}{mm} (CAO) ou \qty{16.8}{mm} (image) & géométrie de la structure porteuse\\
+Hauteur du dissipateur & \qty{30.0}{mm} ou \qty{23.5}{mm} & hauteur de la buse\\
+Longueur du moteur avec sa carte & $18+5$ mm, hypothèse & position de la carte électronique\\
+Axe moteur -- axe filament & \qty{0}{mm} ou \qty{3.3}{mm} & perçage principal (après achat du kit)\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Ces incertitudes déplacent la buse entre \qty{149}{mm} et \qty{169}{mm} sous la bride, mais ne changent pas le classement des montages.

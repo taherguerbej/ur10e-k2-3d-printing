@@ -1,0 +1,100 @@
+\chapter{Discussion et évaluation de la faisabilité}\label{ch-discussion}
+Le \cref{tab-faisabilite} résume, par domaine, ce qui est acquis et ce qui ne l'est pas.
+
+\begin{table}[!htbp]\centering\small
+\caption[{Évaluation par domaine}]{Évaluation par domaine.}\label{tab-faisabilite}
+\begin{tabularx}{\linewidth}{@{}L{2.9cm}YYL{2.7cm}@{}}\toprule
+Domaine & Acquis & Inconnu ou limite & Avis\\\midrule
+Mécanique & CAO complète, trois montages, contraintes faibles & aucune pièce mesurée ; structure porteuse à fabriquer & favorable, après mesures\\
+Électricité & fonctions et broches identifiées & brochage, niveaux, protections absentes & ouverte (B1, B2, B5)\\
+Micrologiciel & 75 commandes et 32 réponses identiques & dialogue réel, bootloaders & favorable, à prouver (B4, B6)\\
+Moteur & signaux standards, étalonnage interne & rotation sans logiciel Creality & \textbf{décisive (B3)}\\
+Robot & chaîne officielle, sans collision & pilote à mettre à jour, étalonnage, vibrations & favorable\\
+Synchronisation & départ \qty{-5.9}{ms} ; placement P95 $\le$ \qty{0.064}{mm} & horloges et moteur réels & favorable\\
+G-code & trois fichiers réels exécutés, refus explicites & une orientation de buse & acquise\\
+Débit de matière & longueur juste à \qty{0.001}{mm} & pression, glissement ; aucun retour du débit & à étalonner\\
+Robustesse & 24 scénarios conformes & liaison carte détectée tard & favorable\\
+Sécurité & fonctions spécifiées & rien n'est construit ni essayé & \textbf{bloquante avant chauffe}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Exigences et preuves}
+Le \cref{tab-trace} relie chaque exigence au niveau de preuve atteint.
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption[{Traçabilité : niveau de preuve atteint (\textbullet) par exigence}]{Traçabilité : niveau de preuve atteint (\textbullet) par exigence. Version détaillée en \cref{ann-trace}.}\label{tab-trace}
+\newcommand{\y}{\textbullet}
+\begin{tabularx}{\linewidth}{@{}Yccccc L{3.5cm}@{}}\toprule
+Exigence & \rotatebox{75}{documentée} & \rotatebox{75}{conçue} & \rotatebox{75}{réalisée} & \rotatebox{75}{hors ligne} & \rotatebox{75}{intégrée} & Attend le matériel\\\midrule
+Utiliser la tête K2 d'origine & \y & \y & & \y & & étapes 0 à 5\\
+Klipper sans logiciel Creality & \y & \y & \y & \y & & étapes 3 et 5\\
+G-code vers robot et extrudeur & \y & \y & \y & \y & \y & étape 12\\
+Robot par le pilote officiel, sans collision & \y & \y & \y & \y & \y & étape 11a\\
+Départ commun à \qty{10}{ms} & \y & \y & \y & \y & \y & étape 11b\\
+Matière à sa place (\qty{0.225}{mm}) & \y & \y & \y & \y & \y & étapes 9 à 12\\
+Débit local à \qty{5}{\percent} & \y & \y & \y & \y & 3 sur 4 & étapes 9 et 11a\\
+Arrêt coordonné sur défaut & \y & \y & \y & \y & \y & étape 11c\\
+Suivre un ralentissement imprévu (S3) & \y & essai & & & rejetée & --\\
+Montage sur la bride & \y & \y & & \y & \y & mesures, étape 11a\\
+Buse au bon endroit dans la cellule & \y & & & & & étape 11-0\\
+Protections matérielles & \y & & & & & étapes 2, 6, 11c\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Les sept points de blocage}
+Sept questions décident de la suite (\cref{tab-blocages}).
+
+\begin{table}[!htbp]\centering\small
+\caption[{Points de blocage : tous exigent du matériel, aucun n'est levé}]{Points de blocage : tous exigent du matériel, aucun n'est levé.}\label{tab-blocages}
+\begin{tabularx}{\linewidth}{@{}cL{5.3cm}YL{3.6cm}@{}}\toprule
+& Question & Ce qui est préparé & Critère de réussite\\\midrule
+B1 & La liaison est-elle en RS-232 ? & circuit 3232E vu en photo & U6 relié à J4 ; repos à \qty{-5}{V}\\
+B2 & Quel contact porte quel signal ? & liste des broches à suivre & deux relevés indépendants\\
+\textbf{B3} & \textbf{Le moteur tourne-t-il sans le logiciel Creality ?} & configuration, essai d'un dixième de tour & \textbf{\ang{36} $\pm$ \ang{5} et retour}\\
+B4 & Klipper actuel et micrologiciel d'usine dialoguent-ils ? & commandes comparées, carte virtuelle & \qty{30}{min} sans erreurs croissantes\\
+B5 & La température est-elle juste, la chauffe se coupe-t-elle ? & seuils, limiteur spécifié & coupure en moins de \qty{5}{s}\\
+B6 & Carte et moteur quittent-ils leur bootloader ? & outil d'identification & réponse après mise sous tension\\
+B7 & Notre moteur est-il étalonné ? & indices dans le micrologiciel & rotation douce, angle juste\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{cle}[Pourquoi B3 est le test décisif précoce]
+B3 est le \textbf{premier test qui vérifie le point le plus incertain de la tête K2 native} : le moteur tourne-t-il avec un Klipper standard ? Un échec ne met pas fin au plan A ; il déclenche une investigation (\cref{tab-abandon}) et retarde l'achat de l'extrudeur, donc tout le projet. Les indices sont favorables : entrées pas et sens ordinaires, étalonnage en mémoire, aucune attente d'un message trouvée au démarrage. Mais aucun témoignage public ne le montre. L'essai est court, sans chauffe ni filament, et coûte environ \qtyrange{50}{75}{€}.
+
+B3 n'est pas le premier geste : il exige d'abord l'\textbf{identification électrique} de la carte (B1), un \textbf{brochage vérifié} du connecteur (B2), une carte sortie de son bootloader (B6) et une \textbf{communication établie} avec elle (B4). Ces étapes, peu coûteuses, viennent donc avant lui dans le protocole (\cref{ch-protocole}).
+\end{cle}
+
+\textbf{Un échec ne conduit pas à abandonner le plan A.} L'équipe a décidé de maintenir le plan A pendant toute la mise en œuvre : un essai en échec déclenche une investigation technique et des corrections, puis l'essai est refait. En revanche, \textbf{un problème électrique ou de sécurité non résolu bloque les opérations concernées} jusqu'à sa correction. Le \cref{tab-abandon} donne, pour chaque point sensible, ce qui est bloqué et les corrections prévues. Les autres points (B7, mesures mécaniques, câbles manquants) se règlent en principe avec du temps, un câble ou une pièce, sans garantie.
+
+\textbf{Micrologiciel.} Aucune carte n'est reprogrammée pendant le protocole de caractérisation initial (\cref{ch-protocole}). Si nécessaire, une modification du micrologiciel ou un remplacement de l'électronique de commande pourra être étudié plus tard, par une \textbf{procédure séparée approuvée par le laboratoire}.
+
+\begin{table}[!htbp]\centering\small
+\caption[{Résultats défavorables : opérations bloquées et actions correctives}]{Résultats défavorables : opérations bloquées et actions correctives. \og Procédure séparée\fg{} : modification du micrologiciel ou remplacement de l'électronique, approuvés par le laboratoire, après le protocole initial.}\label{tab-abandon}
+\begin{tabularx}{\linewidth}{@{}cL{3.6cm}L{3.3cm}Y@{}}\toprule
+& Résultat défavorable & Opérations bloquées & Actions correctives\\\midrule
+B1, B2 & incompatibilité électrique, brochage incertain & \textbf{toute mise sous tension} de la carte & relevés indépendants, adaptateur de niveau ou câble adapté, avis du laboratoire\\
+B3 & le moteur ne tourne pas avec un Klipper standard & achat de l'extrudeur, étapes 6 et suivantes & câblage, signal d'activation, configuration, étalonnage (B7) ; puis procédure séparée\\
+B4 & pas de communication fiable entre Klipper standard et le micrologiciel d'usine & étapes 4 et suivantes & niveaux et débit de la liaison, version de Klipper compatible, câble ; puis procédure séparée\\
+B5 & coupure de la chauffe non fiable ou température fausse & \textbf{toute chauffe} & limiteur, câblage, seuils ; refaire les étapes 6 à 8\\
+B6 & carte ou moteur bloqués dans leur bootloader & étapes suivantes & séquence de mise sous tension, outil d'identification ; puis procédure séparée\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Base logicielle actuelle et développements restants}\label{sec-restant}
+\textbf{Base logicielle de référence.} La version décrite et vérifiée dans ce rapport (branche \texttt{feature/k2-integration}, version \texttt{0f33606} du 11 décembre 2026) est la \textbf{référence de la campagne de simulation terminée}, et le point de départ des essais sur banc (étapes 0 à 10). Elle n'est pas figée : les adaptations propres au matériel, les mises à jour et les améliorations restent permises, chacune enregistrée dans une nouvelle version et suivie d'une reprise des tests concernés. Les résultats de ce rapport restent attachés à \texttt{0f33606}.
+
+\textbf{Avant toute exécution sur le bras réel} (étapes 11-0 à 12), les développements du \cref{tab-restant} restent à faire. Aucun n'est écrit à ce jour ; aucun ne change l'architecture.
+
+\begin{table}[!htbp]\centering\small
+\caption[{Développements restants avant l'exécution sur le robot réel}]{Développements restants avant l'exécution sur le robot réel.}\label{tab-restant}
+\begin{tabularx}{\linewidth}{@{}YL{2.2cm}L{2.9cm}@{}}\toprule
+Développement & État & Requis avant\\\midrule
+Mise à jour du pilote UR (2.14 ou plus récent, \cref{ch-robot}) et reprise des tests de non-régression en simulation & à faire & étape 11a\\
+Intégration de l'étalonnage mesuré du bras dans le plan & non écrit & étape 11-0\\
+Intégration du TCP mesuré de la buse et de la position mesurée du plateau & non écrit & étape 11-0\\
+Enregistrement des horodatages natifs RTDE du robot & non écrit & étapes 11a, 11b\\
+Détection plus rapide de la perte de liaison série, par la date des mesures de température (\cref{ch-robustesse}) & à étudier & étape 11c\\\bottomrule
+\end{tabularx}
+\end{table}
+
+S'y ajoutent deux conditions qui ne sont pas du logiciel : un \textbf{PC préparé} (noyau à faible latence, recommandé par UR \cite{urrt}, et correction d'horloge limitée) et l'\textbf{étalonnage de la cellule} (bras, pointe de la buse, masse, plateau ; \cref{ch-protocole}).

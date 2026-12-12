@@ -1,0 +1,34 @@
+\section{System integration and physical printing}\label{sec-wp3}
+WP3 and WP4 are carried out \textbf{by both persons together}. They start only when both parallel work packages have delivered: the assembled and weighed head (G4), the calibrated bench extrusion (G6) and the software tasks S1--S6. No heating on the robot before G5 and G6; no printing before G8. Preliminary, laboratory-approved calibration of the cell (the arm's factory calibration data, a first survey of the bed) may be done early, but \textbf{the final TCP, payload and cell calibration use the retained printing head}, and robot-only execution under ROS keeps the protocol prerequisites (stage 10 passed, then 11-0).
+
+\begin{table}[H]\centering
+\caption{WP3 -- System integration and synchronisation (protocol stages 11-0 to 11c).}\label{tab-wp3}
+\begin{wptable}
+3.0 Preliminary cell calibration (approved) & Read the arm's factory calibration; first survey of the bed, without the printing head & laboratory approval; S4 & calibration data & values recorded and loaded in simulation & \aft{G6}\\
+3.1 Head assembly, mounting, cable routing & Mount the complete head on the UR10e flange through the SIGMA plate; route cables with strain relief & G4, G6 & head on the robot (\textbf{M5}) & slow motion over the full workspace: no cable tension, no collision & \aft{G4}\\
+3.2 Robot payload configuration & Enter the measured mass and centre of gravity of the retained head & 1.13 & payload set in the controller & no payload warning; free-drive behaves normally & \aft{G4}\\
+3.3 Robot, nozzle TCP and bed calibration (stage 11-0) & Know where the real nozzle and bed are, with the retained head mounted & S4, S5; 3.1; G6 & calibration files & tip stable to \qty{0.3}{mm}; bed within \qty{\pm0.05}{mm} & \aft{3.1}\\
+3.4 Robot-only trajectory tests under ROS (stage 11a) & Run the campaign plans in the air, \qty{50}{mm} above the bed, without extrusion & G6 and 3.3 passed; S1, S2, S6 & recordings with RTDE timestamps & delay stable to \qty{\pm2}{ms}; path within \qty{0.10}{mm}; variation $\le$ \qty{0.05}{mm} per mm (\textbf{G7}) & \aft{3.3}\\
+3.5 Cold synchronised tests: common start, timing, clock drift (stage 11b) & Robot and extruder start together, cold & G7; S3 & 20-start record; drift log & $\le$ \qty{10}{ms} for 20 starts, standard deviation $\le$ \qty{3}{ms} & \aft{G7}\\
+3.6 Speed variation and coordinated stopping (stage 11c) & Slow-down, pause, cable cut, PC fault: both machines stop & 3.5 & stop records & both machines stopped within \qty{0.5}{s}; board cable cut: \qty{2.5}{s} & \aft{3.5}\\
+3.7 Hardware safety verification & Emergency stop, robot safety functions, power and heater cut-off on the real cell & 3.6; G5; laboratory & signed checklist & every action stops both machines and cuts heating (\textbf{G8}, \textbf{M6}) & \aft{3.6}\\
+3.8 Corrections and repeated tests & Correct and repeat any failed test above & a failed test & corrected version & failed test passed on repetition & \aft{test}\\
+\end{wptable}
+\end{table}
+
+\subsection*{WP4 -- Physical printing and experimental evaluation}
+Prints follow the order of increasing difficulty and reuse the G-code of the virtual campaign, so that each physical result has a numerical counterpart (\cref{tab-wp4}). Each print is evaluated before the next one; a failed print leads to correction of the parameter involved (temperature, flow, first-layer height, cooling) and a repeat.
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{WP4 -- Print sequence, G-code source and numerical reference (simulation values from the feasibility report).}\label{tab-wp4}
+\begin{tabularx}{\linewidth}{@{}L{3.3cm}L{3.3cm}YL{4.3cm}@{}}\toprule
+\textbf{Print} & \textbf{G-code} & \textbf{What it checks} & \textbf{Numerical reference}\\\midrule
+1. Single straight line & \textbf{dedicated file}, prepared by Person 2 with the same slicer settings & first bead: start, width, continuity, stop & planned filament length of the file\\
+2. Single-layer square\newline \qtyproduct{30x30}{mm} & campaign file \emph{square} & long lines, infill, turns, first-layer height & \qty{179.9}{s}; \qty{118.79}{mm} of filament\\
+3. Hollow cube\newline \qtyproduct{20x20x10}{mm} & campaign file \emph{cube} & corners, layer changes, drift over \qty{7}{min} & \qty{433.0}{s}; \qty{374.83}{mm} of filament\\
+4. Two towers\newline 2 $\times$ \qtyproduct{10x10x10}{mm} & campaign file \emph{towers} & 100 retractions, travel moves, re-priming & \qty{420.2}{s}; \qty{235.50}{mm} of filament\\
+5. Curved trajectory & hand-written campaign file \emph{curves} & arcs, flow from 80 to \qty{130}{\percent}, speed changes & \qty{8.8}{s}; \qty{5.97}{mm} of filament\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Evaluation (M8).} The aim is a \textbf{functional} system, not an optimised one: a performance limitation is acceptable if it is measured, explained and documented for the next team. For every print: printed dimensions (calliper; square \qty{30.0\pm0.3}{mm}, cube height \qty{9.9\pm0.2}{mm}); material consumption (mass within \qty{3}{\percent} of the planned filament); bead width and layer thickness (calliper, microscope); synchronisation (recorded start offset and stop behaviour); flow consistency and retraction (strings, gaps, blobs at the 100 retractions); surface quality (photographs under fixed lighting); repeatability (each print at least three times). Results are compared with the simulation values above. The simulation measured the \emph{synchronisation} of the plan, not the absolute accuracy of the real arm: a physical deviation is analysed with the calibration data before it is attributed to synchronisation.

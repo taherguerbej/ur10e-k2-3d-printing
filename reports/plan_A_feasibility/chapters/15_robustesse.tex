@@ -1,0 +1,46 @@
+\chapter{Robustesse et injection de défauts}\label{ch-robustesse}
+Une imprimante robotisée doit surtout bien réagir quand quelque chose ne va pas. \textbf{124 tests logiciels} passent, dont 103 pour le superviseur. En plus, \textbf{24 scénarios intégrés} ont été joués avec URSim et Klipper, en général au milieu d'une paroi à \qty{15}{mm/s}.
+
+Le \cref{tab-bilan} en donne le bilan et la \cref{fig-defauts} les temps de réaction.
+
+\begin{table}[!htbp]\centering\small
+\caption[{Bilan des 24 scénarios : chacun a eu l'issue attendue}]{Bilan des 24 scénarios : chacun a eu l'issue attendue.}\label{tab-bilan}
+\begin{tabularx}{\linewidth}{@{}cL{5.2cm}Y@{}}\toprule
+Nombre & Issue & Exemples\\\midrule
+19 & arrêt, état FAULT, code attendu & ralentissement, pause, réseau coupé, Klipper tué, PB12, fin de filament, chauffe en panne\\
+3 & perturbation tolérée, dans les limites & calendrier en retard de \qty{3}{ms} ; mesures du robot en retard de \qty{50}{ms} ; Klipper figé \qty{250}{ms}\\
+2 & exécution saine, arrêt normal & arrêt demandé par l'opérateur ; référence sans défaut\\\bottomrule
+\end{tabularx}
+\end{table}
+Deux des 19 défauts ont été détectés \emph{avant} tout mouvement : trajectoire reçue trop tard et calendrier décalé de \qty{50}{ms}.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.97\linewidth]{results/defauts.pdf}
+\caption[{Temps de détection, fin du mouvement et filament en trop ou en moins (simulation)}]{Temps de détection, fin du mouvement et filament en trop ou en moins (simulation). L'astérisque signale les cas où le superviseur n'a pas pu confirmer l'arrêt d'une machine. Les départs en retard de robot ne sont mesurables qu'une fois l'impression commencée.}\label{fig-defauts}
+\end{figure}
+
+\textbf{Lecture.}
+\begin{itemize}
+\item Un ralentissement du robot est vu en \qty{31}{ms}. Les deux machines sont à l'arrêt environ \qty{130}{ms} après la détection, avec moins de \qty{0.02}{mm} de filament en trop ou en moins.
+\item Si \textbf{Klipper est mort ou figé}, il ne peut plus recevoir d'arrêt : la carte termine ses pas, jusqu'à \qty{0.52}{mm} de filament.
+\item Une \textbf{panne de chauffe} est vue après \qty{5.2}{s}, quand la température a baissé de \qty{10}{\celsius}. Le PLA coule encore.
+\end{itemize}
+
+\section{Le cas le plus faible : la liaison avec la carte}
+La \cref{fig-liaison} décrit ce cas.
+
+\begin{figure}[H]\centering
+\input{figures/architecture/fig-liaison}
+\caption[{Perte de la liaison série, observée en simulation à \qty{15}{mm/s}}]{Perte de la liaison série, observée en simulation à \qty{15}{mm/s}. Klipper ne renouvelle ses compteurs de liaison qu'une fois par seconde, d'où une détection entre \num{1} et \qty{2.3}{s}. Les \qty{19}{mm} sont le trajet sans extrusion, pas la distance d'arrêt.}\label{fig-liaison}
+\end{figure}
+
+La pièce est perdue. En simulation, une fois la perte détectée, le robot a été vu à l'arrêt \qty{73}{ms} plus tard et n'a parcouru que \qty{0.12}{mm} de plus. Cela ne démontre \textbf{pas} le comportement du bras réel ni sa sécurité physique.
+
+Les \qty{19}{mm} doivent être lus avec précision. C'est la distance parcourue par le bras \textbf{sans extrusion}, depuis le dernier pas exécuté par la carte (environ \qty{0.6}{s} après la coupure, grâce aux pas déjà reçus) jusqu'à l'arrêt ; elle est mesurée comme le plus grand écart entre la buse et la dernière matière déposée. Ce n'est \textbf{ni la distance d'arrêt} après la détection, \textbf{ni la course totale} du bras depuis la coupure. C'est une \textbf{observation} de simulation. La distance \emph{acceptable} est une autre question : nous proposons au plus \qty{2.5}{s} et \qty{29}{mm} à \qty{15}{mm/s}, à valider par l'analyse de la cellule. Une détection plus rapide pourrait surveiller la date des mesures de température ; elle n'est ni étudiée en détail ni écrite (\cref{sec-restant}).
+
+\section{Savoir dire « je ne sais pas »}
+Parmi les 22 scénarios terminés par un arrêt, les deux machines ont été vues immobiles 18 fois. Dans 4 cas (réseau du robot coupé, mesures en retard de \qty{150}{ms}, Klipper tué, liaison de la carte perdue), une machine n'était plus visible. Le superviseur l'a déclarée \textbf{inconnue} au lieu de supposer l'arrêt. La matrice complète est en \cref{ann-defauts}.
+
+\begin{limite}
+Ces essais provoquent des défauts \emph{logiciels}. Ils ne valident ni fusible, ni contacteur, ni chauffe, ni fonction de sécurité du robot.
+\end{limite}

@@ -1,0 +1,43 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\title{UR10e x Creality K2 -- Implementation Roadmap and Experimental Development Plan}
+\author{Guerbej Mohamed Taher, Jomaa Mohamed Ali}
+\begin{document}
+\begin{titlepage}
+\newgeometry{margin=2.2cm}\centering
+\begin{flushleft}\includegraphics[height=1.7cm]{logo_sigma.png}\end{flushleft}
+\vspace{.5cm}
+{\sffamily\large Projet 3A -- Semester 9\par}{\sffamily Academic year 2026--2027\par}
+\vspace{.9cm}{\color{sig}\rule{\linewidth}{1.4pt}}\vspace{.35cm}
+{\sffamily\bfseries\LARGE\color{sig} UR10e $\times$ Creality K2\par}\vspace{.25cm}
+{\sffamily\bfseries\Large\color{sig} Implementation Roadmap and Experimental Development Plan\par}\vspace{.25cm}
+{\sffamily\large Plan A: from verified simulation to the first physical prints\par}
+\vspace{.35cm}{\color{sig}\rule{\linewidth}{1.4pt}}\vspace{.8cm}
+
+\includegraphics[height=6.0cm]{montage_axial.png}\par
+{\footnotesize\color{meca} K2 print head on the A1 axial carrier (CAD, before measurement of the recovered parts).\par}
+\vspace{.8cm}
+\begin{minipage}{.86\linewidth}\small
+\begin{cle}[What this document is]
+An \textbf{actionable plan} for the implementation phase of Plan A: work packages, schedule, purchases and decision gates. It complements the feasibility report \emph{Étude de faisabilité, conception et vérification numérique\ldots} (\texttt{reports/plan\_A\_feasibility/}, revision of 12 December 2026), which remains the technical reference for every design choice, protocol criterion and numerical result quoted here. The schedule is \textbf{provisional}: it is a planning tool, not a committed deadline.
+\end{cle}
+\end{minipage}
+\vfill
+\begin{minipage}[t]{.48\linewidth}\raggedright\sffamily\textbf{\color{sig}Students}\\Guerbej Mohamed Taher\\Jomaa Mohamed Ali\end{minipage}\hfill
+\begin{minipage}[t]{.48\linewidth}\raggedleft\sffamily\textbf{\color{sig}Supervisors}\\A. Babut\\C. Bouzgarrou\end{minipage}
+\vspace{.7cm}
+
+{\sffamily Implementation plan -- 12 December 2026\par}{\sffamily\small Scheduled implementation W1--W8: 4 January -- 5 March 2027 (holiday week 22--26 February) -- final validation 5 March 2027 -- provisional\par}
+\restoregeometry
+\end{titlepage}
+\setcounter{page}{1}
+\input{sections/1_status}
+\input{sections/2_workflow}
+\input{sections/3_wp1}
+\input{sections/4_wp2}
+\input{sections/5_integration}
+\input{sections/6_gantt}
+\input{sections/7_purchasing}
+\input{sections/8_gates}
+\input{sections/9_handover}
+\end{document}

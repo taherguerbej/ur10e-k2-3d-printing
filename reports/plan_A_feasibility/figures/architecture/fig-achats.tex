@@ -1,0 +1,6 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{b/.style={minimum width=3.45cm,minimum height=1.75cm,font=\footnotesize,text width=3.2cm}}
+\node[ach,b] (a) at (1.8,3) {\textbf{1. Vérifier le laboratoire}\\alimentation limitée, oscilloscope\\\textbf{\qty{0}{€}}}; \node[cust,b] (c) at (6.3,3) {\textbf{2. Carte K2}\\identifier sans alimenter\\\textbf{\qty{12.99}{€}}}; \node[cust,b] (d) at (10.8,3) {\textbf{3. Câbles}\\RS-232 et connecteur J4\\\textbf{\qtyrange{35}{60}{€}}}; \node[blk,draw=pui,fill=white,b,line width=1.3pt] (e) at (15.2,3) {\textbf{4. Essai du moteur}\\à froid, limité en courant (B3)};
+\node[cust,b] (f) at (15.2,0) {\textbf{5. Extrudeur et ventilateurs}\\\textbf{\qty{55.97}{€}}}; \node[ach,b] (g) at (10.8,0) {\textbf{6. Mesurer}\\puis figer la CAO}; \node[cust,b] (h) at (6.3,0) {\textbf{7. Fabriquer}\\modèles imprimés, puis aluminium}; \node[recu,b] (i) at (1.8,0) {\textbf{8. Protections}\\avant toute chauffe, avec le laboratoire};
+\draw[lcom] (a)--(c); \draw[lcom] (c)--(d); \draw[lcom] (d)--(e); \draw[lret] (e)-- node[lab,right]{réussi} (f); \draw[lcom] (f)--(g); \draw[lcom] (g)--(h); \draw[lcom] (h)--(i); \draw[lpui,line width=1pt] (e.north) -- ++(0,.6) -- ++(-1.2,0) node[cust,anchor=east,font=\footnotesize]{échec : investiguer et corriger ; l'extrudeur attend};
+\end{tikzpicture}\end{adjustbox}%

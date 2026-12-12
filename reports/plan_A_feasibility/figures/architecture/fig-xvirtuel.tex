@@ -1,0 +1,14 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\begin{scope}
+\node[ttl,anchor=west] at (-.3,4.2) {Trajectoire réelle (3 axes)}; \draw[com,line width=2pt,rounded corners=.1pt] (0,0) node[below]{A} -- (3.2,0) node[below]{B} -- (3.2,2.2) node[right]{C} arc[start angle=0,end angle=90,radius=1.2] node[above]{D} -- (.6,3.4) node[above]{E};
+\draw[cmd,->,line width=1pt] (1.0,.45) -- (2.2,.45) node[midway,above]{$v_\tcp$}; \node[lab] at (2.2,1.4) {deux coins\\et un arc};
+\end{scope}
+\draw[lcom,line width=2pt] (4.6,1.8) -- node[lab,above]{$s=\int|v_\tcp|\,\mathrm dt$} (6.4,1.8);
+\begin{scope}[xshift=7.2cm]
+\node[ttl,anchor=west] at (-.2,4.2) {Ce que voit Klipper : un axe et un extrudeur};
+\draw[meca,->] (0,1.5) -- (9.5,1.5) node[lab,right]{$s$}; \draw[meca,->] (0,1.5) -- (0,3.8) node[lab,right]{vitesse imposée};
+\draw[com,line width=1.6pt] (0,1.5) -- (.5,3.2) -- (2.7,3.2) -- (3.2,1.95) -- (3.7,3.2) -- (4.9,3.2) -- (5.3,2.6) -- (6.8,2.6) -- (7.2,3.2) -- (8.5,3.2) -- (9.0,1.5);
+\foreach \x/\t in {0/A,3.2/B,5.3/C,6.8/D,9.0/E} \node[lab,below] at (\x,1.5) {\t};
+\foreach \x in {.35,.7,.95,1.2,1.45,1.7,1.95,2.2,2.45,2.75,3.25,3.7,3.95,4.2,4.45,4.7,4.95,5.25,5.6,5.95,6.3,6.65,6.95,7.25,7.5,7.75,8.0,8.25,8.55} \draw[cmd,line width=1pt] (\x,.2) -- (\x,.55); \node[lab,anchor=west] at (0,-.05) {pas d'extrusion, espacés régulièrement \emph{par millimètre}};
+\end{scope}
+\end{tikzpicture}\end{adjustbox}%

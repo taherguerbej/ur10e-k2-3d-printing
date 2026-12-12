@@ -1,0 +1,65 @@
+\chapter{Analyse du système SIGMA existant}\label{ch-existant}
+\section{Le prototype de l'équipe précédente}
+L'équipe de 2\textsuperscript{e} année a conçu en trois versions une tête à entraînement direct, la SIGMA V3 \cite{sigma2aslides,sigma2areports}. Elle a été fabriquée et montée sur le robot (\cref{fig-sigma}).
+
+\begin{figure}[!htbp]\centering
+\begin{subfigure}[b]{.27\linewidth}\centering\includegraphics[height=6.1cm]{hardware/sigma_photo_on_ur_2.png}\caption[{sur la bride du robot}]{sur la bride du robot}\end{subfigure}\hfill
+\begin{subfigure}[b]{.31\linewidth}\centering\includegraphics[width=\linewidth]{hardware/sigma_extruder_photo.png}\caption[{extrudeur à deux roues dentées (repères du document d'origine)}]{extrudeur à deux roues dentées (repères du document d'origine)}\end{subfigure}\hfill
+\begin{subfigure}[b]{.34\linewidth}\centering\includegraphics[height=6.1cm]{hardware/sigma_elec_board.jpg}\caption[{commande : Arduino et pilote de moteur}]{commande : Arduino et pilote de moteur}\end{subfigure}
+\caption[{Prototype SIGMA V3 de l'équipe précédente}]{Prototype SIGMA V3 de l'équipe précédente.}\label{fig-sigma}
+\src{soutenance et dossier du projet 2A \cite{sigma2aslides,sigma2areports}.}
+\end{figure}
+
+Le plan d'ensemble (\cref{fig-sigma-plan}) et les composants (\cref{tab-sigma}) montrent ce qui peut être repris.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.74\linewidth,trim=0 235 330 150,clip]{hardware/sigma_assembly_drawing.png}
+\caption[{Plan d'ensemble de la tête SIGMA V3}]{Plan d'ensemble de la tête SIGMA V3 : carter et engrenages en haut, bloc de chauffe et deux ventilateurs latéraux en bas. Repères : 1~équerre, 2~extrudeur, 3~levier, 4~roue dentée, 6~ressort, 7~bloc de chauffe, 8~ventilateur, 16~moteur pas à pas.}\label{fig-sigma-plan}
+\src{dossier technique du projet 2A \cite{sigma2areports}.}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\caption[{Composants du prototype et suite donnée}]{Composants du prototype et suite donnée.}\label{tab-sigma}
+\begin{tabularx}{\linewidth}{@{}L{3.3cm}YL{4.6cm}@{}}\toprule
+Élément & Fait établi par le dossier & Dans le plan A\\\midrule
+Support & équerre en inox et plaque d'accouplement Ø\qty{63}{mm} & \textbf{plaque réutilisée}\\
+Extrudeur & deux roues dentées, levier à ressort, pièces en PLA, moteur NEMA~14 & remplacé par l'extrudeur K2\\
+Tête chauffante & céramique Creality K2, buses interchangeables & \textbf{réutilisée}\\
+Commande & Arduino, pilote A4988, relais de chauffe, ventilateurs & remplacée par la carte K2 et Klipper\\
+Liaison au robot & une sortie analogique : \qty{5}{V} = extruder, \qty{0}{V} = arrêter & remplacée par une synchronisation planifiée\\
+Programme robot & RoboDK convertit le G-code en commandes \texttt{movel}, retouchées à la main & remplacé par une chaîne automatique\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{La commande tout ou rien et ses limites}
+Le principe était simple : le robot met une sortie à \qty{5}{V}, l'Arduino fait tourner le moteur. Dans le programme Arduino du dossier, la cadence des pas est fixée par le programme lui-même, quelle que soit la vitesse du robot, et une rétraction de 100 pas se déclenche après une seconde sans signal.
+
+\textbf{Le débit est donc constant alors que la vitesse du robot ne l'est pas.} Or la largeur $w$ du cordon dépend du rapport des deux vitesses. Le \cref{tab-toutourien} en donne un exemple, avec un débit réglé pour \qty{20}{mm/s}.
+
+\begin{table}[!htbp]\centering\small
+\caption[{Effet d'un débit constant quand la vitesse du robot change (calcul, hauteur de couche fixe, cordon rectangulaire)}]{Effet d'un débit constant quand la vitesse du robot change (calcul, hauteur de couche fixe, cordon rectangulaire).}\label{tab-toutourien}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Situation & vitesse de la buse & matière nécessaire & matière poussée & largeur du cordon\\\midrule
+Ligne droite & \qty{20}{mm/s} & \qty{100}{\percent} & \qty{100}{\percent} & \qty{0.45}{mm}\\
+Freinage avant un coin & \qty{10}{mm/s} & \qty{50}{\percent} & \qty{100}{\percent} & \qty{0.90}{mm}\\
+Dans le coin & \qty{5}{mm/s} & \qty{25}{\percent} & \qty{100}{\percent} & \qty{1.80}{mm}\\\bottomrule
+\end{tabular}
+\end{table}
+
+Chaque coin reçoit un surplus de plastique. De plus, aucun des deux contrôleurs ne sait où en est l'autre : si le robot s'arrête, l'extrudeur continue tant que le signal est présent. C'est cette limite que le projet cherche à lever.
+
+\begin{limite}[Faits et incertitudes]
+Le dossier montre la tête montée et ses composants testés un par un. Nous n'y avons pas trouvé de pièce complète imprimée. Deux documents se contredisent sur le capteur de température : PT100 au semestre~1, thermistance dans la soutenance et dans le programme Arduino. L'état actuel du prototype n'a pas été contrôlé.
+\end{limite}
+
+\section{Composants récupérés}
+Les pièces disponibles sont visibles sur la \cref{fig-recup}.
+
+\begin{figure}[!htbp]\centering
+\begin{subfigure}[t]{.32\linewidth}\centering\includegraphics[width=\linewidth]{hardware/recup_moteur.jpg}\caption[{moteur d'extrusion K2, référence \refp{4004100081}}]{moteur d'extrusion K2, référence \refp{4004100081}}\end{subfigure}\hfill
+\begin{subfigure}[t]{.32\linewidth}\centering\includegraphics[width=\linewidth]{hardware/recup_buses.jpg}\caption[{lot de buses Unicorn K2P}]{lot de buses Unicorn K2P}\end{subfigure}\hfill
+\begin{subfigure}[t]{.32\linewidth}\centering\includegraphics[width=\linewidth]{hardware/recup_prototype_sigma.jpg}\caption[{prototype SIGMA V3 avec sa tête céramique}]{prototype SIGMA V3 avec sa tête céramique}\end{subfigure}
+\caption[{Matériel récupéré par l'équipe}]{Matériel récupéré par l'équipe.}\label{fig-recup}\src{photos de l'équipe.}
+\end{figure}
+
+Nous disposons du moteur en boucle fermée, de la tête céramique, des buses et de la plaque d'accouplement. Leur présence est confirmée par les photos ; leur \textbf{état électrique} est inconnu. Les premières mesures, sans alimentation, sont décrites au \cref{ch-protocole}.

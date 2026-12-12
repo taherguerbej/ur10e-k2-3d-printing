@@ -1,0 +1,54 @@
+\FloatBarrier
+\section{Purchasing roadmap}\label{sec-purchasing}
+\textbf{Principle: pay only for what unlocks the next step.} Nothing has been ordered. P0 and P1 are placed in \textbf{December 2026} so that the board arrives before W1; the other stages follow their conditions. The \emph{Basis} column separates \textbf{confirmed prices} (``store'': Creality EU store, including VAT, read on 10--11 December 2026, without delivery; to be checked again on the day of ordering) from \textbf{estimates} (``est.''), supplier search results without VAT (``excl.''), quotes still to obtain (``quote'') and items to borrow (``lab''). ``n.c.'' means not costed yet.
+
+\newcommand{\pimg}[1]{\raisebox{-.45\height}{\includegraphics[width=1.05cm,height=.85cm,keepaspectratio]{#1}}}
+\newcommand{\pst}[2]{\multicolumn{8}{@{}p{\linewidth}@{}}{\rule{0pt}{2.6ex}\sffamily\bfseries\color{sig}#1 \normalfont\color{meca}-- #2}\\}
+\begin{small}\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}C{1.15cm}L{3.6cm}L{1.45cm}cL{1.4cm}L{.85cm}L{4.0cm}c@{}}
+\caption{Purchasing roadmap by stage. Provisional order dates in the stage headings. WP = associated work package.}\label{tab-purchasing}\\\toprule
+& \textbf{Component} & \textbf{Reference} & \textbf{Qty} & \textbf{Price} & \textbf{Basis} & \textbf{Purchasing condition} & \textbf{WP}\\\midrule\endfirsthead
+\toprule & \textbf{Component} & \textbf{Reference} & \textbf{Qty} & \textbf{Price} & \textbf{Basis} & \textbf{Purchasing condition} & \textbf{WP}\\\midrule\endhead
+\bottomrule\endfoot
+\pst{P0}{inventory and laboratory equipment confirmation, 14--15 December 2026}
+-- & Recovered motor, hotend, nozzles, SIGMA plate: inventory and photos & -- & -- & \qty{0}{€} & -- & now & 1, 2\\
+-- & \qty{24}{V} supply with current limit 0.1--\qty{1.5}{A}; oscilloscope; multimeter; calliper; ESD strap; and the protection equipment the laboratory already has & laboratory & 1 each & \qty{0}{€} & lab & written confirmation \textbf{before P1 and before any P6 purchase} & 2\\
+\pst{P1}{initial purchase, 16 December 2026}
+\pimg{carte_4002010056.jpg} & \textbf{K2 toolhead board} & \refp{4002010056} & 1 & \textbf{\qty{12.99}{€}} & store & G1 passed: laboratory confirmed, motor cables located & 2\\
+\pst{P2}{communication adapter, connectors, missing cables; after board identification, about 5 January 2027}
+-- & USB to RS-232 cable with free wires, FTDI USB-RS232-WE-1800-BT\_3.3 (RS 730-0158 or Farnell 1686450) & FTDI & 1 & \qty{26.40}{€} & excl. & RS-232 confirmed on J4 (stage 1); loop-back test before connecting & 2\\
+-- & J4 mating plug and contacts & to measure & 1 set & \qtyrange{5}{15}{€} & est. & connector family and pitch measured & 2\\
+-- & Motor cables (control wire, two ribbon cables) & ask Creality & if missing & n.c. & -- & only if not found with the motor & 2\\
+-- & In-line fuse holder with \qty{2}{A} fuse; supply switch & -- & 1 & \qty{5}{€} & est. & if the laboratory has none; before first power & 2\\
+-- & Logic analyser, 8 channels & -- & 1 & \qty{15}{€} & est. & if the laboratory has none; useful if the motor does not turn & 2\\
+\pst{P3}{extrusion kit, after the standalone motor test, about 14 January 2027}
+\pimg{kit_4001020083.jpg} & \textbf{Extrusion kit without motor} & \refp{4001020083} & 1 & \textbf{\qty{37.99}{€}} & store & \textbf{G3 passed} (motor turns under standard Klipper) & 1, 2\\
+\pst{P4}{fans, adapter PCB if missing, plate, PTFE and accessories, with P3}
+\pimg{ventilateur_dissipateur_4004110136.jpg} & Heatbreak fan 3010, \qty{24}{V} & \refp{4004110136} & 1 & \qty{8.99}{€} & store & with P3; needed before heating & 2\\
+\pimg{ventilateur_moteur_4004110135.jpg} & Motor fan 2507, \qty{5}{V} & \refp{4004110135} & 1 & \qty{8.99}{€} & store & with P3; optional for PLA & 2\\
+-- & Hotend adapter PCB and 8-wire hotend cable & \refp{4004010288} & 1 & \qty{6}{€} + \qty{3}{€} & est. & \textbf{only if missing} on the recovered hotend & 2\\
+\pimg{jauge_4001010038.jpg} & Gauge plate & \refp{4001010038} & 1 & \qty{6.99}{€} & store & out of stock on 11 Dec.; a spacer is possible & 1\\
+\pimg{ptfe_4004010261.jpg} & PTFE tube and coupler & \refp{4004010261} & 1 & \qty{6.99}{€} & store & with P3 & 1\\
+-- & Part-cooling blower, \qty{24}{V}, 4010 (Creality \refp{4004110137}, out of stock, or generic) & -- & 1 & \qty{10}{€} & est. & before the first prints & 4\\
+\pst{P5}{mechanical manufacturing, after the final measurements, from 28 January 2027}
+-- & Polymer prototype for cold fit and assembly verification & -- & 1 set & n.c. & -- & laboratory printer; from W2 & 1\\
+-- & Carrier and bracket in the selected material (polymer or metal, chosen from stiffness, temperature, creep, loads and test evidence) & -- & 1 set & n.c. & quote & final measurements done (M3); material choice justified & 1\\
+\pst{P6}{electrical and thermal protection, required before heating; only what the laboratory cannot provide, ordered about 6 January 2027}
+-- & Independent over-temperature limiter with type-K probe & -- & 1 & \qtyrange{40}{400}{€} & est. & laboratory check first; \textbf{before any heating (G5)} & 2\\
+-- & Thermal fuse on the heater line; fuses and holders & -- & 1 set & \qtyrange{20}{50}{€} & est. & rating after the first thermal measurements & 2\\
+-- & Safety relay accepting the UR safety outputs; \qty{24}{V} supply $\ge$ \qty{150}{W}; enclosure & -- & 1 each & \qtyrange{145}{345}{€} & est. & only if the laboratory cell has none & 3\\
+\end{longtable}
+\end{small}
+
+\begin{table}[H]\centering\small
+\caption{Cost overview. Confirmed store prices and estimates are kept apart.}\label{tab-cost}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Item & Confirmed (store) & Estimate\\\midrule
+Board, extrusion kit, two fans (P1, P3, P4) & \qty{68.96}{€} & --\\
+Communication cable and J4 connector (P2), with 20\,\% VAT on the cable & -- & \qtyrange{37}{47}{€}\\
+Gauge plate, PTFE tube (P4) & \qty{13.98}{€} & --\\
+Part-cooling blower; adapter PCB and cable if missing (P4) & -- & \qtyrange{10}{19}{€}\\
+P6 protections, if not available in the laboratory & -- & \qtyrange{205}{800}{€}\\\midrule
+\textbf{Not included}: delivery charges for each order (Creality EU, RS or Farnell); motor cables; P5 manufacturing; any part replaced after a failed test & \multicolumn{2}{r}{n.c.}\\\bottomrule
+\end{tabularx}
+\end{table}

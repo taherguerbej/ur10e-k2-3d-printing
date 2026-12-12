@@ -1,0 +1,13 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{q/.style={blk,diamond,aspect=2.3,inner sep=1pt,fill=fsoft,draw=com,font=\footnotesize},fix/.style={cust,font=\footnotesize,text width=3.4cm}}
+\node[soft] (a) at (0,0) {\textbf{Plan A}\\carte, puis câbles};
+\node[q] (q1) at (4.6,0) {Liaison et\\alimentation\\sûres ? (B1, B2)}; \node[q] (q2) at (9.2,0) {Klipper\\dialogue ?\\(B4)}; \node[q,draw=pui,line width=1.2pt] (q3) at (13.6,0) {\textbf{Le moteur}\\\textbf{tourne ?} (B3)};
+\node[recu] (ok) at (13.6,2.3) {acheter l'extrudeur,\\continuer le plan A};
+\node[fix] (f1) at (4.6,-2.9) {\textbf{mise sous tension bloquée}\\relevés, adaptation, avis du laboratoire};
+\node[fix] (f2) at (9.2,-2.9) {\textbf{investiguer, corriger}\\liaison, version de Klipper, câble};
+\node[fix] (f3) at (13.6,-2.9) {\textbf{investiguer, corriger}\\câblage, configuration, étalonnage};
+\node[ach,font=\footnotesize,text width=8.2cm] (sep) at (11.4,-4.75) {si les corrections ne suffisent pas : modification du micrologiciel ou remplacement de l'électronique, \textbf{plus tard}, par une procédure séparée approuvée par le laboratoire};
+\draw[lcom] (a) -- (q1); \draw[lcom] (q1) -- node[lab,above]{oui} (q2); \draw[lcom] (q2) -- node[lab,above]{oui} (q3); \draw[lret] (q3) -- node[lab,right]{oui} (ok);
+\foreach \q/\f in {q1/f1,q2/f2,q3/f3} {\draw[lpui,line width=1pt] ([xshift=-3mm]\q.south) -- node[lab,left]{non} ([xshift=-3mm]\f.north); \draw[lcom,dashed] ([xshift=3mm]\f.north) -- node[lab,right]{refaire} ([xshift=3mm]\q.south);}
+\draw[meca,dashed,->] (f2.south) -- (f2.south |- sep.north); \draw[meca,dashed,->] (f3.south) -- (f3.south |- sep.north);
+\end{tikzpicture}\end{adjustbox}%

@@ -1,0 +1,75 @@
+\chapter{Klipper et la commande de l'extrusion}\label{ch-klipper}
+\section{Micrologiciel d'impression : de Marlin à Klipper}
+Un \textbf{micrologiciel} d'imprimante transforme des lignes de G-code en impulsions de moteur, règle la température et surveille les capteurs. \textbf{Marlin} \cite{marlin} fait tout dans le microcontrôleur de l'imprimante. \textbf{Klipper} \cite{klipper} partage le travail : un programme \emph{hôte}, sur un ordinateur Linux, fait tous les calculs ; un petit programme, sur le microcontrôleur, exécute des ordres datés.
+
+Le \cref{tab-marlin} compare les deux.
+
+\begin{table}[!htbp]\centering\small
+\caption[{Marlin et Klipper}]{Marlin et Klipper.}\label{tab-marlin}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm}YY@{}}\toprule
+& Marlin & Klipper\\\midrule
+Calcul des mouvements & microcontrôleur & PC\\
+Ordre envoyé à la carte & une ligne de G-code & « fais ces pas à ces dates »\\
+Changer un réglage & recompiler ou envoyer une commande & modifier un fichier texte\\
+Accès depuis un autre logiciel & port série, texte & interface structurée (JSON)\\
+Connaître l'avenir du mouvement & difficile & \textbf{possible} : le calendrier prévu est lisible\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Les deux dernières lignes expliquent notre intérêt : le superviseur peut lire \emph{à l'avance} les dates prévues et les comparer au plan.
+
+\section{Du G-code au pas de moteur}
+La \cref{fig-klipper} suit une ligne de G-code jusqu'au pas du moteur.
+
+\begin{figure}[H]\centering
+\input{figures/architecture/fig-klipper}
+\caption[{Klipper, partagé entre le PC et la carte}]{Klipper, partagé entre le PC et la carte. Le microcontrôleur ne calcule aucune trajectoire : il exécute des pas reçus à l'avance, chacun avec sa date.}\label{fig-klipper}
+\end{figure}
+
+\textbf{Anticipation (\emph{look-ahead}).} Pour savoir à quelle vitesse aborder un segment, il faut connaître les suivants. Klipper garde donc des mouvements en réserve. C'est utile pour la fluidité, mais ce qui est en réserve ne peut plus changer (\cref{sec-file}).
+
+\textbf{Accélération.} Chaque mouvement suit un trapèze : accélérer, vitesse constante, freiner. Les dates des pas en découlent avec une précision annoncée de \qty{25}{\micro s} ou mieux \cite{klipper}.
+
+\textbf{Horloges.} Le quartz de la carte n'a pas exactement la fréquence du PC. Klipper compare régulièrement les deux et convertit chaque date dans l'horloge de la carte \cite{klipperproto}.
+
+\textbf{Configuration.} Un fichier texte décrit la machine. Extrait de notre fichier d'essai du moteur à froid, sans aucune chauffe :
+\begin{lstlisting}
+[manual_stepper k2_e]
+step_pin: PB5
+dir_pin: !PB4            # ! = signal inversé
+enable_pin: !PB2         # actif au niveau bas
+microsteps: 16
+rotation_distance: 6.9   # mm de filament par tour équivalent, à étalonner
+\end{lstlisting}
+
+\section{Température et refroidissement}
+La température est réglée en boucle fermée (\cref{fig-thermique}).
+
+\begin{figure}[!htbp]\centering
+\input{figures/architecture/fig-thermique}
+\caption[{Boucle de température}]{Boucle de température. Le limiteur reste hors de la boucle : il coupe la puissance même si Klipper, la carte ou le PC ne répondent plus.}\label{fig-thermique}
+\end{figure}
+Klipper arrête tout si la température sort des bornes ou n'évolue pas comme prévu. Le micrologiciel coupe aussi la chauffe \qty{3}{s} après la dernière mise à jour programmée. Ce n'est \textbf{pas} une protection certifiée. Le ventilateur du dissipateur tourne dès que la buse est chaude ; celui de la pièce suit les commandes \texttt{M106}/\texttt{M107} du trancheur.
+
+\section{Rétraction et avance de pression}
+La \textbf{rétraction} recule le filament de \qty{0.8}{mm} avant un déplacement à vide, pour éviter les fils ; le \textbf{réamorçage} rend exactement la même longueur. Ces mouvements se font à l'arrêt, ou pendant un court essuyage sur le cordon.
+
+L'\textbf{avance de pression} (\emph{Pressure Advance}) compense le retard de la pression dans la buse lors des changements de vitesse \cite{klipperpa}. Elle est \textbf{désactivée} ici (valeur 0) : son réglage exige du plastique chaud. C'est une option pour la suite, pas une fonction démontrée.
+
+\section{Utiliser la carte K2 sans la carte mère Creality}
+Dans l'imprimante, la carte de tête est pilotée par une carte mère avec des modules fermés. Nous voulons la piloter avec le Klipper standard. Les avantages : un logiciel ouvert et documenté, sur le même PC que ROS~2.
+
+L'étude des fichiers est encourageante, mais ne remplace pas un essai (\cref{tab-preuves-klipper}).
+
+\begin{table}[!htbp]\centering\small
+\caption[{Ce que les fichiers montrent, et ce qu'ils ne prouvent pas}]{Ce que les fichiers montrent, et ce qu'ils ne prouvent pas.}\label{tab-preuves-klipper}
+\begin{tabularx}{\linewidth}{@{}YY@{}}\toprule
+Établi par lecture et comparaison de fichiers & Reste à prouver sur la carte réelle\\\midrule
+Micrologiciel reconstruit depuis les sources publiées \cite{cr_k2klipper} : \textbf{75 commandes et 32 réponses identiques} au fichier d'usine & la carte répond à un Klipper récent (B4)\\
+Le moteur accepte pas, sens et activation ; son étalonnage est enregistré dans sa mémoire & il tourne sans le module Creality (B3) ; notre exemplaire est étalonné (B7)\\
+La carte et le moteur démarrent chacun dans un \emph{bootloader} & ils le quittent seuls, sans message de l'imprimante (B6)\\
+L'activation se fait sur un front descendant & le niveau de PB2 pendant la mise sous tension\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Un \emph{bootloader} est le petit programme de démarrage qui lance ou met à jour l'application. Dans l'imprimante, la carte mère lui parle d'abord. Si la carte attend ce message, elle restera muette pour Klipper. Un outil d'identification en lecture seule est prêt pour ce cas, testé uniquement sur une carte fictive.

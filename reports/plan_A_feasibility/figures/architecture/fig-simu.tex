@@ -1,0 +1,7 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{b/.style={minimum width=3.5cm,minimum height=1.15cm,font=\footnotesize}}
+\node[soft,b] (g) at (1.7,3.2) {\textbf{G-code réel}\\PrusaSlicer 2.8.1}; \node[soft,b] (s) at (6.0,3.2) {\textbf{Superviseur réel}\\plan, arrêts, seuils}; \node[soft,b] (u) at (10.65,4.2) {\textbf{Pilote UR réel}\\2.11.0, MoveIt 2}; \node[soft,b] (k) at (10.65,2.2) {\textbf{Klipper réel}\\non modifié}; \node[cust,b] (ur) at (14.9,4.2) {\textbf{URSim 5.21.3}\\bras sans dynamique}; \node[cust,b] (v) at (14.9,2.2) {\textbf{Carte virtuelle}\\protocole, quartz faux};
+\draw[lcom] (g)--(s); \draw[lcom,<->] (s.east) -- ++(.4,0) |- (u.west); \draw[lcom,<->] (s.east) -- ++(.4,0) |- (k.west); \draw[lcom,<->] (u)--(ur); \draw[lcom,<->] (k)--(v);
+\node[recu,b,minimum width=7.8cm] (r) at (12.75,.3) {\textbf{Enregistrements}\\angles du bras à \qty{500}{Hz}, date et signe de chaque pas}; \draw[lret] (v.south) -- (v.south |- r.north); \draw[lret] (ur.east) -- ++(.28,0) |- (r.east); \node[recu,b] (a) at (6.0,.3) {\textbf{Analyse}\\erreurs, dépôt}; \draw[lret] (r)--(a);
+\node[soft,minimum width=.6cm,minimum height=.3cm,inner sep=0] at (.4,.75) {}; \node[lab,anchor=west] at (.75,.75) {logiciel réel}; \node[cust,minimum width=.6cm,minimum height=.3cm,inner sep=0] at (.4,.2) {}; \node[lab,anchor=west] at (.75,.2) {matériel simulé}; \node[recu,minimum width=.6cm,minimum height=.3cm,inner sep=0] at (.4,-.35) {}; \node[lab,anchor=west] at (.75,-.35) {données enregistrées};
+\end{tikzpicture}\end{adjustbox}%

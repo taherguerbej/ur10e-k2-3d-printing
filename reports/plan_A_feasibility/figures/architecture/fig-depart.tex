@@ -1,0 +1,11 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=1cm,y=1cm]
+\tikzset{ev/.style={blk,font=\scriptsize,fill=white,inner sep=3pt}}
+\draw[->,meca,line width=1pt] (0,2.2) -- (11.0,2.2); \foreach \x/\t in {.4/{\qty{-3.0}{s}},1.6/{\qty{-2.9}{s}},7.6/{\qty{-0.25}{s}},10.4/{$t_0$}} {\draw[meca] (\x,2.1)--(\x,2.3); \node[lab] at (\x,1.9) {\t};}
+\node[ev,draw=com,anchor=south west] (a) at (0,3.0) {\textbf{Klipper} : « attends »\\il répond avec la date $t_0$}; \draw[com] (.4,2.3)--(.4,3.0); \node[ev,draw=com,anchor=south west] (b) at (4.0,3.0) {programme déjà envoyé :\\au moins \qty{0.3}{s} en réserve}; \draw[com,dashed] (a)--(b);
+\node[ev,draw=ret,anchor=north west] (c) at (.9,1.4) {\textbf{Robot} : trajectoire entière,\\départ à $t_0-\qty{33.6}{ms}$, acceptée}; \draw[ret] (1.6,2.1)--(1.6,1.4);
+\node[ev,draw=pui,anchor=north] (d) at (7.5,1.4) {\textbf{Contrôle} : tout confirmé ?\\sinon rien ne bouge}; \draw[pui] (7.6,1.75)--(7.6,1.4);
+\draw[meca,dashed] (10.2,2.6) -- (12.0,4.1); \draw[meca,dashed] (10.2,2.1) -- (12.0,.4); \draw[meca,fill=fach] (12.0,.2) rectangle (17.0,4.3); \node[ttl] at (14.5,4.0) {Agrandissement};
+\draw[->,meca] (12.2,1.9) -- (16.9,1.9); \draw[pui,dashed,line width=1pt] (15.5,.6) -- (15.5,3.5) node[lab,right,pos=.95]{$t_0$};
+\draw[ret,line width=1.4pt] (12.6,1.7) -- (12.6,2.1); \node[lab,text=ret] at (13.05,2.55) {consigne robot\\\qty{-33.6}{ms}}; \draw[ret,line width=3pt] (14.8,1.65) -- (14.8,2.15); \node[lab,text=ret] at (14.1,1.15) {bras bouge\\\qty{-5.1\pm0.9}{ms}}; \draw[cmd,line width=3pt] (15.65,1.65) -- (15.65,2.15); \node[lab,text=cmd] at (16.1,2.75) {\,1\textsuperscript{er} pas\\$+$\qty{0.8}{ms}};
+\draw[lret,line width=.9pt] (12.65,2.05) -- node[lab,below=2pt,pos=.35]{} (14.7,2.05);
+\end{tikzpicture}\end{adjustbox}%

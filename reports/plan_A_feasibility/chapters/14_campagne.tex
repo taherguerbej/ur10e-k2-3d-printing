@@ -1,0 +1,136 @@
+\chapter{Campagne complète d'impression virtuelle}\label{ch-campagne}
+\section{Pièces et réglages}
+Trois pièces ont parcouru toute la chaîne : CAO, STL, PrusaSlicer, plan commun, superviseur, URSim et Klipper. Un quatrième fichier, écrit à la main, ajoute des courbes et des changements de débit.
+
+La \cref{fig-pieces} montre les pièces, le \cref{tab-pieces} le but de chaque essai et le \cref{tab-slicer} les réglages du trancheur.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\linewidth]{results/cao_plan_depot.pdf}
+\caption[{De la CAO au dépôt virtuel}]{De la CAO au dépôt virtuel. Colonne 3 : positions de la buse \emph{enregistrées} pendant que des pas étaient exécutés. Il s'agit de géométrie, pas d'une simulation de plastique fondu.}\label{fig-pieces}\src{données brutes de la campagne du 11 décembre 2026.}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\caption[{Objet de chaque essai}]{Objet de chaque essai.}\label{tab-pieces}
+\begin{tabularx}{\linewidth}{@{}L{2.2cm}L{5.0cm}YY@{}}\toprule
+Essai & Géométrie & Ce qu'il sollicite & Comportement attendu\\\midrule
+Carré & \qtyproduct{30x30}{mm}, une couche pleine & longues lignes, remplissage, demi-tours & surface continue, volume exact\\
+Cube creux & \qtyproduct{20x20x10}{mm}, parois \qty{0.9}{mm}, 33 couches & durée (\qty{7}{min}), coins, montées & aucune dérive dans le temps\\
+Deux tours & 2 $\times$ \qtyproduct{10x10x10}{mm}, 33 couches & 100 rétractions, déplacements à vide & rien n'est déposé entre les tours\\
+Courbes & traits, arcs, débit de 80 à \qty{130}{\percent} & changements rapides à \qtyrange{10}{40}{mm/s} & débit proportionnel à la vitesse\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]\centering\small
+\caption[{Réglages du trancheur : prudents, non optimisés, jamais essayés sur la vraie tête}]{Réglages du trancheur : prudents, non optimisés, jamais essayés sur la vraie tête.}\label{tab-slicer}
+\begin{tabular}{@{}ll@{\hspace{1.1cm}}ll@{}}\toprule
+Buse ; filament & \qty{0.4}{mm} ; \qty{1.75}{mm} & Parois ext. / int. & 20 / \qty{30}{mm/s}\\
+Hauteur ; largeur & \qty{0.30}{mm} ; \qty{0.45}{mm} & Première couche & \qty{15}{mm/s}\\
+Température & \qty{210}{\celsius} & Déplacement à vide & \qty{80}{mm/s}\\
+Accélération & \qty{500}{mm/s^2} & Rétraction & \qty{0.8}{mm} à \qty{20}{mm/s}\\
+Durée minimale d'une couche & \qty{8}{s} & Levée de buse & \qty{0.4}{mm}\\\bottomrule
+\end{tabular}
+\end{table}
+Le fichier de courbes utilise un cordon de \qtyproduct{0.45x0.20}{mm}. Avant chaque départ, MoveIt a contrôlé \num{907}, \num{2191} et \num{2130} positions des trois pièces : aucune collision.
+
+\section{Résultats}
+Le \cref{tab-resultats} rassemble les mesures.
+
+\begin{table}[!htbp]\centering\small
+\caption[{Résultats de la campagne finale (simulation)}]{Résultats de la campagne finale (simulation). Critères du \cref{tab-criteres}.}\label{tab-resultats}
+\begin{tabularx}{\linewidth}{@{}Ycccc@{}}\toprule
+Grandeur \hfill (limite) & Carré & Cube & Tours & Courbes\\\midrule
+État final & terminé & terminé & terminé & terminé\\
+Durée & \qty{179.9}{s} & \qty{433.0}{s} & \qty{420.2}{s} & \qty{8.8}{s}\\
+Filament prévu & \qty{118.79}{mm} & \qty{374.83}{mm} & \qty{235.50}{mm} & \qty{5.97}{mm}\\
+Pas du moteur, total signé & \num{55091} & \num{173833} & \num{109217} & \num{2767}\\
+Rétractions / réamorçages & 4 / 3 & 40 / 39 & 101 / 100 & 2 / 2\\\midrule
+Erreur finale de filament \hfill (\qty{0.05}{mm}) & \num{-0.0009} & \num{0.0004} & \num{0.0011} & \num{0.0010}\\
+\textbf{Erreur de placement, P95} \hfill (\qty{0.225}{mm}) & \textbf{0,033} & \textbf{0,064} & \textbf{0,036} & \textbf{0,048}\\
+Erreur de placement, RMS ; maximum \hfill (mm) & 0,019 ; 0,081 & 0,039 ; 0,118 & 0,019 ; 0,075 & 0,025 ; 0,076\\
+Distance au tracé, maximum \hfill (\qty{0.10}{mm}) & 0,030 & 0,056 & 0,036 & 0,049\\\midrule
+Débit local P95, tel qu'enregistré \hfill (\qty{5}{\percent}) & \qty{2.9}{\percent} & \qty{4.7}{\percent} & \qty{3.3}{\percent} & \textbf{\qty{6.2}{\percent}}\\
+Débit local P95, sans échantillons répétés & 2,0 à \qty{2.7}{\percent} & 3,5 à \qty{4.0}{\percent} & 2,8 à \qty{3.4}{\percent} & 3,3 à \qty{4.6}{\percent}\\
+Débit local P95, extrudeur seul & \qty{0.5}{\percent} & \qty{2.7}{\percent} & \qty{1.3}{\percent} & \qty{0.5}{\percent}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Tous les critères sont remplis pour les trois pièces.} Un critère reste ouvert pour le fichier de courbes (\cref{sec-debit}).
+
+\section{Vitesse et extrusion au cours du temps}
+Les \cref{fig-detail-tours,fig-detail-courbes} montrent quelques secondes d'impression : la vitesse du filament suit celle de la buse.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.68\linewidth]{results/detail_tours.pdf}
+\caption[{Deux tours, \qty{6}{s} de l'impression}]{Deux tours, \qty{6}{s} de l'impression. Gris : déplacement à vide ; orange : rétraction et essuyage ; vert : réamorçage. Le filament suit chaque freinage, recule avant le déplacement et revient de la même longueur. La dent de scie de l'erreur est expliquée à la \cref{sec-debit}.}\label{fig-detail-tours}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.68\linewidth]{results/detail_courbes.pdf}
+\caption[{Fichier de courbes : vitesse de la buse et débit}]{Fichier de courbes : la vitesse de la buse et le débit changent souvent, et restent accordés.}\label{fig-detail-courbes}
+\end{figure}
+
+\section{Stabilité sur toute la durée}
+Une dérive d'horloge ferait grandir l'erreur de placement. La \cref{fig-stabilite} montre que ce n'est pas le cas. L'écart cumulé de filament, lui, augmente lentement. Il ne compte que les morceaux de \qty{1}{mm} entièrement déposés, sans les débuts et fins de trait. Le total réel, tout compris, reste juste à \qty{0.0011}{mm} près (\cref{tab-resultats}).
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.8\linewidth]{results/placement_et_filament.pdf}
+\caption[{Erreur de placement et écart cumulé de filament sur toute la durée}]{À gauche, l'erreur de placement ne s'accroît pas pendant \qty{7}{min} et reste loin de la limite (tirets). À droite, l'écart cumulé de filament, en \emph{micromètres}, atteint au plus \qty{0.094}{mm} pour les tours, soit \qty{0.04}{\percent} du total.}\label{fig-stabilite}
+\end{figure}
+
+\section{Le débit local et la limite de notre enregistrement}\label{sec-debit}
+Sur le fichier de courbes, l'erreur de débit enregistrée est de \qty{6.2}{\percent}, \textbf{au-dessus de la limite de \qty{5}{\percent}}. Avant d'accuser le robot, nous avons examiné les mesures.
+
+La \cref{fig-repetes} en montre un extrait.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.93\linewidth]{results/echantillons_repetes.pdf}
+\caption[{Avance apparente du bras simulé à vitesse constante}]{Avance apparente du bras simulé à vitesse constante. Chaque saut de \qty{2}{ms} tombe sur une valeur strictement identique à la précédente.}\label{fig-repetes}
+\end{figure}
+
+\textbf{Explication.} Le robot simulé fournit une nouvelle position toutes les \qty{2.07}{ms}, mais le pilote en publie une toutes les \qty{2.000}{ms}. Quand rien de nouveau n'est arrivé, il \textbf{répète l'ancienne position avec une nouvelle date}. Le bras semble alors avancer puis sauter en arrière. Ces répétitions représentent 3,4 à \qty{3.6}{\percent} des échantillons et 98,5 à \qty{99.7}{\percent} des sauts. \textbf{Ce n'est pas un mouvement du bras.}
+
+La \cref{fig-debit} compare les deux calculs.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.82\linewidth]{results/debit_local.pdf}
+\caption[{Erreur de débit local avec et sans échantillons répétés}]{Erreur de débit local avec et sans échantillons répétés. La plage verte vient des cinq fenêtres d'estimation essayées.}\label{fig-debit}
+\end{figure}
+
+\begin{limite}[Critère laissé ouvert]
+Pour les courbes, la limite n'est pas respectée telle qu'enregistrée (\qty{6.2}{\percent}) ; elle l'est sans les répétitions (3,3 à \qty{4.6}{\percent}). Nous ne concluons pas. Sur le vrai robot, l'horodatage propre du contrôleur (champ RTDE \texttt{timestamp}) tranchera. La simulation renseigne donc peu, en bien ou en mal, sur la régularité du bras réel.
+\end{limite}
+
+\section{Pièce prévue et pièce reconstruite}
+Le dépôt est reconstruit à partir des positions de la buse et des pas enregistrés (\cref{fig-depot}). Le \cref{tab-volumes} le compare à la CAO et au plan.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=.88\linewidth]{results/depot_reconstruit.pdf}
+\caption[{Une couche de chaque pièce}]{Une couche de chaque pièce. En haut : épaisseur reconstruite, contour CAO en orange. En bas : différence entre le dépôt réalisé et le dépôt prévu par le plan.}\label{fig-depot}
+\end{figure}
+
+\begin{table}[!htbp]\centering\small
+\caption[{Volumes et formes}]{Volumes et formes.}\label{tab-volumes}
+\begin{tabular}{@{}lccc@{}}\toprule
+& Carré & Cube creux & Deux tours\\\midrule
+Volume CAO & \qty{270.0}{mm^3} & \qty{985.7}{mm^3} & \qty{655.2}{mm^3}\\
+Volume prévu / déposé & 270,7 / \qty{270.7}{mm^3} & 891,2 / \qty{891.2}{mm^3} & 554,9 / \qty{554.9}{mm^3}\\
+Recouvrement avec la section CAO & \num{0.989} & \num{0.815} & \num{0.801}\\
+Hauteur CAO / déposée & 0,3 / \qty{0.3}{mm} & 10,0 / \qty{9.9}{mm} & 10,0 / \qty{9.9}{mm}\\
+Décalage du contour dû à l'exécution & \qty{0.004}{mm} & \qty{0.006}{mm} & \qty{0.006}{mm}\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Pourquoi le cube et les tours contiennent-ils moins de matière que la CAO ?} Le volume \emph{déposé} est égal au volume \emph{prévu} : l'écart ne vient pas de la synchronisation, mais du trancheur. Deux cordons à bords arrondis de \qty{0.45}{mm} contiennent environ \qty{14}{\percent} de moins qu'une paroi rectangulaire de \qty{0.9}{mm}. La hauteur de \qty{9.9}{mm} correspond à 33 couches entières de \qty{0.3}{mm}.
+
+\FloatBarrier
+\section{Discussion par pièce}
+\begin{description}[font=\sffamily\color{sig},style=nextline,leftmargin=1em]
+\item[Carré] Le cas le plus favorable : une couche lente. Le volume déposé égale celui de la CAO à \qty{0.3}{\percent} près.
+\item[Cube creux] Le plus long et le plus rapide. Il a la plus grande erreur de placement (P95 \qty{0.064}{mm}), où la part de l'extrudeur (\qty{0.028}{mm} RMS) dépasse celle du robot (\qty{0.022}{mm}). Elle reste 3,5 fois sous la limite.
+\item[Deux tours] Le plus exigeant pour les rétractions. L'erreur maximale sur une longueur rétractée ou réamorcée est de \qty{0.013}{mm}. Le filament déplacé pendant les trajets à vide totalise \qty{0.038}{mm} : presque rien n'est déposé entre les tours. Les coulures réelles ne sont pas modélisées.
+\item[Courbes] Le test le plus sévère pour le débit. Le placement est bon (\qty{0.048}{mm}) ; le débit local reste à confirmer.
+\end{description}
+
+\begin{cle}[Ce que signifie « précision » ici]
+Ces erreurs comparent le bras simulé à notre propre plan. Elles mesurent la \textbf{qualité de la synchronisation}, pas la précision absolue du robot. La vraie position de la buse dépend de l'étalonnage du bras, de l'outil et du plateau, encore à faire.
+\end{cle}

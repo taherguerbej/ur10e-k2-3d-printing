@@ -1,0 +1,16 @@
+# LaTeX build files (rebuild with make); the built PDFs report.pdf and roadmap.pdf are kept
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.log
+*.out
+*.run.xml
+*.toc
+*.synctex.gz
+main.pdf
+__pycache__/

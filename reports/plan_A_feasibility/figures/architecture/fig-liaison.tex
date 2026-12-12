@@ -1,0 +1,5 @@
+\begin{adjustbox}{max width=\linewidth}\begin{tikzpicture}[x=5.6cm,y=1cm]
+\draw[->,meca] (0,0) -- (2.95,0) node[lab,below,pos=.98]{temps}; \foreach \x/\t in {0/{0},.6/{\qty{0.6}{s}},2.1/{\qty{2.1}{s}},2.2/{}} {\draw[meca] (\x,-.08)--(\x,.08); \node[lab,below] at (\x,-.08) {\t};}
+\draw[cmd,fill=cmd!25] (0,1.2) rectangle (.6,1.8); \node[lab] at (.3,1.5) {extrusion normale}; \draw[pui,fill=pui!15,pattern=north east lines,pattern color=pui!50] (.6,.35) rectangle (2.2,.95); \node[labw] at (1.4,.65) {le bras avance \textbf{sans filament} : \qty{19}{mm}}; \draw[ret,fill=ret!20] (0,.35) rectangle (.6,.95); \node[lab] at (.3,.65) {mouvement normal};
+\node[lab,anchor=west] at (.65,1.5) {la carte n'a plus de pas}; \draw[pui,->,line width=1pt] (0,2.5) node[lab,above,anchor=south west,xshift=-2mm]{câble coupé} -- (0,1.85); \draw[pui,->,line width=1pt] (2.1,2.5) node[lab,above]{perte détectée, arrêt} -- (2.1,1.0);
+\end{tikzpicture}\end{adjustbox}%

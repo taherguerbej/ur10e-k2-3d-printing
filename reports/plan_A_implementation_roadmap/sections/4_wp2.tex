@@ -1,0 +1,38 @@
+\section{WP2 -- Electrical integration, control and validation}\label{sec-wp2}
+WP2 is led by \textbf{Person 2}. It follows stages 0 to 10 of the experimental protocol of the feasibility report, whose pass criteria are reused unchanged. From stage 2 onwards, every powered step needs verified electrical compatibility and the written approval of the laboratory; \textbf{both persons are present} (Person 1 then leaves WP1 for the session), connections are made unpowered, and no board is flashed.
+
+\begin{table}[H]\centering
+\caption{WP2 electrical and control tasks (stage numbers refer to the protocol of the feasibility report).}\label{tab-wp2}
+\begin{wptable}
+2.1--2.2 Laboratory equipment, electrical inventory & Confirm a \qty{24}{V} supply with current limit adjustable from 0.1 to \qty{1.5}{A}, an oscilloscope, a multimeter and a place for powered tests; locate the motor cables, the hotend adapter PCB \refp{4004010288} and its cable & none & equipment list confirmed; inventory with photos & written confirmation from the laboratory (\textbf{G1}, \textbf{M1}) & \now\\
+2.3 Initial procurement (P1) & Order the toolhead board \refp{4002010056} & G1 & board received & silk \texttt{CR1FN200338C16} present & \buy\\
+2.4 Board identification (stage 1) & Identify the serial chip (B1) and the J4 connector map (B2), unpowered, by inspection and continuity & board & connector map; P2 list (cable, plug) & each contact identified twice; no short circuit & \buy\\
+2.5 Electrical characterisation (stage 2) & First power at \qty{24}{V}, \qty{150}{mA} limit; heater and motor disabled & P2 received; laboratory approval & signal levels recorded & \qty{-5}{V} idle on the transmit line; current limit never reached & \buy\\
+2.6 Standalone Klipper communication (stage 3) & Standard Klipper talks to the factory firmware (B4) & 2.5; loop-back test of the RS-232 cable & 30-minute log & \qty{30}{min} without growing errors; reconnection works (\textbf{G2}) & \aft{2.5}\\
+2.7--2.8 Motor initialisation and tests (stage 5) & The motor turns under standard Klipper (B3): one tenth of a turn, forward, reverse, speeds & G2; motor cables & test log and video & \ang{36} $\pm$ \ang{5} and back; motor below \qty{50}{\celsius} (\textbf{G3}, \textbf{M2}) & \aft{G2}\\
+2.9 Technical adaptations & Correct what failed: wiring, enable signal, levels, configuration, calibration (B7) & a failed test & corrected configuration, committed & the failed test repeated and passed & \aft{test}\\
+2.10 Remaining procurement (P3, P4) & Extrusion kit, fans, PTFE, gauge plate, adapter PCB if missing & G3 & parts received & references and quantities checked & \buy\\
+2.11 Electrical assembly & Head harness, connectors, strain relief, fans & P4; carrier from 1.11 & wired head; as-built wiring diagram & continuity; insulation $>$ \qty{1}{M\ohm}; no short & \buy\\
+2.12 Independent protections (stage 6, P6) & Thermal limiter, thermal fuse, fuses, power cut-off that work without the PC & laboratory equipment confirmed first; P6 only for what the laboratory cannot provide & protection circuit; test record & every protective action cuts the power, even with the PC off (\textbf{G5}) & \buy\\
+2.13 Heating regulation (stages 7--8) & Regulate at \qty{60}{\celsius}, then \qty{210}{\celsius}; cut-off on link loss & G5; heatbreak fan & regulation parameters; log & \qty{\pm 2}{\celsius} at \qty{210}{\celsius}; cut-off $\le$ \qty{5}{s} after link loss & \aft{G5}\\
+2.14--2.15 Extrusion calibration, variable flow, retraction, re-priming (stage 9) & Calibrate the filament feed; check the flow range and retraction & 2.13; kit & calibration values; maximum flow & error $<$ \qty{1}{\percent} over \qty{100}{mm}; dispersion $<$ \qty{2}{\percent} (\textbf{G6}, \textbf{M4}) & \aft{2.13}\\
+2.16 Bench synchronisation and timing (stage 10) & Compare the board clock with the plan on the bench & G6 & timing log & steps within \qty{2}{ms} of the plan after \qty{7}{min} & \aft{G6}\\
+\end{wptable}
+\end{table}
+
+\subsection{Software tasks (Person 2, part of WP2)}
+The reference software is commit \texttt{0f33606}, the version of the completed simulation campaign. Hardware-specific adaptations and updates are expected; each is committed separately and followed by the affected regression tests. The seven tasks below can all \textbf{start now}. They are scheduled by Person 2 between the electrical tasks, mostly while parts are being delivered (\cref{tab-sw}). Person 2 also prepares the dedicated G-code file for the straight-line print. Code is kept modular and documented for the next student groups: each change has a short note in the repository.
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{3.5pt}
+\caption{Software tasks before physical robot operation.}\label{tab-sw}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm}YL{4.3cm}L{2.5cm}@{}}\toprule
+\textbf{Task} & \textbf{Objective} & \textbf{Validation} & \textbf{Needed before}\\\midrule
+S1 UR driver 2.14 or newer, regression tests & Avoid the jump to the last point of version 2.11 below \qty{100}{\percent} speed & simulation regression suite passes again & robot-only tests\\
+S2 Low-latency execution environment & Kernel recommended by UR on the robot PC (administrator rights) & measured scheduling latency & robot-only tests\\
+S3 PC clock configuration & Clock service with a limited correction rate & clock offset stable in a long log & cold synchronised tests\\
+S4 Integrate measured robot calibration & Use the arm's factory calibration in the common plan & nozzle position consistent with calibrated kinematics in simulation & TCP calibration\\
+S5 Integrate measured nozzle TCP and bed & Enter the measured tip and bed pose in the plan & plan reproduces the measured values & TCP calibration\\
+S6 Record native RTDE timestamps & Use the controller's own timestamps (the simulator's repeated samples were an artefact) & timestamps present and monotonic in recordings & robot-only tests\\
+S7 Faster link-loss detection (study) & Use the timing of temperature reports to detect a lost board link earlier than \qty{2.1}{s} & detection time measured in the existing \texttt{board\_link\_lost} fault scenario & coordinated stops\\\bottomrule
+\end{tabularx}
+\end{table}

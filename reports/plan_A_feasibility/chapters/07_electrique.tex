@@ -1,0 +1,65 @@
+\chapter{Architecture électrique}\label{ch-elec}
+\section{Schéma fonctionnel proposé}
+La \cref{fig-elec} relie l'alimentation, la carte, les actionneurs et les protections.
+
+\begin{figure}[!htbp]\centering
+\input{figures/architecture/fig-elec}
+\caption[{Architecture électrique \textbf{fonctionnelle proposée}}]{Architecture électrique \textbf{fonctionnelle proposée}. Ce n'est pas un schéma de câblage vérifié : l'ordre des contacts de J3, J4, J5 et des ventilateurs n'est pas connu.}\label{fig-elec}
+\end{figure}
+
+\section{La carte de tête K2}
+La carte évite de faire passer dix fils jusqu'au PC : elle reçoit seulement \textbf{l'alimentation et une liaison série}, puis commande sur place le moteur, la chauffe et les ventilateurs.
+
+\textbf{Références.} \refp{4002010056} est le numéro de vente ; \refp{2101020285} est très probablement le numéro interne de la \emph{même} carte. Les photos publiées sous les deux numéros montrent la même inscription, \refp{CR1FN200338C16}. La révision C15 est citée par les fichiers de configuration de Creality, la C16 est vendue aujourd'hui. Un seul micrologiciel existe pour les deux, ce qui indique un brochage identique ; \emph{ce n'est pas prouvé} et sera contrôlé à réception.
+
+\textbf{Microcontrôleur.} Un GD32F303 exécute le micrologiciel d'usine, dérivé de Klipper. Nous ne prévoyons \textbf{aucune reprogrammation} pendant la caractérisation initiale (\cref{ch-protocole}).
+
+Les broches utiles sont connues par les fichiers (\cref{tab-broches}), mais pas leur position sur les connecteurs.
+
+\begin{table}[!htbp]\centering\footnotesize
+\caption[{Broches du microcontrôleur lues dans le micrologiciel et la configuration}]{Broches du microcontrôleur lues dans le micrologiciel et la configuration. Elles ne disent pas sur quel \emph{contact} de connecteur arrive chaque signal.}\label{tab-broches}
+\begin{tabular}{@{}lll@{\hspace{.5cm}}lll@{}}\toprule
+Fonction & Broche & Connecteur & Fonction & Broche & Connecteur\\\midrule
+STEP (pas) & PB5 & J5 & Chauffe & PB8 & J3\\
+DIR (sens) & PB4 & J5 & Thermistance & PA0 & J3\\
+ENABLE, actif à 0 & PB2 & J5 & Capteur de filament & PA11 & J1\\
+Défaut moteur & PB12 & J5 & Ventilateur du dissipateur & PB7 & J8, J9 ou J14\\
+Série du moteur & PB10, PB11 & J5 & Autres ventilateurs & PB1, PB6, PB15 & J8, J9 ou J14\\
+Liaison vers le PC & PA2, PA3 & J4 par U6 & & &\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{USB, UART, TTL et RS-232}
+Quatre termes désignent des choses différentes (\cref{tab-serie}).
+
+\begin{table}[!htbp]\centering\small
+\caption[{Quatre termes souvent confondus}]{Quatre termes souvent confondus.}\label{tab-serie}
+\begin{tabularx}{\linewidth}{@{}L{1.9cm}YL{5.2cm}@{}}\toprule
+Terme & Signification & Niveaux électriques\\\midrule
+UART & circuit qui envoie les bits l'un après l'autre sur un fil & aucun par lui-même\\
+TTL \qty{3.3}{V} & niveau direct des broches d'un microcontrôleur & \qty{0}{V} et \qty{3.3}{V}\\
+RS-232 & norme de liaison sur câble, signal inversé & environ \qty{+5}{V} et \qty{-5}{V} avec ce circuit\\
+USB & bus du PC ; un adaptateur le convertit en série & différentiel, \qty{5}{V} d'alimentation\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Les photos de la carte montrent, près de J4, un circuit marqué \textbf{3232E}, un émetteur-récepteur RS-232. Nous en déduisons que la liaison est en \textbf{RS-232}. Un adaptateur USB--UART \qty{3.3}{V} serait donc le mauvais outil : il recevrait des tensions négatives, et un adaptateur RS-232 branché par erreur sur une entrée \qty{3.3}{V} détruirait le microcontrôleur. \textbf{Vérification prévue (B1)} : suivre les pistes de U6 vers J4 hors tension, puis mesurer la tension de repos de l'émission. Environ \qty{-5}{V} confirme le RS-232.
+
+\section{Commander le moteur : STEP, DIR, ENABLE}
+Le moteur reçoit trois signaux simples et règle lui-même sa position (\cref{fig-stepdir}).
+
+\begin{figure}[!htbp]\centering
+\input{figures/architecture/fig-stepdir}
+\caption[{Principe de la commande par pas}]{Principe de la commande par pas. (a) Chaque impulsion STEP demande un petit déplacement fixe : compter les pas donne la longueur, leur fréquence donne la vitesse. (b) Le moteur K2 corrige lui-même sa position grâce à son codeur.}\label{fig-stepdir}
+\end{figure}
+
+Un pas correspond à $6{,}9/(200\times16)=\qty{0.0022}{mm}$ de filament, avec la valeur \code{rotation_distance} de \qty{6.9}{mm} de la configuration Creality. Cette valeur devra être étalonnée.
+
+\begin{limite}[Boucle fermée ne veut pas dire retour d'information]
+La régulation est \emph{interne} au moteur. La carte ne reçoit qu'un fil de défaut (PB12), dont le niveau actif n'est pas vérifié. Ni Klipper ni le superviseur ne connaissent la position réelle du moteur, et encore moins le débit de plastique. Si le filament glisse sans défaut signalé, rien ne le voit.
+\end{limite}
+
+\section{Alimentation et protections}
+La tension de \qty{24}{V} est déduite de plusieurs indices (micrologiciel du moteur, marquage d'un ventilateur, composants de la carte) ; elle sera confirmée avant la mise sous tension. La puissance de chauffe (\qty{50}{W} ou \qty{70}{W} selon la version) se déduira de la résistance : $P=U^2/R$, soit \qty{11.5}{\ohm} ou \qty{8.2}{\ohm}.
+
+Trois protections \textbf{indépendantes du logiciel} sont nécessaires avant toute chauffe : un limiteur thermique avec son propre capteur et un réarmement manuel, une coupure du \qty{24}{V} commandée par l'arrêt d'urgence et la sécurité du robot, et un fusible. Aucune n'existe aujourd'hui. Leur calibre sera fixé après les mesures et validé par le laboratoire.

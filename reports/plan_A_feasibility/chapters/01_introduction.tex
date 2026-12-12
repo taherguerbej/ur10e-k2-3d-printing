@@ -1,0 +1,52 @@
+\chapter{Introduction}\label{ch-intro}
+\section{L'impression 3D par dépôt de filament}
+La fabrication additive par extrusion de matière (FDM ou FFF) construit une pièce couche par couche. Un filament de plastique de \qty{1.75}{mm} est poussé par un \textbf{extrudeur} dans une \textbf{tête chauffante}, où il fond vers \qty{210}{\celsius} pour le PLA. Il sort par une buse de \qty{0.4}{mm} et forme un \textbf{cordon}. La pièce est la somme de ces cordons.
+
+La qualité dépend de nombreux facteurs : température de la buse, adhérence de la première couche, refroidissement, propriétés du matériau. Pour ce projet, une règle est centrale, car c'est elle que la coordination de deux machines met en jeu : \emph{à chaque millimètre parcouru par la buse doit correspondre la bonne quantité de plastique}. Trop de matière forme un bourrelet ; trop peu laisse un vide.
+
+\section{Pourquoi un robot à six axes ?}
+Une imprimante classique déplace sa buse sur trois axes cartésiens, dans un volume fermé. Un bras industriel offre un autre compromis \cite{urhal2019,bhatt2020}, résumé au \cref{tab-robot-vs}.
+
+\begin{table}[!htbp]\centering\small
+\caption[{Imprimante cartésienne et robot UR10e}]{Imprimante cartésienne et robot UR10e.}\label{tab-robot-vs}
+\begin{tabularx}{\linewidth}{@{}L{3.4cm}YY@{}}\toprule
+& Imprimante cartésienne & Robot UR10e\\\midrule
+Volume & limité par le châssis & grand : le plateau de \qtyproduct{1.0x0.8}{m} de la cellule est entièrement atteint\\
+Orientation de la buse & fixe, verticale & libre ; ouvre la voie au dépôt non plan \cite{dai2018,kubalak2019}\\
+Précision & structure rigide, courte & répétabilité annoncée de \qty{\pm 0.05}{mm} \cite{ur10emanual} ; bras plus souple\\
+Commande & un seul contrôleur pour les axes \emph{et} l'extrudeur & le contrôleur du robot ne connaît pas l'extrudeur\\\bottomrule
+\end{tabularx}
+\end{table}
+
+La dernière ligne est le cœur du projet. Dans une imprimante, le même processeur calcule le mouvement et l'extrusion : ils sont synchronisés par construction. Avec un robot industriel, ce sont \textbf{deux machines indépendantes}.
+
+\section{Problématique et objectifs}
+\begin{cle}[Question du projet]
+Comment coordonner un robot industriel et une tête d'extrusion du commerce, commandés séparément, pour déposer la matière de façon maîtrisée ?
+\end{cle}
+
+Le projet 3A « Intégration d'une tête d'impression 3D dans un robot » \cite{s78subject} prolonge le travail d'une équipe précédente. Nos objectifs au semestre~9 sont de choisir une stratégie, de concevoir l'ensemble et d'en vérifier tout ce qui peut l'être \textbf{avant} la première mise sous tension.
+
+Le \cref{tab-exigences} traduit cette question en fonctions à assurer.
+
+\begin{table}[!htbp]\centering\small
+\caption[{Exigences fonctionnelles et chapitres où elles sont traitées}]{Exigences fonctionnelles et chapitres où elles sont traitées.}\label{tab-exigences}
+\begin{tabularx}{\linewidth}{@{}L{3.5cm}YL{3.6cm}@{}}\toprule
+Fonction & Besoin & Traité au\\\midrule
+Positionnement & suivre la trajectoire du trancheur, sans collision & \cref{ch-robot}\\
+Extrusion & pousser une longueur précise de filament & \cref{ch-tete,ch-klipper}\\
+Synchronisation & même départ, même cadence, mêmes arrêts & \cref{ch-synchro}\\
+Débit variable, rétraction & suivre les accélérations ; arrêter puis reprendre la matière & \cref{ch-synchro,ch-campagne}\\
+Température, refroidissement & \qty{210}{\celsius} stables ; refroidir la pièce, pas la buse & \cref{ch-elec,ch-klipper}\\
+Sécurité & \textbf{objectif de conception} : un défaut logiciel isolé ne doit pas conduire à une situation dangereuse ; protections ultimes matérielles, indépendantes du PC. \emph{Non acquis} : à confirmer par l'analyse de risques et les essais & \cref{ch-superviseur,ch-protocole}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Ce que ce rapport démontre, et ce qu'il ne démontre pas}
+\begin{limite}[Portée des résultats au 11 décembre 2026]
+\textbf{Faisabilité logicielle démontrée en simulation. Faisabilité matérielle conditionnelle, à confirmer expérimentalement.}
+
+La chaîne complète a fonctionné avec de vrais logiciels : G-code de PrusaSlicer, pilote officiel Universal Robots, simulateur URSim, MoveIt~2, Klipper non modifié. La carte électronique était \emph{virtuelle}. \textbf{Aucun composant n'a été alimenté, chauffé, programmé, déplacé ou mesuré.} Il n'existe donc pas encore d'imprimante fonctionnelle.
+\end{limite}
+
+Dans la suite, « vérifié » signifie toujours « vérifié par calcul ou en simulation ».

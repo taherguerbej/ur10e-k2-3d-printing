@@ -1,0 +1,46 @@
+% Preamble: same visual identity as reports/plan_A_feasibility (colours, headings, boxes, TikZ styles), in English
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}\usepackage[english]{babel}\usepackage{csquotes}
+\usepackage[a4paper,top=2.0cm,bottom=2.0cm,left=1.9cm,right=1.9cm,headheight=15pt]{geometry}
+\usepackage{microtype,amsmath,amssymb,graphicx,booktabs,longtable,tabularx,array,multirow,float,caption,enumitem,xcolor,placeins,fancyhdr,titlesec,makecell,adjustbox,pifont}
+\usepackage[per-mode=symbol,range-phrase={--},range-units=single,uncertainty-mode=separate,product-units=single,mode=match,reset-text-series=false]{siunitx}
+\DeclareUnicodeCharacter{20AC}{\texteuro}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,patterns}
+\usepackage{pgfgantt}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks,pdfusetitle]{hyperref}\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+\graphicspath{{figures/img/}}
+% --- identity (identical to the feasibility report) ---
+\definecolor{sig}{HTML}{16436F}\definecolor{com}{HTML}{1D5FA8}\definecolor{pui}{HTML}{C0392B}\definecolor{cmd}{HTML}{E0631C}\definecolor{ret}{HTML}{2E8B57}\definecolor{fil}{HTML}{8E44AD}\definecolor{meca}{HTML}{6B6B6B}
+\definecolor{fsoft}{HTML}{EAF1F9}\definecolor{frec}{HTML}{E6F4EA}\definecolor{fcus}{HTML}{FDEBDD}\definecolor{fach}{HTML}{F6F6F6}\definecolor{fsw}{HTML}{F2EAF7}
+\hypersetup{colorlinks=true,linkcolor=sig,citecolor=sig,urlcolor=com}
+\setlist{nosep,leftmargin=1.4em,before=\vspace{1pt},after=\vspace{2pt}}\setlength{\parskip}{3pt plus 1pt}\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont={bf,color=sig},margin=.4cm,skip=4pt}\captionsetup[table]{position=top}
+\renewcommand{\arraystretch}{1.12}\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}\newcolumntype{Y}{>{\raggedright\arraybackslash}X}\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\emergencystretch=2.5em\tolerance=1500\clubpenalty=8000\widowpenalty=8000\raggedbottom
+\makeatletter\setlength{\@fptop}{0pt}\setlength{\@fpbot}{0pt plus 1fil}\makeatother
+\renewcommand{\topfraction}{.95}\renewcommand{\textfraction}{.05}\renewcommand{\floatpagefraction}{.8}
+\titleformat{\section}{\normalfont\sffamily\bfseries\Large\color{sig}}{\thesection}{.6em}{}\titlespacing*{\section}{0pt}{12pt plus 3pt minus 2pt}{5pt}
+\titleformat{\subsection}{\normalfont\sffamily\bfseries\large\color{sig}}{\thesubsection}{.6em}{}\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily\color{meca}UR10e $\times$ Creality K2 -- Implementation roadmap}\fancyhead[R]{\small\sffamily\color{meca}SIGMA Clermont -- Projet 3A}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+% --- boxes ---
+\newtcolorbox{cle}[1][]{enhanced,colback=fsoft,colframe=sig,boxrule=0pt,leftrule=3pt,arc=0pt,left=7pt,right=7pt,top=4pt,bottom=4pt,fonttitle=\sffamily\bfseries,coltitle=sig,colbacktitle=fsoft,title={#1},before skip=6pt,after skip=6pt}
+\newtcolorbox{limite}[1][Limits]{enhanced,colback=fcus!55,colframe=cmd,boxrule=0pt,leftrule=3pt,arc=0pt,left=7pt,right=7pt,top=4pt,bottom=4pt,fonttitle=\sffamily\bfseries,coltitle=cmd!80!black,colbacktitle=fcus!55,title={#1},before skip=6pt,after skip=6pt}
+\newcommand{\refp}[1]{\textsf{#1}}
+% start condition tags used in the work-package tables
+\newcommand{\now}{\tikz[baseline=-.6ex]\node[fill=ret,text=white,font=\sffamily\bfseries\tiny,inner sep=1.5pt,rounded corners=1pt]{NOW};}
+\newcommand{\buy}{\tikz[baseline=-.6ex]\node[fill=cmd,text=white,font=\sffamily\bfseries\tiny,inner sep=1.5pt,rounded corners=1pt]{BUY};}
+\newcommand{\gate}[1]{\tikz[baseline=-.6ex]\node[fill=pui,text=white,font=\sffamily\bfseries\tiny,inner sep=1.5pt,rounded corners=1pt]{#1};}
+\newcommand{\cbox}{\raisebox{-.1ex}{\large$\square$}}
+% --- TikZ ---
+\tikzset{every node/.append style={font=\small},>={Stealth[length=2.2mm,width=1.8mm]},
+ blk/.style={draw=meca,rounded corners=2pt,align=center,inner sep=3pt,fill=fach,line width=.6pt},soft/.style={blk,fill=fsoft,draw=com},recu/.style={blk,fill=frec,draw=ret},cust/.style={blk,fill=fcus,draw=cmd},swb/.style={blk,fill=fsw,draw=fil},
+ lcom/.style={->,com,line width=1pt},lpui/.style={->,pui,line width=1.2pt},lcmd/.style={->,cmd,line width=1pt},lret/.style={->,ret,line width=1pt},lfil/.style={->,fil,line width=1pt},
+ lab/.style={font=\footnotesize,align=center,inner sep=2pt},labw/.style={lab,fill=white,inner sep=1.5pt},ttl/.style={font=\small\sffamily\bfseries,text=sig}}
+% work-package table: Task | Objective | Prerequisites | Deliverable | Validation | Start
+\newenvironment{wptable}{\scriptsize\setlength{\tabcolsep}{3.5pt}\renewcommand{\arraystretch}{1.18}\tabularx{\linewidth}{@{}L{2.75cm}YL{2.65cm}L{2.75cm}L{3.0cm}C{.75cm}@{}}\toprule
+\textbf{Task} & \textbf{Objective} & \textbf{Prerequisites} & \textbf{Deliverable} & \textbf{Validation} & \textbf{Start}\\\midrule}{\bottomrule\endtabularx}
+\newcommand{\aft}[1]{\tikz[baseline=-.6ex]\node[fill=com,text=white,font=\sffamily\bfseries\tiny,inner sep=1.5pt,rounded corners=1pt]{#1};}
+% resource badges: Person 1 (WP1), Person 2 (WP2), both persons
+\newcommand{\rbadge}[2]{\tikz[baseline=-.6ex]\node[fill=#1,text=white,font=\sffamily\bfseries\tiny,inner sep=1.3pt,rounded corners=1pt,minimum width=.5cm]{#2};}
+\DeclareRobustCommand{\rA}{\rbadge{ret!85!black}{1}}\DeclareRobustCommand{\rB}{\rbadge{com}{2}}\DeclareRobustCommand{\rAB}{\rbadge{pui}{1+2}}
