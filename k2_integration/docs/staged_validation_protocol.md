@@ -8,7 +8,7 @@ for the execution supervisor. Updated 2026-12-11: calibration of the real cell (
 > written laboratory approval. No firmware flashing at any stage.
 
 General rules: two people for every powered stage. Change connections only with power off. Log photos, currents
-and `klippy.log` in `results/bench/<date>_stageN/`. A failed stage blocks the next one.
+and `klippy.log` in `results/bench/<date>_stageN/`. A failed stage blocks the next one until the fault is investigated, corrected and the stage repeated (team decision of 2026-12-12: Plan A is maintained; see `project_history.md`). No firmware is flashed during this initial protocol.
 
 | Stage | Power | Entry | Test | Pass | Stop if |
 |---|---|---|---|---|---|

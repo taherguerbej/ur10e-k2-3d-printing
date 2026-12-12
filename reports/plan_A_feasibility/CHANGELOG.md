@@ -58,3 +58,11 @@ Décisions confirmées par l'équipe le 12 décembre 2026 :
 | 25 | Conclusion | « peuvent, à eux seuls, arrêter le plan A » | Un échec bloque les étapes concernées jusqu'à correction, sans remettre en cause le plan A ; `0f33606` = référence de la campagne | `chapters/19_conclusion.tex` |
 
 Résultats numériques inchangés. Nouvelle version : 60 pages. Les pages citées dans la révision (a) se rapportent à la version de 59 pages ; à partir du chapitre 16, elles avancent d'une page.
+
+## Révision du 12 décembre 2026 (c) : calendrier, organisation et transmission
+
+| # | Endroit | Avant | Après | Fichier |
+|---|---|---|---|---|
+| 26 | Conclusion, avant « Perspectives » | aucun calendrier, aucune organisation de l'équipe | paragraphe « Suite du projet » : système fonctionnel pour la validation finale du vendredi 5 mars 2027, calendrier prévisionnel (décembre 2026, semaines 1–7 du 4 janvier au 19 février 2027, vacances du 22 au 26 février, semaine 8 du 1er au 5 mars), deux personnes, base technique pour les futurs groupes ; renvoi à la feuille de route | `chapters/19_conclusion.tex` |
+
+Cohérent avec la feuille de route (`../plan_A_implementation_roadmap/`) et la documentation du dépôt (`k2_integration/PLAN_A_STATUS.md`, `k2_integration/docs/project_history.md`). Résultats numériques inchangés.

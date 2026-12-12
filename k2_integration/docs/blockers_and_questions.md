@@ -29,7 +29,7 @@ robot-to-extruder start offset, behaviour on robot protective stop, and abort ti
 | Q5 | Does the E-motor's 1.8° closed-loop unit need the fault line PB12 handled (polarity, meaning)? | stage 6, logic analyser |
 | Q6 | Klipper host on the robot cell PC (x86) or on a Pi next to the robot | either works for upstream; PC preferred (one machine for ROS 2 and Klipper, USB to the head) |
 | Q7 | Real-time feedback synchronisation needed, or planned synchronisation enough? | bench stage 12, then first robot prints (`extrusion_control_interface.md`) |
-| Q8 | Generic extruder interface shared with the Marlin fallback | proposal in `extrusion_control_interface.md` §5; to agree with Codex |
+| Q8 | Generic extruder interface shared with the Marlin design (Plan C, frozen) | proposal in `extrusion_control_interface.md` §5; to agree with Codex |
 
 ## Not blockers anymore (answered by this investigation)
 

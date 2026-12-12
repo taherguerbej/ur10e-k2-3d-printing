@@ -75,7 +75,7 @@ Klipper `motion_report` extruder velocity.
 
 ## 5. Generic extruder interface (to coordinate with Codex)
 
-Proposed ROS 2 abstraction, independent of Marlin (Sprite/SKR fallback) and Klipper (K2):
+Proposed ROS 2 abstraction, independent of Marlin (Sprite/SKR, Plan C, frozen) and Klipper (K2):
 
 | Element | Type | Klipper backend | Marlin backend |
 |---|---|---|---|

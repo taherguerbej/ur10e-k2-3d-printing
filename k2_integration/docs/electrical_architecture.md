@@ -59,7 +59,7 @@ See `diagrams/communication_standalone.svg` (proposed) and `diagrams/communicati
 
 ## 5. Reuse of the Sprite Pro electrical design
 
-The Sprite Pro + SKR design on `feature/printing-pipeline` (`hardware/electronics/`) stays the
-fallback and is untouched. Its PSU, fusing, E-stop interruption and PE methodology apply
+The Sprite Pro + SKR design on `feature/printing-pipeline` (`hardware/electronics/`) is frozen since
+2026-12-10 (Plan C, documented, not an automatic fallback since 2026-12-12) and is untouched. Its PSU, fusing, E-stop interruption and PE methodology apply
 unchanged. Only the head-side wiring differs: one harness of power + UART to the K2 board
 instead of the SKR's separate motor, heater, thermistor and fan wires.

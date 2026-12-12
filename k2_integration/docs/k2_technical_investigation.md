@@ -1,5 +1,7 @@
 # Native Creality K2 printing-head integration: technical investigation
 
+> **Decision of 2026-12-12 (current reference).** Plan A is maintained throughout the implementation: a failed test leads to investigation, corrective actions and a repeated validation, not to abandoning Plan A. Plans B and C are documented, not automatic fallbacks. See [project history](project_history.md) and [PLAN_A_STATUS.md](../PLAN_A_STATUS.md). The "CONDITIONAL GO", "active fallback" and "NO-GO" wording of section 0 is the recommendation of 2026-12-03, kept for the record.
+
 > **Update 2026-12-10.** Findings of the second study are in section 11. Where they differ from sections 0–10, section 11 applies.
 
 Projet 3A -- S9 · Phase 2 · 3 December 2026 · Claude Code agent for the student team

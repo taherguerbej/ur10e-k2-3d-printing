@@ -2,7 +2,7 @@
 
 Projet 3A -- S9 · 2026-12-10
 
-**Status: conceptual digital prototype. No K2 part has been measured, nothing has been made, powered or mounted.** Plan A remains a conditional GO: the motor must first turn under standard Klipper (step 5 of the bench protocol).
+**Status: conceptual digital prototype. No K2 part has been measured, nothing has been made, powered or mounted.** The motor must first turn under standard Klipper (step 5 of the bench protocol) before the extruder kit is bought; until then the mechanics stay conceptual. *(2026-12-10: "Plan A remains a conditional GO". Since 2026-12-12 Plan A is maintained through the implementation; a failed motor test is investigated and corrected, then repeated.)*
 
 ## 1. Short version
 

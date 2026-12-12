@@ -92,6 +92,8 @@ marked and filmed. Configuration: `klipper_config/staged/stage5_cold_motor.cfg`,
 **Stop rule:** if the motor does not turn after about one week of this list, Plan A needs either access
 to a K2 printer or a different motor. Then compare again with Plan B.
 
+> **Superseded on 2026-12-12:** the stop rule above (2026-12-03) is kept for the record. Plan A is maintained: if the motor does not turn, the extrusion kit and stages 6 onwards stay blocked while this list is worked through; access to a K2 printer, a firmware change or another motor controller are then studied under a separate, laboratory-approved procedure, and the test is repeated. See [project history](project_history.md).
+
 ## 7. Confirmed and unresolved
 
 **Confirmed by reading files:** step/direction/enable wiring; own closed-loop controller; active-low,

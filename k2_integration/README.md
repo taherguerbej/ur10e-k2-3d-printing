@@ -3,7 +3,7 @@
 Projet 3A -- S9 · started 2026-12-03 · **simulation and software only: no hardware was powered,
 flashed or heated.**
 
-**Current status and index (start here): `PLAN_A_STATUS.md`** (2026-12-11). **Why this plan, and what changes it:** `docs/project_history.md`. Earlier handover: `docs/HARDWARE_HANDOVER.md`. **Full report:** `docs/k2_technical_investigation.md`. Recommendation: **CONDITIONAL GO**. Buy one
+**Current status and index (start here): `PLAN_A_STATUS.md`** (2026-12-11). **Why this plan, and what changes it:** `docs/project_history.md`. Earlier handover: `docs/HARDWARE_HANDOVER.md`. **Full report:** `docs/k2_technical_investigation.md`. Recommendation of 2026-12-03: **CONDITIONAL GO**; since 2026-12-12 Plan A is the selected strategy, maintained through the implementation, with a final project validation on 5 March 2027. Buy one
 toolhead board 4002010056, then clear blockers B1–B3 (`docs/blockers_and_questions.md`). **G-code, start, abort and temperature functions:** `docs/functional_validation_report.md`. Team decision of
 2026-12-12: Plan A is maintained through the implementation; a failed test leads to correction, not to a
 change of plan. The Sprite Pro + SKR + Marlin architecture (`feature/printing-pipeline`) stays documented

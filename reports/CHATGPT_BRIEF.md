@@ -2,14 +2,16 @@
 
 State: 11 December 2026. This text is self-contained. You cannot see the repository, so ask me for a file when you need details, and do not guess its content.
 
+> **Update 12 December 2026 (current reference; the rest of this brief is the state of 11 December).** Plan A is **maintained throughout the implementation**: a failed test leads to investigation, corrective actions and a repeated validation, never to an automatic switch to Plan B or C, which stay documented but are not fallbacks. Unresolved electrical or safety issues block the affected operations until corrected. No firmware flashing during the initial characterisation; a firmware change or another controller only later, under a separate lab-approved procedure. Goal: a **functional** system (not an optimised one) by the **final project validation on Friday 5 March 2027**, as a foundation for future student groups. Calendar: December 2026 preparation; W1–W7 4 January – 19 February 2027; holiday 22–26 February; W8 1–5 March. Two persons: Person 1 = mechanics (WP1), Person 2 = electrics, control and software (WP2), both = integration, printing and every powered or robot session.
+
 ## The project
 
 A student project (semester 9, two people): print PLA parts with a **UR10e** robot arm that carries an FDM print head.
 
 | Plan | What | State |
 |---|---|---|
-| **A** | the original **Creality K2** extruder, hotend and toolhead board, driven by unmodified **Klipper** on a Linux PC | **priority** |
-| B | print head of an earlier student team, with a conventional motor and matched gears | alternative, only if A fails |
+| **A** | the original **Creality K2** extruder, hotend and toolhead board, driven by unmodified **Klipper** on a Linux PC | **selected, maintained through the implementation** |
+| B | print head of an earlier student team, with a conventional motor and matched gears | documented study, not an automatic fallback (was "alternative, only if A fails" until 11 December) |
 | C | Creality Sprite Pro, SKR Mini E3 V3, Marlin | frozen |
 
 Recovered parts we own: K2 extruder motor, K2 ceramic hotend, nozzles, the older print head. Not bought yet: the toolhead board and the extrusion kit.

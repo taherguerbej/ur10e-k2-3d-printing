@@ -1,5 +1,7 @@
 # Creality Sprite Extruder Pro on the UR10e: integration report
 
+> **Status on 2026-12-12.** This Sprite Pro design is **Plan C, frozen since 2026-12-10**, kept complete and documented; it is not an automatic fallback. The selected strategy is Plan A, the native K2 head: see [`k2_integration/PLAN_A_STATUS.md`](../k2_integration/PLAN_A_STATUS.md). The text below is the state of 2026-12-03.
+
 Projet 3A -- S9, robotic FDM printing on a UR10e (ROS 2 Humble, MoveIt 2). Date: 2026-12-03.
 
 **Scope:**

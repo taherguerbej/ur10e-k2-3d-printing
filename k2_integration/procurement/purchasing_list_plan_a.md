@@ -3,6 +3,8 @@
 Projet 3A -- S9 · checked 2026-12-10 · machine-readable: `purchasing_list_plan_a.csv`. Replaces the priorities
 of `bom_k2_minimum.md`. Prices include VAT unless stated; shipping is not included. **Nothing was ordered.**
 
+> **2026-12-12:** the purchase stages P0–P6, their conditions and provisional dates (P0 and P1 in December 2026; protection parts only for what the laboratory cannot provide) are in section 7 of the [implementation roadmap](../../reports/plan_A_implementation_roadmap/roadmap.pdf). A failed test delays the purchases that depend on it; it does not change the strategy.
+
 ## Audit of the first purchase (updated 2026-12-10, final verification)
 
 **The earlier list did not contain everything for a safe motor test.** The board alone (€12.99) is enough for the

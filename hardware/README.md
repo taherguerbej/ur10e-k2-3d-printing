@@ -1,5 +1,7 @@
 # hardware/: Sprite Extruder Pro + SKR Mini E3 V3.0 integration
 
+> **Status on 2026-12-12.** This Sprite Pro design is **Plan C, frozen since 2026-12-10**, kept complete and documented; it is not an automatic fallback. The selected strategy is Plan A, the native K2 head: see [`k2_integration/PLAN_A_STATUS.md`](../k2_integration/PLAN_A_STATUS.md). The text below is the state of 2026-12-03.
+
 Hardware files for the head selected for the UR10e: the **Creality Sprite Extruder Pro** (direct drive,
 300 °C) driven by a **BTT SKR Mini E3 V3.0** running Marlin over USB. The SIGMA V3 head stays as the
 fallback. Overview, method and results: [`docs/sprite_pro_integration.md`](../docs/sprite_pro_integration.md).

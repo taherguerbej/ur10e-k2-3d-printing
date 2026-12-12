@@ -2,7 +2,7 @@
 
 Projet 3A -- S9 · 2026-12-10 · Guerbej Mohamed Taher, Jomaa Mohamed Ali
 
-**Status: conceptual digital prototype. No K2 part has been measured, nothing has been made, powered or mounted.** Plan A remains a conditional GO: the motor must first turn under standard Klipper (step 5 of the bench protocol).
+**Status: conceptual digital prototype. No K2 part has been measured, nothing has been made, powered or mounted.** The motor must first turn under standard Klipper (step 5 of the bench protocol) before the extruder kit is bought; until then the mechanics stay conceptual. *(2026-12-10: "Plan A remains a conditional GO". Since 2026-12-12 Plan A is maintained through the implementation; a failed motor test is investigated and corrected, then repeated.)*
 
 ## 1. Short version
 
@@ -130,7 +130,7 @@ This shows that geometry, motion and steps fit together. It does not show that t
 | Can all parts be obtained? | Yes, except the housing, which we make |
 | Does it fit on the robot? | In the model, yes. Really: after the measurements |
 | Is a better mounting possible later? | Yes: the bracket can be changed without touching the head |
-| What could stop the project? | **The motor** not turning under standard Klipper. Then heating safety. Not the mechanics |
+| What could delay the project? | **The motor** not turning under standard Klipper. Then heating safety. Not the mechanics. A failure blocks the following steps until corrected; Plan A is maintained (decision of 2026-12-12) |
 
 **Order of work:** measure the recovered parts → buy the board → identify it, then turn the motor cold → only then buy the extruder kit, plate and fans → measure them, rebuild the CAD → print plastic fit models → machine.
 

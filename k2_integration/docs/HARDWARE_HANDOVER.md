@@ -1,5 +1,7 @@
 # K2 hardware handover (Plan A: native K2 · Plan B: SIGMA V3.1 hybrid K2)
 
+> **Decision of 2026-12-12 (current reference).** Plan A is maintained throughout the implementation: a failed test leads to investigation, corrective actions and a repeated validation, not to abandoning Plan A. Plans B and C are documented, not automatic fallbacks. See [project history](project_history.md) and [PLAN_A_STATUS.md](../PLAN_A_STATUS.md).
+
 > **Update 2026-12-10.** Start with `../PLAN_A_STATUS.md`. The board carries an **RS-232** transceiver (3232E), so the host adapter is USB to RS-232, not 3.3 V USB-UART. The retail board number is 4002010056 (€12.99 in the EU); buy one. Expected silk is CR1FN200338C16. The bench order is now `staged_validation_protocol.md`, and first contact uses `tools/k2_toolhead_probe.py` instead of `console.py`.
 
 Projet 3A -- S9 · 2026-12-03 · branch `feature/k2-integration` · for the next engineer or agent.
@@ -117,6 +119,8 @@ Then follow `bench_validation_procedure.md` stages 5 onwards. `static lint`: `py
 tests/lint_config.py printer.cfg` after any config edit.
 
 ## 6. Remaining blockers and decision criteria for Plan A
+
+> **Superseded on 2026-12-12.** The "Abandon Plan A if" column and the "Abandon … switch to the Sprite Pro fallback" rule below are the criteria of 2026-12-03, kept for the record. Today each of these results **blocks the affected operations** and starts corrective actions, then the stage is repeated: see [project history](project_history.md), *What happens when a test fails*.
 
 | Blocker | Cleared by | Abandon Plan A if |
 |---|---|---|

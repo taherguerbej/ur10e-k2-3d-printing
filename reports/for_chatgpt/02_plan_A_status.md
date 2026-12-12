@@ -1,13 +1,21 @@
-# Plan A, native Creality K2 head: status on 2026-12-11
+# Plan A, native Creality K2 head: status on 2026-12-11, decisions updated 2026-12-12
 
-Projet 3A -- S9 · branch `feature/k2-integration` · **start here.** Plan B stays an alternative. Plan C (Sprite Pro)
-is frozen; the reasons and the triggers are in the [project history](docs/project_history.md). **All work is offline: no part was powered, flashed, heated or measured.**
+Projet 3A -- S9 · branch `feature/k2-integration` · **start here.** **All work is offline: no part was powered, flashed, heated or measured.**
+
+> **Current reference: team decision of 12 December 2026.** Plan A is **maintained throughout the implementation phase**. A failed test leads to investigation, corrective actions and a repeated validation, never to an automatic change of plan. Plans B (SIGMA V3.1 hybrid) and C (Sprite Pro, frozen since 2026-12-10) stay documented but are **not automatic fallbacks**. Unresolved electrical or safety issues block the affected operations until corrected. No firmware is flashed during the initial characterisation; a firmware change or another controller may be studied later under a separate, laboratory-approved procedure. Commit `0f33606` is the reference software of the simulation campaign. Earlier rules, with their dates: [project history](docs/project_history.md).
+
+## Goal, calendar and organisation (2026-12-12)
+
+- **Goal:** a **functional** robotic 3D printing system, not an optimised one, delivered as a technical foundation that future SIGMA student groups can understand, reproduce, operate, modify and improve. Priorities: functional integration, safe operation, modularity, clear documentation. Performance limitations are acceptable when they are measured and documented.
+- **Calendar (provisional):** December 2026, preparation continues (inventory, laboratory confirmation, first purchase, software tasks); **W1–W7, 4 January – 19 February 2027**, scheduled implementation, target an operational integrated system before the holiday; **22–26 February**, holiday, nothing scheduled; **W8, 1–5 March**, final prints, evaluation, corrections, handover documentation, demonstration; **final project validation on Friday 5 March 2027**. Delays extend the schedule; they never shorten a validation or safety gate.
+- **Organisation:** Person 1 leads WP1 (mechanics); Person 2 leads WP2 (electrics, control and the software tasks); both persons carry out WP3 (integration), WP4 (printing) and every powered or robot session.
+- **Plan and handover:** [implementation roadmap](../reports/plan_A_implementation_roadmap/roadmap.pdf) (work packages, Gantt chart, purchases, gates G1–G9, responsibilities, section 9 *Project handover and future improvements*); technical reference: [feasibility report](../reports/plan_A_feasibility/report.pdf), revision of 12 December 2026.
 
 ## Where we are
 
-Plan A remains a **conditional go**. The software chain is now complete in simulation, from CAD to two coordinated machines
+Plan A is the **selected strategy, maintained through the implementation** (on 2026-12-11 it was written as a "conditional go"). The software chain is now complete in simulation, from CAD to two coordinated machines
 that stop together. **The next step needs hardware:** buy the toolhead board `4002010056` (€12.99), then a cable and a plug (about €35–60).
-The question that decides everything is still open: does the recovered motor turn under standard Klipper (B3)?
+The most uncertain point is still open: does the recovered motor turn under standard Klipper (B3)? It is the decisive **early** test, after B1, B2, B6 and B4.
 All results are a **software verification in simulation**, not a validation of the printer. Before the arm moves under the supervisor:
 
 - software of the robot PC: UR driver packages 2.14 or newer, a low-latency kernel, and a time service that cannot change the clock's rate quickly (the arm follows the PC's clock; a correction after a suspend made it run 3.2 % fast);
@@ -65,7 +73,7 @@ All results are a **software verification in simulation**, not a validation of t
 
 ## Simulated (conceptual geometry)
 
-- Mounting **A1, axial bridge, is recommended**: nozzle on the flange axis, wrist free at every angle, 0.66 kg. Fallback A2 if the filament does not slide through a 25 mm tube bend.
+- Mounting **A1, axial bridge, is recommended**: nozzle on the flange axis, wrist free at every angle, 0.66 kg. Alternative mounting A2 if the filament does not slide through a 25 mm tube bend.
 - The head reaches the whole bed and tilts 22.5° in the worst direction. Creality's own fan module would allow 0.5°.
 - SolidWorks macros were tested against a mock only, never in SOLIDWORKS.
 
@@ -88,7 +96,9 @@ All results are a **software verification in simulation**, not a validation of t
 | Connector map: which contact goes to which pin, which serial chip is fitted | board **unpowered**: eyes, continuity tester | 1 | voltage, level, polarity under power |
 | Electrical levels: supply rails, idle level of the serial line, state of heater and motor-enable pins at power-on | board **powered**, current-limited, oscilloscope | 2 | whether the board answers (stage 3) |
 
-**B3 is the decision for Plan A.** Everything else can be solved with money or time; if the motor does not turn under standard Klipper, Plan A ends (see the project history).
+**B3 is the decisive early test of Plan A.** Its prerequisites are the electrical identification (B1), a verified pinout (B2), a board out of its bootloader (B6) and an established communication (B4). If the motor does not turn under standard Klipper, the purchase of the extrusion kit and stages 6 onwards are blocked while the fault is investigated and corrected (wiring, enable signal, configuration, calibration B7; later, if needed, a separate laboratory-approved procedure); then the test is repeated. Plan A is not abandoned (decision of 2026-12-12; table in the [project history](docs/project_history.md)).
+
+*Superseded wording of 2026-12-11, kept for the record: "B3 is the decision for Plan A. Everything else can be solved with money or time; if the motor does not turn under standard Klipper, Plan A ends."*
 
 ## Needs physical hardware
 
